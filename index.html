@@ -96,6 +96,12 @@ details.card[open] summary::after{content:"▴"}
 .recipe-hero::after{width:86px;height:86px;right:58px;bottom:-58px;background:rgba(255,255,255,.12)}
 .recipe-hero h3{position:relative;z-index:1;flex:1;margin:0;font-family:Georgia,"Times New Roman",serif;font-size:1.28rem;line-height:1.15;text-shadow:0 2px 12px rgba(0,0,0,.28)}
 .tile{position:relative;z-index:1;width:58px;height:58px;border-radius:19px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.38);display:grid;place-items:center;font-size:30px;flex:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 22px rgba(0,0,0,.18);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.recipe-hero.has-photo{aspect-ratio:4/3;min-height:0}
+.recipe-hero .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.recipe-hero.has-photo::before,.recipe-hero.has-photo::after{display:none}
+.recipe-hero .shade{position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(to top,rgba(0,0,0,.55),transparent);z-index:1;pointer-events:none}
+.recipe-hero.has-photo .tile{display:none}
+.recipe-photo{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px;display:block;margin-bottom:14px}
 .recipe-content{display:block;padding:14px 16px 16px}
 .meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:2px}
 .pill{background:var(--chip);border:1px solid var(--border);border-radius:99px;padding:.24rem .72rem;font-size:.83rem;font-weight:750}
@@ -661,117 +667,117 @@ const ICONS = {
 /* ============ Recettes (base intégrée, valeurs estimées par portion) ============ */
 const MEALS = {tout:'Tout','petit-dejeuner':'Petit-déjeuner',dejeuner:'Déjeuner',diner:'Dîner',collation:'Collation',dessert:'Dessert',favoris:'Favoris'};
 const RECIPES = [
- {id:'omelette',titre:'Omelette légumes + pain complet',repas:['petit-dejeuner'],temps:10,portions:1,ig:'bas',
+ {id:'omelette',img:'images/recipes/omelette.webp',titre:'Omelette légumes + pain complet',repas:['petit-dejeuner'],temps:10,portions:1,ig:'bas',
   nutri:{glucides:22,fibres:3,proteines:16,lipides:15,calories:290},
   ingredients:[{q:2,u:'',n:'œufs'},{q:1,u:'poignée',n:"d'épinards"},{q:1,u:'',n:'tomate'},{q:0.5,u:'',n:'oignon'},{q:1,u:'tranche',n:'de pain complet'},{q:1,u:'c. à café',n:"d'huile d'olive"}],
   etapes:['Fais revenir les légumes 3 minutes.','Ajoute les œufs battus, cuis à feu doux.','Sers avec le pain grillé.'],
   note:'Protéines et fibres limitent le pic du matin.'},
- {id:'yaourt-avoine',titre:'Yaourt grec, avoine et fruits rouges',repas:['petit-dejeuner'],temps:5,portions:1,ig:'bas',
+ {id:'yaourt-avoine',img:'images/recipes/yaourt-avoine.webp',titre:'Yaourt grec, avoine et fruits rouges',repas:['petit-dejeuner'],temps:5,portions:1,ig:'bas',
   nutri:{glucides:30,fibres:5,proteines:19,lipides:9,calories:285},
   ingredients:[{q:170,u:'g',n:'de yaourt grec nature 0-2 %'},{q:30,u:'g',n:"de flocons d'avoine"},{q:100,u:'g',n:'de fruits rouges'},{q:1,u:'c. à soupe',n:'de noix concassées'},{q:null,u:'',n:'Cannelle'}],
   etapes:['Mélange yaourt, avoine et cannelle.','Laisse reposer 10 minutes ou toute la nuit.','Ajoute fruits et noix.'],
   note:'Sans sucre ajouté, riche en protéines.'},
- {id:'yassa',titre:'Poulet yassa léger, riz complet et légumes',repas:['dejeuner','diner'],temps:35,portions:2,ig:'moyen',
+ {id:'yassa',img:'images/recipes/yassa.webp',titre:'Poulet yassa léger, riz complet et légumes',repas:['dejeuner','diner'],temps:35,portions:2,ig:'moyen',
   nutri:{glucides:42,fibres:6,proteines:38,lipides:12,calories:445},
   ingredients:[{q:300,u:'g',n:'de blanc de poulet'},{q:2,u:'',n:'oignons'},{q:2,u:'',n:'citrons (jus)'},{q:1,u:'c. à soupe',n:'de moutarde'},{q:300,u:'g',n:'de riz complet cuit'},{q:400,u:'g',n:'de légumes mélangés'},{q:1,u:'c. à soupe',n:"d'huile"}],
   etapes:['Marine le poulet 15 minutes avec citron, moutarde, ail, poivre.','Fais revenir oignons et poulet dans peu d\'huile.','Ajoute un peu d\'eau, mijote 15 minutes.','Sers 150 g de riz par personne, légumes à volonté.'],
   note:'On garde le goût du yassa, on contrôle surtout le riz et l\'huile.'},
- {id:'poisson-fonio',titre:'Poisson grillé, gombos et fonio',repas:['dejeuner','diner'],temps:25,portions:2,ig:'moyen',
+ {id:'poisson-fonio',img:'images/recipes/poisson-fonio.webp',titre:'Poisson grillé, gombos et fonio',repas:['dejeuner','diner'],temps:25,portions:2,ig:'moyen',
   nutri:{glucides:38,fibres:5,proteines:34,lipides:7,calories:360},
   ingredients:[{q:2,u:'',n:'filets de poisson'},{q:300,u:'g',n:'de gombos ou haricots verts'},{q:300,u:'g',n:'de fonio cuit'},{q:null,u:'',n:'Citron, ail, gingembre, piment'}],
   etapes:['Assaisonne et grille le poisson 8-10 minutes.','Cuis les légumes à la vapeur ou poêlés avec ail.','Sers avec 150 g de fonio par personne.'],
   note:'Poisson maigre, légumes fibreux, portion mesurée.'},
- {id:'soupe-lentilles',titre:'Soupe de lentilles corail au gingembre',repas:['dejeuner','diner'],temps:30,portions:4,ig:'bas',
+ {id:'soupe-lentilles',img:'images/recipes/soupe-lentilles.webp',titre:'Soupe de lentilles corail au gingembre',repas:['dejeuner','diner'],temps:30,portions:4,ig:'bas',
   nutri:{glucides:34,fibres:9,proteines:13,lipides:3,calories:220},
   ingredients:[{q:250,u:'g',n:'de lentilles corail sèches'},{q:1,u:'',n:'oignon'},{q:1,u:'',n:'carotte'},{q:1,u:'',n:'tomate'},{q:null,u:'',n:'Ail et gingembre'},{q:1,u:'c. à café',n:'de curcuma'},{q:1,u:'c. à café',n:'de cumin'},{q:1,u:'L',n:"d'eau ou bouillon peu salé"},{q:null,u:'',n:'Citron et coriandre'}],
   etapes:['Fais revenir oignon, ail, gingembre et épices.','Ajoute lentilles, légumes et eau.','Mijote 20 minutes, mixe partiellement.','Termine au citron.'],
   note:'Les lentilles apportent fibres et protéines, digestion plus lente.'},
- {id:'curry-pois-chiches',titre:'Curry de pois chiches et chou-fleur',repas:['dejeuner','diner'],temps:30,portions:3,ig:'bas',
+ {id:'curry-pois-chiches',img:'images/recipes/curry-pois-chiches.webp',titre:'Curry de pois chiches et chou-fleur',repas:['dejeuner','diner'],temps:30,portions:3,ig:'bas',
   nutri:{glucides:40,fibres:10,proteines:12,lipides:9,calories:300},
   ingredients:[{q:400,u:'g',n:'de pois chiches cuits rincés'},{q:400,u:'g',n:'de chou-fleur'},{q:400,u:'g',n:'de tomates concassées'},{q:1,u:'',n:'oignon'},{q:2,u:'c. à café',n:'de curry'},{q:100,u:'ml',n:'de lait de coco léger'}],
   etapes:['Fais revenir oignon et curry.','Ajoute tomates, chou-fleur, pois chiches.','Mijote 18 minutes, ajoute le lait de coco.'],
   note:'Plat complet ; si tu ajoutes du riz, garde une petite portion (120 g cuit).'},
- {id:'salade-thon',titre:'Salade tiède thon, haricots blancs et concombre',repas:['dejeuner','diner'],temps:10,portions:1,ig:'bas',
+ {id:'salade-thon',img:'images/recipes/salade-thon.webp',titre:'Salade tiède thon, haricots blancs et concombre',repas:['dejeuner','diner'],temps:10,portions:1,ig:'bas',
   nutri:{glucides:28,fibres:7,proteines:32,lipides:8,calories:320},
   ingredients:[{q:1,u:'boîte',n:'de thon au naturel égoutté'},{q:120,u:'g',n:'de haricots blancs cuits'},{q:0.5,u:'',n:'concombre'},{q:1,u:'',n:'tomate'},{q:0.5,u:'',n:'oignon rouge'},{q:null,u:'',n:'Citron et moutarde'},{q:1,u:'c. à café',n:"d'huile d'olive"}],
   etapes:['Rince les haricots.','Mélange tout, assaisonne.','Laisse reposer 5 minutes.'],
   note:'Frais, protéiné, sans cuisson.'},
- {id:'wok-boeuf',titre:'Wok bœuf maigre, brocoli et nouilles complètes',repas:['dejeuner','diner'],temps:20,portions:2,ig:'moyen',
+ {id:'wok-boeuf',img:'images/recipes/wok-boeuf.webp',titre:'Wok bœuf maigre, brocoli et nouilles complètes',repas:['dejeuner','diner'],temps:20,portions:2,ig:'moyen',
   nutri:{glucides:40,fibres:5,proteines:32,lipides:12,calories:400},
   ingredients:[{q:250,u:'g',n:'de bœuf maigre émincé'},{q:400,u:'g',n:'de brocoli et poivrons'},{q:240,u:'g',n:'de nouilles complètes cuites'},{q:null,u:'',n:'Ail, gingembre, sauce soja peu salée'}],
   etapes:['Saisis le bœuf, réserve.','Poêle les légumes croquants.','Remets bœuf et nouilles, sauce 2 minutes.'],
   note:'Beaucoup de légumes pour une portion de nouilles raisonnable.'},
- {id:'salade-quinoa',titre:'Salade de quinoa, pois chiches et légumes croquants',repas:['dejeuner'],temps:20,portions:2,ig:'bas',
+ {id:'salade-quinoa',img:'images/recipes/salade-quinoa.webp',titre:'Salade de quinoa, pois chiches et légumes croquants',repas:['dejeuner'],temps:20,portions:2,ig:'bas',
   nutri:{glucides:38,fibres:8,proteines:13,lipides:10,calories:330},
   ingredients:[{q:240,u:'g',n:'de quinoa cuit'},{q:200,u:'g',n:'de pois chiches cuits rincés'},{q:1,u:'',n:'concombre'},{q:2,u:'',n:'tomates'},{q:1,u:'',n:'poivron'},{q:null,u:'',n:'Citron, menthe ou persil'},{q:1,u:'c. à soupe',n:"d'huile d'olive"}],
   etapes:['Cuis le quinoa, laisse tiédir.','Coupe les légumes en petits dés.','Mélange tout, assaisonne au citron.'],
   note:'Fibreux et rassasiant, parfait à emporter.'},
- {id:'poulet-patate-douce',titre:'Poulet rôti, patate douce et haricots verts',repas:['diner'],temps:40,portions:2,ig:'moyen',
+ {id:'poulet-patate-douce',img:'images/recipes/poulet-patate-douce.webp',titre:'Poulet rôti, patate douce et haricots verts',repas:['diner'],temps:40,portions:2,ig:'moyen',
   nutri:{glucides:34,fibres:6,proteines:40,lipides:11,calories:410},
   ingredients:[{q:350,u:'g',n:'de poulet (cuisses sans peau ou blanc)'},{q:300,u:'g',n:'de patate douce'},{q:300,u:'g',n:'de haricots verts'},{q:null,u:'',n:'Ail, paprika, thym, citron'},{q:1,u:'c. à soupe',n:"d'huile d'olive"}],
   etapes:['Assaisonne le poulet, enfourne 25 minutes à 200 °C.','Ajoute la patate douce en quartiers, poursuis 15 minutes.','Cuis les haricots verts à la vapeur, sers ensemble.'],
   note:'Patate douce mesurée (150 g par personne), légumes verts à volonté.'},
- {id:'soupe-legumes',titre:'Soupe de légumes et haricots blancs',repas:['diner'],temps:35,portions:4,ig:'bas',
+ {id:'soupe-legumes',img:'images/recipes/soupe-legumes.webp',titre:'Soupe de légumes et haricots blancs',repas:['diner'],temps:35,portions:4,ig:'bas',
   nutri:{glucides:30,fibres:9,proteines:10,lipides:4,calories:205},
   ingredients:[{q:400,u:'g',n:'de haricots blancs cuits rincés'},{q:2,u:'',n:'carottes'},{q:1,u:'',n:'courgette'},{q:1,u:'',n:'oignon'},{q:400,u:'g',n:'de tomates concassées'},{q:1,u:'L',n:'de bouillon peu salé'},{q:null,u:'',n:'Ail, laurier, thym'}],
   etapes:['Fais revenir oignon et ail.','Ajoute légumes, tomates et bouillon.','Mijote 25 minutes, ajoute les haricots 5 minutes avant la fin.'],
   note:'Légère mais rassasiante grâce aux haricots.'},
- {id:'collation-pomme',titre:'Pomme et beurre de cacahuète',repas:['collation'],temps:5,portions:1,ig:'bas',
+ {id:'collation-pomme',img:'images/recipes/collation-pomme.webp',titre:'Pomme et beurre de cacahuète',repas:['collation'],temps:5,portions:1,ig:'bas',
   nutri:{glucides:20,fibres:4,proteines:4,lipides:8,calories:165},
   ingredients:[{q:1,u:'',n:'pomme'},{q:1,u:'c. à soupe',n:'de beurre de cacahuète sans sucre ajouté'},{q:null,u:'',n:'Cannelle'}],
   etapes:['Coupe la pomme en quartiers.','Trempe dans le beurre de cacahuète saupoudré de cannelle.'],
   note:'Le gras et les fibres ralentissent le sucre de la pomme.'},
- {id:'collation-yaourt-noix',titre:'Yaourt nature et poignée de noix',repas:['collation'],temps:2,portions:1,ig:'bas',
+ {id:'collation-yaourt-noix',img:'images/recipes/collation-yaourt-noix.webp',titre:'Yaourt nature et poignée de noix',repas:['collation'],temps:2,portions:1,ig:'bas',
   nutri:{glucides:9,fibres:2,proteines:14,lipides:16,calories:240},
   ingredients:[{q:150,u:'g',n:'de yaourt grec nature'},{q:30,u:'g',n:'de noix mélangées'}],
   etapes:['Verse le yaourt dans un bol.','Ajoute les noix, mélange.'],
   note:'Collation protéinée quand la faim est réelle.'},
- {id:'pudding-chia',titre:'Pudding de chia aux fruits rouges',repas:['dessert'],temps:10,portions:1,ig:'bas',
+ {id:'pudding-chia',img:'images/recipes/pudding-chia.webp',titre:'Pudding de chia aux fruits rouges',repas:['dessert'],temps:10,portions:1,ig:'bas',
   nutri:{glucides:20,fibres:8,proteines:7,lipides:12,calories:215},
   ingredients:[{q:3,u:'c. à soupe',n:'de graines de chia'},{q:200,u:'ml',n:'de lait ou boisson soja sans sucre'},{q:null,u:'',n:'Vanille'},{q:100,u:'g',n:'de fruits rouges'}],
   etapes:['Mélange chia, lait et vanille.','Repos 2 heures au réfrigérateur (remue après 10 minutes).','Ajoute les fruits rouges.'],
   note:'Dessert après le repas plutôt que seul à jeun : le pic est plus doux.'},
- {id:'yaourt-cacao',titre:'Yaourt grec, cacao et noix',repas:['dessert'],temps:5,portions:1,ig:'bas',
+ {id:'yaourt-cacao',img:'images/recipes/yaourt-cacao.webp',titre:'Yaourt grec, cacao et noix',repas:['dessert'],temps:5,portions:1,ig:'bas',
   nutri:{glucides:10,fibres:2,proteines:16,lipides:11,calories:205},
   ingredients:[{q:170,u:'g',n:'de yaourt grec nature'},{q:1,u:'c. à café',n:'de cacao non sucré'},{q:null,u:'',n:'Cannelle'},{q:15,u:'g',n:'de noix'}],
   etapes:['Mélange yaourt, cacao et cannelle.','Parsème de noix concassées.'],
   note:'Le plaisir du chocolat, très peu de glucides.'},
- {id:'pomme-cuite',titre:'Pomme cuite cannelle',repas:['dessert'],temps:15,portions:1,ig:'bas',
+ {id:'pomme-cuite',img:'images/recipes/pomme-cuite.webp',titre:'Pomme cuite cannelle',repas:['dessert'],temps:15,portions:1,ig:'bas',
   nutri:{glucides:22,fibres:4,proteines:3,lipides:1,calories:115},
   ingredients:[{q:1,u:'',n:'pomme'},{q:null,u:'',n:'Cannelle'},{q:1,u:'c. à soupe',n:'de yaourt nature'}],
   etapes:['Coupe la pomme en quartiers, saupoudre de cannelle.','10 minutes au four ou au micro-ondes.','Sers avec le yaourt.'],
   note:'Fruits entiers plutôt que jus : on garde les fibres.'},
- {id:'mousse-avocat',titre:'Mousse chocolat-avocat',repas:['dessert'],temps:10,portions:1,ig:'bas',
+ {id:'mousse-avocat',img:'images/recipes/mousse-avocat.webp',titre:'Mousse chocolat-avocat',repas:['dessert'],temps:10,portions:1,ig:'bas',
   nutri:{glucides:12,fibres:5,proteines:9,lipides:16,calories:225},
   ingredients:[{q:0.5,u:'',n:'avocat'},{q:1,u:'c. à soupe',n:'de cacao non sucré'},{q:80,u:'g',n:'de yaourt grec nature'},{q:null,u:'',n:'Vanille, édulcorant si tu en utilises'}],
   etapes:['Mixe tous les ingrédients jusqu\'à texture lisse.','Refroidis 30 minutes avant de servir.'],
   note:'Onctueuse comme une vraie mousse, sans sucre ajouté.'},
- {id:'omelette-epinards',titre:'Omelette aux épinards et feta',repas:['petit-dejeuner'],temps:10,portions:1,ig:'bas',igNum:15,
+ {id:'omelette-epinards',img:'images/recipes/omelette-epinards.webp',titre:'Omelette aux épinards et feta',repas:['petit-dejeuner'],temps:10,portions:1,ig:'bas',igNum:15,
   nutri:{glucides:4,fibres:2,proteines:18,lipides:20,calories:280},
   ingredients:[{q:3,u:'',n:'œufs'},{q:80,u:'g',n:"d'épinards frais"},{q:30,u:'g',n:'de feta'},{q:1,u:'c. à café',n:"d'huile d'olive"}],
   etapes:['Fais revenir les épinards 2 minutes.','Bats les œufs, verse dans la poêle, ajoute la feta émiettée.','Cuis 4 minutes à feu doux.'],
   note:'Presque pas de glucides, beaucoup de protéines : pic du matin très doux.'},
- {id:'porridge-avoine',titre:"Porridge d'avoine à la cannelle",repas:['petit-dejeuner'],temps:10,portions:1,ig:'moyen',igNum:55,
+ {id:'porridge-avoine',img:'images/recipes/porridge-avoine.webp',titre:"Porridge d'avoine à la cannelle",repas:['petit-dejeuner'],temps:10,portions:1,ig:'moyen',igNum:55,
   nutri:{glucides:32,fibres:6,proteines:10,lipides:6,calories:230},
   ingredients:[{q:40,u:'g',n:"de flocons d'avoine"},{q:200,u:'ml',n:'de lait ou boisson végétale non sucrée'},{q:null,u:'',n:'Cannelle'},{q:15,u:'g',n:"d'amandes"}],
   etapes:["Chauffe l'avoine et le lait 5 minutes en remuant.",'Ajoute la cannelle et les amandes concassées.'],
   note:"L'avoine et la cannelle ralentissent la montée du sucre."},
- {id:'salade-pois-chiches',titre:'Salade de pois chiches et concombre',repas:['dejeuner'],temps:15,portions:1,ig:'bas',igNum:28,
+ {id:'salade-pois-chiches',img:'images/recipes/salade-pois-chiches.webp',titre:'Salade de pois chiches et concombre',repas:['dejeuner'],temps:15,portions:1,ig:'bas',igNum:28,
   nutri:{glucides:28,fibres:9,proteines:11,lipides:10,calories:270},
   ingredients:[{q:150,u:'g',n:'de pois chiches cuits rincés'},{q:0.5,u:'',n:'concombre'},{q:1,u:'',n:'tomate'},{q:null,u:'',n:'Citron'},{q:1,u:'c. à soupe',n:"d'huile d'olive"}],
   etapes:['Rince les pois chiches.','Coupe les légumes en dés.','Assaisonne avec citron et huile d\'olive.'],
   note:'Fibres et protéines végétales, digestion lente.'},
- {id:'poulet-quinoa-brocoli',titre:'Poulet grillé, quinoa et brocoli',repas:['dejeuner','diner'],temps:30,portions:1,ig:'bas',igNum:50,
+ {id:'poulet-quinoa-brocoli',img:'images/recipes/poulet-quinoa-brocoli.webp',titre:'Poulet grillé, quinoa et brocoli',repas:['dejeuner','diner'],temps:30,portions:1,ig:'bas',igNum:50,
   nutri:{glucides:34,fibres:6,proteines:38,lipides:9,calories:410},
   ingredients:[{q:150,u:'g',n:'de blanc de poulet'},{q:150,u:'g',n:'de quinoa cuit'},{q:200,u:'g',n:'de brocoli'},{q:null,u:'',n:'Ail'},{q:1,u:'c. à café',n:"d'huile d'olive"}],
   etapes:['Cuis le quinoa 12 minutes.','Grille le poulet 6 minutes par face.','Cuis le brocoli à la vapeur 5 minutes et sers.'],
   note:"L'assiette équilibrée type : moitié légumes, quart protéines, quart quinoa."},
- {id:'saumon-haricots-verts',titre:'Saumon au four et haricots verts',repas:['diner'],temps:25,portions:1,ig:'bas',igNum:20,
+ {id:'saumon-haricots-verts',img:'images/recipes/saumon-haricots-verts.webp',titre:'Saumon au four et haricots verts',repas:['diner'],temps:25,portions:1,ig:'bas',igNum:20,
   nutri:{glucides:8,fibres:4,proteines:32,lipides:20,calories:360},
   ingredients:[{q:1,u:'',n:'pavé de saumon (environ 150 g)'},{q:200,u:'g',n:'de haricots verts'},{q:null,u:'',n:'Citron'},{q:1,u:'c. à café',n:"d'huile d'olive"}],
   etapes:['Préchauffe le four à 200 °C.','Enfourne le saumon 12 minutes avec citron et huile.','Cuis les haricots verts 8 minutes à l\'eau.'],
   note:'Très peu de glucides, bons gras du poisson.'},
- {id:'curry-tofu',titre:'Curry de légumes au tofu',repas:['dejeuner','diner'],temps:30,portions:2,ig:'bas',igNum:35,
+ {id:'curry-tofu',img:'images/recipes/curry-tofu.webp',titre:'Curry de légumes au tofu',repas:['dejeuner','diner'],temps:30,portions:2,ig:'bas',igNum:35,
   nutri:{glucides:22,fibres:7,proteines:17,lipides:14,calories:300},
   ingredients:[{q:200,u:'g',n:'de tofu ferme'},{q:1,u:'',n:'courgette'},{q:1,u:'',n:'poivron'},{q:150,u:'ml',n:'de lait de coco léger'},{q:1,u:'c. à soupe',n:'de curry en poudre'}],
   etapes:['Dore le tofu en cubes.','Ajoute les légumes et le curry.','Verse le lait de coco et mijote 15 minutes.'],
@@ -1398,7 +1404,9 @@ function renderRecipes(){
   }
   box.innerHTML = list.map(r => `
     <button class="recipe-card" data-open="${r.id}" style="${gradientFor(r.id)}">
-      <span class="recipe-hero">
+      <span class="recipe-hero${r.img?' has-photo':''}">
+        ${r.img?`<img class="photo" src="${r.img}" alt="${esc(r.titre)}" loading="lazy" decoding="async" onerror="this.parentElement.classList.remove('has-photo');this.remove()">`:''}
+        ${r.img?'<span class="shade" aria-hidden="true"></span>':''}
         <span class="tile" aria-hidden="true">${EMOJI[r.id]||'🍽'}</span>
         <h3>${esc(r.titre)}</h3>
         <span class="fav-btn ${isFav(r.id)?'on':''}" data-fav="${r.id}" role="button" aria-label="Favori">${ICONS.heart}</span>
@@ -1455,6 +1463,7 @@ function renderRecipeBody(){
   const n = r.nutri;
   const row = (label,val,unit)=>`<tr><td>${label}</td><td><strong>${val} ${unit}</strong></td><td>${Math.round(val*openPortions)} ${unit}</td></tr>`;
   $('#recipe-body').innerHTML = `
+    ${r.img?`<img class="recipe-photo" src="${r.img}" alt="${esc(r.titre)}" loading="lazy" decoding="async" onerror="this.remove()">`:''}
     <div class="meta">
       <span class="pill carbs">${n.glucides} g glucides / portion</span>
       ${igPill(r.ig, r.igNum)}
