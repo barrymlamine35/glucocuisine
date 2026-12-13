@@ -274,6 +274,23 @@ body{min-height:100vh;min-height:100dvh}
 .install-steps li{{margin:.35rem 0}}
 @media (max-width:480px){{.reminder-item{{align-items:stretch;flex-wrap:wrap}}.reminder-item p{{flex-basis:calc(100% - 74px)}}.reminder-item .btn{{flex:1}}}}
 
+/* Capteur Dexcom (import Clarity) */
+.sensor-last{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:4px 0 2px}
+.sensor-last-num{font:700 2.6rem Georgia,serif;line-height:1;color:var(--text)}
+.sensor-trend{font-size:1.7rem;font-weight:850;color:#a78bfa}
+.sensor-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
+.sensor-grid>div{background:linear-gradient(160deg,rgba(167,139,250,.16),rgba(45,212,191,.05));border:1px solid var(--border);border-radius:17px;padding:11px 12px}
+.sensor-grid .num{font:700 1.35rem Georgia,serif;display:block;line-height:1.1}
+.sensor-grid .lab{font-size:.78rem;color:var(--muted);font-weight:700}
+.sensor-periods{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:13px 0 4px}
+.sensor-periods .chip{border-radius:17px;min-height:48px}
+.sensor-steps{margin:.5rem 0 .9rem;padding-left:1.25rem}
+.sensor-steps li{margin:.3rem 0}
+.sensor-file{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.sensor-paste{margin-top:12px}
+.sensor-paste summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+.sensor-paste textarea{min-height:96px;margin:8px 0 10px;font-size:.85rem}
+
 /* Rapport médecin imprimable */
 #print-report{display:none}
 @media print{
@@ -385,13 +402,43 @@ body{min-height:100vh;min-height:100dvh}
       <button class="btn" id="glucose-save">Enregistrer</button>
     </div>
     <div class="card">
+      <h3 style="margin-top:0">Mesures au doigt</h3>
+      <p class="small muted" style="margin:0 0 10px">Saisie manuelle uniquement — le capteur Dexcom est affiché séparément ci-dessous.</p>
       <div class="stats">
-        <div><span class="num" id="stat-avg">—</span><span class="lab">Moyenne 7 jours (mg/dL)</span></div>
+        <div><span class="num" id="stat-avg">—</span><span class="lab">Moyenne au doigt, 7 jours (mg/dL)</span></div>
         <div><span class="num" id="stat-tir">—</span><span class="lab" id="stat-tir-lab">Dans la plage cible</span></div>
-        <div><span class="num" id="stat-count">0</span><span class="lab">Mesures au total</span></div>
+        <div><span class="num" id="stat-count">0</span><span class="lab">Mesures au doigt au total</span></div>
       </div>
       <canvas id="chart" aria-label="Graphique des mesures des 14 derniers jours"></canvas>
       <p class="small muted" style="text-align:center;margin:4px 0 0" id="chart-caption">14 derniers jours · bande verte = ta plage cible</p>
+    </div>
+    <div class="card" id="sensor-card">
+      <h3 style="margin-top:0">Capteur Dexcom</h3>
+      <p class="small muted" style="margin:0">Valeurs du capteur importées depuis Dexcom Clarity, affichées séparément de tes mesures au doigt.</p>
+      <div id="sensor-summary"></div>
+      <div class="sensor-periods" role="group" aria-label="Période des statistiques capteur">
+        <button class="chip" type="button" data-sensor-days="7" aria-pressed="false">7 jours</button>
+        <button class="chip on" type="button" data-sensor-days="14" aria-pressed="true">14 jours</button>
+        <button class="chip" type="button" data-sensor-days="30" aria-pressed="false">30 jours</button>
+      </div>
+      <div id="sensor-stats"></div>
+      <p class="small" style="margin:12px 0 0"><strong>Pour exporter depuis Clarity :</strong></p>
+      <ol class="sensor-steps small">
+        <li>Ouvre <strong>clarity.dexcom.com</strong> et connecte-toi avec ton compte Dexcom.</li>
+        <li>Ouvre <strong>Rapport</strong> (ou <strong>Exporter</strong>), puis choisis la période à exporter.</li>
+        <li>Télécharge le fichier <strong>CSV</strong>, puis importe-le ici avec le bouton ci-dessous.</li>
+      </ol>
+      <button class="btn" id="sensor-import-btn" type="button">Importer un fichier Clarity (CSV)</button>
+      <input class="sensor-file" id="sensor-file" type="file" accept=".csv,text/csv" aria-label="Choisir le fichier CSV exporté depuis Dexcom Clarity">
+      <details class="sensor-paste">
+        <summary>Ou coller le contenu du CSV</summary>
+        <label class="small muted" for="sensor-paste-text">Colle ici le contenu du fichier CSV exporté depuis Clarity.</label>
+        <textarea id="sensor-paste-text" placeholder="Timestamp (YYYY-MM-DDThh:mm:ss),Event Type,…"></textarea>
+        <button class="btn secondary" id="sensor-paste-btn" type="button">Importer le texte collé</button>
+      </details>
+      <p class="small muted" id="sensor-status" role="status" style="margin:10px 0 0"></p>
+      <button class="btn danger" id="sensor-erase" type="button" style="margin-top:10px;display:none">Effacer les données capteur</button>
+      <p class="small muted" style="margin:10px 0 0">Les valeurs « High » du capteur sont affichées 400+ et les « Low » 40− (valeurs bornées par le capteur). Les points bruts sont gardés 90 jours ; au-delà, seuls des résumés quotidiens sont conservés. Aucune alerte rétroactive : les anciennes valeurs importées ne déclenchent pas d’alerte, elles servent aux statistiques.</p>
     </div>
     <div class="card" id="doctor-report-card">
       <h3 style="margin-top:0">Rapport pour le médecin</h3>
@@ -405,7 +452,7 @@ body{min-height:100vh;min-height:100dvh}
       <button class="btn secondary" id="doctor-report-text" type="button" style="margin-top:10px">Télécharger le rapport en texte</button>
       <p class="small muted" id="doctor-report-status" role="status" style="margin:10px 0 0"></p>
     </div>
-    <h3>Historique</h3>
+    <h3>Historique — mesures au doigt</h3>
     <div class="card" id="measure-history"></div>
   </section>
 
@@ -453,9 +500,10 @@ body{min-height:100vh;min-height:100dvh}
       <p class="small muted">Exporte tes données, génère le rapport pour ton médecin ou supprime tout de cet appareil. Si tu es connecté, la suppression est aussi synchronisée.</p>
       <div class="btn-row" style="margin-bottom:10px">
         <button class="btn secondary" id="export-json">Exporter (JSON)</button>
-        <button class="btn secondary" id="export-csv">Glycémie (CSV)</button>
+        <button class="btn secondary" id="export-csv">Glycémie au doigt (CSV)</button>
       </div>
       <button class="btn secondary" id="doctor-report-profile" type="button" style="margin-bottom:10px">Rapport pour le médecin</button>
+      <button class="btn secondary" id="dexcom-profile" type="button" style="margin-bottom:10px">Capteur Dexcom (import Clarity)</button>
       <button class="btn danger" id="delete-data">Supprimer mes données</button>
     </div>
     <div class="disclaimer">
@@ -760,11 +808,206 @@ const SAFETY = [
 /* ============ État et persistance locale ============ */
 const STORE_KEY = 'recettesGlycemie.v1';
 const clone = o => window.structuredClone ? structuredClone(o) : JSON.parse(JSON.stringify(o));
+/* ============ Capteur Dexcom : encodage compact ============
+   state.sensor = {b, d, v, daily, updatedAt, clearedAt}
+   b = minute epoch du premier point ; d = écarts en minutes entre points
+   (d[0] = 0, le plus souvent 5) ; v = valeurs entières mg/dL, avec
+   1001 = « High » (borné, compté 400) et 1002 = « Low » (borné, compté 40).
+   90 jours à 5 min ≈ 25 920 points ≈ 150 Ko en JSON.
+   daily = résumés quotidiens des points de plus de 90 jours, par date
+   locale "AAAA-MM-JJ" : [nombre, somme, min, max, dans 70-180, <70,
+   >180, >250, bornées High, bornées Low]. */
+function emptySensor(){ return {b:0, d:[], v:[], daily:{}, updatedAt:0, clearedAt:0}; }
+function sensorCodeValue(code){
+  if(code === 1001) return {value:400, bounded:'high'};
+  if(code === 1002) return {value:40, bounded:'low'};
+  return {value:code, bounded:null};
+}
+function decodeSensor(sensor){
+  const points = [];
+  if(!sensor || typeof sensor !== 'object') return points;
+  const b = Number(sensor.b), d = sensor.d, v = sensor.v;
+  if(!isFinite(b) || b <= 0 || !Array.isArray(d) || !Array.isArray(v)) return points;
+  let minute = Math.round(b);
+  const n = Math.min(d.length, v.length);
+  for(let i = 0; i < n; i++){
+    if(i > 0){
+      const delta = Number(d[i]);
+      if(!isFinite(delta) || delta < 0) continue;
+      minute += Math.round(delta);
+    }
+    const code = Math.round(Number(v[i]));
+    if(!(code === 1001 || code === 1002 || (code >= 20 && code <= 600))) continue;
+    const cv = sensorCodeValue(code);
+    points.push({minute, t:minute * 60000, value:cv.value, code, bounded:cv.bounded});
+  }
+  return points;
+}
+function sensorDayKey(t){
+  const d = new Date(t);
+  const pad = x => String(x).padStart(2, '0');
+  return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+}
+function summarizeSensorDay(list){
+  const s = [0, 0, null, null, 0, 0, 0, 0, 0, 0];
+  list.forEach(p => {
+    s[0]++; s[1] += p.value;
+    s[2] = s[2] === null ? p.value : Math.min(s[2], p.value);
+    s[3] = s[3] === null ? p.value : Math.max(s[3], p.value);
+    if(p.value >= 70 && p.value <= 180) s[4]++;
+    if(p.value < 70) s[5]++;
+    if(p.value > 180) s[6]++;
+    if(p.value > 250) s[7]++;
+    if(p.bounded === 'high') s[8]++;
+    if(p.bounded === 'low') s[9]++;
+  });
+  return s;
+}
+function mergeSensorDaily(a, b){
+  const out = {};
+  [a, b].forEach(src => {
+    if(!src || typeof src !== 'object') return;
+    Object.keys(src).forEach(key => {
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(key)) return;
+      const raw = src[key];
+      if(!Array.isArray(raw) || raw.length < 10) return;
+      const s = raw.slice(0, 10).map(x => (x === null ? null : Number(x)));
+      if(!isFinite(s[0]) || s[0] <= 0 || !isFinite(s[1])) return;
+      const cur = out[key];
+      /* Union par date : en cas de chevauchement partiel on garde le résumé
+         le plus complet plutôt que d'additionner (pas de double compte). */
+      if(!cur || s[0] > cur[0] || (s[0] === cur[0] && s[1] > cur[1])) out[key] = s;
+    });
+  });
+  return out;
+}
+function encodeSensor(points, daily, updatedAt, clearedAt){
+  const byMinute = new Map();
+  (points || []).forEach(p => {
+    if(!p || !isFinite(p.minute)) return;
+    const code = Math.round(Number(p.code));
+    if(!(code === 1001 || code === 1002 || (code >= 20 && code <= 600))) return;
+    byMinute.set(Math.round(p.minute), {minute:Math.round(p.minute), t:Math.round(p.minute) * 60000,
+      value:sensorCodeValue(code).value, code, bounded:sensorCodeValue(code).bounded});
+  });
+  const sorted = [...byMinute.values()].sort((x, y) => x.minute - y.minute);
+  let dailyOut = mergeSensorDaily(daily, null);
+  let raw = sorted;
+  if(sorted.length){
+    /* Rétention : 90 jours de points bruts en arrière depuis le point le
+       plus récent ; au-delà, résumés quotidiens. */
+    const cutoff = sorted[sorted.length - 1].minute - 90 * 1440;
+    const old = sorted.filter(p => p.minute <= cutoff);
+    raw = sorted.filter(p => p.minute > cutoff);
+    if(old.length){
+      const byDay = {};
+      old.forEach(p => { const k = sensorDayKey(p.t); (byDay[k] = byDay[k] || []).push(p); });
+      const summaries = {};
+      Object.keys(byDay).forEach(k => { summaries[k] = summarizeSensorDay(byDay[k]); });
+      dailyOut = mergeSensorDaily(dailyOut, summaries);
+    }
+    /* Un jour presque entièrement présent en brut n'a plus besoin de résumé. */
+    const rawPerDay = {};
+    raw.forEach(p => { const k = sensorDayKey(p.t); rawPerDay[k] = (rawPerDay[k] || 0) + 1; });
+    Object.keys(dailyOut).forEach(k => { if((rawPerDay[k] || 0) >= 280) delete dailyOut[k]; });
+  }
+  const out = emptySensor();
+  out.daily = dailyOut;
+  out.updatedAt = Number(updatedAt) || 0;
+  out.clearedAt = Number(clearedAt) || 0;
+  if(raw.length){
+    out.b = raw[0].minute;
+    out.d = raw.map((p, i) => i === 0 ? 0 : p.minute - raw[i - 1].minute);
+    out.v = raw.map(p => p.code);
+  }
+  return out;
+}
+function normalizeSensor(data){
+  if(!data || typeof data !== 'object') return emptySensor();
+  return encodeSensor(decodeSensor(data), data.daily, data.updatedAt, data.clearedAt);
+}
+function mergeSensor(a, b){
+  const sa = normalizeSensor(a), sb = normalizeSensor(b);
+  const aEmpty = !sa.v.length && !Object.keys(sa.daily).length;
+  const bEmpty = !sb.v.length && !Object.keys(sb.daily).length;
+  /* Effacement explicite : il gagne sur des données plus anciennes, mais un
+     import postérieur à l'effacement réintroduit des données. */
+  if(aEmpty && sa.clearedAt && sa.clearedAt >= sb.updatedAt) return sa;
+  if(bEmpty && sb.clearedAt && sb.clearedAt >= sa.updatedAt) return sb;
+  /* Union par horodatage, jamais de perte ; en cas de conflit sur le même
+     horodatage, le côté importé le plus récemment gagne. */
+  const older = sa.updatedAt <= sb.updatedAt ? sa : sb;
+  const newer = older === sa ? sb : sa;
+  const points = [...decodeSensor(older), ...decodeSensor(newer)];
+  return encodeSensor(points, mergeSensorDaily(sa.daily, sb.daily),
+    Math.max(sa.updatedAt, sb.updatedAt), Math.max(sa.clearedAt, sb.clearedAt));
+}
+function sensorStats(points, startMs, endMs){
+  const list = (points || []).filter(p => p.t >= startMs && p.t <= endMs);
+  const expected = Math.max(1, Math.round((endMs - startMs) / 300000));
+  if(!list.length) return {count:0, average:null, min:null, max:null, inRange:0, inRangePct:null,
+    below70:0, below70Pct:null, above180:0, above180Pct:null, above250:0, above250Pct:null,
+    boundedHigh:0, boundedLow:0, gmi:null, coveragePct:0, expected, first:null, last:null};
+  let sum = 0, min = Infinity, max = -Infinity, inRange = 0, below70 = 0, above180 = 0,
+      above250 = 0, boundedHigh = 0, boundedLow = 0;
+  list.forEach(p => {
+    sum += p.value; min = Math.min(min, p.value); max = Math.max(max, p.value);
+    if(p.value >= 70 && p.value <= 180) inRange++;
+    if(p.value < 70) below70++;
+    if(p.value > 180) above180++;
+    if(p.value > 250) above250++;
+    if(p.bounded === 'high') boundedHigh++;
+    if(p.bounded === 'low') boundedLow++;
+  });
+  const average = sum / list.length;
+  const pct = n => 100 * n / list.length;
+  return {count:list.length, average, min, max, inRange, inRangePct:pct(inRange),
+    below70, below70Pct:pct(below70), above180, above180Pct:pct(above180),
+    above250, above250Pct:pct(above250), boundedHigh, boundedLow,
+    gmi:3.31 + 0.02392 * average,
+    coveragePct:Math.min(100, 100 * list.length / expected), expected,
+    first:list[0], last:list[list.length - 1]};
+}
+function sensorTrend(points, nowMs){
+  if(!points || !points.length) return null;
+  const last = points[points.length - 1];
+  const now = typeof nowMs === 'number' ? nowMs : Date.now();
+  if(now - last.t > 30 * 60000 || last.t - now > 5 * 60000) return null;
+  const win = points.filter(p => p.t >= last.t - 30 * 60000 && p.t <= last.t);
+  if(win.length < 3) return null;
+  const spanMin = (win[win.length - 1].t - win[0].t) / 60000;
+  if(spanMin < 10) return null;
+  for(let i = 1; i < win.length; i++){
+    if(win[i].t - win[i - 1].t > 20 * 60000) return null;
+  }
+  const n = win.length;
+  const xs = win.map(p => (p.t - win[0].t) / 60000), ys = win.map(p => p.value);
+  const mx = xs.reduce((a, b) => a + b, 0) / n, my = ys.reduce((a, b) => a + b, 0) / n;
+  let num = 0, den = 0;
+  for(let i = 0; i < n; i++){ num += (xs[i] - mx) * (ys[i] - my); den += (xs[i] - mx) * (xs[i] - mx); }
+  if(!den) return null;
+  const slope = num / den; /* mg/dL par minute, régression sur ~30 min */
+  let arrow, label;
+  if(slope >= 3){ arrow = '↑↑'; label = 'monte vite'; }
+  else if(slope >= 2){ arrow = '↑'; label = 'monte'; }
+  else if(slope >= 1){ arrow = '↗'; label = 'monte doucement'; }
+  else if(slope > -1){ arrow = '→'; label = 'stable'; }
+  else if(slope > -2){ arrow = '↘'; label = 'baisse doucement'; }
+  else if(slope > -3){ arrow = '↓'; label = 'baisse'; }
+  else { arrow = '↓↓'; label = 'baisse vite'; }
+  return {arrow, label, slope};
+}
+function formatSensorValue(p){
+  if(!p) return '—';
+  if(p.bounded === 'high') return '400+';
+  if(p.bounded === 'low') return '40−';
+  return String(p.value);
+}
 const DEFAULT_STATE = {
   profile:{type:'type2',targetMin:70,targetMax:180,level:'debutant',limits:'Dos fragile (hernies lombaires)',theme:''},
   reminders:{morning:{enabled:false,time:'07:30'},evening:{enabled:false,time:'21:00'},sport:{enabled:false,time:'18:00',days:[1,3,5]}},
   favorites:[], measures:[], sessions:[],
-  plan:{}, sportPlan:{}, shopping:{checked:[],manual:[]}, onboarded:false, updatedAt:0
+  plan:{}, sportPlan:{}, shopping:{checked:[],manual:[]}, onboarded:false, updatedAt:0, sensor:emptySensor()
 };
 
 function normalizeReminderTime(value, fallback){
@@ -798,6 +1041,7 @@ function normalizeState(data){
       checked:Array.isArray(data.shopping&&data.shopping.checked)?data.shopping.checked:[],
       manual:Array.isArray(data.shopping&&data.shopping.manual)?data.shopping.manual:[]
     },
+    sensor:normalizeSensor(data.sensor),
     onboarded: data.onboarded===undefined ? true : !!data.onboarded,
     updatedAt: typeof data.updatedAt==='number' ? data.updatedAt : 0
   };
@@ -1170,13 +1414,14 @@ function valClass(v){
 }
 function renderGlucose(){
   if(typeof renderReminderBanner === 'function') renderReminderBanner();
+  if(typeof renderSensor === 'function') renderSensor();
   const ms = state.measures;
   const weekAgo = Date.now() - 7*24*3600*1000;
   const recent = ms.filter(m => new Date(m.date).getTime() >= weekAgo);
   $('#stat-avg').textContent = recent.length ? Math.round(recent.reduce((s,m)=>s+m.valeur,0)/recent.length) : '—';
   const inRange = recent.filter(m => m.valeur >= state.profile.targetMin && m.valeur <= state.profile.targetMax).length;
   $('#stat-tir').textContent = recent.length ? Math.round(100*inRange/recent.length) + ' %' : '—';
-  $('#stat-tir-lab').textContent = `Dans la plage ${state.profile.targetMin}-${state.profile.targetMax} (7 jours)`;
+  $('#stat-tir-lab').textContent = `Au doigt, dans la plage ${state.profile.targetMin}-${state.profile.targetMax} (7 jours)`;
   $('#stat-count').textContent = ms.length;
   const box = $('#measure-history');
   if(!ms.length){
@@ -1217,10 +1462,12 @@ function drawChart(){
   const since = Date.now() - 14*24*3600*1000;
   const pts = state.measures.filter(m => new Date(m.date).getTime() >= since)
     .sort((a,b)=> new Date(a.date)-new Date(b.date));
+  const sensorPts = decodeSensor(state.sensor).filter(p => p.t >= since);
   const padL = 38, padR = 10, padT = 12, padB = 22;
   const iw = W-padL-padR, ih = H-padT-padB;
   let yMax = 220, yMin = 40;
   pts.forEach(m => { yMax = Math.max(yMax, m.valeur+20); yMin = Math.min(yMin, m.valeur-10); });
+  sensorPts.forEach(p => { yMax = Math.max(yMax, p.value+20); yMin = Math.min(yMin, p.value-10); });
   yMin = Math.max(0, Math.floor(yMin/10)*10); yMax = Math.ceil(yMax/10)*10;
   const x = t => padL + iw * (t - since) / (14*24*3600*1000);
   const y = v => padT + ih * (1 - (v-yMin)/(yMax-yMin));
@@ -1240,10 +1487,42 @@ function drawChart(){
   ctx.fillText('Il y a 14 j', padL, H-6);
   ctx.textAlign = 'right';
   ctx.fillText("Aujourd'hui", padL+iw, H-6);
-  if(!pts.length){
+  if(!pts.length && !sensorPts.length){
     ctx.textAlign = 'center'; ctx.fillStyle = colMuted; ctx.font = '13px system-ui';
     ctx.fillText('Tes mesures apparaîtront ici.', padL+iw/2, padT+ih/2);
     return;
+  }
+  /* courbe capteur Dexcom (violette, décimée min/max par tranche) */
+  if(sensorPts.length){
+    let drawPts = sensorPts;
+    let gapLimit = 30 * 60000;
+    if(sensorPts.length > 800){
+      const bucket = Math.ceil(sensorPts.length / 400);
+      gapLimit = Math.max(gapLimit, bucket * 5 * 60000 * 1.6);
+      drawPts = [];
+      for(let i = 0; i < sensorPts.length; i += bucket){
+        const slice = sensorPts.slice(i, i + bucket);
+        let lo = slice[0], hi = slice[0];
+        slice.forEach(p => { if(p.value < lo.value) lo = p; if(p.value > hi.value) hi = p; });
+        const pair = lo.minute <= hi.minute ? [lo, hi] : [hi, lo];
+        pair.forEach(p => { if(drawPts[drawPts.length - 1] !== p) drawPts.push(p); });
+      }
+    }
+    ctx.strokeStyle = '#a78bfa'; ctx.lineWidth = 2.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.shadowBlur = 0;
+    ctx.beginPath();
+    drawPts.forEach((p, i) => {
+      const px = x(p.t), py = y(p.value);
+      if(i === 0 || p.t - drawPts[i - 1].t > gapLimit) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    });
+    ctx.stroke();
+    drawPts.forEach(p => {
+      if(!p.bounded) return;
+      ctx.beginPath(); ctx.arc(x(p.t), y(p.value), 3.5, 0, Math.PI * 2);
+      ctx.fillStyle = '#a78bfa'; ctx.fill();
+      ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.stroke();
+    });
   }
   /* courbe lissée, remplissage dégradé et points */
   const coords = pts.map(m=>({x:x(new Date(m.date).getTime()), y:y(m.valeur), m}));
@@ -1269,7 +1548,7 @@ function drawChart(){
   stroke.addColorStop(0,colAccent); stroke.addColorStop(1,colTeal);
   ctx.strokeStyle = stroke; ctx.lineWidth = 3; ctx.lineCap='round'; ctx.lineJoin='round';
   ctx.shadowColor='rgba(45,212,191,.45)'; ctx.shadowBlur=8;
-  traceCurve(); ctx.stroke();
+  if(coords.length) traceCurve(), ctx.stroke();
   ctx.shadowBlur=0;
   coords.forEach(p=>{
     ctx.beginPath();
@@ -1281,6 +1560,283 @@ function drawChart(){
   });
 }
 window.addEventListener('resize', drawChart);
+
+/* ============ Capteur Dexcom : import Clarity, affichage ============ */
+let sensorDays = 14;
+function parseCsvRows(text, delim){
+  const rows = [];
+  let row = [], field = '', inQuotes = false;
+  const src = String(text || '').replace(/^\uFEFF/, '');
+  for(let i = 0; i < src.length; i++){
+    const c = src[i];
+    if(inQuotes){
+      if(c === '"'){
+        if(src[i + 1] === '"'){ field += '"'; i++; }
+        else inQuotes = false;
+      }else field += c;
+    }else if(c === '"'){ inQuotes = true; }
+    else if(c === delim){ row.push(field); field = ''; }
+    else if(c === '\n' || c === '\r'){
+      if(c === '\r' && src[i + 1] === '\n') i++;
+      row.push(field); field = '';
+      if(row.length > 1 || row[0].trim() !== '') rows.push(row);
+      row = [];
+    }else field += c;
+  }
+  row.push(field);
+  if(row.length > 1 || row[0].trim() !== '') rows.push(row);
+  return rows;
+}
+function parseClarityTimestamp(raw){
+  const s = String(raw || '').trim();
+  let m = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::(\d{2}))?(.*)$/.exec(s);
+  if(m){
+    const rest = (m[7] || '').trim();
+    if(rest){
+      const t = Date.parse(s.replace(' ', 'T'));
+      return isFinite(t) ? Math.round(t / 60000) : null;
+    }
+    const d = new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0));
+    if(d.getFullYear() !== +m[1] || d.getMonth() !== +m[2] - 1 || d.getDate() !== +m[3] ||
+       d.getHours() !== +m[4] || d.getMinutes() !== +m[5]) return null;
+    return Math.round(d.getTime() / 60000);
+  }
+  m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})[ ](\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)?$/i.exec(s);
+  if(m){
+    let hour = +m[4];
+    if(m[7]){ const pm = m[7].toUpperCase() === 'PM'; if(pm && hour < 12) hour += 12; if(!pm && hour === 12) hour = 0; }
+    const d = new Date(+m[3], +m[1] - 1, +m[2], hour, +m[5], +(m[6] || 0));
+    if(d.getFullYear() !== +m[3] || d.getMonth() !== +m[1] - 1 || d.getDate() !== +m[2]) return null;
+    return Math.round(d.getTime() / 60000);
+  }
+  return null;
+}
+function parseClarityCsv(text){
+  const src = String(text || '');
+  if(!src.trim()) throw new Error('Le fichier est vide.');
+  const firstLines = src.split(/\r?\n/).slice(0, 50).join('\n');
+  const delim = (firstLines.split(';').length > firstLines.split(',').length) ? ';' : ',';
+  const rows = parseCsvRows(src, delim);
+  let headerIdx = -1, tsCol = -1, typeCol = -1, gluCol = -1;
+  for(let i = 0; i < Math.min(rows.length, 50); i++){
+    const cells = rows[i].map(c => String(c).trim().toLowerCase());
+    const ts = cells.findIndex(c => c.indexOf('timestamp') === 0);
+    const ty = cells.findIndex(c => c === 'event type');
+    const gl = cells.findIndex(c => c.indexOf('glucose value') === 0);
+    if(ts >= 0 && ty >= 0 && gl >= 0){ headerIdx = i; tsCol = ts; typeCol = ty; gluCol = gl; break; }
+  }
+  if(headerIdx < 0) throw new Error('Ce fichier ne ressemble pas à un export Dexcom Clarity : colonnes « Timestamp », « Event Type » et « Glucose Value » introuvables.');
+  const byMinute = new Map();
+  let egv = 0, ignored = 0, invalid = 0, duplicates = 0;
+  for(let i = headerIdx + 1; i < rows.length; i++){
+    const row = rows[i];
+    const type = String(row[typeCol] || '').trim();
+    if(type.toUpperCase() !== 'EGV'){ ignored++; continue; }
+    egv++;
+    const minute = parseClarityTimestamp(row[tsCol]);
+    const rawVal = String(row[gluCol] || '').trim();
+    let code = null;
+    if(/^high$/i.test(rawVal)) code = 1001;
+    else if(/^low$/i.test(rawVal)) code = 1002;
+    else{
+      const num = parseFloat(rawVal.replace(',', '.'));
+      if(isFinite(num) && num >= 20 && num <= 600) code = Math.round(num);
+    }
+    if(minute === null || code === null){ invalid++; continue; }
+    if(byMinute.has(minute)) duplicates++;
+    const cv = sensorCodeValue(code);
+    byMinute.set(minute, {minute, t:minute * 60000, value:cv.value, code, bounded:cv.bounded});
+  }
+  const points = [...byMinute.values()].sort((a, b) => a.minute - b.minute);
+  return {points, egvRows:egv, ignored, invalid, duplicates};
+}
+function sensorDateTimeFr(t){
+  const d = new Date(t);
+  return d.toLocaleDateString('fr-FR', {day:'numeric', month:'short', year:'numeric'}) + ' à ' +
+    d.toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'});
+}
+function sensorAgeFr(t, now){
+  const diffMin = Math.round(((now || Date.now()) - t) / 60000);
+  if(diffMin < 1) return 'à l’instant';
+  if(diffMin < 60) return 'il y a ' + diffMin + ' min';
+  if(diffMin < 1440){
+    const h = Math.floor(diffMin / 60), m = diffMin % 60;
+    return 'il y a ' + h + ' h' + (m ? ' ' + String(m).padStart(2, '0') : '');
+  }
+  const days = Math.floor(diffMin / 1440);
+  return 'il y a ' + days + ' jour' + (days > 1 ? 's' : '');
+}
+function fmtFr(v, digits){
+  if(v === null || v === undefined || !isFinite(v)) return '—';
+  return String(Number(v.toFixed(digits === undefined ? 1 : digits))).replace('.', ',');
+}
+function importSensorText(text){
+  const status = $('#sensor-status');
+  let parsed;
+  try{ parsed = parseClarityCsv(text); }
+  catch(e){
+    if(status) status.textContent = e.message;
+    return {ok:false, error:e.message};
+  }
+  if(!parsed.points.length){
+    const msg = 'Aucune valeur capteur (lignes EGV) trouvée dans ce fichier. Vérifie que c’est bien l’export CSV de Dexcom Clarity.';
+    if(status) status.textContent = msg;
+    return {ok:false, error:msg, parsed};
+  }
+  const before = decodeSensor(state.sensor);
+  const beforeMinutes = new Set(before.map(p => p.minute));
+  const added = parsed.points.filter(p => !beforeMinutes.has(p.minute)).length;
+  const already = parsed.points.length - added;
+  const merged = encodeSensor([...before, ...parsed.points],
+    state.sensor && state.sensor.daily, Date.now(), state.sensor ? state.sensor.clearedAt : 0);
+  state.sensor = merged;
+  save();
+  renderSensor();
+  drawChart();
+  const all = decodeSensor(state.sensor);
+  const rawMinutes = new Set(all.map(p => p.minute));
+  const summarized = parsed.points.filter(p => !rawMinutes.has(p.minute)).length;
+  const first = all[0], last = all[all.length - 1];
+  const msg = 'Import terminé : ' + parsed.points.length + ' valeurs capteur lues (' +
+    added + ' nouvelles, ' + already + ' déjà présentes fusionnées sans doublon' +
+    (parsed.duplicates ? ', ' + parsed.duplicates + ' doublon' + (parsed.duplicates > 1 ? 's' : '') + ' dans le fichier' : '') +
+    (parsed.invalid ? ', ' + parsed.invalid + ' ligne' + (parsed.invalid > 1 ? 's' : '') + ' EGV illisible' + (parsed.invalid > 1 ? 's' : '') + ' ignorée' + (parsed.invalid > 1 ? 's' : '') : '') +
+    (summarized ? ', ' + summarized + ' valeur' + (summarized > 1 ? 's' : '') + ' ancienne' + (summarized > 1 ? 's' : '') + ' conservée' + (summarized > 1 ? 's' : '') + ' en résumé quotidien (plus de 90 jours)' : '') +
+    '). Période couverte : du ' + sensorDateTimeFr(first.t) + ' au ' + sensorDateTimeFr(last.t) +
+    ' · ' + all.length + ' valeurs au total. Dernière valeur capteur : ' +
+    formatSensorValue(last) + ' mg/dL le ' + sensorDateTimeFr(last.t) + '.';
+  if(status) status.textContent = msg;
+  toast('Capteur Dexcom : ' + added + ' nouvelle' + (added > 1 ? 's' : '') + ' valeur' + (added > 1 ? 's' : ''));
+  return {ok:true, parsed, added, already, total:all.length, first, last};
+}
+function clearSensorData(){
+  const now = Date.now();
+  state.sensor = emptySensor();
+  state.sensor.updatedAt = now;
+  state.sensor.clearedAt = now;
+  save();
+  renderSensor();
+  drawChart();
+  const status = $('#sensor-status');
+  if(status) status.textContent = 'Données capteur effacées. Tes mesures au doigt ne sont pas touchées.';
+  toast('Données capteur effacées');
+}
+function renderSensor(){
+  const summary = $('#sensor-summary'), statsBox = $('#sensor-stats');
+  if(!summary || !statsBox) return;
+  $$('#sensor-card [data-sensor-days]').forEach(b => {
+    const on = Number(b.dataset.sensorDays) === sensorDays;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  const points = decodeSensor(state.sensor);
+  const dailyCount = state.sensor && state.sensor.daily ? Object.keys(state.sensor.daily).length : 0;
+  const erase = $('#sensor-erase');
+  if(erase) erase.style.display = (points.length || dailyCount) ? '' : 'none';
+  const caption = $('#chart-caption');
+  if(caption){
+    const since14 = Date.now() - 14 * 24 * 3600 * 1000;
+    caption.textContent = points.some(p => p.t >= since14)
+      ? '14 derniers jours · bande verte = ta plage cible · ligne violette = capteur Dexcom · points = mesures au doigt'
+      : '14 derniers jours · bande verte = ta plage cible';
+  }
+  if(!points.length){
+    summary.innerHTML = '<p class="small muted" style="margin:10px 0 0">Aucune donnée capteur importée pour le moment.' +
+      (dailyCount ? ' ' + dailyCount + ' jour' + (dailyCount > 1 ? 's' : '') + ' ancien' + (dailyCount > 1 ? 's' : '') + ' résumé' + (dailyCount > 1 ? 's' : '') + ' conservé' + (dailyCount > 1 ? 's' : '') + '.' : '') + '</p>';
+    statsBox.innerHTML = '';
+    return;
+  }
+  const now = Date.now();
+  const last = points[points.length - 1];
+  const trend = sensorTrend(points, now);
+  const boundedNote = last.bounded
+    ? ' (valeur bornée par le capteur : ' + (last.bounded === 'high' ? 'plafond' : 'plancher') + ')'
+    : '';
+  summary.innerHTML =
+    '<div class="sensor-last"><span class="sensor-last-num">' + esc(formatSensorValue(last)) + '</span>' +
+    (trend ? '<span class="sensor-trend" aria-hidden="true">' + trend.arrow + '</span>' : '') +
+    '<span class="muted" style="font-weight:750">mg/dL · capteur Dexcom</span></div>' +
+    '<p class="small" style="margin:2px 0 0">Dernière valeur capteur : <strong>' + esc(formatSensorValue(last)) + ' mg/dL</strong>' + esc(boundedNote) +
+    ' le ' + esc(sensorDateTimeFr(last.t)) + ' (' + esc(sensorAgeFr(last.t, now)) + ')' +
+    (trend ? ' · tendance : ' + esc(trend.arrow + ' ' + trend.label) + ' (pente sur ~30 min)'
+           : ' · pas de flèche de tendance (données trop anciennes ou insuffisantes)') + '.</p>' +
+    '<p class="small muted" style="margin:4px 0 0">Période couverte : du ' + esc(sensorDateTimeFr(points[0].t)) +
+    ' au ' + esc(sensorDateTimeFr(last.t)) + ' · ' + points.length + ' valeurs capteur' +
+    (dailyCount ? ' · ' + dailyCount + ' jour' + (dailyCount > 1 ? 's' : '') + ' plus ancien' + (dailyCount > 1 ? 's' : '') + ' en résumé quotidien' : '') + '.</p>';
+  const end = now, start = end - sensorDays * 24 * 3600 * 1000;
+  const s = sensorStats(points, start, end);
+  if(!s.count){
+    statsBox.innerHTML = '<p class="small muted" style="margin:10px 0 0">Aucune valeur capteur sur les ' + sensorDays +
+      ' derniers jours (dernière valeur le ' + esc(sensorDateTimeFr(last.t)) + '). Choisis une période plus longue ou importe un fichier plus récent.</p>';
+    return;
+  }
+  const tile = (num, lab) => '<div><span class="num">' + esc(num) + '</span><span class="lab">' + esc(lab) + '</span></div>';
+  statsBox.innerHTML =
+    '<p class="small" style="margin:10px 0 0"><strong>Statistiques capteur — ' + sensorDays + ' derniers jours</strong> <span class="muted">(capteur seulement, sans les mesures au doigt)</span></p>' +
+    '<div class="sensor-grid">' +
+    tile(fmtFr(s.average, 0) + ' mg/dL', 'Moyenne capteur') +
+    tile(fmtFr(s.inRangePct) + ' %', 'Temps dans la plage capteur 70–180 (' + s.inRange + '/' + s.count + ')') +
+    tile(fmtFr(s.below70Pct) + ' %', 'Temps sous 70 mg/dL (' + s.below70 + ')') +
+    tile(fmtFr(s.above180Pct) + ' %', 'Temps au-dessus de 180 mg/dL (' + s.above180 + ')') +
+    tile(fmtFr(s.above250Pct) + ' %', 'Temps au-dessus de 250 mg/dL (' + s.above250 + ')') +
+    tile(fmtFr(s.gmi) + ' %', 'GMI estimé (estimation)') +
+    tile(fmtFr(s.coveragePct) + ' %', 'Couverture du temps avec données') +
+    tile(String(s.count), 'Valeurs capteur sur la période') +
+    '</div>' +
+    ((s.boundedHigh || s.boundedLow)
+      ? '<p class="small muted" style="margin:0">Dont ' + (s.boundedHigh + s.boundedLow) + ' valeur' + (s.boundedHigh + s.boundedLow > 1 ? 's' : '') +
+        ' bornée' + (s.boundedHigh + s.boundedLow > 1 ? 's' : '') + ' par le capteur (' + s.boundedHigh + ' « High » comptées 400, ' +
+        s.boundedLow + ' « Low » comptées 40) : la moyenne et le GMI sont donc des estimations.</p>'
+      : '<p class="small muted" style="margin:0">Le GMI est une estimation calculée depuis la moyenne capteur, pas une HbA1c de laboratoire.</p>');
+}
+function initSensor(){
+  const btn = $('#sensor-import-btn'), file = $('#sensor-file');
+  if(btn && file){
+    btn.addEventListener('click', () => file.click());
+    file.addEventListener('change', async () => {
+      const f = file.files && file.files[0];
+      file.value = '';
+      if(!f) return;
+      const status = $('#sensor-status');
+      if(status) status.textContent = 'Lecture du fichier ' + f.name + '…';
+      try{
+        const text = typeof f.text === 'function' ? await f.text() : await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result || ''));
+          reader.onerror = () => reject(reader.error);
+          reader.readAsText(f);
+        });
+        importSensorText(text);
+      }catch(e){
+        if(status) status.textContent = 'Impossible de lire ce fichier. Réessaie, ou colle son contenu dans la zone prévue ci-dessous.';
+      }
+    });
+  }
+  const pasteBtn = $('#sensor-paste-btn');
+  if(pasteBtn) pasteBtn.addEventListener('click', () => {
+    const area = $('#sensor-paste-text');
+    const result = importSensorText(area ? area.value : '');
+    if(result.ok && area) area.value = '';
+  });
+  $$('#sensor-card [data-sensor-days]').forEach(b => b.addEventListener('click', () => {
+    sensorDays = Number(b.dataset.sensorDays) || 14;
+    renderSensor();
+  }));
+  const erase = $('#sensor-erase');
+  if(erase) erase.addEventListener('click', () => {
+    if(confirm('Effacer toutes les données capteur Dexcom importées ? Tes mesures au doigt, ton planning et tes recettes ne sont pas touchés.')) clearSensorData();
+  });
+  const shortcut = $('#dexcom-profile');
+  if(shortcut) shortcut.addEventListener('click', () => {
+    showTab('glycemie');
+    const target = $('#sensor-import-btn');
+    if(target) setTimeout(() => target.focus(), 50);
+  });
+  renderSensor();
+}
+window.GlucoCuisineSensor = {parse:parseClarityCsv, importText:importSensorText, clear:clearSensorData,
+  stats:sensorStats, trend:sensorTrend, decode:() => decodeSensor(state.sensor),
+  merge:mergeSensor, normalize:normalizeSensor, encode:encodeSensor, render:renderSensor};
 
 /* ============ Sport ============ */
 function renderSessions(){
@@ -1530,7 +2086,7 @@ function renderSummary(){
     ? [...state.measures].sort((a,b)=> new Date(b.date)-new Date(a.date))[0] : null;
   const today = (new Date().getDay()+6)%7;
   box.innerHTML = `
-    <button data-go="glycemie"><span class="summary-icon" aria-hidden="true">${ICONS.glycemie}</span><span class="lab">Dernière glycémie</span><span class="num">${last ? last.valeur + ' mg/dL' : '—'}</span></button>
+    <button data-go="glycemie"><span class="summary-icon" aria-hidden="true">${ICONS.glycemie}</span><span class="lab">Dernière mesure au doigt</span><span class="num">${last ? last.valeur + ' mg/dL' : '—'}</span></button>
     <button data-go="planning"><span class="summary-icon" aria-hidden="true">${ICONS.planning}</span><span class="lab">Glucides prévus aujourd'hui</span><span class="num">${dayCarbs(today)} g</span></button>`;
   box.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', ()=>showTab(b.dataset.go)));
 }
@@ -1726,8 +2282,11 @@ function buildDoctorReport(days, now){
       average:list.length ? list.reduce((a,m) => a+m.valeur,0) / list.length : null
     };
   });
+  const sensorPoints = decodeSensor(state.sensor);
+  const sensorRaw = sensorStats(sensorPoints, start.getTime(), end.getTime());
+  const sensor = sensorRaw.count ? sensorRaw : null;
   return {
-    days:period, start, end, measures, sessions,
+    days:period, start, end, measures, sessions, sensor,
     profile:Object.assign({}, state.profile),
     count:measures.length,
     average:measures.length ? sum / measures.length : null,
@@ -1750,7 +2309,7 @@ function doctorReportText(report){
     'Profil : ' + (DIABETES_TYPE_LABELS[r.profile.type] || r.profile.type || 'Non renseigné'),
     'Plage cible renseignée dans l’application : ' + r.profile.targetMin + '–' + r.profile.targetMax + ' mg/dL',
     '',
-    'RÉSUMÉ DES MESURES',
+    'RÉSUMÉ DES MESURES AU DOIGT (saisie manuelle)',
     'Nombre de mesures : ' + r.count,
     'Moyenne : ' + (r.average === null ? '—' : reportNumber(r.average) + ' mg/dL'),
     'Minimum : ' + (r.min === null ? '—' : r.min + ' mg/dL'),
@@ -1766,7 +2325,21 @@ function doctorReportText(report){
     const m = r.moments[key];
     lines.push(MOMENTS[key] + ' : ' + (m.average === null ? '—' : reportNumber(m.average) + ' mg/dL') + ' (' + m.count + ' mesure' + (m.count > 1 ? 's' : '') + ')');
   });
-  lines.push('', 'MESURES (ordre chronologique)');
+  if(r.sensor){
+    const s = r.sensor;
+    lines.push('', 'CAPTEUR DEXCOM (valeurs importées de Clarity, distinctes des mesures au doigt)');
+    lines.push('Période couverte par le capteur dans le rapport : ' + sensorDateTimeFr(s.first.t) + ' au ' + sensorDateTimeFr(s.last.t));
+    lines.push('Nombre de valeurs capteur : ' + s.count);
+    lines.push('Moyenne capteur : ' + reportNumber(s.average) + ' mg/dL');
+    lines.push('Temps dans la plage 70–180 mg/dL : ' + reportNumber(s.inRangePct) + ' % (' + s.inRange + '/' + s.count + ')');
+    lines.push('Temps sous 70 mg/dL : ' + reportNumber(s.below70Pct) + ' % (' + s.below70 + ' valeurs)');
+    lines.push('Temps au-dessus de 180 mg/dL : ' + reportNumber(s.above180Pct) + ' % (' + s.above180 + ' valeurs)');
+    lines.push('Temps au-dessus de 250 mg/dL : ' + reportNumber(s.above250Pct) + ' % (' + s.above250 + ' valeurs)');
+    lines.push('GMI estimé (estimation) : ' + reportNumber(s.gmi) + ' %');
+    lines.push('Couverture du temps avec données capteur : ' + reportNumber(s.coveragePct) + ' %');
+    if(s.boundedHigh || s.boundedLow) lines.push('Valeurs bornées par le capteur : ' + s.boundedHigh + ' « High » comptées 400 mg/dL, ' + s.boundedLow + ' « Low » comptées 40 mg/dL.');
+  }
+  lines.push('', 'MESURES AU DOIGT (ordre chronologique)');
   if(!r.measures.length) lines.push('Aucune mesure sur la période.');
   r.measures.forEach(m => {
     const d = new Date(m.date);
@@ -1824,11 +2397,25 @@ function doctorReportHtml(report){
     '<span><strong>Profil :</strong> ' + esc(DIABETES_TYPE_LABELS[r.profile.type] || r.profile.type || 'Non renseigné') + '</span>' +
     '<span><strong>Plage cible renseignée :</strong> ' + esc(r.profile.targetMin) + '–' + esc(r.profile.targetMax) + ' mg/dL</span>' +
     '<span><strong>Rapport généré le :</strong> ' + esc(reportDateFr(new Date())) + '</span></div></div>' +
-    '<h2>Résumé</h2><div class="report-summary">' +
+    '<h2>Résumé — mesures au doigt</h2><div class="report-summary">' +
     summary.map(x => '<div><strong>' + esc(x[1]) + '</strong>' + esc(x[0]) + '</div>').join('') + '</div>' +
     '<p>Temps dans la plage cible : ' + (r.inRangePct === null ? '—' : reportNumber(r.inRangePct) + ' % (' + r.inRange + ' mesure' + (r.inRange > 1 ? 's' : '') + ' sur ' + r.count + ')') + '.</p>' +
-    '<h2>Moyennes par moment</h2><table><thead><tr><th>Moment</th><th>Mesures</th><th>Moyenne</th></tr></thead><tbody>' + momentRows + '</tbody></table>' +
-    '<h2>Mesures</h2><table><thead><tr><th>Date</th><th>Heure</th><th>Moment</th><th>Glycémie</th><th>Note</th></tr></thead><tbody>' + measureRows + '</tbody></table>' +
+    '<h2>Moyennes par moment (mesures au doigt)</h2><table><thead><tr><th>Moment</th><th>Mesures</th><th>Moyenne</th></tr></thead><tbody>' + momentRows + '</tbody></table>' +
+    (r.sensor ? '<h2>Capteur Dexcom</h2><p>Valeurs importées de Dexcom Clarity, distinctes des mesures au doigt. Période couverte dans le rapport : ' +
+      esc(sensorDateTimeFr(r.sensor.first.t)) + ' au ' + esc(sensorDateTimeFr(r.sensor.last.t)) + '.</p>' +
+      '<table><tbody>' +
+      '<tr><td>Nombre de valeurs capteur</td><td><strong>' + r.sensor.count + '</strong></td></tr>' +
+      '<tr><td>Moyenne capteur</td><td><strong>' + reportNumber(r.sensor.average) + ' mg/dL</strong></td></tr>' +
+      '<tr><td>Temps dans la plage 70–180 mg/dL</td><td><strong>' + reportNumber(r.sensor.inRangePct) + ' %</strong> (' + r.sensor.inRange + '/' + r.sensor.count + ')</td></tr>' +
+      '<tr><td>Temps sous 70 mg/dL</td><td><strong>' + reportNumber(r.sensor.below70Pct) + ' %</strong> (' + r.sensor.below70 + ' valeurs)</td></tr>' +
+      '<tr><td>Temps au-dessus de 180 mg/dL</td><td><strong>' + reportNumber(r.sensor.above180Pct) + ' %</strong> (' + r.sensor.above180 + ' valeurs)</td></tr>' +
+      '<tr><td>Temps au-dessus de 250 mg/dL</td><td><strong>' + reportNumber(r.sensor.above250Pct) + ' %</strong> (' + r.sensor.above250 + ' valeurs)</td></tr>' +
+      '<tr><td>GMI estimé (estimation)</td><td><strong>' + reportNumber(r.sensor.gmi) + ' %</strong></td></tr>' +
+      '<tr><td>Couverture du temps avec données capteur</td><td><strong>' + reportNumber(r.sensor.coveragePct) + ' %</strong></td></tr>' +
+      ((r.sensor.boundedHigh || r.sensor.boundedLow)
+        ? '<tr><td>Valeurs bornées par le capteur</td><td>' + r.sensor.boundedHigh + ' « High » comptées 400 mg/dL, ' + r.sensor.boundedLow + ' « Low » comptées 40 mg/dL</td></tr>' : '') +
+      '</tbody></table>' : '') +
+    '<h2>Mesures au doigt</h2><table><thead><tr><th>Date</th><th>Heure</th><th>Moment</th><th>Glycémie</th><th>Note</th></tr></thead><tbody>' + measureRows + '</tbody></table>' +
     '<h2>Séances de sport</h2><table><thead><tr><th>Date</th><th>Heure</th><th>Séance</th><th>Durée</th><th>Détails saisis</th></tr></thead><tbody>' + sessionRows + '</tbody></table>' +
     '<div class="report-note"><strong>Notes :</strong> les valeurs nutritionnelles éventuellement associées aux recettes dans GlucoCuisine sont des estimations. Ce rapport présente uniquement les données saisies dans l’application ; il ne remplace pas un avis médical.</div>';
 }
@@ -2114,12 +2701,13 @@ $('#export-csv').addEventListener('click', ()=>{
   toast('Export CSV téléchargé');
 });
 $('#delete-data').addEventListener('click', ()=>{
-  if(!confirm('Supprimer toutes tes données (mesures, séances, favoris, profil) ? C\'est définitif.')) return;
+  if(!confirm('Supprimer toutes tes données (mesures au doigt, données capteur, séances, favoris, profil) ? C\'est définitif.')) return;
   try{ localStorage.removeItem(STORE_KEY); }catch(e){}
   state = clone(DEFAULT_STATE);
   save();
   applyTheme(); renderMealChips(); renderRecipes(); renderSummary(); renderPlanning(); renderSessions();
   renderWeek(); renderSessionHistory(); renderGlucose(); renderProfile(); drawChart(); maybeOnboarding();
+  const sensorStatus = $('#sensor-status'); if(sensorStatus) sensorStatus.textContent = '';
   toast('Données supprimées');
 });
 
@@ -2258,6 +2846,7 @@ function mergeStates(local, cloud){
     .sort((x, y) => new Date(x.date) - new Date(y.date));
   base.sessions = unionById(local.sessions, cloud.sessions);
   base.favorites = [...new Set([...(local.favorites || []), ...(cloud.favorites || [])])];
+  base.sensor = mergeSensor(local.sensor, cloud.sensor);
   base.updatedAt = Math.max(local.updatedAt || 0, cloud.updatedAt || 0);
   base.onboarded = !!(local.onboarded || cloud.onboarded);
   return normalizeState(base);
@@ -2588,6 +3177,7 @@ renderGlucose();
 renderProfile();
 bindProfile();
 initDoctorReport();
+initSensor();
 initReminders();
 initPwa();
 initBiometric();
