@@ -291,6 +291,28 @@ body{min-height:100vh;min-height:100dvh}
 .sensor-paste summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
 .sensor-paste textarea{min-height:96px;margin:8px 0 10px;font-size:.85rem}
 
+
+/* Scan code-barres / produits */
+.scan-entry{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:0 0 14px}
+.scan-entry .scan-ico{width:48px;height:48px;flex:none;display:grid;place-items:center;border-radius:16px;background:linear-gradient(145deg,var(--accent),var(--accent2));color:var(--accent-text)}
+.scan-entry .scan-ico svg{width:27px;height:27px}
+.scan-entry strong{display:block;font-size:1.05rem}
+.scan-entry span.small{color:var(--muted)}
+.product-row{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--border)}
+.product-row:last-child{border-bottom:none}
+.product-thumb{width:52px;height:52px;flex:none;border-radius:14px;object-fit:contain;background:var(--chip);border:1px solid var(--border)}
+.product-thumb-empty{display:grid;place-items:center;font-size:25px}
+.product-main{flex:1;min-width:0;text-align:left;background:none;border:0;padding:4px 0;color:inherit}
+.product-main strong{display:block;overflow-wrap:anywhere}
+.scan-video-wrap{position:relative;overflow:hidden;border-radius:20px;background:#000;margin:12px 0;aspect-ratio:4/3}
+.scan-video-wrap video{width:100%;height:100%;object-fit:cover;display:block}
+.scan-frame{position:absolute;inset:18% 8%;border:3px solid var(--accent);border-radius:18px;box-shadow:0 0 0 999px rgba(0,0,0,.28);pointer-events:none}
+.product-head{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.product-head img{width:86px;height:86px;object-fit:contain;border-radius:18px;background:var(--chip);border:1px solid var(--border)}
+.product-head h3{margin:0 0 4px;font-family:Georgia,serif;font-size:1.35rem}
+.scan-actions{display:grid;gap:10px;margin-top:14px}
+.scan-status{margin:10px 0 0}
+
 /* Rapport médecin imprimable */
 #print-report{display:none}
 @media print{
@@ -328,6 +350,8 @@ body{min-height:100vh;min-height:100dvh}
   <!-- RECETTES -->
   <section id="view-recettes" class="view active" aria-label="Recettes">
     <div class="summary" id="home-summary"></div>
+    <button class="card scan-entry" id="scan-open-recipes" type="button"><span class="scan-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M7 8v8M11 8v8M14 8v8M17 8v8"/></svg></span><span><strong>Scanner un produit</strong><span class="small">Code-barres ou saisie manuelle · glucides par portion</span></span></button>
+    <div class="card" id="saved-products" hidden></div>
     <div class="search-row">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="search" type="search" placeholder="Chercher une recette ou un ingrédient…" autocomplete="off">
@@ -360,6 +384,7 @@ body{min-height:100vh;min-height:100dvh}
   <!-- PLANNING -->
   <section id="view-planning" class="view" aria-label="Planning de la semaine">
     <h2>Planning de la semaine</h2>
+    <button class="card scan-entry" id="scan-open-planning" type="button"><span class="scan-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M7 8v8M11 8v8M14 8v8M17 8v8"/></svg></span><span><strong>Scanner un produit</strong><span class="small">Ajoute un aliment au planning ou aux courses</span></span></button>
     <div class="day-row" id="plan-days"></div>
     <div class="card" id="plan-meals"></div>
     <div class="card" id="plan-sport"></div>
@@ -462,6 +487,13 @@ body{min-height:100vh;min-height:100dvh}
     <div class="card" id="account-card"></div>
     <div class="card">
       <div class="field">
+        <label for="p-lang">Langue / Language</label>
+        <select id="p-lang">
+          <option value="fr">Français</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+      <div class="field">
         <label for="p-type">Type de diabète</label>
         <select id="p-type">
           <option value="type1">Type 1</option>
@@ -520,6 +552,15 @@ body{min-height:100vh;min-height:100dvh}
     <button class="fav-btn" id="recipe-fav" aria-label="Favori"></button>
   </div></div>
   <div class="sheet-body wrap" id="recipe-body"></div>
+</div>
+
+<!-- Produit scanné -->
+<div class="sheet hidden" id="product-sheet" role="dialog" aria-modal="true" aria-label="Scanner un produit">
+  <div class="sheet-head"><div class="wrap">
+    <button class="icon-btn" id="product-close" aria-label="Fermer" style="color:var(--text)"></button>
+    <h2 id="product-title">Scanner un produit</h2>
+  </div></div>
+  <div class="sheet-body wrap" id="product-body"></div>
 </div>
 
 <!-- Séance : sécurité + lecteur -->
@@ -988,13 +1029,13 @@ function sensorTrend(points, nowMs){
   if(!den) return null;
   const slope = num / den; /* mg/dL par minute, régression sur ~30 min */
   let arrow, label;
-  if(slope >= 3){ arrow = '↑↑'; label = 'monte vite'; }
-  else if(slope >= 2){ arrow = '↑'; label = 'monte'; }
-  else if(slope >= 1){ arrow = '↗'; label = 'monte doucement'; }
-  else if(slope > -1){ arrow = '→'; label = 'stable'; }
-  else if(slope > -2){ arrow = '↘'; label = 'baisse doucement'; }
-  else if(slope > -3){ arrow = '↓'; label = 'baisse'; }
-  else { arrow = '↓↓'; label = 'baisse vite'; }
+  if(slope >= 3){ arrow = '↑↑'; label = L('monte vite','rising quickly'); }
+  else if(slope >= 2){ arrow = '↑'; label = L('monte','rising'); }
+  else if(slope >= 1){ arrow = '↗'; label = L('monte doucement','rising slowly'); }
+  else if(slope > -1){ arrow = '→'; label = L('stable','steady'); }
+  else if(slope > -2){ arrow = '↘'; label = L('baisse doucement','falling slowly'); }
+  else if(slope > -3){ arrow = '↓'; label = L('baisse','falling'); }
+  else { arrow = '↓↓'; label = L('baisse vite','falling quickly'); }
   return {arrow, label, slope};
 }
 function formatSensorValue(p){
@@ -1004,10 +1045,10 @@ function formatSensorValue(p){
   return String(p.value);
 }
 const DEFAULT_STATE = {
-  profile:{type:'type2',targetMin:70,targetMax:180,level:'debutant',limits:'Dos fragile (hernies lombaires)',theme:''},
+  profile:{type:'type2',targetMin:70,targetMax:180,level:'debutant',limits:'Dos fragile (hernies lombaires)',theme:'',lang:'fr'},
   reminders:{morning:{enabled:false,time:'07:30'},evening:{enabled:false,time:'21:00'},sport:{enabled:false,time:'18:00',days:[1,3,5]}},
   favorites:[], measures:[], sessions:[],
-  plan:{}, sportPlan:{}, shopping:{checked:[],manual:[]}, onboarded:false, updatedAt:0, sensor:emptySensor()
+  plan:{}, sportPlan:{}, shopping:{checked:[],manual:[],products:[]}, products:[], onboarded:false, updatedAt:0, sensor:emptySensor()
 };
 
 function normalizeReminderTime(value, fallback){
@@ -1027,20 +1068,92 @@ function normalizeReminders(data){
   };
   return {morning:one('morning'), evening:one('evening'), sport:one('sport')};
 }
+
+function finiteOrNull(v){
+  if(v === null || v === undefined || v === '') return null;
+  const n = Number(v);
+  return isFinite(n) && n >= 0 ? n : null;
+}
+function normalizeProduct(p){
+  if(!p || typeof p !== 'object') return null;
+  const barcode = String(p.barcode || p.code || '').replace(/\D/g,'');
+  if(barcode.length < 6 || barcode.length > 14) return null;
+  const n = (p.nutriments && typeof p.nutriments === 'object') ? p.nutriments : {};
+  return {
+    barcode,
+    name:String(p.name || '').trim().slice(0,180),
+    brand:String(p.brand || '').trim().slice(0,120),
+    quantity:String(p.quantity || '').trim().slice(0,80),
+    servingGrams:finiteOrNull(p.servingGrams),
+    servingText:String(p.servingText || '').trim().slice(0,80),
+    image:String(p.image || '').trim().slice(0,500),
+    nutriments:{
+      carbs:finiteOrNull(n.carbs), sugars:finiteOrNull(n.sugars), fiber:finiteOrNull(n.fiber),
+      protein:finiteOrNull(n.protein), fat:finiteOrNull(n.fat), energyKcal:finiteOrNull(n.energyKcal)
+    },
+    updatedAt:Number(p.updatedAt) || 0
+  };
+}
+function normalizeProducts(list){
+  const byCode = new Map();
+  (Array.isArray(list) ? list : []).forEach(raw => {
+    const p = normalizeProduct(raw);
+    if(!p) return;
+    const old = byCode.get(p.barcode);
+    if(!old || p.updatedAt >= old.updatedAt) byCode.set(p.barcode,p);
+  });
+  return [...byCode.values()].sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
+}
+function normalizePlan(data){
+  const out = {};
+  if(!data || typeof data !== 'object') return out;
+  Object.keys(data).forEach(day => {
+    if(!/^[0-6]$/.test(day) || !data[day] || typeof data[day] !== 'object') return;
+    out[day] = {};
+    Object.keys(data[day]).forEach(meal => {
+      const v = data[day][meal];
+      if(typeof v === 'string' && v) out[day][meal] = v;
+      else if(v && typeof v === 'object' && v.kind === 'product'){
+        const barcode = String(v.barcode || '').replace(/\D/g,'');
+        const grams = finiteOrNull(v.grams), carbs = finiteOrNull(v.carbs);
+        if(barcode && grams && carbs !== null){
+          out[day][meal] = {kind:'product',barcode,name:String(v.name||'').slice(0,180),
+            brand:String(v.brand||'').slice(0,120),grams,carbs};
+        }
+      }
+    });
+    if(!Object.keys(out[day]).length) delete out[day];
+  });
+  return out;
+}
+function normalizeShoppingProducts(list){
+  const byCode = new Map();
+  (Array.isArray(list) ? list : []).forEach(raw => {
+    const item = typeof raw === 'string' ? {barcode:raw,grams:100} : raw;
+    if(!item || typeof item !== 'object') return;
+    const barcode = String(item.barcode || '').replace(/\D/g,'');
+    const grams = finiteOrNull(item.grams);
+    if(barcode.length < 6 || barcode.length > 14 || !grams) return;
+    byCode.set(barcode,{barcode,grams});
+  });
+  return [...byCode.values()];
+}
 function normalizeState(data){
   data = (data && typeof data==='object') ? data : {};
   return {
-    profile:(()=>{ const p=Object.assign({}, DEFAULT_STATE.profile, data.profile||{}); delete p.carbsMeal; delete p.carbsDay; return p; })(),
+    profile:(()=>{ const p=Object.assign({}, DEFAULT_STATE.profile, data.profile||{}); delete p.carbsMeal; delete p.carbsDay; p.lang = p.lang==='en' ? 'en' : 'fr'; return p; })(),
     reminders:normalizeReminders(data.reminders),
     favorites:Array.isArray(data.favorites)?data.favorites:[],
     measures:Array.isArray(data.measures)?data.measures:[],
     sessions:Array.isArray(data.sessions)?data.sessions:[],
-    plan:(data.plan && typeof data.plan==='object')?data.plan:{},
+    plan:normalizePlan(data.plan),
     sportPlan:(data.sportPlan && typeof data.sportPlan==='object')?data.sportPlan:{},
     shopping:{
       checked:Array.isArray(data.shopping&&data.shopping.checked)?data.shopping.checked:[],
-      manual:Array.isArray(data.shopping&&data.shopping.manual)?data.shopping.manual:[]
+      manual:Array.isArray(data.shopping&&data.shopping.manual)?data.shopping.manual:[],
+      products:normalizeShoppingProducts(data.shopping&&data.shopping.products)
     },
+    products:normalizeProducts(data.products),
     sensor:normalizeSensor(data.sensor),
     onboarded: data.onboarded===undefined ? true : !!data.onboarded,
     updatedAt: typeof data.updatedAt==='number' ? data.updatedAt : 0
@@ -1066,16 +1179,16 @@ function uid(){ return Date.now().toString(36) + Math.random().toString(36).slic
 function fmtQty(q){
   if(q===null||q===undefined) return '';
   const r = Math.round(q*2)/2;
-  return (Number.isInteger(r)? String(r) : String(r).replace('.',','));
+  return Number.isInteger(r) ? String(r) : new Intl.NumberFormat(locale(),{maximumFractionDigits:1}).format(r);
 }
-function fmtTime(iso){ const d=new Date(iso); return d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}); }
+function fmtTime(iso){ const d=new Date(iso); return d.toLocaleTimeString(locale(),{hour:'2-digit',minute:'2-digit'}); }
 function dayKey(iso){ const d=new Date(iso); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
 function dayLabel(iso){
   const today = dayKey(new Date().toISOString());
   const y = new Date(); y.setDate(y.getDate()-1);
-  if(dayKey(iso)===today) return "Aujourd'hui";
-  if(dayKey(iso)===dayKey(y.toISOString())) return 'Hier';
-  return new Date(iso).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+  if(dayKey(iso)===today) return L("Aujourd'hui",'Today');
+  if(dayKey(iso)===dayKey(y.toISOString())) return L('Hier','Yesterday');
+  return new Date(iso).toLocaleDateString(locale(),{weekday:'long',day:'numeric',month:'long'});
 }
 let toastTimer=null;
 function toast(msg){
@@ -1177,6 +1290,8 @@ function renderNav(){
     navReady = true;
   }
   nav.querySelectorAll('button').forEach(b=>{
+    const tab = TABS.find(t=>t.id===b.dataset.tab);
+    if(tab){ b.setAttribute('aria-label',tab.label); const span=b.querySelector('span'); if(span) span.textContent=tab.label; }
     const on = b.dataset.tab===currentTab;
     b.classList.toggle('on', on);
     if(on) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
@@ -1217,7 +1332,7 @@ function gradientFor(id){
 }
 function igPill(ig, igNum){
   if(!ig) return '';
-  const label = {bas:'IG bas',moyen:'IG moyen',eleve:'IG élevé'}[ig];
+  const label = {bas:L('IG bas','Low GI'),moyen:L('IG moyen','Medium GI'),eleve:L('IG élevé','High GI')}[ig];
   return `<span class="pill ig-${ig}">${label}${igNum?' '+igNum:''}</span>`;
 }
 function renderMealChips(){
@@ -1236,13 +1351,15 @@ function filteredRecipes(){
     if(mealFilter!=='tout' && mealFilter!=='favoris' && !r.repas.includes(mealFilter)) return false;
     if(max && r.nutri.glucides > max) return false;
     if(q){
-      const hay = norm(r.titre + ' ' + r.ingredients.map(i=>i.n).join(' '));
+      const alt = (typeof RECIPE_EN !== 'undefined' && RECIPE_EN[r.id]) ? RECIPE_EN[r.id] : null;
+      const hay = norm(r.titre + ' ' + r.ingredients.map(i=>i.n).join(' ') + (alt ? ' ' + alt.titre + ' ' + alt.ingredients.map(i=>i.n).join(' ') : ''));
       if(!q.split(/\s+/).every(w => hay.includes(w))) return false;
     }
     return true;
   });
 }
 function renderRecipes(){
+  if(typeof renderSavedProducts === 'function') renderSavedProducts();
   const list = filteredRecipes();
   const box = $('#recipe-list');
   if(!list.length){
@@ -1288,6 +1405,7 @@ function openRecipe(id){
 }
 function closeRecipe(){
   $('#recipe-sheet').classList.add('hidden');
+  $('#recipe-body').innerHTML=''; $('#recipe-title').textContent='';
   document.body.style.overflow = '';
   openRecipeId = null;
 }
@@ -1435,7 +1553,7 @@ function renderGlucose(){
     if(dk !== lastDay){ html += `<div class="day-title">${esc(dayLabel(m.date))}</div>`; lastDay = dk; }
     html += `<div class="measure-row">
       <span class="measure-val ${valClass(m.valeur)}">${m.valeur}<small> mg/dL</small></span>
-      <span class="measure-info"><strong>${esc(MOMENTS[m.moment]||'')}</strong> · ${fmtTime(m.date)}${m.note?`<br><span class="small muted">${esc(m.note)}</span>`:''}</span>
+      <span class="measure-info"><strong>${esc(MOMENTS[m.moment]||'')}</strong> · ${fmtTime(m.date)}${m.note?`<br><span class="small muted" data-no-i18n>${esc(m.note)}</span>`:''}</span>
       <button class="del-btn" data-del-measure="${m.id}" aria-label="Supprimer cette mesure">${ICONS.trash}</button>
     </div>`;
   }
@@ -1484,9 +1602,9 @@ function drawChart(){
     ctx.fillText(String(v), padL-5, y(v)+4);
   });
   ctx.textAlign = 'left';
-  ctx.fillText('Il y a 14 j', padL, H-6);
+  ctx.fillText(L('Il y a 14 j','14 days ago'), padL, H-6);
   ctx.textAlign = 'right';
-  ctx.fillText("Aujourd'hui", padL+iw, H-6);
+  ctx.fillText(L("Aujourd'hui",'Today'), padL+iw, H-6);
   if(!pts.length && !sensorPts.length){
     ctx.textAlign = 'center'; ctx.fillStyle = colMuted; ctx.font = '13px system-ui';
     ctx.fillText('Tes mesures apparaîtront ici.', padL+iw/2, padT+ih/2);
@@ -1652,23 +1770,24 @@ function parseClarityCsv(text){
 }
 function sensorDateTimeFr(t){
   const d = new Date(t);
-  return d.toLocaleDateString('fr-FR', {day:'numeric', month:'short', year:'numeric'}) + ' à ' +
-    d.toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'});
+  return d.toLocaleDateString(locale(), {day:'numeric', month:'short', year:'numeric'}) + L(' à ',' at ') +
+    d.toLocaleTimeString(locale(), {hour:'2-digit', minute:'2-digit'});
 }
 function sensorAgeFr(t, now){
   const diffMin = Math.round(((now || Date.now()) - t) / 60000);
-  if(diffMin < 1) return 'à l’instant';
-  if(diffMin < 60) return 'il y a ' + diffMin + ' min';
+  if(diffMin < 1) return L('à l’instant','just now');
+  if(diffMin < 60) return L('il y a ' + diffMin + ' min', diffMin + ' min ago');
   if(diffMin < 1440){
     const h = Math.floor(diffMin / 60), m = diffMin % 60;
-    return 'il y a ' + h + ' h' + (m ? ' ' + String(m).padStart(2, '0') : '');
+    return L('il y a ' + h + ' h' + (m ? ' ' + String(m).padStart(2, '0') : ''),
+             h + ' h' + (m ? ' ' + String(m).padStart(2, '0') : '') + ' ago');
   }
   const days = Math.floor(diffMin / 1440);
-  return 'il y a ' + days + ' jour' + (days > 1 ? 's' : '');
+  return L('il y a ' + days + ' jour' + (days > 1 ? 's' : ''), days + ' day' + (days > 1 ? 's' : '') + ' ago');
 }
 function fmtFr(v, digits){
   if(v === null || v === undefined || !isFinite(v)) return '—';
-  return String(Number(v.toFixed(digits === undefined ? 1 : digits))).replace('.', ',');
+  return new Intl.NumberFormat(locale(),{minimumFractionDigits:0,maximumFractionDigits:digits===undefined?1:digits}).format(Number(v.toFixed(digits===undefined?1:digits)));
 }
 function importSensorText(text){
   const status = $('#sensor-status');
@@ -1867,7 +1986,7 @@ function renderWeek(){
   });
   const minutes = thisWeek.reduce((sum,s)=>sum+(s.dureeMin||0),0);
   $('#week-summary').textContent = `Cette semaine : ${thisWeek.length} séance${thisWeek.length>1?'s':''} · ${minutes} min`;
-  const labels = ['L','M','M','J','V','S','D'];
+  const labels = currentLang()==='en' ? ['M','T','W','T','F','S','S'] : ['L','M','M','J','V','S','D'];
   const todayIdx = (new Date().getDay()+6)%7;
   $('#week-dots').innerHTML = labels.map((lab,i)=>{
     const dayDate = new Date(start); dayDate.setDate(dayDate.getDate()+i);
@@ -1886,8 +2005,8 @@ function renderSessionHistory(){
   box.innerHTML = sorted.map(s => `
     <div class="measure-row">
       <span class="measure-info">
-        <strong>${esc(s.titre)}</strong><br>
-        <span class="small muted">${esc(dayLabel(s.date))} · ${fmtTime(s.date)} · ${s.dureeMin} min${s.ressenti?' · ressenti : '+esc(s.ressenti):''}${s.glycemieAvant?' · avant : '+s.glycemieAvant+' mg/dL':''}${s.glycemieApres?' · après : '+s.glycemieApres+' mg/dL':''}</span>
+        <strong>${esc(sessionTitleFor(s))}</strong><br>
+        <span class="small muted">${esc(dayLabel(s.date))} · ${fmtTime(s.date)} · ${s.dureeMin} min${s.ressenti?' · ressenti : '+esc(feelingLabel(s.ressenti)):''}${s.glycemieAvant?' · '+L('avant','before')+' : '+s.glycemieAvant+' mg/dL':''}${s.glycemieApres?' · '+L('après','after')+' : '+s.glycemieApres+' mg/dL':''}</span>
       </span>
       <button class="del-btn" data-del-session="${s.id}" aria-label="Supprimer cette séance">${ICONS.trash}</button>
     </div>`).join('');
@@ -2059,6 +2178,7 @@ function finishPlayer(){
 function closeSessionSheet(){
   stopTimer(); player = null;
   $('#session-sheet').classList.add('hidden');
+  $('#session-body').innerHTML=''; $('#session-title').textContent='';
   document.body.style.overflow = '';
 }
 $('#session-close').innerHTML = ICONS.close;
@@ -2075,10 +2195,21 @@ let planDay = (new Date().getDay()+6)%7;
 function weekDate(i){ const d = weekStart(new Date()); d.setDate(d.getDate()+i); return d; }
 function plannedRecipe(day, meal){
   const id = state.plan[day] && state.plan[day][meal];
-  return id ? RECIPES.find(r=>r.id===id) : null;
+  return typeof id === 'string' ? RECIPES.find(r=>r.id===id) : null;
+}
+function plannedEntry(day, meal){
+  const value = state.plan[day] && state.plan[day][meal];
+  if(!value) return null;
+  if(typeof value === 'string'){
+    const r = RECIPES.find(x=>x.id===value);
+    return r ? {kind:'recipe',recipe:r,name:r.titre,carbs:r.nutri.glucides} : null;
+  }
+  if(value.kind === 'product') return Object.assign({},value,{kind:'product'});
+  return null;
 }
 function dayCarbs(day){
-  return PLAN_MEALS.reduce((s,m)=>{ const r = plannedRecipe(day,m); return s + (r ? r.nutri.glucides : 0); }, 0);
+  const total = PLAN_MEALS.reduce((s,m)=>{ const e = plannedEntry(day,m); return s + (e ? Number(e.carbs)||0 : 0); }, 0);
+  return Math.round(total*10)/10;
 }
 function renderSummary(){
   const box = $('#home-summary'); if(!box) return;
@@ -2087,7 +2218,7 @@ function renderSummary(){
   const today = (new Date().getDay()+6)%7;
   box.innerHTML = `
     <button data-go="glycemie"><span class="summary-icon" aria-hidden="true">${ICONS.glycemie}</span><span class="lab">Dernière mesure au doigt</span><span class="num">${last ? last.valeur + ' mg/dL' : '—'}</span></button>
-    <button data-go="planning"><span class="summary-icon" aria-hidden="true">${ICONS.planning}</span><span class="lab">Glucides prévus aujourd'hui</span><span class="num">${dayCarbs(today)} g</span></button>`;
+    <button data-go="planning"><span class="summary-icon" aria-hidden="true">${ICONS.planning}</span><span class="lab">Glucides prévus aujourd'hui</span><span class="num">${fmtNum(dayCarbs(today))} g</span></button>`;
   box.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', ()=>showTab(b.dataset.go)));
 }
 function renderPlanning(){ renderPlanDays(); renderPlanMeals(); renderPlanSport(); renderShopping(); }
@@ -2103,14 +2234,17 @@ function renderPlanDays(){
 function renderPlanMeals(){
   const total = dayCarbs(planDay);
   const rows = PLAN_MEALS.map(m=>{
-    const r = plannedRecipe(planDay, m);
-    if(!r) return `<div class="plan-row"><span class="plan-meal">${MEALS[m]}</span><span class="plan-main"><button class="plan-add" data-choose="${m}">+ Choisir une recette</button></span></div>`;
+    const e = plannedEntry(planDay, m);
+    if(!e) return `<div class="plan-row"><span class="plan-meal">${MEALS[m]}</span><span class="plan-main"><button class="plan-add" data-choose="${m}">+ Choisir une recette</button></span></div>`;
+    const detail = e.kind === 'product'
+      ? `${fmtNum(e.grams)} g · ${fmtNum(e.carbs)} g de glucides${e.brand ? ' · ' + esc(e.brand) : ''}`
+      : `${fmtNum(e.carbs)} g de glucides`;
     return `<div class="plan-row"><span class="plan-meal">${MEALS[m]}</span>
-      <span class="plan-main"><strong>${esc(r.titre)}</strong><br><span class="small muted">${r.nutri.glucides} g de glucides</span></span>
+      <span class="plan-main"><strong ${e.kind==='product'?'data-no-i18n':''}>${esc(e.name)}</strong><br><span class="small muted">${detail}</span></span>
       <button class="del-btn" data-unplan="${m}" aria-label="Retirer du planning">${ICONS.trash}</button></div>`;
   }).join('');
-  $('#plan-meals').innerHTML = `<h3 style="margin-top:0">Repas du ${JOURS[planDay].toLowerCase()} ${weekDate(planDay).getDate()}</h3>${rows}
-    <p style="margin:12px 0 4px"><strong>Total du jour : ${total} g de glucides</strong></p>`;
+  $('#plan-meals').innerHTML = `<h3 style="margin-top:0">${L('Repas du ','Meals for ')}${currentLang()==='en'?JOURS[planDay]:JOURS[planDay].toLowerCase()} ${weekDate(planDay).getDate()}</h3>${rows}
+    <p style="margin:12px 0 4px"><strong>Total du jour : ${fmtNum(total)} g de glucides</strong></p>`;
   $$('#plan-meals [data-choose]').forEach(b => b.addEventListener('click', ()=>{
     mealFilter = b.dataset.choose;
     renderMealChips(); renderRecipes(); showTab('recettes');
@@ -2155,7 +2289,7 @@ function shoppingItems(){
       const r = plannedRecipe(d, m); if(!r) return;
       const ratio = 1 / r.portions;
       r.ingredients.forEach(ing=>{
-        const key = norm(ing.n);
+        const key = ing._key || norm(ing.n);
         if(!map.has(key)) map.set(key, {key, name:ing.n, qty:0, unit:ing.u||'', hasQty:false, manual:false});
         const it = map.get(key);
         if(ing.q!==null && ing.q!==undefined){
@@ -2165,7 +2299,22 @@ function shoppingItems(){
       });
     });
   });
-  const items = [...map.values()].sort((a,b)=>a.name.localeCompare(b.name,'fr'));
+  const addProductItem = (barcode, grams, fallbackName, fallbackBrand) => {
+    const product = (state.products || []).find(p=>p.barcode===barcode);
+    const name = (product && product.name) || fallbackName || barcode;
+    const brand = (product && product.brand) || fallbackBrand || '';
+    const key = 'prod:' + barcode;
+    if(!map.has(key)) map.set(key,{key,name,brand,barcode,qty:0,unit:'g',hasQty:true,manual:false,product:true});
+    map.get(key).qty += Number(grams) || 0;
+  };
+  Object.keys(state.plan).forEach(d=>{
+    PLAN_MEALS.forEach(m=>{
+      const e = plannedEntry(d,m);
+      if(e && e.kind === 'product') addProductItem(e.barcode,e.grams,e.name,e.brand);
+    });
+  });
+  (state.shopping.products || []).forEach(item=>addProductItem(item.barcode,item.grams));
+  const items = [...map.values()].sort((a,b)=>a.name.localeCompare(b.name,currentLang()==='en'?'en':'fr'));
   state.shopping.manual.forEach(name => items.push({key:'man:'+norm(name), name, qty:0, unit:'', hasQty:false, manual:true}));
   return items;
 }
@@ -2180,8 +2329,8 @@ function renderShopping(){
       const done = checked.includes(it.key);
       const qty = it.hasQty && it.qty>0 ? ` <span class="qty">· ${fmtQty(it.qty)}${it.unit?' '+esc(it.unit):''}</span>` : '';
       return `<div class="shop-row"><input type="checkbox" data-shop="${esc(it.key)}" ${done?'checked':''} aria-label="Cocher ${esc(it.name)}">
-        <span class="plan-main ${done?'done':''}">${esc(it.name)}${qty}</span>
-        ${it.manual?`<button class="del-btn" data-shop-del="${esc(it.name)}" aria-label="Retirer cet article">${ICONS.trash}</button>`:''}</div>`;
+        <span class="plan-main ${done?'done':''}" ${it.manual||it.product?'data-no-i18n':''}>${esc(it.name)}${it.brand?' <span class="small muted">· '+esc(it.brand)+'</span>':''}${qty}</span>
+        ${it.manual?`<button class="del-btn" data-shop-del="${esc(it.name)}" aria-label="Retirer cet article">${ICONS.trash}</button>`:''}${it.product?`<button class="del-btn" data-shop-product-del="${esc(it.barcode)}" aria-label="Retirer cet article">${ICONS.trash}</button>`:''}</div>`;
     }).join('');
   }
   html += `<div class="btn-row" style="margin-top:12px">
@@ -2202,6 +2351,10 @@ function renderShopping(){
     state.shopping.manual = state.shopping.manual.filter(n => n !== b.dataset.shopDel);
     save(); renderShopping();
   }));
+  $$('#plan-shopping [data-shop-product-del]').forEach(b => b.addEventListener('click', ()=>{
+    state.shopping.products = (state.shopping.products || []).filter(item => item.barcode !== b.dataset.shopProductDel);
+    save(); renderShopping();
+  }));
   const addManual = ()=>{
     const v = $('#shop-manual').value.trim();
     if(!v) return;
@@ -2216,9 +2369,9 @@ function renderShopping(){
       const qty = it.hasQty && it.qty>0 ? ` — ${fmtQty(it.qty)}${it.unit?' '+it.unit:''}` : '';
       return (state.shopping.checked.includes(it.key) ? '☑ ' : '☐ ') + it.name + qty;
     });
-    const text = 'Liste de courses GlucoCuisine\n' + lines.join('\n');
+    const text = L('Liste de courses GlucoCuisine','GlucoCuisine shopping list') + '\n' + lines.join('\n');
     try{
-      if(navigator.share){ await navigator.share({title:'Liste de courses', text}); }
+      if(navigator.share){ await navigator.share({title:L('Liste de courses','Shopping list'), text}); }
       else if(navigator.clipboard){ await navigator.clipboard.writeText(text); toast('Liste copiée'); }
       else toast('Partage non disponible sur cet appareil');
     }catch(e){ /* partage annulé */ }
@@ -2245,15 +2398,15 @@ const DIABETES_TYPE_LABELS = {type1:'Type 1',type2:'Type 2',prediabete:'Prédiab
 let reportDays = 14;
 
 function reportDateFr(d){
-  return d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  return d.toLocaleDateString(locale(),{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 }
 function reportShortDateFr(d){
-  return d.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric'});
+  return d.toLocaleDateString(locale(),{day:'2-digit',month:'2-digit',year:'numeric'});
 }
 function reportNumber(v, digits){
   if(v === null || v === undefined || !isFinite(v)) return '—';
   const n = Number(v.toFixed(digits === undefined ? 1 : digits));
-  return String(n).replace('.', ',');
+  return new Intl.NumberFormat(locale(),{maximumFractionDigits:digits===undefined?1:digits}).format(n);
 }
 function buildDoctorReport(days, now){
   const period = [7,14,30].includes(Number(days)) ? Number(days) : 14;
@@ -2350,16 +2503,16 @@ function doctorReportText(report){
   r.sessions.forEach(s => {
     const details = [];
     if(s.dureeMin) details.push(s.dureeMin + ' min');
-    if(s.ressenti) details.push('ressenti : ' + s.ressenti);
+    if(s.ressenti) details.push('ressenti : ' + feelingLabel(s.ressenti));
     if(s.glycemieAvant) details.push('glycémie avant : ' + s.glycemieAvant + ' mg/dL');
     if(s.glycemieApres) details.push('glycémie après : ' + s.glycemieApres + ' mg/dL');
-    lines.push(reportShortDateFr(new Date(s.date)) + ' | ' + fmtTime(s.date) + ' | ' + (s.titre || 'Séance') + (details.length ? ' | ' + details.join(' · ') : ''));
+    lines.push(reportShortDateFr(new Date(s.date)) + ' | ' + fmtTime(s.date) + ' | ' + (sessionTitleFor(s) || 'Séance') + (details.length ? ' | ' + details.join(' · ') : ''));
   });
   lines.push(
     '',
     'Notes : les valeurs nutritionnelles éventuellement associées aux recettes dans GlucoCuisine sont des estimations. Ce rapport présente uniquement les données saisies dans l’application ; il ne remplace pas un avis médical.'
   );
-  return lines.join('\n');
+  return lines.map(line=>trText(line.replace(/(\d{4}) au (?=[A-ZÀ-Ÿ])/g,'$1 to '))).join('\n');
 }
 function doctorReportHtml(report){
   const r = report || buildDoctorReport(reportDays);
@@ -2381,18 +2534,18 @@ function doctorReportHtml(report){
   const measureRows = r.measures.length ? r.measures.map(m =>
     '<tr><td>' + esc(reportShortDateFr(new Date(m.date))) + '</td><td>' + esc(fmtTime(m.date)) +
     '</td><td>' + esc(MOMENTS[m.moment] || m.moment || 'Non renseigné') + '</td><td><strong>' +
-    esc(m.valeur) + ' mg/dL</strong></td><td>' + esc(m.note || '') + '</td></tr>'
+    esc(m.valeur) + ' mg/dL</strong></td><td data-no-i18n>' + esc(m.note || '') + '</td></tr>'
   ).join('') : '<tr><td colspan="5">Aucune mesure sur la période.</td></tr>';
   const sessionRows = r.sessions.length ? r.sessions.map(s => {
     const details = [];
-    if(s.ressenti) details.push('Ressenti : ' + s.ressenti);
+    if(s.ressenti) details.push('Ressenti : ' + feelingLabel(s.ressenti));
     if(s.glycemieAvant) details.push('Avant : ' + s.glycemieAvant + ' mg/dL');
     if(s.glycemieApres) details.push('Après : ' + s.glycemieApres + ' mg/dL');
     return '<tr><td>' + esc(reportShortDateFr(new Date(s.date))) + '</td><td>' + esc(fmtTime(s.date)) +
-      '</td><td>' + esc(s.titre || 'Séance') + '</td><td>' + esc(s.dureeMin || 0) + ' min</td><td>' +
+      '</td><td>' + esc(sessionTitleFor(s) || 'Séance') + '</td><td>' + esc(s.dureeMin || 0) + ' min</td><td>' +
       esc(details.join(' · ')) + '</td></tr>';
   }).join('') : '<tr><td colspan="5">Aucune séance enregistrée sur la période.</td></tr>';
-  return '<div class="report-head"><h1>GlucoCuisine</h1><p><strong>Rapport pour le médecin</strong></p>' +
+  const html = '<div class="report-head"><h1>GlucoCuisine</h1><p><strong>Rapport pour le médecin</strong></p>' +
     '<div class="report-meta"><span><strong>Période :</strong> ' + esc(reportDateFr(r.start)) + ' au ' + esc(reportDateFr(r.end)) + ' (' + r.days + ' jours)</span>' +
     '<span><strong>Profil :</strong> ' + esc(DIABETES_TYPE_LABELS[r.profile.type] || r.profile.type || 'Non renseigné') + '</span>' +
     '<span><strong>Plage cible renseignée :</strong> ' + esc(r.profile.targetMin) + '–' + esc(r.profile.targetMax) + ' mg/dL</span>' +
@@ -2418,10 +2571,17 @@ function doctorReportHtml(report){
     '<h2>Mesures au doigt</h2><table><thead><tr><th>Date</th><th>Heure</th><th>Moment</th><th>Glycémie</th><th>Note</th></tr></thead><tbody>' + measureRows + '</tbody></table>' +
     '<h2>Séances de sport</h2><table><thead><tr><th>Date</th><th>Heure</th><th>Séance</th><th>Durée</th><th>Détails saisis</th></tr></thead><tbody>' + sessionRows + '</tbody></table>' +
     '<div class="report-note"><strong>Notes :</strong> les valeurs nutritionnelles éventuellement associées aux recettes dans GlucoCuisine sont des estimations. Ce rapport présente uniquement les données saisies dans l’application ; il ne remplace pas un avis médical.</div>';
+  if(currentLang() === 'en'){
+    const holder = document.createElement('div');
+    holder.innerHTML = html;
+    translateDom(holder);
+    return holder.innerHTML;
+  }
+  return html;
 }
 function downloadDoctorReportText(){
   const report = buildDoctorReport(reportDays);
-  download('glucocuisine-rapport-medecin-' + report.days + '-jours.txt', doctorReportText(report), 'text/plain;charset=utf-8');
+  download(L('glucocuisine-rapport-medecin-','glucocuisine-doctor-report-') + report.days + L('-jours.txt','-days.txt'), doctorReportText(report), 'text/plain;charset=utf-8');
   const status = $('#doctor-report-status');
   if(status) status.textContent = 'Rapport texte de ' + report.days + ' jours téléchargé.';
 }
@@ -2431,7 +2591,7 @@ async function shareOrDownloadDoctorReport(){
   const status = $('#doctor-report-status');
   if(navigator.share){
     try{
-      await navigator.share({title:'GlucoCuisine — Rapport pour le médecin', text});
+      await navigator.share({title:L('GlucoCuisine — Rapport pour le médecin','GlucoCuisine — Doctor report'), text});
       if(status) status.textContent = 'Rapport de ' + report.days + ' jours partagé.';
       return;
     }catch(e){
@@ -2646,11 +2806,12 @@ window.GlucoCuisineReminders = {due:dueReminders, renderBanner:renderReminderBan
 /* ============ Profil ============ */
 function renderProfile(){
   const p = state.profile;
+  const langSelect = $('#p-lang'); if(langSelect) langSelect.value = p.lang === 'en' ? 'en' : 'fr';
   $('#p-type').value = p.type;
   $('#p-target-min').value = p.targetMin;
   $('#p-target-max').value = p.targetMax;
   $('#p-level').value = p.level;
-  $('#p-limits').value = p.limits;
+  $('#p-limits').value = (p.lang==='en' && p.limits==='Dos fragile (hernies lombaires)') ? 'Fragile back (lumbar hernias)' : p.limits;
   if(typeof renderReminders === 'function') renderReminders();
 }
 function bindProfile(){
@@ -2674,7 +2835,9 @@ function bindProfile(){
   num('#p-target-max','targetMax',80,400);
   $('#p-type').addEventListener('change', e=>{ state.profile.type = e.target.value; save(); toast('Profil enregistré'); });
   $('#p-level').addEventListener('change', e=>{ state.profile.level = e.target.value; save(); toast('Profil enregistré'); });
-  $('#p-limits').addEventListener('change', e=>{ state.profile.limits = e.target.value.trim(); save(); toast('Profil enregistré'); });
+  $('#p-limits').addEventListener('change', e=>{ const v=e.target.value.trim(); state.profile.limits = v==='Fragile back (lumbar hernias)' ? 'Dos fragile (hernies lombaires)' : v; save(); toast('Profil enregistré'); });
+  const langSelect = $('#p-lang');
+  if(langSelect) langSelect.addEventListener('change', e=>setLanguage(e.target.value,true));
 }
 function download(filename, content, type){
   const blob = new Blob([content], {type});
@@ -2685,26 +2848,29 @@ function download(filename, content, type){
   setTimeout(()=>URL.revokeObjectURL(url), 4000);
 }
 $('#export-json').addEventListener('click', ()=>{
-  download('glucocuisine-donnees.json', JSON.stringify(state,null,2), 'application/json');
+  download(L('glucocuisine-donnees.json','glucocuisine-data.json'), JSON.stringify(state,null,2), 'application/json');
   toast('Export JSON téléchargé');
 });
 $('#export-csv').addEventListener('click', ()=>{
-  const rows = [['date','heure','valeur_mg_dl','moment','note']];
+  const rows = [currentLang()==='en' ? ['date','time','value_mg_dl','moment','note'] : ['date','heure','valeur_mg_dl','moment','note']];
   [...state.measures].sort((a,b)=> new Date(a.date)-new Date(b.date)).forEach(m=>{
     const d = new Date(m.date);
     rows.push([
-      d.toLocaleDateString('fr-FR'), fmtTime(m.date), m.valeur,
+      d.toLocaleDateString(locale()), fmtTime(m.date), m.valeur,
       MOMENTS[m.moment]||m.moment, '"' + String(m.note||'').replace(/"/g,'""') + '"'
     ]);
   });
-  download('glycemie.csv', rows.map(r=>r.join(';')).join('\n'), 'text/csv;charset=utf-8');
+  download(L('glycemie.csv','glucose.csv'), rows.map(r=>r.join(currentLang()==='en'?',':';')).join('\n'), 'text/csv;charset=utf-8');
   toast('Export CSV téléchargé');
 });
 $('#delete-data').addEventListener('click', ()=>{
   if(!confirm('Supprimer toutes tes données (mesures au doigt, données capteur, séances, favoris, profil) ? C\'est définitif.')) return;
   try{ localStorage.removeItem(STORE_KEY); }catch(e){}
+  const keepLang = state.profile.lang;
   state = clone(DEFAULT_STATE);
+  state.profile.lang = keepLang;
   save();
+  if(typeof applyLanguage === 'function') applyLanguage(false);
   applyTheme(); renderMealChips(); renderRecipes(); renderSummary(); renderPlanning(); renderSessions();
   renderWeek(); renderSessionHistory(); renderGlucose(); renderProfile(); drawChart(); maybeOnboarding();
   const sensorStatus = $('#sensor-status'); if(sensorStatus) sensorStatus.textContent = '';
@@ -2736,14 +2902,14 @@ function authErrorFr(e){
     'auth/missing-password': 'Entre ton mot de passe.',
     'auth/missing-email': 'Entre ton adresse e-mail.'
   };
-  return map[code] || 'Quelque chose n\'a pas marché. Réessaie dans un instant.';
+  return trText(map[code] || 'Quelque chose n\'a pas marché. Réessaie dans un instant.');
 }
 
 function syncStatusText(){
   if(!navigator.onLine) return 'Hors-ligne — synchro dès le retour du réseau';
   if(syncError) return 'Synchro en attente — nouvel essai dès que possible';
   if(pushPending) return 'Synchronisation…';
-  if(lastSyncAt) return 'Synchronisé à ' + new Date(lastSyncAt).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  if(lastSyncAt) return 'Synchronisé à ' + new Date(lastSyncAt).toLocaleTimeString(locale(),{hour:'2-digit',minute:'2-digit'});
   return 'Connecté — synchronisation en cours…';
 }
 
@@ -2846,6 +3012,7 @@ function mergeStates(local, cloud){
     .sort((x, y) => new Date(x.date) - new Date(y.date));
   base.sessions = unionById(local.sessions, cloud.sessions);
   base.favorites = [...new Set([...(local.favorites || []), ...(cloud.favorites || [])])];
+  base.products = normalizeProducts([...(local.products || []), ...(cloud.products || [])]);
   base.sensor = mergeSensor(local.sensor, cloud.sensor);
   base.updatedAt = Math.max(local.updatedAt || 0, cloud.updatedAt || 0);
   base.onboarded = !!(local.onboarded || cloud.onboarded);
@@ -2853,6 +3020,7 @@ function mergeStates(local, cloud){
 }
 
 function rerenderAll(){
+  if(typeof applyLanguage === 'function') applyLanguage(false);
   applyTheme(); renderMealChips(); renderRecipes(); renderSummary(); renderPlanning();
   renderSessions(); renderWeek(); renderSessionHistory(); renderGlucose();
   renderProfile(); drawChart(); renderAccount(true);
@@ -3160,8 +3328,1733 @@ function initPwa(){
   }
 }
 
+
+/* ============ Données recettes/séances en anglais ============ */
+const RECIPE_EN = {
+  "omelette": {
+    titre: "Vegetable omelette with whole-grain bread",
+    ingredients: [
+      {u: "", n: "eggs"},
+      {u: "handful", n: "spinach"},
+      {u: "", n: "tomato"},
+      {u: "", n: "onion"},
+      {u: "slice", n: "whole-grain bread"},
+      {u: "tsp", n: "olive oil"}
+    ],
+    etapes: [
+      "Sauté the vegetables for 3 minutes.",
+      "Add the beaten eggs and cook over low heat.",
+      "Serve with the toasted bread."
+    ],
+    note: "Protein and fiber help limit the morning spike."
+  },
+  "yaourt-avoine": {
+    titre: "Greek yogurt, oats and berries",
+    ingredients: [
+      {u: "g", n: "plain Greek yogurt (0–2% fat)"},
+      {u: "g", n: "rolled oats"},
+      {u: "g", n: "berries"},
+      {u: "tbsp", n: "chopped nuts"},
+      {u: "", n: "Cinnamon"}
+    ],
+    etapes: [
+      "Mix the yogurt, oats and cinnamon.",
+      "Let it rest for 10 minutes or overnight.",
+      "Add the berries and nuts."
+    ],
+    note: "No added sugar, high in protein."
+  },
+  "yassa": {
+    titre: "Light chicken yassa, brown rice and vegetables",
+    ingredients: [
+      {u: "g", n: "chicken breast"},
+      {u: "", n: "onions"},
+      {u: "", n: "lemons (juice)"},
+      {u: "tbsp", n: "mustard"},
+      {u: "g", n: "cooked brown rice"},
+      {u: "g", n: "mixed vegetables"},
+      {u: "tbsp", n: "oil"}
+    ],
+    etapes: [
+      "Marinate the chicken for 15 minutes with lemon, mustard, garlic and pepper.",
+      "Sauté the onions and chicken in a little oil.",
+      "Add a little water and simmer for 15 minutes.",
+      "Serve 150 g of rice per person, with vegetables as much as you like."
+    ],
+    note: "You keep the yassa flavor — the main things to control are the rice and the oil."
+  },
+  "poisson-fonio": {
+    titre: "Grilled fish, okra and fonio",
+    ingredients: [
+      {u: "", n: "fish fillets"},
+      {u: "g", n: "okra or green beans"},
+      {u: "g", n: "cooked fonio"},
+      {u: "", n: "Lemon, garlic, ginger, chili"}
+    ],
+    etapes: [
+      "Season and grill the fish for 8–10 minutes.",
+      "Steam the vegetables or pan-fry them with garlic.",
+      "Serve with 150 g of fonio per person."
+    ],
+    note: "Lean fish, fibrous vegetables, a measured portion."
+  },
+  "soupe-lentilles": {
+    titre: "Red lentil soup with ginger",
+    ingredients: [
+      {u: "g", n: "dry red lentils"},
+      {u: "", n: "onion"},
+      {u: "", n: "carrot"},
+      {u: "", n: "tomato"},
+      {u: "", n: "Garlic and ginger"},
+      {u: "tsp", n: "turmeric"},
+      {u: "tsp", n: "cumin"},
+      {u: "L", n: "water or low-salt stock"},
+      {u: "", n: "Lemon and cilantro"}
+    ],
+    etapes: [
+      "Sauté the onion, garlic, ginger and spices.",
+      "Add the lentils, vegetables and water.",
+      "Simmer for 20 minutes, then blend partially.",
+      "Finish with lemon."
+    ],
+    note: "Lentils provide fiber and protein, for slower digestion."
+  },
+  "curry-pois-chiches": {
+    titre: "Chickpea and cauliflower curry",
+    ingredients: [
+      {u: "g", n: "cooked chickpeas, rinsed"},
+      {u: "g", n: "cauliflower"},
+      {u: "g", n: "crushed tomatoes"},
+      {u: "", n: "onion"},
+      {u: "tsp", n: "curry powder"},
+      {u: "ml", n: "light coconut milk"}
+    ],
+    etapes: [
+      "Sauté the onion and curry powder.",
+      "Add the tomatoes, cauliflower and chickpeas.",
+      "Simmer for 18 minutes, then add the coconut milk."
+    ],
+    note: "A complete meal; if you add rice, keep the portion small (120 g cooked)."
+  },
+  "salade-thon": {
+    titre: "Warm tuna, white bean and cucumber salad",
+    ingredients: [
+      {u: "can", n: "tuna in water, drained"},
+      {u: "g", n: "cooked white beans"},
+      {u: "", n: "cucumber"},
+      {u: "", n: "tomato"},
+      {u: "", n: "red onion"},
+      {u: "", n: "Lemon and mustard"},
+      {u: "tsp", n: "olive oil"}
+    ],
+    etapes: [
+      "Rinse the beans.",
+      "Mix everything together and season.",
+      "Let it rest for 5 minutes."
+    ],
+    note: "Fresh, high in protein, no cooking needed."
+  },
+  "wok-boeuf": {
+    titre: "Lean beef wok with broccoli and whole-grain noodles",
+    ingredients: [
+      {u: "g", n: "lean beef, thinly sliced"},
+      {u: "g", n: "broccoli and bell peppers"},
+      {u: "g", n: "cooked whole-grain noodles"},
+      {u: "", n: "Garlic, ginger, low-salt soy sauce"}
+    ],
+    etapes: [
+      "Sear the beef and set it aside.",
+      "Stir-fry the vegetables until still crisp.",
+      "Add the beef and noodles back in with the sauce for 2 minutes."
+    ],
+    note: "Lots of vegetables for a reasonable portion of noodles."
+  },
+  "salade-quinoa": {
+    titre: "Quinoa salad with chickpeas and crunchy vegetables",
+    ingredients: [
+      {u: "g", n: "cooked quinoa"},
+      {u: "g", n: "cooked chickpeas, rinsed"},
+      {u: "", n: "cucumber"},
+      {u: "", n: "tomatoes"},
+      {u: "", n: "bell pepper"},
+      {u: "", n: "Lemon, mint or parsley"},
+      {u: "tbsp", n: "olive oil"}
+    ],
+    etapes: [
+      "Cook the quinoa and let it cool until lukewarm.",
+      "Dice the vegetables small.",
+      "Mix everything together and season with lemon."
+    ],
+    note: "High in fiber and filling — perfect to take with you."
+  },
+  "poulet-patate-douce": {
+    titre: "Roast chicken, sweet potato and green beans",
+    ingredients: [
+      {u: "g", n: "chicken (skinless thighs or breast)"},
+      {u: "g", n: "sweet potato"},
+      {u: "g", n: "green beans"},
+      {u: "", n: "Garlic, paprika, thyme, lemon"},
+      {u: "tbsp", n: "olive oil"}
+    ],
+    etapes: [
+      "Season the chicken and roast for 25 minutes at 200 °C.",
+      "Add the sweet potato in wedges and continue for 15 minutes.",
+      "Steam the green beans and serve everything together."
+    ],
+    note: "A measured amount of sweet potato (150 g per person), green vegetables as much as you like."
+  },
+  "soupe-legumes": {
+    titre: "Vegetable and white bean soup",
+    ingredients: [
+      {u: "g", n: "cooked white beans, rinsed"},
+      {u: "", n: "carrots"},
+      {u: "", n: "zucchini"},
+      {u: "", n: "onion"},
+      {u: "g", n: "crushed tomatoes"},
+      {u: "L", n: "low-salt stock"},
+      {u: "", n: "Garlic, bay leaf, thyme"}
+    ],
+    etapes: [
+      "Sauté the onion and garlic.",
+      "Add the vegetables, tomatoes and stock.",
+      "Simmer for 25 minutes, adding the beans 5 minutes before the end."
+    ],
+    note: "Light but filling thanks to the beans."
+  },
+  "collation-pomme": {
+    titre: "Apple with peanut butter",
+    ingredients: [
+      {u: "", n: "apple"},
+      {u: "tbsp", n: "peanut butter with no added sugar"},
+      {u: "", n: "Cinnamon"}
+    ],
+    etapes: [
+      "Cut the apple into wedges.",
+      "Dip them in the peanut butter sprinkled with cinnamon."
+    ],
+    note: "The fat and fiber slow down the sugar from the apple."
+  },
+  "collation-yaourt-noix": {
+    titre: "Plain yogurt and a handful of nuts",
+    ingredients: [
+      {u: "g", n: "plain Greek yogurt"},
+      {u: "g", n: "mixed nuts"}
+    ],
+    etapes: [
+      "Spoon the yogurt into a bowl.",
+      "Add the nuts and mix."
+    ],
+    note: "A high-protein snack for when the hunger is real."
+  },
+  "pudding-chia": {
+    titre: "Chia pudding with berries",
+    ingredients: [
+      {u: "tbsp", n: "chia seeds"},
+      {u: "ml", n: "milk or unsweetened soy drink"},
+      {u: "", n: "Vanilla"},
+      {u: "g", n: "berries"}
+    ],
+    etapes: [
+      "Mix the chia seeds, milk and vanilla.",
+      "Rest for 2 hours in the fridge (stir after 10 minutes).",
+      "Add the berries."
+    ],
+    note: "Have dessert after a meal rather than on its own on an empty stomach: the spike is gentler."
+  },
+  "yaourt-cacao": {
+    titre: "Greek yogurt, cocoa and walnuts",
+    ingredients: [
+      {u: "g", n: "plain Greek yogurt"},
+      {u: "tsp", n: "unsweetened cocoa powder"},
+      {u: "", n: "Cinnamon"},
+      {u: "g", n: "walnuts"}
+    ],
+    etapes: [
+      "Mix the yogurt, cocoa and cinnamon.",
+      "Sprinkle with chopped walnuts."
+    ],
+    note: "The pleasure of chocolate, with very few carbs."
+  },
+  "pomme-cuite": {
+    titre: "Baked apple with cinnamon",
+    ingredients: [
+      {u: "", n: "apple"},
+      {u: "", n: "Cinnamon"},
+      {u: "tbsp", n: "plain yogurt"}
+    ],
+    etapes: [
+      "Cut the apple into wedges and sprinkle with cinnamon.",
+      "Bake for 10 minutes in the oven or microwave.",
+      "Serve with the yogurt."
+    ],
+    note: "Whole fruit rather than juice: you keep the fiber."
+  },
+  "mousse-avocat": {
+    titre: "Chocolate-avocado mousse",
+    ingredients: [
+      {u: "", n: "avocado"},
+      {u: "tbsp", n: "unsweetened cocoa powder"},
+      {u: "g", n: "plain Greek yogurt"},
+      {u: "", n: "Vanilla, sweetener if you use it"}
+    ],
+    etapes: [
+      "Blend all the ingredients until smooth.",
+      "Chill for 30 minutes before serving."
+    ],
+    note: "As creamy as a real mousse, with no added sugar."
+  },
+  "omelette-epinards": {
+    titre: "Spinach and feta omelette",
+    ingredients: [
+      {u: "", n: "eggs"},
+      {u: "g", n: "fresh spinach"},
+      {u: "g", n: "feta"},
+      {u: "tsp", n: "olive oil"}
+    ],
+    etapes: [
+      "Sauté the spinach for 2 minutes.",
+      "Beat the eggs, pour them into the pan and add the crumbled feta.",
+      "Cook for 4 minutes over low heat."
+    ],
+    note: "Almost no carbs, lots of protein: a very gentle morning spike."
+  },
+  "porridge-avoine": {
+    titre: "Cinnamon oatmeal porridge",
+    ingredients: [
+      {u: "g", n: "rolled oats"},
+      {u: "ml", n: "milk or unsweetened plant-based drink"},
+      {u: "", n: "Cinnamon"},
+      {u: "g", n: "almonds"}
+    ],
+    etapes: [
+      "Heat the oats and milk for 5 minutes, stirring.",
+      "Add the cinnamon and chopped almonds."
+    ],
+    note: "The oats and cinnamon slow down the rise in blood sugar."
+  },
+  "salade-pois-chiches": {
+    titre: "Chickpea and cucumber salad",
+    ingredients: [
+      {u: "g", n: "cooked chickpeas, rinsed"},
+      {u: "", n: "cucumber"},
+      {u: "", n: "tomato"},
+      {u: "", n: "Lemon"},
+      {u: "tbsp", n: "olive oil"}
+    ],
+    etapes: [
+      "Rinse the chickpeas.",
+      "Dice the vegetables.",
+      "Season with lemon and olive oil."
+    ],
+    note: "Plant fiber and protein, slow digestion."
+  },
+  "poulet-quinoa-brocoli": {
+    titre: "Grilled chicken, quinoa and broccoli",
+    ingredients: [
+      {u: "g", n: "chicken breast"},
+      {u: "g", n: "cooked quinoa"},
+      {u: "g", n: "broccoli"},
+      {u: "", n: "Garlic"},
+      {u: "tsp", n: "olive oil"}
+    ],
+    etapes: [
+      "Cook the quinoa for 12 minutes.",
+      "Grill the chicken for 6 minutes per side.",
+      "Steam the broccoli for 5 minutes and serve."
+    ],
+    note: "The classic balanced plate: half vegetables, a quarter protein, a quarter quinoa."
+  },
+  "saumon-haricots-verts": {
+    titre: "Baked salmon with green beans",
+    ingredients: [
+      {u: "", n: "salmon fillet (about 150 g)"},
+      {u: "g", n: "green beans"},
+      {u: "", n: "Lemon"},
+      {u: "tsp", n: "olive oil"}
+    ],
+    etapes: [
+      "Preheat the oven to 200 °C.",
+      "Bake the salmon for 12 minutes with lemon and oil.",
+      "Cook the green beans in water for 8 minutes."
+    ],
+    note: "Very few carbs, healthy fats from the fish."
+  },
+  "curry-tofu": {
+    titre: "Vegetable curry with tofu",
+    ingredients: [
+      {u: "g", n: "firm tofu"},
+      {u: "", n: "zucchini"},
+      {u: "", n: "bell pepper"},
+      {u: "ml", n: "light coconut milk"},
+      {u: "tbsp", n: "curry powder"}
+    ],
+    etapes: [
+      "Brown the tofu in cubes.",
+      "Add the vegetables and curry powder.",
+      "Pour in the coconut milk and simmer for 15 minutes."
+    ],
+    note: "Plant protein and vegetables, with light coconut milk to keep the fat in check."
+  }
+};
+const SESSION_EN = {
+  "marche": {
+    titre: "Walk after the meal",
+    duree: "10 min",
+    niveau: "Easy",
+    materiel: "None",
+    desc: "10 minutes of walking after your main meal: simple, and it helps limit the blood sugar spike.",
+    steps: [
+      {nom: "Gentle walk", detail: "Start slowly, breathing through your nose."},
+      {nom: "Moderate-pace walk", detail: "You are breathing harder but can still speak in short sentences."},
+      {nom: "Cool-down", detail: "Slow down, shoulders relaxed."}
+    ]
+  },
+  "chaise-elastique": {
+    titre: "Chair and resistance band session",
+    duree: "about 25 min",
+    niveau: "Beginner",
+    materiel: "Sturdy chair, wall, light resistance band or water bottles",
+    desc: "Gentle bodyweight strengthening, designed to protect your back: no heavy loads, no jumping, no forced twisting.",
+    steps: [
+      {nom: "Warm-up — marching in place", detail: "Gentle pace, arms swinging."},
+      {nom: "Warm-up — shoulders and arms", detail: "Shoulder circles, arms rising and lowering."},
+      {nom: "Warm-up — ankles", detail: "Slow calf raises, holding the chair if needed."},
+      {nom: "Assisted chair stand", detail: "Hands on your thighs if needed, back straight. Set 1 of 2.", reps: "8 reps"},
+      {nom: "Rest", detail: "Breathe, shake out your legs."},
+      {nom: "Assisted chair stand", detail: "Hands on your thighs if needed, back straight. Set 2 of 2.", reps: "8 reps"},
+      {nom: "Rest", detail: "Breathe calmly."},
+      {nom: "Wall push-ups", detail: "Body in a straight line, without arching your back. Set 1 of 2.", reps: "10 reps"},
+      {nom: "Rest", detail: "Breathe, shake out your arms."},
+      {nom: "Wall push-ups", detail: "Body in a straight line, without arching your back. Set 2 of 2.", reps: "10 reps"},
+      {nom: "Rest", detail: "Breathe calmly."},
+      {nom: "Seated band row", detail: "Shoulders down, shoulder blades squeezed together. Set 1 of 2.", reps: "10 reps"},
+      {nom: "Rest", detail: "Breathe, relax your shoulders."},
+      {nom: "Seated band row", detail: "Shoulders down, shoulder blades squeezed together. Set 2 of 2.", reps: "10 reps"},
+      {nom: "Rest", detail: "Breathe calmly."},
+      {nom: "Marching in place / side steps", detail: "Moderate pace, no jumping. Set 1 of 2."},
+      {nom: "Rest", detail: "Breathe, take a sip of water."},
+      {nom: "Marching in place / side steps", detail: "Moderate pace, no jumping. Set 2 of 2."},
+      {nom: "Rest", detail: "Breathe calmly."},
+      {nom: "Supported calf raises", detail: "Hold the chair, rise up and lower down slowly. Set 1 of 2.", reps: "12 reps"},
+      {nom: "Rest", detail: "Breathe, shake out your calves."},
+      {nom: "Supported calf raises", detail: "Hold the chair, rise up and lower down slowly. Set 2 of 2.", reps: "12 reps"},
+      {nom: "Rest", detail: "Breathe calmly."},
+      {nom: "Glute bridge on the floor", detail: "Only if pain-free, small movement. Set 1 of 2.", reps: "8 reps"},
+      {nom: "Rest", detail: "Breathe, relax your back."},
+      {nom: "Glute bridge on the floor", detail: "Only if pain-free, small movement. Set 2 of 2.", reps: "8 reps"},
+      {nom: "Rest", detail: "Breathe calmly."},
+      {nom: "Single-leg balance", detail: "Near a wall, right side then left side."},
+      {nom: "Cool-down — slow breathing", detail: "Breathe in for 4 counts, out for 6 counts."},
+      {nom: "Gentle stretches", detail: "Calves, hips, chest — without forcing your back."}
+    ]
+  },
+  "mobilite": {
+    titre: "Mobility and gentle stretches",
+    duree: "about 12 min",
+    niveau: "Very easy",
+    materiel: "Sturdy chair",
+    desc: "For rest days or tired days: move gently, breathe, loosen up your joints without forcing your back.",
+    steps: [
+      {nom: "Slow seated breathing", detail: "Breathe in for 4 counts, out for 6 counts, shoulders down."},
+      {nom: "Neck mobility", detail: "Look to the right and to the left, slowly, without forcing it."},
+      {nom: "Shoulder circles", detail: "Large, slow circles, in both directions."},
+      {nom: "Chest opener", detail: "Hands behind your back or on a door frame, stretch gently."},
+      {nom: "Gentle marching in place", detail: "Easy pace, arms swinging."},
+      {nom: "Supported calf raises", detail: "Hold the chair, rise up and lower down slowly."},
+      {nom: "Calf stretch", detail: "One foot back, heel on the floor, 30 seconds per side."},
+      {nom: "Standing hip stretch", detail: "Holding the chair, gently push your pelvis forward, 30 seconds per side. Without arching your back."},
+      {nom: "Single-leg balance", detail: "Near a wall, 20 seconds per side."},
+      {nom: "Slow breathing", detail: "Finish calmly, shoulders relaxed."}
+    ]
+  },
+  "marche-mobilite": {
+    titre: "Marching in place and mobility",
+    duree: "about 6 min",
+    niveau: "Beginner",
+    materiel: "None (chair within reach)",
+    desc: "A gentle wake-up: marching in place, arm and hip mobility, chair stands.",
+    steps: [
+      {nom: "Marching in place", detail: "Gentle pace, arms swinging."},
+      {nom: "Arm circles", detail: "Large, slow circles, in both directions."},
+      {nom: "Slow knee lifts", detail: "No jumping, back straight, support if needed."},
+      {nom: "Hip rotations", detail: "Small circles, without forcing your back."},
+      {nom: "Assisted chair stand", detail: "Hands on your thighs if needed, back straight, at your own pace."},
+      {nom: "Marching in place", detail: "Cool-down, slow breathing."}
+    ]
+  },
+  "renforcement-corps": {
+    titre: "Bodyweight strengthening",
+    duree: "about 5 min",
+    niveau: "Beginner",
+    materiel: "Sturdy chair and wall",
+    desc: "Short, gentle strengthening, with no weights and no jumping, designed to protect your back.",
+    steps: [
+      {nom: "Assisted chair stand", detail: "Back straight, hands on your thighs if needed, at your own pace."},
+      {nom: "Wall push-ups", detail: "Body in a straight line, without arching your back."},
+      {nom: "Glute bridge on the floor", detail: "Only if pain-free, small movement. Otherwise, slow seated breathing."},
+      {nom: "Gentle standing core brace against a wall", detail: "Back flat against the wall, stomach pulled in, breathe normally. Stop if your back pulls."},
+      {nom: "Alternating steps with support", detail: "Small steps forward and back while holding the chair, without pain."},
+      {nom: "Leg stretch", detail: "Calves and thighs, without forcing it."}
+    ]
+  },
+  "etirements-yoga": {
+    titre: "Gentle stretches and yoga",
+    duree: "about 5 min",
+    niveau: "Very easy",
+    materiel: "Sturdy chair",
+    desc: "Breathing and gentle stretches, with a reduced range of motion to spare your back.",
+    steps: [
+      {nom: "Deep breathing", detail: "Seated or standing, breathe in for 4 counts, out for 6 counts."},
+      {nom: "Gentle back mobility", detail: "On all fours or seated: round and arch your back very slightly, small range of motion, without forcing it. Stop if it pulls."},
+      {nom: "Adapted resting pose", detail: "Seated, lean slightly forward, arms relaxed. Only if it is comfortable for your back."},
+      {nom: "Shoulder stretch", detail: "One arm across your chest, 20 seconds per side."},
+      {nom: "Hamstring stretch", detail: "Heel on the floor in front of you, back straight, 30 seconds per side."},
+      {nom: "Relaxation", detail: "Slow breathing, shoulders down."}
+    ]
+  }
+};
+
+
+/* ============ Français / English ============ */
+const I18N_EN = {
+  "GlucoCuisine — recettes, glycémie, sport":"GlucoCuisine — recipes, glucose, exercise",
+  "GlucoCuisine — test":"GlucoCuisine — test",
+  "Des idées simples, des glucides clairs, un suivi tranquille.":"Simple ideas, clear carb counts, calm tracking.",
+  "Recettes":"Recipes","Planning":"Meal plan","Sport":"Exercise","Glycémie":"Glucose","Profil":"Profile",
+  "Navigation principale":"Main navigation","Fermer":"Close","Retour":"Back","Annuler":"Cancel","Enregistrer":"Save",
+  "Rechercher une recette ou un ingrédient":"Search for a recipe or ingredient",
+  "Rechercher une recette ou un ingrédient…":"Search for a recipe or ingredient…",
+  "Toutes":"All","Petit-déj":"Breakfast","Déjeuner":"Lunch","Dîner":"Dinner","Dessert":"Dessert","Collation":"Snack",
+  "Favoris":"Favorites","Favori":"Favorite","Ajouter aux favoris":"Add to favorites","Retirer des favoris":"Remove from favorites",
+  "Scanner un produit":"Scan a product",
+  "Code-barres ou saisie manuelle · glucides par portion":"Barcode or manual entry · carbs per portion",
+  "Ajoute un aliment au planning ou aux courses":"Add a food to your meal plan or shopping list",
+  "Aliments scannés":"Scanned foods","IG inconnu":"GI unknown","Glucides inconnus":"Carbs unknown",
+  "Retirer cet aliment scanné":"Remove this scanned food","Produit sans nom":"Unnamed product",
+  "L'assiette équilibrée":"The balanced plate","L’assiette équilibrée":"The balanced plate",
+  "La moitié de l'assiette en légumes, un quart en protéines, un quart en féculents.":"Half the plate vegetables, one quarter protein, one quarter starchy foods.",
+  "La moitié de l’assiette en légumes, un quart en protéines, un quart en féculents.":"Half the plate vegetables, one quarter protein, one quarter starchy foods.",
+  "Légumes":"Vegetables","Protéines":"Protein","Féculents":"Starchy foods",
+  "Eau ou boisson sans sucre à côté. Les valeurs des recettes sont des estimations : vérifie les étiquettes de tes produits.":
+    "Water or a sugar-free drink on the side. Recipe values are estimates: check your product labels.",
+  "Aucune recette ne correspond à ta recherche. Essaie un autre mot, ou enlève le filtre.":
+    "No recipe matches your search. Try another word, or clear the filter.",
+  "Portions":"Servings","Diminuer les portions":"Reduce servings","Augmenter les portions":"Increase servings",
+  "Ingrédients":"Ingredients","Préparation":"Method","Valeurs par portion":"Values per serving",
+  "Glucides":"Carbs","dont sucres":"of which sugars","Fibres":"Fiber","Lipides":"Fat","Énergie":"Energy",
+  "Index glycémique":"Glycemic index","Bas":"Low","Moyen":"Medium","Élevé":"High",
+  "Ajouter au planning":"Add to meal plan","Ajouter aux courses":"Add to shopping list",
+  "Jour":"Day","Moment":"Meal","Petit-déjeuner":"Breakfast","Collation / dessert":"Snack / dessert",
+  "Planning de la semaine":"Weekly meal plan","Semaine précédente":"Previous week","Semaine suivante":"Next week",
+  "Aujourd'hui":"Today","Aujourd’hui":"Today","Choisir une recette":"Choose a recipe",
+  "Retirer du planning":"Remove from meal plan","de glucides":"carbs",
+  "Liste de courses":"Shopping list","Ajouter un article":"Add an item","Ajouter":"Add",
+  "Partager la liste":"Share list","Retirer cet article":"Remove this item",
+  "Rien pour l'instant. Planifie des repas ou ajoute un article à la main.":
+    "Nothing yet. Plan meals or add an item manually.",
+  "Rien pour l’instant. Planifie des repas ou ajoute un article à la main.":
+    "Nothing yet. Plan meals or add an item manually.",
+  "Coche au fur et à mesure de tes achats.":"Tick items off as you shop.",
+  "Semaine du":"Week of","Total du jour":"Daily total",
+  "Bouger à la maison, en douceur et en sécurité.":"Move at home, gently and safely.",
+  "Séances à la maison":"Home workouts","Commencer":"Start","Historique des séances":"Workout history",
+  "Aucune séance enregistrée pour l'instant. La première, même courte, compte déjà.":
+    "No workout recorded yet. The first one, even a short one, already counts.",
+  "Aucune séance enregistrée pour l’instant. La première, même courte, compte déjà.":
+    "No workout recorded yet. The first one, even a short one, already counts.",
+  "Planifier":"Schedule","Planifier une séance":"Schedule a workout","Date":"Date",
+  "Séances planifiées":"Scheduled workouts","Retirer cette séance planifiée":"Remove this scheduled workout",
+  "Ton journal, sans jugement : juste des repères.":"Your journal, without judgment: just reference points.",
+  "Nouvelle mesure":"New reading","Valeur (mg/dL)":"Value (mg/dL)","Note (optionnel)":"Note (optional)",
+  "Ex. après le déjeuner, marche 15 min…":"E.g. after lunch, 15-min walk…",
+  "À jeun":"Fasting","Avant repas":"Before meal","Après repas":"After meal","Avant coucher":"Bedtime","Autre":"Other",
+  "Enregistrer la mesure":"Save reading","Évolution":"Trend","Dernières mesures":"Latest readings",
+  "Supprimer cette mesure":"Delete this reading","Aucune mesure pour l'instant.":
+    "No readings yet.","Aucune mesure pour l’instant.":"No readings yet.",
+  "Moyenne":"Average","Dans la plage":"In range","Minimum":"Minimum","Maximum":"Maximum",
+  "mesures":"readings","mesure":"reading","sur 7 jours":"over 7 days","sur 14 jours":"over 14 days","sur 30 jours":"over 30 days",
+  "7 jours":"7 days","14 jours":"14 days","30 jours":"30 days",
+  "Rapport pour le médecin":"Doctor report","Période":"Period",
+  "Imprimer / PDF":"Print / PDF","Télécharger le texte":"Download text","Partager":"Share",
+  "Un résumé clair à montrer ou à envoyer à ton médecin.":"A clear summary to show or send to your doctor.",
+  "Tes informations et tes réglages.":"Your information and settings.",
+  "Compte et synchronisation":"Account and sync","Profil santé":"Health profile",
+  "Langue / Language":"Language / Langue","Français":"Français","English":"English",
+  "Type de diabète":"Diabetes type","Type 1":"Type 1","Type 2":"Type 2","Prédiabète":"Prediabetes","Gestationnel":"Gestational",
+  "Plage cible — minimum (mg/dL)":"Target range — minimum (mg/dL)",
+  "Plage cible — maximum (mg/dL)":"Target range — maximum (mg/dL)",
+  "Niveau d'activité":"Activity level","Niveau d’activité":"Activity level",
+  "Débutant":"Beginner","Intermédiaire":"Intermediate","Confirmé":"Advanced",
+  "Limites à respecter (dos, genoux…)":"Limits to respect (back, knees…)",
+  "Dos fragile (hernies lombaires)":"Fragile back (lumbar hernias)",
+  "Apparence":"Appearance","Sombre":"Dark","Clair":"Light","Auto":"Auto",
+  "Rappels":"Reminders","Mesure du matin":"Morning reading","Mesure du soir":"Evening reading",
+  "Séance de sport":"Workout","Heure":"Time","Activer les notifications":"Enable notifications",
+  "Données":"Data","Exporter mes données (JSON)":"Export my data (JSON)",
+  "Exporter la glycémie (CSV)":"Export glucose (CSV)","Supprimer toutes mes données":"Delete all my data",
+  "À propos":"About",
+  "GlucoCuisine t'aide à organiser tes repas, ton activité et ton suivi. Elle ne remplace ni un médecin, ni un traitement, et ne calcule aucune dose d'insuline. En cas de malaise ou de valeur inhabituelle, suis ton plan habituel et demande un avis médical.":
+    "GlucoCuisine helps you organize your meals, activity and tracking. It does not replace a doctor or treatment, and it does not calculate any insulin dose. If you feel unwell or see an unusual value, follow your usual plan and seek medical advice.",
+  "GlucoCuisine t’aide à organiser tes repas, ton activité et ton suivi. Elle ne remplace ni un médecin, ni un traitement, et ne calcule aucune dose d’insuline. En cas de malaise ou de valeur inhabituelle, suis ton plan habituel et demande un avis médical.":
+    "GlucoCuisine helps you organize your meals, activity and tracking. It does not replace a doctor or treatment, and it does not calculate any insulin dose. If you feel unwell or see an unusual value, follow your usual plan and seek medical advice.",
+  "Bienvenue sur GlucoCuisine":"Welcome to GlucoCuisine",
+  "Recettes avec glucides, planning, sport à la maison et journal de glycémie — au même endroit, sans publicité.":
+    "Recipes with carb counts, meal planning, home exercise and a glucose journal — all in one place, with no ads.",
+  "Ton type de diabète":"Your diabetes type","Commencer":"Get started",
+  "Tu pourras changer tout ça dans Profil.":"You can change all of this in Profile.",
+  "Application verrouillée":"App locked",
+  "Déverrouille avec ton visage ou ton empreinte pour continuer.":"Unlock with your face or fingerprint to continue.",
+  "Déverrouiller":"Unlock","Utiliser le mot de passe":"Use password",
+  "Version test dans le chat : tes données restent ici, dans cette conversation. La version en ligne garde les siennes de son côté.":
+    "Test version in chat: your data stays here, in this conversation. The online version keeps its own data separately.",
+  "Installer l'application":"Install the app","Installer l’application":"Install the app",
+  "Installer GlucoCuisine":"Install GlucoCuisine",
+  "Ajoute GlucoCuisine à ton écran d'accueil pour l'ouvrir comme une application, même sans connexion.":
+    "Add GlucoCuisine to your home screen to open it like an app, even offline.",
+  "Ajoute GlucoCuisine à ton écran d’accueil pour l’ouvrir comme une application, même sans connexion.":
+    "Add GlucoCuisine to your home screen to open it like an app, even offline.",
+  "Sur iPhone : bouton Partager, puis « Sur l'écran d'accueil ».":
+    "On iPhone: tap Share, then “Add to Home Screen.”",
+  "Sur iPhone : bouton Partager, puis « Sur l’écran d’accueil ».":
+    "On iPhone: tap Share, then “Add to Home Screen.”",
+  "Sur Android : menu du navigateur, puis « Installer l'application » ou « Ajouter à l'écran d'accueil ».":
+    "On Android: open the browser menu, then “Install app” or “Add to Home screen.”",
+  "Sur Android : menu du navigateur, puis « Installer l’application » ou « Ajouter à l’écran d’accueil ».":
+    "On Android: open the browser menu, then “Install app” or “Add to Home screen.”",
+  "Plus tard":"Later","Installer":"Install","Ne plus proposer":"Don’t show again",
+  "Capteur Dexcom":"Dexcom sensor",
+  "Importer un export Dexcom Clarity (CSV) pour voir la courbe du capteur à côté de tes mesures au doigt.":
+    "Import a Dexcom Clarity export (CSV) to see the sensor curve alongside your fingerstick readings.",
+  "Importer le CSV Dexcom":"Import Dexcom CSV","Supprimer les données capteur":"Delete sensor data",
+  "Dernière valeur capteur":"Latest sensor value","Temps dans la plage":"Time in range",
+  "GMI estimé":"Estimated GMI","Couverture":"Coverage","Lectures":"Readings",
+  "En hausse":"Rising","En baisse":"Falling","Stable":"Steady","Hors plage haute":"Above range","Hors plage basse":"Below range",
+  "Lun":"Mon","Mar":"Tue","Mer":"Wed","Jeu":"Thu","Ven":"Fri","Sam":"Sat","Dim":"Sun",
+  "Lundi":"Monday","Mardi":"Tuesday","Mercredi":"Wednesday","Jeudi":"Thursday","Vendredi":"Friday","Samedi":"Saturday","Dimanche":"Sunday",
+  "janvier":"January","février":"February","mars":"March","avril":"April","mai":"May","juin":"June",
+  "juillet":"July","août":"August","septembre":"September","octobre":"October","novembre":"November","décembre":"December"
+};
+Object.assign(I18N_EN,{
+  "Recettes · Sport · Glycémie":"Recipes · Exercise · Glucose",
+  "Glucides max / portion":"Max carbs / serving","Sans limite":"No limit",
+  "Légumes non féculents : salade, brocoli, haricots verts, chou, poivrons, gombos":
+    "Non-starchy vegetables: salad, broccoli, green beans, cabbage, peppers, okra",
+  "Protéines : poulet, poisson, œufs, tofu, lentilles":"Protein: chicken, fish, eggs, tofu, lentils",
+  "Glucides fibreux : riz complet, fonio, quinoa, patate douce, haricots":
+    "High-fiber carbs: brown rice, fonio, quinoa, sweet potato, beans",
+  "Commence par les légumes et les protéines, termine par le riz, le pain ou les pâtes. Eau, thé ou café sans sucre. Fruits entiers plutôt que jus.":
+    "Start with the vegetables and protein, finish with the rice, bread or pasta. Water, tea or coffee without sugar. Whole fruit rather than juice.",
+  "Repères : 150 g de riz complet cuit ≈ 35-40 g de glucides · 150 g de fonio ≈ 35 g · 180 g de lentilles ≈ 32 g · 150 g de patate douce ≈ 30 g · 1 tranche de pain complet ≈ 18 g.":
+    "Guide: 150 g cooked brown rice ≈ 35–40 g carbs · 150 g fonio ≈ 35 g · 180 g lentils ≈ 32 g · 150 g sweet potato ≈ 30 g · 1 slice whole-grain bread ≈ 18 g.",
+  "Valeurs nutritionnelles estimées par portion.":"Estimated nutrition values per serving.",
+  "Sport à la maison":"Home exercise","Cette semaine":"This week",
+  "Objectif progressif : 150 minutes d'activité modérée par semaine, réparties sur au moins 3 jours, plus 2 à 3 séances de renforcement. Pas besoin d'y arriver dès la première semaine.":
+    "Gradual goal: 150 minutes of moderate activity per week, spread over at least 3 days, plus 2 to 3 strength sessions. No need to get there in the first week.",
+  "Objectif progressif : 150 minutes d’activité modérée par semaine, réparties sur au moins 3 jours, plus 2 à 3 séances de renforcement. Pas besoin d’y arriver dès la première semaine.":
+    "Gradual goal: 150 minutes of moderate activity per week, spread over at least 3 days, plus 2 to 3 strength sessions. No need to get there in the first week.",
+  "Programme sur 4 semaines":"4-week program","Semaine":"Week","Marche":"Walking","Renforcement":"Strength",
+  "10 min après 1 repas, 5 jours":"10 min after 1 meal, 5 days","2 séances courtes":"2 short sessions",
+  "15 min, 5 jours":"15 min, 5 days","2 séances, +2 répétitions":"2 sessions, +2 reps",
+  "20-25 min, 5 jours":"20–25 min, 5 days","2-3 séances":"2–3 sessions",
+  "30 min, 5 jours = 150 min":"30 min, 5 days = 150 min",
+  "3 séances si récupération bonne":"3 sessions if recovery is good",
+  "Intensité modérée : tu respires plus fort mais tu peux encore parler en phrases courtes. Si tu restes assis longtemps, lève-toi 2-3 minutes toutes les 30 minutes.":
+    "Moderate intensity: you breathe harder but can still speak in short sentences. If you sit for a long time, stand up for 2–3 minutes every 30 minutes.",
+  "Historique":"History","Journal de glycémie":"Glucose journal",
+  "Nouvelle mesure (mg/dL)":"New reading (mg/dL)","Mesures au doigt":"Fingerstick readings",
+  "Saisie manuelle uniquement — le capteur Dexcom est affiché séparément ci-dessous.":
+    "Manual entry only — the Dexcom sensor is shown separately below.",
+  "Moyenne au doigt, 7 jours (mg/dL)":"Fingerstick average, 7 days (mg/dL)",
+  "Dans la plage cible":"In target range","Mesures au doigt au total":"Total fingerstick readings",
+  "14 derniers jours · bande verte = ta plage cible":"Last 14 days · green band = your target range",
+  "Valeurs du capteur importées depuis Dexcom Clarity, affichées séparément de tes mesures au doigt.":
+    "Sensor values imported from Dexcom Clarity, shown separately from your fingerstick readings.",
+  "Pour exporter depuis Clarity :":"To export from Clarity:","Ouvre":"Open",
+  "et connecte-toi avec ton compte Dexcom.":"and sign in with your Dexcom account.",
+  "Rapport":"Report","(ou":"(or","Exporter":"Export",
+  "), puis choisis la période à exporter.":"), then choose the period to export.",
+  "Télécharge le fichier":"Download the file",", puis importe-le ici avec le bouton ci-dessous.":
+    ", then import it here with the button below.",
+  "Importer un fichier Clarity (CSV)":"Import a Clarity file (CSV)",
+  "Ou coller le contenu du CSV":"Or paste the CSV content",
+  "Colle ici le contenu du fichier CSV exporté depuis Clarity.":
+    "Paste the content of the CSV file exported from Clarity here.",
+  "Importer le texte collé":"Import pasted text","Effacer les données capteur":"Delete sensor data",
+  "Les valeurs « High » du capteur sont affichées 400+ et les « Low » 40− (valeurs bornées par le capteur). Les points bruts sont gardés 90 jours ; au-delà, seuls des résumés quotidiens sont conservés. Aucune alerte rétroactive : les anciennes valeurs importées ne déclenchent pas d’alerte, elles servent aux statistiques.":
+    "Sensor “High” values are shown as 400+ and “Low” values as 40− (values capped by the sensor). Raw points are kept for 90 days; after that, only daily summaries are kept. No retroactive alerts: old imported values do not trigger alerts; they are used for statistics.",
+  "Choisis la période. Le rapport s’ouvre en version propre à imprimer : dans la fenêtre, choisis « Enregistrer au format PDF ».":
+    "Choose the period. The report opens in a clean printable version: in the print window, choose “Save as PDF.”",
+  "Rapport pour le médecin (PDF)":"Doctor report (PDF)",
+  "Télécharger le rapport en texte":"Download the report as text",
+  "Historique — mesures au doigt":"History — fingerstick readings",
+  "Plage cible min (mg/dL)":"Target range min (mg/dL)","Plage cible max (mg/dL)":"Target range max (mg/dL)",
+  "Niveau sportif":"Fitness level","Actif":"Active","Limitations physiques":"Physical limitations",
+  "Mes données":"My data",
+  "Exporte tes données, génère le rapport pour ton médecin ou supprime tout de cet appareil. Si tu es connecté, la suppression est aussi synchronisée.":
+    "Export your data, generate the report for your doctor, or delete everything from this device. If you are signed in, the deletion is also synced.",
+  "Exporter (JSON)":"Export (JSON)","Glycémie au doigt (CSV)":"Fingerstick glucose (CSV)",
+  "Capteur Dexcom (import Clarity)":"Dexcom sensor (Clarity import)",
+  "Supprimer mes données":"Delete my data","Important :":"Important:",
+  "cette application ne remplace pas l'avis d'un professionnel de santé, ni ton traitement. La plage cible est à fixer avec ton médecin. Après un épisode de glycémie très élevée, reprends le sport progressivement et demande l'avis de l'équipe qui te suit.":
+    "this app does not replace the advice of a healthcare professional or your treatment. Your target range should be set with your doctor. After an episode of very high glucose, resume exercise gradually and ask the team caring for you for advice.",
+  "cette application ne remplace pas l’avis d’un professionnel de santé, ni ton traitement. La plage cible est à fixer avec ton médecin. Après un épisode de glycémie très élevée, reprends le sport progressivement et demande l’avis de l’équipe qui te suit.":
+    "this app does not replace the advice of a healthcare professional or your treatment. Your target range should be set with your doctor. After an episode of very high glucose, resume exercise gradually and ask the team caring for you for advice.",
+  "GlucoCuisine verrouillée":"GlucoCuisine locked",
+  "Déverrouille avec Face ID ou ton empreinte pour voir tes données.":
+    "Unlock with Face ID or your fingerprint to see your data.",
+  "Utiliser mon mot de passe":"Use my password",
+  "Des recettes adaptées, un planning de repas, du sport à la maison et le suivi de ta glycémie.":
+    "Adapted recipes, a meal plan, home exercise and glucose tracking.",
+  "Ton profil":"Your profile",
+  "Cette application ne remplace pas l'avis d'un professionnel de santé. Fixe ta plage cible avec lui.":
+    "This app does not replace the advice of a healthcare professional. Set your target range with them.",
+  "Cette application ne remplace pas l’avis d’un professionnel de santé. Fixe ta plage cible avec lui.":
+    "This app does not replace the advice of a healthcare professional. Set your target range with them.",
+  "Basculer le thème clair / sombre":"Toggle light / dark theme",
+  "Chercher une recette ou un ingrédient…":"Search for a recipe or ingredient…",
+  "Type de repas":"Meal type","Note (optionnel) : repas, ressenti…":"Note (optional): meal, how you feel…",
+  "Graphique des mesures des 14 derniers jours":"Chart of readings from the last 14 days",
+  "Période des statistiques capteur":"Sensor statistics period",
+  "Choisir le fichier CSV exporté depuis Dexcom Clarity":"Choose the CSV file exported from Dexcom Clarity",
+  "Période du rapport":"Report period","ex. dos fragile":"e.g. fragile back",
+  "Application verrouillée":"App locked","Bienvenue":"Welcome",
+  "Période :":"Period:","Profil :":"Profile:",
+  "Plage cible renseignée :":"Target range entered:",
+  "Rapport généré le :":"Report generated on:"
+});
+Object.assign(I18N_EN,{
+  "IG bas":"Low GI","IG moyen":"Medium GI","IG élevé":"High GI",
+  "Aucun favori pour le moment. Touche le cœur sur une recette pour la garder ici.":
+    "No favorites yet. Tap the heart on a recipe to keep it here.",
+  "Aucune recette ne correspond. Essaie un autre mot ou élargis les filtres.":
+    "No recipe matches. Try another word or widen the filters.",
+  "Moins de portions":"Fewer servings","Plus de portions":"More servings",
+  "Valeurs estimées":"Estimated values","Par portion":"Per serving",
+  "dont fibres":"of which fiber","Glucides nets":"Net carbs","Calories":"Calories",
+  "Charge glycémique":"Glycemic load","Pourquoi ça marche :":"Why it works:",
+  "Valeur basse":"Low value","Valeur élevée":"High value",
+  "Entre une valeur entre 20 et 600 mg/dL.":"Enter a value between 20 and 600 mg/dL.",
+  "Aucune mesure pour le moment.":"No readings yet.","Ta première mesure apparaîtra ici.":
+    "Your first reading will appear here.",
+  "Supprimer cette mesure":"Delete this reading","Mesure supprimée":"Reading deleted",
+  "Il y a 14 j":"14 days ago","Hier":"Yesterday","Aujourd'hui":"Today","Aujourd’hui":"Today",
+  "Aucune donnée capteur importée pour le moment.":"No sensor data imported yet.",
+  "mg/dL · capteur Dexcom":"mg/dL · Dexcom sensor","Dernière valeur capteur :":"Latest sensor value:",
+  "Période couverte : du":"Period covered: from","Statistiques capteur —":"Sensor statistics —",
+  "derniers jours":"last days","(capteur seulement, sans les mesures au doigt)":
+    "(sensor only, without fingerstick readings)",
+  "Moyenne capteur":"Sensor average","GMI estimé (estimation)":"Estimated GMI (estimate)",
+  "Couverture du temps avec données":"Time coverage with data",
+  "Valeurs capteur sur la période":"Sensor values in the period",
+  "Le GMI est une estimation calculée depuis la moyenne capteur, pas une HbA1c de laboratoire.":
+    "GMI is an estimate calculated from the sensor average, not a laboratory HbA1c.",
+  "Données capteur effacées. Tes mesures au doigt ne sont pas touchées.":
+    "Sensor data deleted. Your fingerstick readings are untouched.",
+  "Données capteur effacées":"Sensor data deleted",
+  "Aucune séance pour le moment.":"No workouts yet.",
+  "Commence par la marche de 10 minutes après un repas.":
+    "Start with the 10-minute walk after a meal.",
+  "Supprimer cette séance":"Delete this workout","Séance supprimée":"Workout deleted",
+  "Avant de commencer":"Before you start",
+  "Glycémie avant la séance (mg/dL, optionnel)":"Glucose before the workout (mg/dL, optional)",
+  "C'est parti":"Let's go","C’est parti":"Let's go","Étape":"Step","repos":"rest",
+  "Ensuite :":"Next:","Dernier exercice":"Last exercise","Quitter":"Quit","Passer":"Skip",
+  "Pause":"Pause","Reprendre":"Resume","Fait, suivant":"Done, next",
+  "Séance interrompue, rien n'a été enregistré":"Workout stopped; nothing was saved",
+  "Séance terminée":"Workout complete","Comment tu l'as ressentie ?":"How did it feel?",
+  "Comment tu l’as ressentie ?":"How did it feel?",
+  "Facile":"Easy","Modérée":"Moderate","Difficile":"Hard",
+  "Glycémie après la séance (mg/dL, optionnel)":"Glucose after the workout (mg/dL, optional)",
+  "Enregistrer la séance":"Save workout","Séance enregistrée":"Workout saved",
+  "Quitter la séance en cours ? Elle ne sera pas enregistrée.":
+    "Leave the current workout? It will not be saved.",
+  "Dernière mesure au doigt":"Latest fingerstick reading",
+  "Glucides prévus aujourd'hui":"Planned carbs today","Glucides prévus aujourd’hui":"Planned carbs today",
+  "+ Choisir une recette":"+ Choose a recipe","Sport du jour":"Today's workout",
+  "Retirer la séance du planning":"Remove workout from plan",
+  "Commencer cette séance":"Start this workout","Séance à planifier":"Workout to schedule",
+  "Planifier cette séance":"Schedule this workout",
+  "Choisis une recette, puis « Ajouter au planning »":"Choose a recipe, then “Add to meal plan”",
+  "Retiré du planning":"Removed from meal plan","Séance retirée du planning":"Workout removed from plan",
+  "Planifie des repas pour générer ta liste.":"Plan meals to generate your list.",
+  "Quantités pour 1 portion de chaque repas planifié, à ajuster selon tes produits.":
+    "Quantities for 1 serving of each planned meal; adjust for your products.",
+  "Liste copiée":"List copied","Partage non disponible sur cet appareil":
+    "Sharing is not available on this device",
+  "Bienvenue dans GlucoCuisine":"Welcome to GlucoCuisine",
+  "Non renseigné":"Not specified","Moment non renseigné":"Moment not specified",
+  "RÉSUMÉ DES MESURES AU DOIGT (saisie manuelle)":"FINGERSTICK READINGS SUMMARY (manual entry)",
+  "Nombre de mesures :":"Number of readings:","Moyenne :":"Average:",
+  "Minimum :":"Minimum:","Maximum :":"Maximum:",
+  "Temps dans la plage cible :":"Time in target range:",
+  "Mesures sous 70 mg/dL :":"Readings below 70 mg/dL:",
+  "Mesures au-dessus de 180 mg/dL :":"Readings above 180 mg/dL:",
+  "Mesures au-dessus de 250 mg/dL :":"Readings above 250 mg/dL:",
+  "MOYENNES PAR MOMENT":"AVERAGES BY MOMENT",
+  "CAPTEUR DEXCOM (valeurs importées de Clarity, distinctes des mesures au doigt)":
+    "DEXCOM SENSOR (values imported from Clarity, separate from fingerstick readings)",
+  "Nombre de valeurs capteur :":"Number of sensor values:",
+  "Moyenne capteur :":"Sensor average:",
+  "Temps dans la plage 70–180 mg/dL :":"Time in the 70–180 mg/dL range:",
+  "Temps sous 70 mg/dL :":"Time below 70 mg/dL:",
+  "Temps au-dessus de 180 mg/dL :":"Time above 180 mg/dL:",
+  "Temps au-dessus de 250 mg/dL :":"Time above 250 mg/dL:",
+  "GMI estimé (estimation) :":"Estimated GMI (estimate):",
+  "Couverture du temps avec données capteur :":"Time coverage with sensor data:",
+  "MESURES AU DOIGT (ordre chronologique)":"FINGERSTICK READINGS (chronological order)",
+  "Aucune mesure sur la période.":"No readings in this period.",
+  "Aucune séance enregistrée sur la période.":"No workouts recorded in this period.",
+  "Résumé — mesures au doigt":"Summary — fingerstick readings",
+  "Minimum / maximum":"Minimum / maximum","Dans la plage cible":"In target range",
+  "Sous 70 mg/dL":"Below 70 mg/dL","Au-dessus de 180 mg/dL":"Above 180 mg/dL",
+  "Au-dessus de 250 mg/dL":"Above 250 mg/dL","Séances de sport":"Workouts",
+  "Moyennes par moment (mesures au doigt)":"Averages by moment (fingerstick readings)",
+  "Mesures":"Readings","Valeurs importées de Dexcom Clarity, distinctes des mesures au doigt. Période couverte dans le rapport :":
+    "Values imported from Dexcom Clarity, separate from fingerstick readings. Period covered in the report:",
+  "Nombre de valeurs capteur":"Number of sensor values",
+  "Temps dans la plage 70–180 mg/dL":"Time in the 70–180 mg/dL range",
+  "Temps sous 70 mg/dL":"Time below 70 mg/dL",
+  "Temps au-dessus de 180 mg/dL":"Time above 180 mg/dL",
+  "Temps au-dessus de 250 mg/dL":"Time above 250 mg/dL",
+  "Couverture du temps avec données capteur":"Time coverage with sensor data",
+  "Valeurs bornées par le capteur":"Sensor-capped values",
+  "Heure":"Time","Détails saisis":"Details entered","Durée":"Duration","Séance":"Workout",
+  "Notes :":"Notes:",
+  "les valeurs nutritionnelles éventuellement associées aux recettes dans GlucoCuisine sont des estimations. Ce rapport présente uniquement les données saisies dans l’application ; il ne remplace pas un avis médical.":
+    "any nutrition values associated with recipes in GlucoCuisine are estimates. This report only presents data entered in the app; it does not replace medical advice.",
+  "Un rappel doux pour ta mesure du matin.":"A gentle reminder for your morning reading.",
+  "Un rappel doux pour ta mesure du soir.":"A gentle reminder for your evening reading.",
+  "Les jours choisis, à l’heure choisie.":"On the chosen days, at the chosen time.",
+  "Pense à ta mesure du matin.":"Remember your morning reading.",
+  "Pense à ta mesure du soir.":"Remember your evening reading.",
+  "C’est le moment prévu pour ta séance de sport.":"It's time for your scheduled workout.",
+  "Saisir la mesure":"Enter reading","Voir les séances":"See workouts",
+  "Masquer ce rappel pour cette ouverture":"Hide this reminder for this session",
+  "Plus tard":"Later","Jours du rappel sport":"Workout reminder days",
+  "Ici, en test, les rappels s’affichent dans l’application à l’ouverture. Les notifications du téléphone sont disponibles sur la version en ligne installée.":
+    "Here in the test view, reminders appear in the app when it opens. Phone notifications are available in the installed online version.",
+  "Ce navigateur ne propose pas les notifications web. Les bandeaux de rappel dans l’application restent actifs ; installer l’app sur l’écran d’accueil peut aider selon l’appareil.":
+    "This browser does not offer web notifications. In-app reminder banners remain active; installing the app on your home screen may help depending on the device.",
+  "Notifications autorisées. Sans serveur, elles ne sont jamais garanties si l’application est complètement fermée ; le bandeau à l’ouverture reste ton filet de sécurité.":
+    "Notifications allowed. Without a server, they are never guaranteed if the app is fully closed; the banner when you open it remains your safety net.",
+  "Notifications refusées dans le navigateur. Tes rappels restent actifs en bandeau dans l’application ; tu peux changer l’autorisation dans les réglages du navigateur.":
+    "Notifications denied in the browser. Your reminders remain active as banners in the app; you can change the permission in your browser settings.",
+  "L’autorisation de notification te sera demandée seulement quand tu activeras un rappel. Sans serveur, une notification n’est jamais garantie si l’application est complètement fermée ; installer l’app sur l’écran d’accueil aide.":
+    "Notification permission will only be requested when you enable a reminder. Without a server, a notification is never guaranteed if the app is fully closed; installing the app on your home screen helps.",
+  "Notifications autorisées. Le bandeau dans l’application reste actif aussi.":
+    "Notifications allowed. The in-app banner remains active too.",
+  "Notifications non autorisées. Pas de souci : le bandeau de rappel dans l’application reste actif.":
+    "Notifications not allowed. No problem: the in-app reminder banner remains active.",
+  "La demande de notification n’a pas abouti. Le bandeau de rappel dans l’application reste actif.":
+    "The notification request did not go through. The in-app reminder banner remains active.",
+  "Profil enregistré":"Profile saved","Export JSON téléchargé":"JSON export downloaded",
+  "Export CSV téléchargé":"CSV export downloaded","Données supprimées":"Data deleted",
+  "Supprimer toutes tes données (mesures au doigt, données capteur, séances, favoris, profil) ? C'est définitif.":
+    "Delete all your data (fingerstick readings, sensor data, workouts, favorites, profile)? This is permanent.",
+  "Compte":"Account","Connecté avec":"Signed in as","Se déconnecter":"Sign out",
+  "Tes recettes, ton planning et tes mesures sont sauvegardés dans le cloud et retrouvés sur tes autres appareils.":
+    "Your recipes, meal plan and readings are saved in the cloud and available on your other devices.",
+  "Déconnecté — tes données restent sur cet appareil":"Signed out — your data stays on this device",
+  "La connexion au compte n'a pas pu se charger (réseau ?). Aucun souci : l'application marche entièrement sans compte, et tes données sont gardées sur cet appareil. Recharge la page quand tu seras en ligne pour te connecter et synchroniser.":
+    "The account sign-in could not load (network?). No problem: the app works fully without an account, and your data is kept on this device. Reload the page when you are online to sign in and sync.",
+  "Connecte-toi pour sauvegarder tes données dans le cloud et les retrouver sur tes autres appareils. Sans compte, tout marche aussi, en local sur cet appareil.":
+    "Sign in to save your data in the cloud and find it on your other devices. Without an account, everything also works locally on this device.",
+  "E-mail":"Email","Mot de passe":"Password","ton@email.com":"you@email.com",
+  "6 caractères minimum":"At least 6 characters","Voir le mot de passe":"Show password",
+  "Se connecter":"Sign in","Créer un compte":"Create account",
+  "Pas encore de compte ? Créer un compte":"No account yet? Create one",
+  "Déjà un compte ? Se connecter":"Already have an account? Sign in",
+  "Mot de passe oublié":"Forgot password",
+  "Tu peux aussi continuer sans compte : rien n'est bloqué.":
+    "You can also continue without an account: nothing is blocked.",
+  "Entre d'abord ton adresse e-mail, puis touche « Mot de passe oublié ».":
+    "First enter your email address, then tap “Forgot password.”",
+  "Pense à regarder dans les spams.":"Remember to check your spam folder.",
+  "Entre ton e-mail et ton mot de passe.":"Enter your email and password.",
+  "Connexion…":"Signing in…","Création du compte…":"Creating account…",
+  "Connecté, bienvenue !":"Signed in, welcome!","Compte créé, bienvenue !":"Account created, welcome!",
+  "Un compte existe déjà avec cet e-mail. Connecte-toi plutôt, ou utilise « Mot de passe oublié ».":
+    "An account already exists with this email. Sign in instead, or use “Forgot password.”",
+  "Cette adresse e-mail ne semble pas valide.":"This email address does not look valid.",
+  "Mot de passe trop faible : 6 caractères minimum.":"Password too weak: at least 6 characters.",
+  "Aucun compte avec cet e-mail. Crée un compte d'abord.":
+    "No account with this email. Create an account first.",
+  "Mot de passe incorrect.":"Incorrect password.",
+  "E-mail ou mot de passe incorrect.":"Incorrect email or password.",
+  "Ce compte a été désactivé.":"This account has been disabled.",
+  "Trop de tentatives. Attends quelques minutes puis réessaie.":
+    "Too many attempts. Wait a few minutes and try again.",
+  "Pas de connexion réseau. Réessaie quand tu seras en ligne.":
+    "No network connection. Try again when you are online.",
+  "Entre ton mot de passe.":"Enter your password.",
+  "Entre ton adresse e-mail.":"Enter your email address.",
+  "Quelque chose n'a pas marché. Réessaie dans un instant.":
+    "Something went wrong. Try again in a moment.",
+  "Hors-ligne — synchro dès le retour du réseau":"Offline — will sync when the network returns",
+  "Synchro en attente — nouvel essai dès que possible":"Sync pending — will retry as soon as possible",
+  "Synchronisation…":"Syncing…","Connecté — synchronisation en cours…":"Signed in — syncing…",
+  "Déverrouillage biométrique : vérification de l'appareil…":
+    "Biometric unlock: checking this device…",
+  "Déverrouillage biométrique (Face ID / empreinte) : non disponible sur cet appareil ou ce navigateur.":
+    "Biometric unlock (Face ID / fingerprint): not available on this device or browser.",
+  "Déverrouillage biométrique":"Biometric unlock",
+  "Face ID ou empreinte demandés à l'ouverture de l'app sur cet appareil. Ça verrouille l'app ici ; ton compte reste protégé par ton mot de passe.":
+    "Face ID or fingerprint will be requested when opening the app on this device. This locks the app here; your account remains protected by your password.",
+  "Désactiver":"Disable","Activer Face ID / empreinte":"Enable Face ID / fingerprint",
+  "Déverrouillage biométrique activé":"Biometric unlock enabled",
+  "Activation annulée ou impossible sur cet appareil":"Activation cancelled or not possible on this device",
+  "Déverrouillage biométrique désactivé":"Biometric unlock disabled",
+  "Déverrouillage refusé ou annulé. Réessaie, ou utilise ton mot de passe.":
+    "Unlock denied or cancelled. Try again, or use your password.",
+  "Reconnecte-toi avec ton mot de passe":"Sign in again with your password",
+  "Application installée":"App installed",
+  "GlucoCuisine est ouverte depuis ton écran d’accueil. Les mises à jour arrivent quand tu es en ligne, et l’app garde un secours hors-ligne.":
+    "GlucoCuisine is open from your home screen. Updates arrive when you are online, and the app keeps an offline fallback.",
+  "Installer l’app":"Install the app",
+  "Installe GlucoCuisine sur ton écran d’accueil pour l’ouvrir comme tes autres applications et aider les rappels.":
+    "Install GlucoCuisine on your home screen to open it like your other apps and help reminders.",
+  "Touche":"Tap","Partager":"Share","dans Safari.":"in Safari.","Choisis":"Choose",
+  "Sur l’écran d’accueil":"Add to Home Screen","Ajouter":"Add",
+  "Ouvre le menu du navigateur.":"Open the browser menu.",
+  "Installer l’application":"Install app","ou":"or","Ajouter à l’écran d’accueil":"Add to Home screen",
+  "iPhone :":"iPhone:","Partager → Sur l’écran d’accueil.":"Share → Add to Home Screen.",
+  "Android :":"Android:","menu du navigateur → Installer l’application.":"browser menu → Install app.",
+  "Installation acceptée. Retrouve GlucoCuisine sur ton écran d’accueil.":
+    "Installation accepted. Find GlucoCuisine on your home screen.",
+  "Installation annulée. Tu pourras réessayer quand tu veux.":
+    "Installation cancelled. You can try again whenever you like.",
+  "L’installation directe n’a pas abouti. Utilise le menu du navigateur pour ajouter l’app à l’écran d’accueil.":
+    "Direct installation did not go through. Use the browser menu to add the app to your home screen.",
+  "GlucoCuisine est installée.":"GlucoCuisine is installed.",
+  "Mesure ta glycémie avant et après la séance si tu peux : l'activité peut la faire baisser, parfois plusieurs heures après.":
+    "Check your glucose before and after the workout if you can: activity can lower it, sometimes several hours later.",
+  "Arrête la séance en cas de malaise, douleur thoracique, essoufflement inhabituel, vertiges ou confusion, et suis les consignes de ton médecin.":
+    "Stop the workout if you feel unwell, have chest pain, unusual shortness of breath, dizziness or confusion, and follow your doctor's instructions.",
+  "Protège ton dos : dos neutre, pas de charges lourdes, pas de torsions forcées, pas de sauts. Arrête si une douleur descend dans la jambe, ou en cas d'engourdissement ou de faiblesse.":
+    "Protect your back: neutral spine, no heavy loads, no forced twisting, no jumping. Stop if pain travels down your leg, or if you have numbness or weakness.",
+  "Reprends progressivement, surtout après un épisode de glycémie très élevée. En cas de doute, demande l'avis de l'équipe qui te suit avant d'intensifier.":
+    "Resume gradually, especially after an episode of very high glucose. If in doubt, ask the team caring for you before increasing intensity."
+});
+
+const I18N_PHRASES = [
+  ["Ce fichier ne ressemble pas à un export Dexcom Clarity : colonnes « Timestamp », « Event Type » et « Glucose Value » introuvables.",
+   "This file does not look like a Dexcom Clarity export: the “Timestamp”, “Event Type” and “Glucose Value” columns were not found."],
+  ["Aucune valeur capteur (lignes EGV) trouvée dans ce fichier. Vérifie que c’est bien l’export CSV de Dexcom Clarity.",
+   "No sensor values (EGV rows) found in this file. Check that it is the Dexcom Clarity CSV export."],
+  ["Import terminé : ","Import complete: "],
+  [" valeurs capteur lues ("," sensor values read ("],
+  [" nouvelles, "," new, "],
+  [" déjà présentes fusionnées sans doublon"," already present, merged without duplicates"],
+  [" doublons dans le fichier"," duplicates in the file"],
+  [" doublon dans le fichier"," duplicate in the file"],
+  [" lignes EGV illisibles ignorées"," unreadable EGV rows ignored"],
+  [" ligne EGV illisible ignorée"," unreadable EGV row ignored"],
+  [" valeurs anciennes conservées en résumé quotidien (plus de 90 jours)",
+   " older values kept as daily summaries (over 90 days)"],
+  [" valeur ancienne conservée en résumé quotidien (plus de 90 jours)",
+   " older value kept as a daily summary (over 90 days)"],
+  ["Période couverte : du ","Period covered: from "],
+  [" valeurs au total. Dernière valeur capteur : "," values in total. Latest sensor value: "],
+  ["Lecture du fichier ","Reading file "],
+  ["Capteur Dexcom : ","Dexcom sensor: "],
+  [" nouvelles valeurs"," new values"],[" nouvelle valeur"," new value"],
+  ["14 derniers jours · bande verte = ta plage cible · ligne violette = capteur Dexcom · points = mesures au doigt",
+   "Last 14 days · green band = your target range · purple line = Dexcom sensor · dots = fingerstick readings"],
+  ["14 derniers jours · bande verte = ta plage cible","Last 14 days · green band = your target range"],
+  [" jours anciens résumés conservés."," older summarized days kept."],
+  [" jour ancien résumé conservé."," older summarized day kept."],
+  ["(valeur bornée par le capteur : plafond)","(sensor-capped value: ceiling)"],
+  ["(valeur bornée par le capteur : plancher)","(sensor-capped value: floor)"],
+  ["Dernière valeur capteur : ","Latest sensor value: "],
+  [" · tendance : "," · trend: "],
+  [" (pente sur ~30 min)"," (slope over ~30 min)"],
+  [" · pas de flèche de tendance (données trop anciennes ou insuffisantes)",
+   " · no trend arrow (data too old or insufficient)"],
+  [" valeurs capteur"," sensor values"],
+  [" jours plus anciens en résumé quotidien"," older days in daily summaries"],
+  [" jour plus ancien en résumé quotidien"," older day in daily summary"],
+  ["Aucune valeur capteur sur les ","No sensor values in the last "],
+  [" derniers jours (dernière valeur le "," days (latest value on "],
+  ["). Choisis une période plus longue ou importe un fichier plus récent.",
+   "). Choose a longer period or import a more recent file."],
+  ["Statistiques capteur — ","Sensor statistics — "],
+  ["Temps dans la plage capteur 70–180","Time in the sensor range 70–180"],
+  ["Temps sous 70 mg/dL","Time below 70 mg/dL"],
+  ["Temps au-dessus de 180 mg/dL","Time above 180 mg/dL"],
+  ["Temps au-dessus de 250 mg/dL","Time above 250 mg/dL"],
+  [" valeurs bornées par le capteur ("," sensor-capped values ("],
+  [" valeur bornée par le capteur ("," sensor-capped value ("],
+  ["« High » comptées 400, ","“High” counted as 400, "],
+  ["« Low » comptées 40) : la moyenne et le GMI sont donc des estimations.",
+   "“Low” counted as 40): the average and GMI are therefore estimates."],
+  ["en forte hausse","rising quickly"],["en forte baisse","falling quickly"],
+  ["en hausse","rising"],["en baisse","falling"],["stable","steady"],
+  ["à l’instant","just now"],["il y a ",""],
+  ["GlucoCuisine — Rapport pour le médecin","GlucoCuisine — Doctor report"],
+  ["Période : ","Period: "],["Profil : ","Profile: "],
+  ["Plage cible renseignée dans l’application : ","Target range entered in the app: "],
+  ["Période couverte par le capteur dans le rapport : ","Sensor period covered in the report: "],
+  ["Valeurs bornées par le capteur : ","Sensor-capped values: "],
+  ["« High » comptées 400 mg/dL, ","“High” counted as 400 mg/dL, "],
+  ["« Low » comptées 40 mg/dL","“Low” counted as 40 mg/dL"],
+  ["SÉANCES DE SPORT (","WORKOUTS ("],
+  [" séances, "," workouts, "],[" séance, "," workout, "],
+  [" min au total)"," min total)"],
+  ["ressenti : ","felt: "],["glycémie avant : ","glucose before: "],
+  ["glycémie après : ","glucose after: "],
+  ["Ressenti : ","Felt: "],["Avant : ","Before: "],["Après : ","After: "],
+  ["Notes : les valeurs nutritionnelles éventuellement associées aux recettes dans GlucoCuisine sont des estimations. Ce rapport présente uniquement les données saisies dans l’application ; il ne remplace pas un avis médical.",
+   "Notes: any nutrition values associated with recipes in GlucoCuisine are estimates. This report only presents data entered in the app; it does not replace medical advice."],
+  ["Rapport texte de ","Text report for "],
+  [" jours téléchargé."," days downloaded."],
+  ["Rapport de ","Report for "],[" jours partagé."," days shared."],
+  ["Partage annulé. Tu peux aussi télécharger le rapport en texte.",
+   "Sharing cancelled. You can also download the report as text."],
+  ["Période choisie : ","Period chosen: "],[" jours."," days."],
+  ["Dans la fenêtre d’impression, choisis « Enregistrer au format PDF » pour obtenir le fichier.",
+   "In the print window, choose “Save as PDF” to get the file."],
+  ["E-mail de réinitialisation envoyé à ","Password reset email sent to "],
+  ["Synchronisé à ","Synced at "],
+  ["Heure du rappel ","Reminder time for "],
+  ["Activer le rappel ","Enable the reminder for "],
+  ["mesure du matin","morning reading"],["mesure du soir","evening reading"],
+  ["séance de sport","workout"],
+  ["Ajouté au planning : ","Added to meal plan: "],
+  ["Mesure enregistrée : ","Reading saved: "],
+  ["Séance planifiée le ","Workout scheduled for "],
+  ["Avant séance : ","Before workout: "],["Après séance : ","After workout: "],
+  ["Cocher ","Tick "],
+  ["Nombre de mesures : ","Number of readings: "],
+  ["Moyenne : ","Average: "],["Minimum : ","Minimum: "],["Maximum : ","Maximum: "],
+  ["Temps dans la plage cible : ","Time in target range: "],
+  ["Mesures sous 70 mg/dL : ","Readings below 70 mg/dL: "],
+  ["Mesures au-dessus de 180 mg/dL : ","Readings above 180 mg/dL: "],
+  ["Mesures au-dessus de 250 mg/dL : ","Readings above 250 mg/dL: "],
+  ["Nombre de valeurs capteur : ","Number of sensor values: "],
+  ["Moyenne capteur : ","Sensor average: "],
+  ["Temps dans la plage 70–180 mg/dL : ","Time in the 70–180 mg/dL range: "],
+  ["Temps sous 70 mg/dL : ","Time below 70 mg/dL: "],
+  ["Temps au-dessus de 180 mg/dL : ","Time above 180 mg/dL: "],
+  ["Temps au-dessus de 250 mg/dL : ","Time above 250 mg/dL: "],
+  ["GMI estimé (estimation) : ","Estimated GMI (estimate): "],
+  ["Couverture du temps avec données capteur : ","Time coverage with sensor data: "],
+  [" | Note : "," | Note: "],
+  ["Valeurs importées de Dexcom Clarity, distinctes des mesures au doigt. Période couverte dans le rapport : ",
+   "Values imported from Dexcom Clarity, separate from fingerstick readings. Period covered in the report: "]
+];
+const I18N_PATTERNS = [
+  [/^(\d+(?:[.,]\d+)?) g glucides \/ portion$/,"$1 g carbs / serving"],
+  [/^(\d+) portions?$/,"$1 serving"],
+  [/^Total \((\d+) portions?\)$/,"Total ($1 servings)"],
+  [/^Au doigt, dans la plage (\d+)-(\d+) \(7 jours\)$/,"Fingerstick, in range $1–$2 (7 days)"],
+  [/^Cette semaine : (\d+) séances? · (\d+) min$/,"This week: $1 workouts · $2 min"],
+  [/^Étape (\d+) \/ (\d+)( · repos)?$/,(m,a,b,c)=>"Step "+a+" / "+b+(c?" · rest":"")],
+  [/^Repas du (lun|mar|mer|jeu|ven|sam|dim) (\d+)$/,(m,d,n)=>"Meals for "+({lun:"Mon",mar:"Tue",mer:"Wed",jeu:"Thu",ven:"Fri",sam:"Sat",dim:"Sun"}[d])+" "+n],
+  [/^Total du jour : ([\d.,]+) g de glucides$/,"Daily total: $1 g carbs"],
+  [/^([\d.,]+) g · ([\d.,]+) g de glucides$/,"$1 g · $2 g carbs"],
+  [/^([\d.,]+) g de glucides$/,"$1 g carbs"],
+  [/^Valeur basse \((\d+) mg\/dL\)\. Si tu as des signes d'hypoglycémie \(tremblements, sueurs, faim brutale\), suis le protocole convenu avec ton médecin\. En cas de malaise, demande de l'aide\.$/,
+   "Low value ($1 mg/dL). If you have signs of hypoglycemia (shaking, sweating, sudden hunger), follow the plan agreed with your doctor. If you feel unwell, get help."],
+  [/^Valeur élevée \((\d+) mg\/dL\)\. Suis les consignes de ton médecin\. Si tu vomis, si tu as mal au ventre, si tu respires vite ou si tu te sens confus, contacte ton équipe soignante ou les urgences\.$/,
+   "High value ($1 mg/dL). Follow your doctor's instructions. If you vomit, have stomach pain, breathe fast or feel confused, contact your care team or emergency services."],
+  [/^(.+) · environ (\d+) min\. Bien joué\.$/,"$1 · about $2 min. Well done."],
+  [/^(\d+) mesures?$/,"$1 readings"],
+  [/^(\d+) valeurs?$/,"$1 values"],
+  [/^(\d+) jours?$/,"$1 days"],
+  [/^(\d+) min$/,"$1 min"],
+  [/^il y a (\d+) min$/,"$1 min ago"],
+  [/^il y a (\d+) h$/,"$1 h ago"],
+  [/^il y a (\d+) jours?$/,"$1 days ago"]
+];
+
+const I18N_LABELS = {
+  fr:{
+    tabs:{recettes:'Recettes',planning:'Planning',sport:'Sport',glycemie:'Glycémie',profil:'Profil'},
+    meals:{tout:'Toutes','petit-dejeuner':'Petit-déj',dejeuner:'Déjeuner',diner:'Dîner',collation:'Collation / dessert',favoris:'Favoris'},
+    moments:{jeun:'À jeun',avant:'Avant repas',apres:'Après repas',coucher:'Avant coucher',autre:'Autre'},
+    days:['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'],
+    diabetes:{type1:'Type 1',type2:'Type 2',prediabete:'Prédiabète',gestationnel:'Gestationnel'},
+    safety:null, reminders:null, reminderDays:null
+  },
+  en:{
+    tabs:{recettes:'Recipes',planning:'Meal plan',sport:'Exercise',glycemie:'Glucose',profil:'Profile'},
+    meals:{tout:'All','petit-dejeuner':'Breakfast',dejeuner:'Lunch',diner:'Dinner',collation:'Snack / dessert',favoris:'Favorites'},
+    moments:{jeun:'Fasting',avant:'Before meal',apres:'After meal',coucher:'Bedtime',autre:'Other'},
+    days:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+    diabetes:{type1:'Type 1',type2:'Type 2',prediabete:'Prediabetes',gestationnel:'Gestational'},
+    safety:[
+      "Check your glucose before and after the workout if you can: activity can lower it, sometimes several hours later.",
+      "Stop the workout if you feel unwell, have chest pain, unusual shortness of breath, dizziness or confusion, and follow your doctor's instructions.",
+      "Protect your back: neutral spine, no heavy loads, no forced twisting, no jumping. Stop if pain travels down your leg, or if you have numbness or weakness.",
+      "Resume gradually, especially after an episode of very high glucose. If in doubt, ask the team caring for you before increasing intensity."
+    ],
+    reminders:[
+      {key:'morning',label:'Morning reading',desc:'A gentle reminder for your morning reading.',message:'Remember your morning reading.',action:'Enter reading'},
+      {key:'evening',label:'Evening reading',desc:'A gentle reminder for your evening reading.',message:'Remember your evening reading.',action:'Enter reading'},
+      {key:'sport',label:'Workout',desc:'On the chosen days, at the chosen time.',message:"It's time for your scheduled workout.",action:'See workouts'}
+    ],
+    reminderDays:[[1,'Mon'],[2,'Tue'],[3,'Wed'],[4,'Thu'],[5,'Fri'],[6,'Sat'],[0,'Sun']]
+  }
+};
+let I18N_FR_SNAPSHOT = null;
+let i18nObserver = null;
+let i18nApplying = false;
+let i18nDomSnapshot = null;
+
+function currentLang(){
+  return state && state.profile && state.profile.lang === 'en' ? 'en' : 'fr';
+}
+function locale(){ return currentLang() === 'en' ? 'en-US' : 'fr-FR'; }
+function L(fr,en){ return currentLang() === 'en' ? en : fr; }
+function fmtNum(v){
+  if(v === null || v === undefined || !isFinite(Number(v))) return '—';
+  return new Intl.NumberFormat(locale(),{maximumFractionDigits:1}).format(Number(v));
+}
+function feelingLabel(value){
+  const map = {facile:['Facile','Easy'],'modérée':['Modérée','Moderate'],difficile:['Difficile','Hard']};
+  return map[value] ? L(map[value][0],map[value][1]) : value;
+}
+function sessionTitleFor(session){
+  if(!session) return '';
+  const found = SESSIONS.find(s=>s.id===session.sessionId);
+  return found ? found.titre : (session.titre || '');
+}
+function snapshotFrenchContent(){
+  if(I18N_FR_SNAPSHOT) return;
+  I18N_FR_SNAPSHOT = {
+    recipes:JSON.parse(JSON.stringify(RECIPES)),
+    sessions:JSON.parse(JSON.stringify(SESSIONS)),
+    safety:SAFETY.slice(),
+    reminders:(typeof REMINDER_DEFS !== 'undefined' ? JSON.parse(JSON.stringify(REMINDER_DEFS)) : null),
+    reminderDays:(typeof REMINDER_DAY_LABELS !== 'undefined' ? JSON.parse(JSON.stringify(REMINDER_DAY_LABELS)) : null)
+  };
+  RECIPES.forEach(r=>r.ingredients.forEach(ing=>{ ing._key = norm(ing.n); }));
+}
+function applyContentLanguage(){
+  snapshotFrenchContent();
+  const en = currentLang() === 'en';
+  RECIPES.forEach((r,i)=>{
+    const fr = I18N_FR_SNAPSHOT.recipes[i];
+    const alt = en && typeof RECIPE_EN !== 'undefined' ? RECIPE_EN[r.id] : null;
+    r.titre = alt ? alt.titre : fr.titre;
+    r.note = alt ? alt.note : fr.note;
+    r.etapes = (alt ? alt.etapes : fr.etapes).slice();
+    r.ingredients = fr.ingredients.map((ing,j)=>({
+      q:ing.q,
+      u:alt && alt.ingredients[j] ? alt.ingredients[j].u : ing.u,
+      n:alt && alt.ingredients[j] ? alt.ingredients[j].n : ing.n,
+      _key:norm(ing.n)
+    }));
+  });
+  SESSIONS.forEach((s,i)=>{
+    const fr = I18N_FR_SNAPSHOT.sessions[i];
+    const alt = en && typeof SESSION_EN !== 'undefined' ? SESSION_EN[s.id] : null;
+    s.titre = alt ? alt.titre : fr.titre;
+    s.duree = alt ? alt.duree : fr.duree;
+    s.niveau = alt ? alt.niveau : fr.niveau;
+    s.materiel = alt ? alt.materiel : fr.materiel;
+    s.desc = alt ? alt.desc : fr.desc;
+    s.steps = fr.steps.map((step,j)=>{
+      const out = Object.assign({},step);
+      if(alt && alt.steps[j]){
+        out.nom = alt.steps[j].nom;
+        out.detail = alt.steps[j].detail;
+        if(alt.steps[j].reps !== undefined) out.reps = alt.steps[j].reps;
+      }
+      return out;
+    });
+  });
+  const labels = I18N_LABELS[currentLang()];
+  if(typeof TABS !== 'undefined') TABS.forEach(t=>{ if(labels.tabs[t.id]) t.label = labels.tabs[t.id]; });
+  if(typeof MEALS !== 'undefined') Object.keys(labels.meals).forEach(k=>{ MEALS[k] = labels.meals[k]; });
+  if(typeof MOMENTS !== 'undefined') Object.keys(labels.moments).forEach(k=>{ MOMENTS[k] = labels.moments[k]; });
+  if(typeof JOURS !== 'undefined') labels.days.forEach((d,i)=>{ JOURS[i] = d; });
+  if(typeof DIABETES_TYPE_LABELS !== 'undefined')
+    Object.keys(labels.diabetes).forEach(k=>{ DIABETES_TYPE_LABELS[k] = labels.diabetes[k]; });
+  const safety = en ? labels.safety : I18N_FR_SNAPSHOT.safety;
+  SAFETY.splice(0,SAFETY.length,...safety);
+  if(typeof REMINDER_DEFS !== 'undefined' && I18N_FR_SNAPSHOT.reminders){
+    const reminders = en ? labels.reminders : I18N_FR_SNAPSHOT.reminders;
+    REMINDER_DEFS.splice(0,REMINDER_DEFS.length,...JSON.parse(JSON.stringify(reminders)));
+  }
+  if(typeof REMINDER_DAY_LABELS !== 'undefined' && I18N_FR_SNAPSHOT.reminderDays){
+    const days = en ? labels.reminderDays : I18N_FR_SNAPSHOT.reminderDays;
+    REMINDER_DAY_LABELS.splice(0,REMINDER_DAY_LABELS.length,...JSON.parse(JSON.stringify(days)));
+  }
+}
+function trText(text){
+  if(currentLang() !== 'en' || text === null || text === undefined) return text;
+  const raw = String(text);
+  const trimmed = raw.trim();
+  if(!trimmed) return raw;
+  let out = trimmed;
+  if(Object.prototype.hasOwnProperty.call(I18N_EN,out)) out = I18N_EN[out];
+  else{
+    let matched = false;
+    for(const [pattern,replacement] of I18N_PATTERNS){
+      if(pattern.test(out)){ out = out.replace(pattern,replacement); matched = true; break; }
+    }
+    if(!matched){
+      const phrases = I18N_PHRASES.slice().sort((a,b)=>b[0].length-a[0].length);
+      phrases.forEach(([fr,en])=>{ if(out.includes(fr)) out = out.split(fr).join(en); });
+      /* Rapport / capteur : connecteurs et unités composées */
+      out = out.replace(/(\d{1,2} [A-Za-zÀ-ÿ]+ \d{4}) au (\d{1,2} [A-Za-zÀ-ÿ]+ \d{4})/g,'$1 to $2');
+      out = out.replace(/(\d{4} at \d{1,2}:\d{2} [AP]M) au /g,'$1 to ');
+      out = out.replace(/ le (\d{1,2}\/\d{1,2}\/\d{4})/g,' on $1');
+      out = out.replace(/(\d+) mesures? sur (\d+)/g,'$1 readings out of $2');
+      out = out.replace(/\((\d+) mesures?\)/g,(m,n)=>'('+n+' reading'+(Number(n)===1?'':'s')+')');
+      out = out.replace(/(\d+) valeurs?\)/g,'$1 values)');
+      out = out.replace(/(\d+) jours?\)/g,'$1 days)');
+    }
+  }
+  const lead = raw.match(/^\s*/)[0], tail = raw.match(/\s*$/)[0];
+  return lead + out + tail;
+}
+function isNoI18n(node){
+  let el = node.nodeType === 1 ? node : node.parentElement;
+  while(el){
+    if(el.hasAttribute && el.hasAttribute('data-no-i18n')) return true;
+    if(el.id === 'rg-app' || el === document.body) break;
+    el = el.parentElement;
+  }
+  return false;
+}
+function translateDom(root){
+  if(currentLang() !== 'en' || !root) return;
+  i18nApplying = true;
+  try{
+    const walker = document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while(walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(node=>{
+      if(isNoI18n(node)) return;
+      const translated = trText(node.nodeValue);
+      if(translated !== node.nodeValue) node.nodeValue = translated;
+    });
+    const elements = root.querySelectorAll ? root.querySelectorAll('[placeholder],[aria-label],[title]') : [];
+    elements.forEach(el=>{
+      if(isNoI18n(el)) return;
+      ['placeholder','aria-label','title'].forEach(attr=>{
+        if(el.hasAttribute(attr)){
+          const translated = trText(el.getAttribute(attr));
+          if(translated !== el.getAttribute(attr)) el.setAttribute(attr,translated);
+        }
+      });
+    });
+  }finally{ i18nApplying = false; }
+}
+function startI18nObserver(){
+  if(i18nObserver || typeof MutationObserver === 'undefined') return;
+  const root = document.getElementById('rg-app') || document.body;
+  if(!root) return;
+  i18nObserver = new MutationObserver(mutations=>{
+    if(i18nApplying || currentLang() !== 'en') return;
+    mutations.forEach(m=>{
+      if(m.type === 'characterData'){
+        if(!isNoI18n(m.target)){
+          const translated = trText(m.target.nodeValue);
+          if(translated !== m.target.nodeValue){
+            i18nApplying = true;
+            m.target.nodeValue = translated;
+            i18nApplying = false;
+          }
+        }
+      }else{
+        m.addedNodes.forEach(node=>{
+          if(node.nodeType === 1) translateDom(node);
+          else if(node.nodeType === 3 && !isNoI18n(node)){
+            const translated = trText(node.nodeValue);
+            if(translated !== node.nodeValue){
+              i18nApplying = true;
+              node.nodeValue = translated;
+              i18nApplying = false;
+            }
+          }
+        });
+      }
+    });
+  });
+  i18nObserver.observe(root,{childList:true,subtree:true,characterData:true});
+}
+function refreshLanguageUi(){
+  const lang = currentLang();
+  document.documentElement.lang = lang;
+  document.title = lang === 'en'
+    ? (GC_WIDGET ? 'GlucoCuisine — test' : 'GlucoCuisine — recipes, glucose, exercise')
+    : (GC_WIDGET ? 'GlucoCuisine — test' : 'GlucoCuisine — recettes, glycémie, sport');
+  if(typeof renderNav === 'function') renderNav();
+  if(typeof renderMealChips === 'function') renderMealChips();
+  if(typeof renderRecipes === 'function') renderRecipes();
+  if(typeof renderSummary === 'function') renderSummary();
+  if(typeof renderPlanning === 'function') renderPlanning();
+  if(typeof renderSessions === 'function') renderSessions();
+  if(typeof renderWeek === 'function') renderWeek();
+  if(typeof renderSessionHistory === 'function') renderSessionHistory();
+  if(typeof renderMomentChips === 'function') renderMomentChips();
+  if(typeof renderGlucose === 'function') renderGlucose();
+  if(typeof drawChart === 'function') drawChart();
+  if(typeof renderProfile === 'function') renderProfile();
+  if(typeof renderSavedProducts === 'function') renderSavedProducts();
+  if(typeof renderProductSheet === 'function') renderProductSheet();
+  if(typeof openRecipeId !== 'undefined' && openRecipeId){
+    const r = RECIPES.find(x=>x.id===openRecipeId);
+    if(r) $('#recipe-title').textContent = r.titre;
+    if(typeof renderRecipeBody === 'function') renderRecipeBody();
+  }
+  if(!GC_WIDGET && typeof renderAccount === 'function') renderAccount(true);
+  if(!GC_WIDGET && typeof renderInstall === 'function') renderInstall();
+  translateDom(document.getElementById('rg-app') || document.body);
+}
+function snapshotDomOriginals(){
+  if(i18nDomSnapshot) return;
+  const root = document.getElementById('rg-app') || document.body;
+  if(!root) return;
+  const texts = [];
+  const walker = document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  while(walker.nextNode()) texts.push({node:walker.currentNode,value:walker.currentNode.nodeValue});
+  const attrs = [];
+  root.querySelectorAll('[placeholder],[aria-label],[title]').forEach(el=>{
+    ['placeholder','aria-label','title'].forEach(attr=>{
+      if(el.hasAttribute(attr)) attrs.push({el,attr,value:el.getAttribute(attr)});
+    });
+  });
+  i18nDomSnapshot = {texts,attrs};
+}
+function restoreDomOriginals(){
+  if(!i18nDomSnapshot) return;
+  i18nApplying = true;
+  i18nDomSnapshot.texts.forEach(({node,value})=>{ if(node.isConnected) node.nodeValue = value; });
+  i18nDomSnapshot.attrs.forEach(({el,attr,value})=>{ if(el.isConnected) el.setAttribute(attr,value); });
+  i18nApplying = false;
+}
+function applyLanguage(rerender){
+  snapshotDomOriginals();
+  if(currentLang() === 'fr') restoreDomOriginals();
+  applyContentLanguage();
+  startI18nObserver();
+  if(rerender !== false) refreshLanguageUi();
+  else{
+    document.documentElement.lang = currentLang();
+    translateDom(document.getElementById('rg-app') || document.body);
+  }
+}
+function setLanguage(lang, announce){
+  state.profile.lang = lang === 'en' ? 'en' : 'fr';
+  save();
+  applyLanguage(true);
+  if(announce) toast(L('Langue : français','Language: English'));
+}
+window.GlucoCuisineI18n = {
+  lang:currentLang, set:setLanguage, apply:applyLanguage, translate:trText,
+  dictionary:I18N_EN, phrases:I18N_PHRASES, patterns:I18N_PATTERNS
+};
+
+
+
+/* ============ Scan code-barres / Open Food Facts ============ */
+let currentProduct = null;
+let currentProductGrams = 100;
+let productStatus = '';
+let cameraStream = null;
+let cameraDetector = null;
+let cameraTimer = null;
+let cameraBusy = false;
+
+function cleanBarcode(value){
+  return String(value || '').replace(/\D/g,'');
+}
+function productPortion(product, grams){
+  const factor = (Number(grams) || 0) / 100;
+  const n = (product && product.nutriments) || {};
+  const scale = v => v === null || v === undefined ? null : Math.round(v * factor * 10) / 10;
+  return {
+    grams:Number(grams) || 0,
+    carbs:scale(n.carbs), sugars:scale(n.sugars), fiber:scale(n.fiber),
+    protein:scale(n.protein), fat:scale(n.fat), energyKcal:scale(n.energyKcal)
+  };
+}
+function parseServingGrams(product){
+  const direct = finiteOrNull(product && product.serving_quantity);
+  if(direct) return direct;
+  const text = String((product && product.serving_size) || '').replace(',', '.');
+  const m = /([0-9]+(?:\.[0-9]+)?)\s*(kg|g|ml|l)\b/i.exec(text);
+  if(!m) return null;
+  let value = parseFloat(m[1]);
+  const unit = m[2].toLowerCase();
+  if(unit === 'kg' || unit === 'l') value *= 1000;
+  return isFinite(value) && value > 0 ? value : null;
+}
+function parseOpenFoodFacts(code, payload){
+  const barcode = cleanBarcode(code);
+  if(!payload || payload.status === 0 || !payload.product) return null;
+  const p = payload.product;
+  const n = p.nutriments || {};
+  let energyKcal = finiteOrNull(n['energy-kcal_100g']);
+  if(energyKcal === null && finiteOrNull(n.energy_100g) !== null){
+    energyKcal = Math.round((Number(n.energy_100g) / 4.184) * 10) / 10;
+  }
+  return normalizeProduct({
+    barcode,
+    name:p.product_name || p.product_name_fr || p.generic_name || '',
+    brand:p.brands || '',
+    quantity:p.quantity || '',
+    servingGrams:parseServingGrams(p),
+    servingText:p.serving_size || '',
+    image:p.image_small_url || p.image_url || '',
+    nutriments:{
+      carbs:finiteOrNull(n.carbohydrates_100g),
+      sugars:finiteOrNull(n.sugars_100g),
+      fiber:finiteOrNull(n.fiber_100g),
+      protein:finiteOrNull(n.proteins_100g),
+      fat:finiteOrNull(n.fat_100g),
+      energyKcal
+    },
+    updatedAt:Date.now()
+  });
+}
+function upsertProduct(product){
+  const normalized = normalizeProduct(product);
+  if(!normalized) return null;
+  state.products = normalizeProducts([...(state.products || []), normalized]);
+  save();
+  renderSavedProducts();
+  return state.products.find(p=>p.barcode===normalized.barcode) || normalized;
+}
+function productHasNutrition(product){
+  return !!product && Object.values(product.nutriments || {}).some(v=>v !== null && v !== undefined);
+}
+async function lookupProduct(rawCode){
+  const code = cleanBarcode(rawCode);
+  if(code.length < 8 || code.length > 14){
+    productStatus = L('Entre un code-barres valide (8 à 14 chiffres).','Enter a valid barcode (8 to 14 digits).');
+    currentProduct = null;
+    renderProductSheet();
+    return {ok:false,error:'invalid-code'};
+  }
+  productStatus = L('Recherche du produit…','Looking up the product…');
+  renderProductSheet();
+  const fields = 'code,product_name,product_name_fr,generic_name,brands,quantity,serving_size,serving_quantity,image_small_url,image_url,nutriments';
+  const url = 'https://world.openfoodfacts.org/api/v2/product/' + encodeURIComponent(code) +
+    '.json?fields=' + encodeURIComponent(fields);
+  let response;
+  try{
+    response = await fetch(url,{headers:{'Accept':'application/json'}});
+  }catch(e){
+    productStatus = L('Pas de connexion pour interroger Open Food Facts. Vérifie ton réseau puis réessaie.',
+      'No connection to reach Open Food Facts. Check your network and try again.');
+    currentProduct = null;
+    renderProductSheet();
+    return {ok:false,error:'offline'};
+  }
+  if(response.status === 404){
+    productStatus = L('Produit introuvable dans Open Food Facts pour ce code. Vérifie les chiffres ou essaie un autre produit.',
+      'Product not found in Open Food Facts for this code. Check the digits or try another product.');
+    currentProduct = null;
+    renderProductSheet();
+    return {ok:false,error:'not-found'};
+  }
+  if(!response.ok){
+    productStatus = L('Open Food Facts n’a pas répondu correctement. Réessaie dans un instant.',
+      'Open Food Facts did not respond correctly. Try again in a moment.');
+    currentProduct = null;
+    renderProductSheet();
+    return {ok:false,error:'http-' + response.status};
+  }
+  let payload;
+  try{ payload = await response.json(); }
+  catch(e){
+    productStatus = L('La réponse d’Open Food Facts est illisible. Réessaie dans un instant.',
+      'The Open Food Facts response could not be read. Try again in a moment.');
+    currentProduct = null;
+    renderProductSheet();
+    return {ok:false,error:'bad-json'};
+  }
+  const product = parseOpenFoodFacts(code,payload);
+  if(!product){
+    productStatus = L('Produit introuvable dans Open Food Facts pour ce code. Vérifie les chiffres ou essaie un autre produit.',
+      'Product not found in Open Food Facts for this code. Check the digits or try another product.');
+    currentProduct = null;
+    renderProductSheet();
+    return {ok:false,error:'not-found'};
+  }
+  currentProduct = upsertProduct(product);
+  currentProductGrams = currentProduct.servingGrams || 100;
+  productStatus = productHasNutrition(currentProduct)
+    ? L('Produit trouvé et gardé dans tes aliments scannés.','Product found and saved to your scanned foods.')
+    : L('Produit trouvé, mais Open Food Facts ne donne pas ses valeurs nutritionnelles. Aucun chiffre n’est inventé.',
+        'Product found, but Open Food Facts does not provide its nutrition values. No figures are made up.');
+  renderProductSheet();
+  return {ok:true,product:currentProduct};
+}
+function openProductSheet(product){
+  if(product){
+    currentProduct = product;
+    currentProductGrams = product.servingGrams || 100;
+    productStatus = '';
+  }
+  renderProductSheet();
+  $('#product-sheet').classList.remove('hidden');
+  $('#product-sheet').scrollTop = 0;
+  if(!GC_WIDGET) document.body.style.overflow = 'hidden';
+}
+function closeProductSheet(){
+  stopBarcodeCamera();
+  $('#product-sheet').classList.add('hidden');
+  if(!GC_WIDGET) document.body.style.overflow = '';
+}
+function nutritionRows(product, grams){
+  const portion = productPortion(product,grams);
+  const rows = [
+    [L('Glucides','Carbs'),product.nutriments.carbs,portion.carbs,'g'],
+    [L('dont sucres','of which sugars'),product.nutriments.sugars,portion.sugars,'g'],
+    [L('Fibres','Fiber'),product.nutriments.fiber,portion.fiber,'g'],
+    [L('Protéines','Protein'),product.nutriments.protein,portion.protein,'g'],
+    [L('Lipides','Fat'),product.nutriments.fat,portion.fat,'g'],
+    [L('Énergie','Energy'),product.nutriments.energyKcal,portion.energyKcal,'kcal']
+  ];
+  return rows.map(([label,per100,perPortion,unit]) =>
+    '<tr><td>' + esc(label) + '</td><td><strong>' +
+    (per100 === null ? '—' : fmtNum(per100) + ' ' + unit) + '</strong></td><td>' +
+    (perPortion === null ? '—' : fmtNum(perPortion) + ' ' + unit) + '</td></tr>'
+  ).join('');
+}
+function renderProductSheet(){
+  const body = $('#product-body');
+  if(!body) return;
+  $('#product-title').textContent = L('Scanner un produit','Scan a product');
+  const cameraSupported = !GC_WIDGET && typeof window.BarcodeDetector !== 'undefined' &&
+    !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+  let html = '<div class="card" style="margin-top:0">' +
+    '<label for="barcode-input" style="font-weight:800">' + esc(L('Code-barres','Barcode')) + '</label>' +
+    '<div class="btn-row" style="margin-top:8px"><input id="barcode-input" type="text" inputmode="numeric" autocomplete="off" ' +
+    'placeholder="' + esc(L('Ex. 3017620422003','E.g. 3017620422003')) + '" value="' + esc(currentProduct ? currentProduct.barcode : '') + '" style="flex:1">' +
+    '<button class="btn secondary" id="barcode-search" type="button" style="flex:0 0 118px">' + esc(L('Chercher','Search')) + '</button></div>';
+  if(GC_WIDGET){
+    html += '<p class="small muted" style="margin:10px 0 0">' +
+      esc(L('Ici, en test, la caméra n’est pas disponible : saisis le code à la main. Le scan caméra est disponible sur la version en ligne quand le navigateur le permet.',
+            'Here in the test view, the camera is not available: enter the code manually. Camera scanning is available in the online version when the browser supports it.')) + '</p>';
+  }else if(cameraSupported){
+    html += '<button class="btn" id="barcode-camera" type="button" style="margin-top:12px">' +
+      esc(cameraStream ? L('Arrêter la caméra','Stop camera') : L('Scanner avec la caméra','Scan with camera')) + '</button>' +
+      '<div class="scan-video-wrap" id="scan-video-wrap" ' + (cameraStream ? '' : 'hidden') + '>' +
+      '<video id="scan-video" playsinline muted></video><div class="scan-frame" aria-hidden="true"></div></div>' +
+      '<p class="small muted" style="margin:8px 0 0">' +
+      esc(L('La caméra ne démarre que lorsque tu touches ce bouton. Vise le code-barres du produit.',
+            'The camera only starts when you tap this button. Point it at the product barcode.')) + '</p>';
+  }else{
+    html += '<p class="small muted" style="margin:10px 0 0">' +
+      esc(L('Le scan caméra n’est pas disponible dans ce navigateur (souvent le cas sur iPhone/Safari). Saisis le code à la main ci-dessus.',
+            'Camera scanning is not available in this browser (often the case on iPhone/Safari). Enter the code manually above.')) + '</p>';
+  }
+  if(productStatus) html += '<p class="small scan-status" role="status">' + esc(productStatus) + '</p>';
+  html += '</div>';
+
+  if(currentProduct){
+    const p = currentProduct;
+    const portion = productPortion(p,currentProductGrams);
+    const hasCarbs = p.nutriments.carbs !== null;
+    html += '<div class="card"><div class="product-head">' +
+      (p.image ? '<img src="' + esc(p.image) + '" alt="" data-no-i18n>' : '<span class="product-thumb product-thumb-empty" aria-hidden="true">🛒</span>') +
+      '<div><h3 data-no-i18n>' + esc(p.name || L('Produit sans nom','Unnamed product')) + '</h3>' +
+      '<p class="small muted" style="margin:0" data-no-i18n>' + esc([p.brand,p.quantity].filter(Boolean).join(' · ')) + '</p>' +
+      '<p class="small muted" style="margin:2px 0 0">' + esc(L('Code','Code')) + ' ' + esc(p.barcode) + ' · ' +
+      esc(L('IG inconnu','GI unknown')) + '</p></div></div>';
+    if(productHasNutrition(p)){
+      html += '<div class="field"><label for="product-grams">' + esc(L('Portion (grammes)','Portion (grams)')) + '</label>' +
+        '<input id="product-grams" type="number" inputmode="decimal" min="1" max="5000" step="1" value="' + esc(currentProductGrams) + '">' +
+        (p.servingText ? '<p class="small muted" style="margin:6px 0 0" data-no-i18n>' +
+          esc(L('Portion indiquée par le produit : ','Serving shown on the product: ') + p.servingText) + '</p>' : '') + '</div>' +
+        '<p style="margin:8px 0"><strong>' + esc(L('Glucides de la portion : ','Carbs in this portion: ')) +
+        (portion.carbs === null ? '—' : fmtNum(portion.carbs) + ' g') + '</strong></p>' +
+        '<table class="nutri"><tr><th></th><th>' + esc(L('Pour 100 g','Per 100 g')) + '</th><th>' +
+        esc(L('Portion','Portion')) + ' (' + fmtNum(currentProductGrams) + ' g)</th></tr>' +
+        nutritionRows(p,currentProductGrams) + '</table>' +
+        '<p class="small muted">' + esc(L('Valeurs Open Food Facts, à vérifier sur l’emballage : elles peuvent varier. L’index glycémique n’est pas fourni, il reste inconnu.',
+          'Open Food Facts values — check the packaging, as they can vary. The glycemic index is not provided, so it remains unknown.')) + '</p>';
+    }else{
+      html += '<p class="small muted">' + esc(L('Aucune valeur nutritionnelle disponible pour ce produit dans Open Food Facts. Tu peux quand même l’ajouter aux courses.',
+        'No nutrition values are available for this product in Open Food Facts. You can still add it to your shopping list.')) + '</p>';
+    }
+    html += '<div class="field-row"><div class="field"><label for="product-plan-day">' + esc(L('Jour','Day')) + '</label>' +
+      '<select id="product-plan-day">' + JOURS.map((d,i)=>'<option value="' + i + '"' + (i===planDay?' selected':'') + '>' + esc(d) + ' ' + weekDate(i).getDate() + '</option>').join('') + '</select></div>' +
+      '<div class="field"><label for="product-plan-meal">' + esc(L('Moment','Meal')) + '</label>' +
+      '<select id="product-plan-meal">' + PLAN_MEALS.map(m=>'<option value="' + m + '">' + esc(MEALS[m]) + '</option>').join('') + '</select></div></div>' +
+      '<div class="scan-actions">' +
+      '<button class="btn" id="product-add-plan" type="button"' + (hasCarbs ? '' : ' disabled') + '>' + esc(L('Ajouter au planning','Add to meal plan')) + '</button>' +
+      '<button class="btn secondary" id="product-add-shopping" type="button">' + esc(L('Ajouter aux courses','Add to shopping list')) + '</button>' +
+      '<button class="btn danger" id="product-delete" type="button">' + esc(L('Retirer des aliments scannés','Remove from scanned foods')) + '</button></div></div>';
+  }
+  body.innerHTML = html;
+
+  const search = () => lookupProduct($('#barcode-input').value);
+  $('#barcode-search').addEventListener('click',search);
+  $('#barcode-input').addEventListener('keydown',e=>{ if(e.key === 'Enter') search(); });
+  const camBtn = $('#barcode-camera');
+  if(camBtn) camBtn.addEventListener('click',()=> cameraStream ? stopBarcodeCamera(true) : startBarcodeCamera());
+  if(cameraStream){
+    const video = $('#scan-video');
+    if(video && video.srcObject !== cameraStream){ video.srcObject = cameraStream; video.play().catch(()=>{}); }
+  }
+  if(!currentProduct) return;
+  const gramsInput = $('#product-grams');
+  if(gramsInput) gramsInput.addEventListener('change',()=>{
+    const value = parseFloat(String(gramsInput.value).replace(',','.'));
+    currentProductGrams = isFinite(value) && value > 0 ? Math.min(5000,value) : 100;
+    renderProductSheet();
+  });
+  const addPlan = $('#product-add-plan');
+  if(addPlan) addPlan.addEventListener('click',()=>{
+    const portion = productPortion(currentProduct,currentProductGrams);
+    if(portion.carbs === null) return;
+    const day = parseInt($('#product-plan-day').value,10);
+    const meal = $('#product-plan-meal').value;
+    state.plan[day] = state.plan[day] || {};
+    state.plan[day][meal] = {kind:'product',barcode:currentProduct.barcode,name:currentProduct.name,
+      brand:currentProduct.brand,grams:currentProductGrams,carbs:portion.carbs};
+    planDay = day;
+    save();
+    closeProductSheet();
+    renderSummary(); renderPlanning(); showTab('planning');
+    toast(L('Ajouté au planning : ','Added to meal plan: ') + JOURS[day] + ' · ' + MEALS[meal]);
+  });
+  $('#product-add-shopping').addEventListener('click',()=>{
+    const existing = (state.shopping.products || []).find(item=>item.barcode===currentProduct.barcode);
+    if(existing) existing.grams = currentProductGrams;
+    else state.shopping.products = [...(state.shopping.products || []),{barcode:currentProduct.barcode,grams:currentProductGrams}];
+    save(); renderPlanning();
+    toast(L('Ajouté aux courses','Added to shopping list'));
+  });
+  $('#product-delete').addEventListener('click',()=>{
+    const barcode = currentProduct.barcode;
+    state.products = (state.products || []).filter(p=>p.barcode!==barcode);
+    state.shopping.products = (state.shopping.products || []).filter(item=>item.barcode!==barcode);
+    save(); renderSavedProducts(); renderPlanning();
+    currentProduct = null;
+    productStatus = L('Aliment retiré des aliments scannés. Les repas déjà planifiés gardent leurs glucides.',
+      'Food removed from scanned foods. Meals already planned keep their carbs.');
+    renderProductSheet();
+  });
+}
+function renderSavedProducts(){
+  const box = $('#saved-products');
+  if(!box) return;
+  const products = state.products || [];
+  if(!products.length){ box.hidden = true; box.innerHTML = ''; return; }
+  box.hidden = false;
+  box.innerHTML = '<h3 style="margin-top:0">' + esc(L('Aliments scannés','Scanned foods')) + '</h3>' +
+    products.map(p=>{
+      const grams = p.servingGrams || 100;
+      const portion = productPortion(p,grams);
+      return '<div class="product-row">' +
+        (p.image ? '<img class="product-thumb" src="' + esc(p.image) + '" alt="" data-no-i18n>' : '<span class="product-thumb product-thumb-empty" aria-hidden="true">🛒</span>') +
+        '<button class="product-main" type="button" data-product-open="' + esc(p.barcode) + '">' +
+        '<strong data-no-i18n>' + esc(p.name || L('Produit sans nom','Unnamed product')) + '</strong>' +
+        '<span class="small muted" data-no-i18n>' + esc(p.brand || '') + '</span>' +
+        '<span class="small muted" style="display:block">' +
+        (portion.carbs === null ? esc(L('Glucides inconnus','Carbs unknown'))
+          : fmtNum(portion.carbs) + ' g ' + esc(L('de glucides','carbs')) + ' · ' + fmtNum(grams) + ' g') +
+        ' · ' + esc(L('IG inconnu','GI unknown')) + '</span></button>' +
+        '<button class="del-btn" type="button" data-product-del="' + esc(p.barcode) + '" aria-label="' +
+        esc(L('Retirer cet aliment scanné','Remove this scanned food')) + '">' + ICONS.trash + '</button></div>';
+    }).join('');
+  box.querySelectorAll('[data-product-open]').forEach(btn=>btn.addEventListener('click',()=>{
+    const product = (state.products || []).find(p=>p.barcode===btn.dataset.productOpen);
+    if(product) openProductSheet(product);
+  }));
+  box.querySelectorAll('[data-product-del]').forEach(btn=>btn.addEventListener('click',()=>{
+    const barcode = btn.dataset.productDel;
+    state.products = (state.products || []).filter(p=>p.barcode!==barcode);
+    state.shopping.products = (state.shopping.products || []).filter(item=>item.barcode!==barcode);
+    if(currentProduct && currentProduct.barcode === barcode) currentProduct = null;
+    save(); renderSavedProducts(); renderPlanning();
+    toast(L('Aliment scanné retiré','Scanned food removed'));
+  }));
+}
+async function startBarcodeCamera(){
+  if(GC_WIDGET || typeof window.BarcodeDetector === 'undefined' ||
+     !(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)){
+    productStatus = L('Le scan caméra n’est pas disponible dans ce navigateur. Saisis le code à la main.',
+      'Camera scanning is not available in this browser. Enter the code manually.');
+    renderProductSheet();
+    return false;
+  }
+  try{
+    let formats = ['ean_13','ean_8','upc_a','upc_e','code_128'];
+    if(BarcodeDetector.getSupportedFormats){
+      const supported = await BarcodeDetector.getSupportedFormats();
+      const filtered = formats.filter(f=>supported.includes(f));
+      if(filtered.length) formats = filtered;
+    }
+    cameraDetector = new BarcodeDetector({formats});
+    cameraStream = await navigator.mediaDevices.getUserMedia({
+      video:{facingMode:{ideal:'environment'}}, audio:false
+    });
+    productStatus = L('Caméra active : vise le code-barres.','Camera on: point it at the barcode.');
+    renderProductSheet();
+    const detect = async () => {
+      if(!cameraStream || cameraBusy) return;
+      const video = $('#scan-video');
+      if(video && video.readyState >= 2){
+        cameraBusy = true;
+        try{
+          const codes = await cameraDetector.detect(video);
+          const found = codes && codes.find(c=>cleanBarcode(c.rawValue).length >= 8);
+          if(found){
+            const code = cleanBarcode(found.rawValue);
+            stopBarcodeCamera();
+            vibrate(40);
+            await lookupProduct(code);
+            return;
+          }
+        }catch(e){ /* image pas encore lisible : on réessaie */ }
+        cameraBusy = false;
+      }
+      if(cameraStream) cameraTimer = setTimeout(detect,250);
+    };
+    detect();
+    return true;
+  }catch(e){
+    stopBarcodeCamera();
+    productStatus = L('Caméra refusée ou indisponible. Tu peux saisir le code à la main.',
+      'Camera permission denied or unavailable. You can enter the code manually.');
+    renderProductSheet();
+    return false;
+  }
+}
+function stopBarcodeCamera(rerender){
+  if(cameraTimer){ clearTimeout(cameraTimer); cameraTimer = null; }
+  if(cameraStream){
+    cameraStream.getTracks().forEach(track=>{ try{ track.stop(); }catch(e){} });
+    cameraStream = null;
+  }
+  cameraDetector = null;
+  cameraBusy = false;
+  if(rerender) renderProductSheet();
+}
+function initBarcode(){
+  const close = $('#product-close');
+  if(close){
+    close.innerHTML = ICONS.close;
+    close.addEventListener('click',closeProductSheet);
+  }
+  ['#scan-open-recipes','#scan-open-planning'].forEach(selector=>{
+    const btn = $(selector);
+    if(btn) btn.addEventListener('click',()=>openProductSheet());
+  });
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden) stopBarcodeCamera(); });
+  renderSavedProducts();
+}
+window.GlucoCuisineBarcode = {
+  lookup:lookupProduct, parse:parseOpenFoodFacts, portion:productPortion,
+  open:openProductSheet, close:closeProductSheet,
+  startCamera:startBarcodeCamera, stopCamera:stopBarcodeCamera,
+  current:()=>currentProduct, cameraActive:()=>!!cameraStream
+};
+
+
 /* ============ Démarrage ============ */
 selectedMoment = defaultMoment();
+applyLanguage(false);
 applyTheme();
 renderNav();
 renderMealChips();
@@ -3179,6 +5072,8 @@ bindProfile();
 initDoctorReport();
 initSensor();
 initReminders();
+initBarcode();
+refreshLanguageUi();
 initPwa();
 initBiometric();
 initCloud();
