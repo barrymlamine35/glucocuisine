@@ -26,8 +26,8 @@
 html[data-theme="light"]{
   --bg:#eaf5ee;--bg2:#dff2e7;--surface:rgba(255,255,255,.76);--surface-solid:#ffffff;--surface2:rgba(4,120,87,.09);
   --text:#123328;--muted:#557065;--border:rgba(4,80,58,.15);--border-strong:rgba(4,80,58,.28);
-  --accent:#059669;--accent2:#0d9488;--accent-deep:#047857;--accent-text:#ffffff;--teal:#0f766e;
-  --ok:#059669;--warn:#b45309;--warn-bg:rgba(254,243,199,.86);--danger:#be123c;--danger-bg:rgba(255,228,230,.9);
+  --accent:#047857;--accent2:#0f766e;--accent-deep:#065f46;--accent-text:#ffffff;--teal:#0f766e;
+  --ok:#047857;--warn:#b45309;--warn-bg:rgba(254,243,199,.86);--danger:#be123c;--danger-bg:rgba(255,228,230,.9);
   --chip:rgba(255,255,255,.62);--shadow:0 18px 40px rgba(6,78,59,.14),inset 0 1px 0 rgba(255,255,255,.9);
   --shadow-soft:0 10px 26px rgba(6,78,59,.11),inset 0 1px 0 rgba(255,255,255,.9);
   --glass:rgba(255,255,255,.72);--glass-strong:rgba(255,255,255,.88);--lamp-text:#03251c;color-scheme:light;
@@ -379,6 +379,51 @@ body{min-height:100vh;min-height:100dvh}
 .brand-logo{width:46px;height:46px;border-radius:16px;flex:none;object-fit:cover;box-shadow:0 10px 24px rgba(16,185,129,.38)}
 #onboarding .logo-img{width:78px;height:78px;border-radius:25px;object-fit:cover;border:1px solid var(--border-strong);box-shadow:var(--shadow-soft)}
 #lock-screen .lock-logo-img{width:78px;height:78px;margin:0 auto;display:block;border-radius:25px;object-fit:cover;border:1px solid var(--border-strong);box-shadow:var(--shadow-soft)}
+
+/* ===== Phase 3 : audit UI/UX ===== */
+:root{--space-1:6px;--space-2:10px;--space-3:15px;--space-4:22px;--r-sm:14px;--r-md:18px;--r-lg:24px}
+html.big-text{font-size:19px}
+body{font-size:1.0625rem}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.recipes-tools{position:sticky;top:calc(72px + env(safe-area-inset-top));z-index:20;background:var(--glass-strong);border:1px solid var(--border);border-radius:var(--r-lg);padding:12px 12px 4px;margin-bottom:var(--space-3);box-shadow:var(--shadow-soft);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%)}
+.recipes-tools .search-row{margin-bottom:9px}
+.recipes-tools .chips{padding-bottom:9px}
+.recipes-tools .filter-row{margin-bottom:9px;flex-wrap:wrap}
+.recipes-tools .filter-row select{flex:1 1 128px;min-height:48px}
+.recipe-count{margin:0 2px 10px;font-weight:750;color:var(--muted)}
+.recipe-card{position:relative}
+.recipe-open{display:block;width:100%;background:none;border:0;padding:0;text-align:left;color:inherit;cursor:pointer}
+.recipe-card>.fav-btn{position:absolute;top:12px;right:12px;z-index:3}
+.chip[aria-pressed="true"]{background:linear-gradient(145deg,var(--accent),var(--accent2));color:var(--accent-text);border-color:transparent}
+.empty .btn{margin-top:14px}
+.glucose-state{display:inline-flex;align-items:center;gap:5px;border-radius:99px;padding:.14rem .6rem;font-size:.78rem;font-weight:850;border:1px solid var(--border);vertical-align:middle}
+.glucose-state.low{color:var(--danger);background:var(--danger-bg)}
+.glucose-state.ok{color:var(--ok);background:var(--surface2)}
+.glucose-state.high{color:var(--warn);background:var(--warn-bg)}
+.summary .glucose-state{margin-top:6px}
+.shop-aisle{margin:16px 0 2px;font-size:.92rem;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
+.shop-aisle:first-of-type{margin-top:6px}
+.shop-check{width:44px;height:44px;flex:none;display:grid;place-items:center;cursor:pointer;margin:-6px 0 -6px -8px}
+.shop-row input[type=checkbox]{width:26px;height:26px}
+.shop-row.in-stock .plan-main{opacity:.55}
+.stock-btn{flex:none;min-height:44px;border:1px solid var(--border);background:var(--chip);color:var(--muted);border-radius:99px;padding:.35rem .7rem;font-size:.8rem;font-weight:800;cursor:pointer}
+.stock-btn[aria-pressed="true"]{background:var(--surface2);color:var(--accent);border-color:var(--border-strong)}
+#toast{display:flex;align-items:center;gap:12px;max-width:calc(100% - 32px)}
+#toast.has-action{pointer-events:auto}
+#toast .toast-action{flex:none;min-height:44px;border:0;border-radius:99px;padding:.4rem .95rem;background:linear-gradient(145deg,var(--accent),var(--accent2));color:var(--accent-text);font-weight:900;cursor:pointer}
+.cook-step{font-size:1.65rem;line-height:1.35;font-weight:750;margin:18px 0}
+.cook-count{display:inline-block;color:var(--accent);background:var(--surface2);border:1px solid var(--border);border-radius:99px;padding:.3rem .8rem;font-weight:850}
+.cook-progress{height:10px;border-radius:99px;background:var(--surface2);overflow:hidden;margin:14px 0}
+.cook-progress i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;transition:width .25s}
+.player .rest-badge{display:inline-block;margin-left:8px;background:var(--warn-bg);color:var(--warn);border:1px solid var(--border);border-radius:99px;padding:.18rem .65rem;font-weight:900;font-size:.85rem}
+.measure-reminder{display:flex;gap:10px;align-items:flex-start;background:var(--surface2);border:1px solid var(--border);border-radius:var(--r-md);padding:12px 14px;margin:12px 0;font-weight:700}
+.toggle-row{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 0}
+.toggle-row .toggle-copy{flex:1}
+.toggle-row .toggle-copy strong{display:block}
+.toggle-row input[type=checkbox]{width:30px;height:30px;flex:none;accent-color:var(--accent);padding:0;cursor:pointer}
+.skeleton{border-radius:var(--r-md);background:linear-gradient(100deg,var(--surface2) 40%,var(--chip) 50%,var(--surface2) 60%);background-size:200% 100%;animation:gc-skeleton 1.4s infinite}
+@keyframes gc-skeleton{from{background-position:180% 0}to{background-position:-20% 0}}
+@media (prefers-reduced-motion:reduce){.skeleton{animation:none}}
 </style>
 </head>
 <body>
@@ -397,11 +442,13 @@ body{min-height:100vh;min-height:100dvh}
     <div class="summary" id="home-summary"></div>
     <button class="card scan-entry" id="scan-open-recipes" type="button"><span class="scan-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M7 8v8M11 8v8M14 8v8M17 8v8"/></svg></span><span><strong>Scanner un produit</strong><span class="small">Code-barres ou saisie manuelle · glucides par portion</span></span></button>
     <div class="card" id="saved-products" hidden></div>
+    <div class="recipes-tools">
     <div class="search-row">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <label class="sr-only" for="search">Chercher une recette ou un ingrédient</label>
       <input id="search" type="search" placeholder="Chercher une recette ou un ingrédient…" autocomplete="off">
     </div>
-    <div class="chips" id="meal-chips" role="tablist" aria-label="Type de repas"></div>
+    <div class="chips" id="meal-chips" role="group" aria-label="Type de repas"></div>
     <div class="filter-row">
       <label for="carbs-max">Glucides max / portion</label>
       <select id="carbs-max">
@@ -411,6 +458,14 @@ body{min-height:100vh;min-height:100dvh}
         <option value="35">≤ 35 g</option>
         <option value="45">≤ 45 g</option>
       </select>
+      <label for="recipe-sort">Trier</label>
+      <select id="recipe-sort">
+        <option value="defaut">Ordre habituel</option>
+        <option value="glucides">Glucides croissants</option>
+        <option value="temps">Temps croissant</option>
+      </select>
+    </div>
+    <p class="recipe-count small" id="recipe-count" aria-live="polite"></p>
     </div>
     <details class="card">
       <summary>L'assiette équilibrée</summary>
@@ -479,7 +534,7 @@ body{min-height:100vh;min-height:100dvh}
         <div><span class="num" id="stat-tir">—</span><span class="lab" id="stat-tir-lab">Dans la plage cible</span></div>
         <div><span class="num" id="stat-count">0</span><span class="lab">Mesures au doigt au total</span></div>
       </div>
-      <canvas id="chart" aria-label="Graphique des mesures des 14 derniers jours"></canvas>
+      <canvas id="chart" role="img" aria-label="Graphique des mesures des 14 derniers jours, avec la bande de la plage cible"></canvas>
       <p class="small muted" style="text-align:center;margin:4px 0 0" id="chart-caption">14 derniers jours · bande verte = ta plage cible</p>
     </div>
     <div class="card" id="sensor-card">
@@ -565,9 +620,17 @@ body{min-height:100vh;min-height:100dvh}
           <option value="actif">Actif</option>
         </select>
       </div>
-      <div class="field" style="margin-bottom:0">
+      <div class="field">
         <label for="p-limits">Limitations physiques</label>
         <input id="p-limits" type="text" placeholder="ex. dos fragile">
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-copy"><strong>Texte plus grand</strong><span class="small muted">Augmente la taille du texte dans toute l'application.</span></span>
+        <input type="checkbox" id="p-big-text" aria-label="Texte plus grand">
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-copy"><strong>Annonces vocales du sport</strong><span class="small muted">Lit à voix haute le nom de chaque exercice pendant une séance.</span></span>
+        <input type="checkbox" id="p-voice-cues" aria-label="Annonces vocales du sport">
       </div>
     </div>
     <div class="card" id="reminders-card"></div>
@@ -624,8 +687,7 @@ body{min-height:100vh;min-height:100dvh}
   <div class="auth-inner" id="auth-inner">
     <img class="auth-logo" src="logo.png" alt="Logo GlucoCuisine">
     <h1>GlucoCuisine</h1>
-    <p class="auth-tagline">Recettes · Sport · Glycémie</p>
-    <p class="small muted" style="text-align:center;margin:0">Chargement…</p>
+    <p class="auth-tagline">Recettes · Sport · Glycémie</p><div class="skeleton" style="height:52px;margin:18px 0 10px" aria-hidden="true"></div><div class="skeleton" style="height:52px" aria-hidden="true"></div><p class="small muted" style="text-align:center;margin:12px 0 0" role="status">Chargement…</p>
   </div>
 </div>
 <div id="lock-screen" class="hidden" role="dialog" aria-modal="true" aria-label="Application verrouillée">
@@ -1098,10 +1160,10 @@ function formatSensorValue(p){
   return String(p.value);
 }
 const DEFAULT_STATE = {
-  profile:{type:'type2',targetMin:70,targetMax:180,level:'debutant',limits:'Dos fragile (hernies lombaires)',theme:'',lang:'fr'},
+  profile:{type:'type2',targetMin:70,targetMax:180,level:'debutant',limits:'Dos fragile (hernies lombaires)',theme:'',lang:'fr',bigText:false,voiceCues:false},
   reminders:{morning:{enabled:false,time:'07:30'},evening:{enabled:false,time:'21:00'},sport:{enabled:false,time:'18:00',days:[1,3,5]}},
   favorites:[], measures:[], sessions:[],
-  plan:{}, sportPlan:{}, shopping:{checked:[],manual:[],products:[]}, products:[], onboarded:false, updatedAt:0, sensor:emptySensor()
+  plan:{}, sportPlan:{}, shopping:{checked:[],manual:[],products:[],stock:[]}, products:[], onboarded:false, updatedAt:0, sensor:emptySensor()
 };
 
 function normalizeReminderTime(value, fallback){
@@ -1194,7 +1256,7 @@ function normalizeShoppingProducts(list){
 function normalizeState(data){
   data = (data && typeof data==='object') ? data : {};
   return {
-    profile:(()=>{ const p=Object.assign({}, DEFAULT_STATE.profile, data.profile||{}); delete p.carbsMeal; delete p.carbsDay; p.lang = p.lang==='en' ? 'en' : 'fr'; return p; })(),
+    profile:(()=>{ const p=Object.assign({}, DEFAULT_STATE.profile, data.profile||{}); delete p.carbsMeal; delete p.carbsDay; p.lang = p.lang==='en' ? 'en' : 'fr'; p.bigText = !!p.bigText; p.voiceCues = !!p.voiceCues; return p; })(),
     reminders:normalizeReminders(data.reminders),
     favorites:Array.isArray(data.favorites)?data.favorites:[],
     measures:Array.isArray(data.measures)?data.measures:[],
@@ -1204,7 +1266,8 @@ function normalizeState(data){
     shopping:{
       checked:Array.isArray(data.shopping&&data.shopping.checked)?data.shopping.checked:[],
       manual:Array.isArray(data.shopping&&data.shopping.manual)?data.shopping.manual:[],
-      products:normalizeShoppingProducts(data.shopping&&data.shopping.products)
+      products:normalizeShoppingProducts(data.shopping&&data.shopping.products),
+      stock:Array.isArray(data.shopping&&data.shopping.stock)?data.shopping.stock.filter(k=>typeof k==='string'):[]
     },
     products:normalizeProducts(data.products),
     sensor:normalizeSensor(data.sensor),
@@ -1244,11 +1307,72 @@ function dayLabel(iso){
   return new Date(iso).toLocaleDateString(locale(),{weekday:'long',day:'numeric',month:'long'});
 }
 let toastTimer=null;
-function toast(msg){
-  const t=$('#toast'); t.textContent=msg; t.classList.add('show');
-  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),2600);
+function toast(msg, action){
+  const t=$('#toast');
+  t.innerHTML='';
+  const span=document.createElement('span'); span.textContent=msg; t.appendChild(span);
+  t.classList.toggle('has-action', !!action);
+  if(action){
+    const b=document.createElement('button');
+    b.type='button'; b.className='toast-action'; b.textContent=action.label;
+    b.addEventListener('click', ()=>{ hideToast(); action.fn(); });
+    t.appendChild(b);
+  }
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(hideToast, action ? 6500 : 2600);
 }
+function hideToast(){ const t=$('#toast'); t.classList.remove('show'); t.classList.remove('has-action'); }
+function undoToast(msg, fn){ toast(msg, {label:L('Annuler','Undo'), fn}); }
 function vibrate(ms){ if(navigator.vibrate) navigator.vibrate(ms); }
+
+/* Écran allumé pendant le mode cuisine et les séances (si l'appareil le permet). */
+let wakeLockSentinel = null, wakeLockWanted = false;
+async function acquireWakeLock(){
+  wakeLockWanted = true;
+  if(!('wakeLock' in navigator) || wakeLockSentinel) return;
+  try{
+    wakeLockSentinel = await navigator.wakeLock.request('screen');
+    wakeLockSentinel.addEventListener('release', ()=>{ wakeLockSentinel = null; });
+  }catch(e){ wakeLockSentinel = null; }
+}
+function releaseWakeLock(){
+  wakeLockWanted = false;
+  if(wakeLockSentinel){ const w = wakeLockSentinel; wakeLockSentinel = null; w.release().catch(()=>{}); }
+}
+document.addEventListener('visibilitychange', ()=>{
+  if(!document.hidden && wakeLockWanted && !wakeLockSentinel) acquireWakeLock();
+});
+
+/* Annonce vocale facultative (réglage Profil, désactivée par défaut). */
+function speakCue(text){
+  if(!state.profile.voiceCues || !('speechSynthesis' in window)) return;
+  try{
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = currentLang()==='en' ? 'en-US' : 'fr-FR';
+    u.rate = 1;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+function stopSpeaking(){ if('speechSynthesis' in window){ try{ window.speechSynthesis.cancel(); }catch(e){} } }
+
+/* Réglage « texte plus grand » (Profil). */
+function applyTextSize(){
+  const root = document.getElementById('rg-app') || document.documentElement;
+  root.classList.toggle('big-text', !!state.profile.bigText);
+}
+
+/* Glycémie : jamais la seule couleur, toujours un libellé. */
+function glucoseState(v){
+  if(v < state.profile.targetMin) return {cls:'low', icon:'▼', text:L('bas','low')};
+  if(v > state.profile.targetMax) return {cls:'high', icon:'▲', text:L('haut','high')};
+  return {cls:'ok', icon:'●', text:L('dans la cible','in range')};
+}
+function glucoseStateHtml(v){
+  const g = glucoseState(v);
+  return `<span class="glucose-state ${g.cls}"><span aria-hidden="true">${g.icon}</span>${esc(g.text)}</span>`;
+}
 
 /* ============ Thème ============ */
 function applyTheme(){
@@ -1390,7 +1514,7 @@ function igPill(ig, igNum){
 }
 function renderMealChips(){
   $('#meal-chips').innerHTML = Object.keys(MEALS).map(k =>
-    `<button class="chip ${k===mealFilter?'on':''}" data-meal="${k}">${MEALS[k]}</button>`
+    `<button class="chip ${k===mealFilter?'on':''}" data-meal="${k}" aria-pressed="${k===mealFilter}">${MEALS[k]}</button>`
   ).join('');
   $$('#meal-chips .chip').forEach(c => c.addEventListener('click', ()=>{
     mealFilter = c.dataset.meal; renderMealChips(); renderRecipes();
@@ -1411,22 +1535,38 @@ function filteredRecipes(){
     return true;
   });
 }
+function sortedRecipes(list){
+  const mode = ($('#recipe-sort') && $('#recipe-sort').value) || 'defaut';
+  const out = [...list];
+  if(mode==='glucides') out.sort((a,b)=>a.nutri.glucides-b.nutri.glucides || a.temps-b.temps);
+  else if(mode==='temps') out.sort((a,b)=>a.temps-b.temps || a.nutri.glucides-b.nutri.glucides);
+  return out;
+}
 function renderRecipes(){
   if(typeof renderSavedProducts === 'function') renderSavedProducts();
-  const list = filteredRecipes();
+  const list = sortedRecipes(filteredRecipes());
   const box = $('#recipe-list');
+  const count = $('#recipe-count');
+  if(count) count.textContent = list.length
+    ? L(list.length + (list.length>1 ? ' recettes' : ' recette'), list.length + (list.length>1 ? ' recipes' : ' recipe'))
+    : L('Aucune recette','No recipes');
   if(!list.length){
-    box.innerHTML = `<div class="card empty">${mealFilter==='favoris' ? 'Aucun favori pour le moment. Touche le cœur sur une recette pour la garder ici.' : 'Aucune recette ne correspond. Essaie un autre mot ou élargis les filtres.'}</div>`;
+    box.innerHTML = `<div class="card empty"><p style="margin:0">${mealFilter==='favoris' ? L('Aucun favori pour le moment. Touche le cœur sur une recette pour la garder ici.','No favorites yet. Tap the heart on a recipe to keep it here.') : L('Aucune recette ne correspond. Essaie un autre mot ou élargis les filtres.','No recipe matches. Try another word or widen the filters.')}</p><button class="btn secondary" id="recipes-reset" type="button">${L('Réinitialiser les filtres','Reset filters')}</button></div>`;
+    $('#recipes-reset').addEventListener('click', ()=>{
+      $('#search').value = ''; $('#carbs-max').value = '0';
+      const sort = $('#recipe-sort'); if(sort) sort.value = 'defaut';
+      mealFilter = 'tout'; renderMealChips(); renderRecipes();
+    });
     return;
   }
   box.innerHTML = list.map(r => `
-    <button class="recipe-card" data-open="${r.id}" style="${gradientFor(r.id)}">
+    <article class="recipe-card" style="${gradientFor(r.id)}">
+      <button class="recipe-open" data-open="${r.id}" type="button" aria-label="${esc(r.titre)}">
       <span class="recipe-hero${r.img?' has-photo':''}">
-        ${r.img?`<img class="photo" src="${r.img}" alt="${esc(r.titre)}" loading="lazy" decoding="async" onerror="this.parentElement.classList.remove('has-photo');this.remove()">`:''}
+        ${r.img?`<img class="photo" src="${r.img}" alt="" width="800" height="600" loading="lazy" decoding="async" onerror="this.parentElement.classList.remove('has-photo');this.remove()">`:''}
         ${r.img?'<span class="shade" aria-hidden="true"></span>':''}
         <span class="tile" aria-hidden="true">${EMOJI[r.id]||'🍽'}</span>
         <h3>${esc(r.titre)}</h3>
-        <span class="fav-btn ${isFav(r.id)?'on':''}" data-fav="${r.id}" role="button" aria-label="Favori">${ICONS.heart}</span>
       </span>
       <span class="recipe-content">
       <span class="meta">
@@ -1437,15 +1577,15 @@ function renderRecipes(){
         <span class="pill">${r.repas.map(m=>MEALS[m]).join(' · ')}</span>
       </span>
       </span>
-    </button>`).join('');
-  box.querySelectorAll('[data-open]').forEach(el => el.addEventListener('click', e=>{
-    const fav = e.target.closest('[data-fav]');
-    if(fav){ e.stopPropagation(); toggleFav(fav.dataset.fav); return; }
-    openRecipe(el.dataset.open);
-  }));
+      </button>
+      <button class="fav-btn ${isFav(r.id)?'on':''}" data-fav="${r.id}" type="button" aria-pressed="${isFav(r.id)}" aria-label="${L('Favori','Favorite')} : ${esc(r.titre)}">${ICONS.heart}</button>
+    </article>`).join('');
+  box.querySelectorAll('[data-open]').forEach(el => el.addEventListener('click', ()=>openRecipe(el.dataset.open)));
+  box.querySelectorAll('[data-fav]').forEach(el => el.addEventListener('click', ()=>toggleFav(el.dataset.fav)));
 }
 $('#search').addEventListener('input', renderRecipes);
 $('#carbs-max').addEventListener('change', renderRecipes);
+$('#recipe-sort').addEventListener('change', renderRecipes);
 
 /* Fiche recette */
 let openRecipeId = null, openPortions = 1;
@@ -1459,10 +1599,41 @@ function openRecipe(id){
   document.body.style.overflow = 'hidden';
 }
 function closeRecipe(){
+  releaseWakeLock();
   $('#recipe-sheet').classList.add('hidden');
   $('#recipe-body').innerHTML=''; $('#recipe-title').textContent='';
   document.body.style.overflow = '';
   openRecipeId = null;
+}
+/* Mode cuisine : une étape à la fois, grosse police, écran allumé si possible. */
+let cookIdx = 0;
+function startCookMode(){ cookIdx = 0; acquireWakeLock(); renderCookStep(); }
+function renderCookStep(){
+  const r = RECIPES.find(x=>x.id===openRecipeId); if(!r) return;
+  const total = r.etapes.length;
+  cookIdx = Math.min(Math.max(0, cookIdx), total-1);
+  const ratio = openPortions / r.portions;
+  const ing = r.ingredients.map(i=>{
+    const qty = i.q===null ? '' : `<strong>${fmtQty(i.q*ratio)}${i.u?' '+esc(i.u):''}</strong> `;
+    return `<li>${qty}${esc(i.n)}</li>`;
+  }).join('');
+  $('#recipe-body').innerHTML = `
+    <span class="cook-count">${L('Étape','Step')} ${cookIdx+1} / ${total}</span>
+    <div class="cook-progress" aria-hidden="true"><i style="width:${Math.round(100*(cookIdx+1)/total)}%"></i></div>
+    <p class="cook-step" aria-live="polite">${esc(r.etapes[cookIdx])}</p>
+    <details class="card"><summary>${L('Ingrédients','Ingredients')} (${openPortions} portion${openPortions>1?'s':''})</summary><ul class="ing">${ing}</ul></details>
+    <div class="controls">
+      <button class="btn secondary" id="cook-prev" type="button" ${cookIdx===0?'disabled style="opacity:.45"':''}>${L('Précédent','Previous')}</button>
+      <button class="btn secondary" id="cook-quit" type="button">${L('Quitter','Exit')}</button>
+      <button class="btn" id="cook-next" type="button">${cookIdx+1>=total ? L('Terminé','Done') : L('Suivant','Next')}</button>
+    </div>`;
+  $('#recipe-sheet').scrollTop = 0;
+  $('#cook-prev').addEventListener('click', ()=>{ cookIdx--; renderCookStep(); });
+  $('#cook-quit').addEventListener('click', ()=>{ releaseWakeLock(); renderRecipeBody(); });
+  $('#cook-next').addEventListener('click', ()=>{
+    if(cookIdx+1>=total){ releaseWakeLock(); renderRecipeBody(); toast(L('Bon appétit !','Enjoy your meal!')); }
+    else { cookIdx++; renderCookStep(); }
+  });
 }
 function syncRecipeFavBtn(){
   const b = $('#recipe-fav');
@@ -1480,7 +1651,7 @@ function renderRecipeBody(){
   const n = r.nutri;
   const row = (label,val,unit)=>`<tr><td>${label}</td><td><strong>${val} ${unit}</strong></td><td>${Math.round(val*openPortions)} ${unit}</td></tr>`;
   $('#recipe-body').innerHTML = `
-    ${r.img?`<img class="recipe-photo" src="${r.img}" alt="${esc(r.titre)}" loading="lazy" decoding="async" onerror="this.remove()">`:''}
+    ${r.img?`<img class="recipe-photo" src="${r.img}" alt="${esc(r.titre)}" width="800" height="600" loading="lazy" decoding="async" onerror="this.remove()">`:''}
     <div class="meta">
       <span class="pill carbs">${n.glucides} g glucides / portion</span>
       ${igPill(r.ig, r.igNum)}
@@ -1499,6 +1670,7 @@ function renderRecipeBody(){
     <ul class="ing">${ing}</ul>
     <h3>Préparation</h3>
     <ol class="steps">${r.etapes.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+    <button class="btn" id="cook-mode" type="button">${L('Mode cuisine, une étape à la fois','Cook mode, one step at a time')}</button>
     <h3>Valeurs estimées</h3>
     <table class="nutri">
       <tr><th></th><th>Par portion</th><th>Total (${openPortions} portion${openPortions>1?'s':''})</th></tr>
@@ -1519,6 +1691,7 @@ function renderRecipeBody(){
         <select id="plan-meal">${PLAN_MEALS.map(m=>`<option value="${m}" ${m===(PLAN_MEALS.includes(r.repas[0])?r.repas[0]:'collation')?'selected':''}>${MEALS[m]}</option>`).join('')}</select></div>
     </div>
     <button class="btn" id="plan-add">Ajouter au planning</button>`;
+  $('#cook-mode').addEventListener('click', ()=>startCookMode());
   $('#portions-minus').addEventListener('click', ()=>{ if(openPortions>1){ openPortions--; renderRecipeBody(); } });
   $('#portions-plus').addEventListener('click', ()=>{ if(openPortions<12){ openPortions++; renderRecipeBody(); } });
   $('#plan-add').addEventListener('click', ()=>{
@@ -1548,7 +1721,7 @@ function defaultMoment(){
 }
 function renderMomentChips(){
   $('#moment-chips').innerHTML = Object.keys(MOMENTS).map(k =>
-    `<button class="chip ${k===selectedMoment?'on':''}" data-moment="${k}">${MOMENTS[k]}</button>`
+    `<button class="chip ${k===selectedMoment?'on':''}" data-moment="${k}" aria-pressed="${k===selectedMoment}">${MOMENTS[k]}</button>`
   ).join('');
   $$('#moment-chips .chip').forEach(c => c.addEventListener('click', ()=>{
     selectedMoment = c.dataset.moment; renderMomentChips();
@@ -1578,8 +1751,11 @@ $('#glucose-save').addEventListener('click', ()=>{
   $('#glucose-alert').innerHTML = glucoseAlertHtml(v);
   input.value = ''; $('#glucose-note').value = '';
   renderGlucose();
-  toast('Mesure enregistrée : ' + v + ' mg/dL');
+  toast(L('Mesure enregistrée : ','Reading saved: ') + v + ' mg/dL · ' + glucoseState(v).text);
   vibrate(30);
+});
+$('#glucose-input').addEventListener('keydown', e=>{
+  if(e.key==='Enter'){ e.preventDefault(); $('#glucose-save').click(); }
 });
 function valClass(v){
   if(v < state.profile.targetMin) return 'val-low';
@@ -1599,7 +1775,8 @@ function renderGlucose(){
   $('#stat-count').textContent = ms.length;
   const box = $('#measure-history');
   if(!ms.length){
-    box.innerHTML = '<p class="empty" style="margin:0">Aucune mesure pour le moment.<br>Ta première mesure apparaîtra ici.</p>';
+    box.innerHTML = `<div class="empty" style="margin:0"><p style="margin:0">${L('Aucune mesure pour le moment. Ta première mesure apparaîtra ici.','No readings yet. Your first reading will appear here.')}</p><button class="btn secondary" id="measure-first" type="button">${L('Saisir une mesure','Enter a reading')}</button></div>`;
+    $('#measure-first').addEventListener('click', ()=>{ const i=$('#glucose-input'); i.scrollIntoView({behavior:reducedMotion()?'auto':'smooth',block:'center'}); i.focus(); });
     return;
   }
   const sorted = [...ms].sort((a,b)=> new Date(b.date)-new Date(a.date));
@@ -1609,14 +1786,22 @@ function renderGlucose(){
     if(dk !== lastDay){ html += `<div class="day-title">${esc(dayLabel(m.date))}</div>`; lastDay = dk; }
     html += `<div class="measure-row">
       <span class="measure-val ${valClass(m.valeur)}">${m.valeur}<small> mg/dL</small></span>
-      <span class="measure-info"><strong>${esc(MOMENTS[m.moment]||'')}</strong> · ${fmtTime(m.date)}${m.note?`<br><span class="small muted" data-no-i18n>${esc(m.note)}</span>`:''}</span>
+      <span class="measure-info"><strong>${esc(MOMENTS[m.moment]||'')}</strong> · ${fmtTime(m.date)} ${glucoseStateHtml(m.valeur)}${m.note?`<br><span class="small muted" data-no-i18n>${esc(m.note)}</span>`:''}</span>
       <button class="del-btn" data-del-measure="${m.id}" aria-label="Supprimer cette mesure">${ICONS.trash}</button>
     </div>`;
   }
   box.innerHTML = html;
   box.querySelectorAll('[data-del-measure]').forEach(b => b.addEventListener('click', ()=>{
+    const removed = state.measures.find(m => m.id === b.dataset.delMeasure);
     state.measures = state.measures.filter(m => m.id !== b.dataset.delMeasure);
-    save(); renderGlucose(); drawChart(); toast('Mesure supprimée');
+    save(); renderGlucose(); drawChart(); renderSummary();
+    undoToast(L('Mesure supprimée','Reading deleted'), ()=>{
+      if(removed && !state.measures.some(m=>m.id===removed.id)){
+        state.measures.push(removed);
+        state.measures.sort((a,b2)=> new Date(a.date)-new Date(b2.date));
+        save(); renderGlucose(); drawChart(); renderSummary();
+      }
+    });
   }));
 }
 function drawChart(){
@@ -1911,9 +2096,12 @@ function renderSensor(){
   const caption = $('#chart-caption');
   if(caption){
     const since14 = Date.now() - 14 * 24 * 3600 * 1000;
+    const range = state.profile.targetMin + '–' + state.profile.targetMax + ' mg/dL';
     caption.textContent = points.some(p => p.t >= since14)
-      ? '14 derniers jours · bande verte = ta plage cible · ligne violette = capteur Dexcom · points = mesures au doigt'
-      : '14 derniers jours · bande verte = ta plage cible';
+      ? L('14 derniers jours · bande verte = ta plage cible (' + range + ') · ligne violette = capteur Dexcom · points = mesures au doigt',
+          'Last 14 days · green band = your target range (' + range + ') · purple line = Dexcom sensor · dots = fingerstick readings')
+      : L('14 derniers jours · bande verte = ta plage cible (' + range + ')',
+          'Last 14 days · green band = your target range (' + range + ')');
   }
   if(!points.length){
     summary.innerHTML = '<p class="small muted" style="margin:10px 0 0">Aucune donnée capteur importée pour le moment.' +
@@ -1930,7 +2118,7 @@ function renderSensor(){
   summary.innerHTML =
     '<div class="sensor-last"><span class="sensor-last-num">' + esc(formatSensorValue(last)) + '</span>' +
     (trend ? '<span class="sensor-trend" aria-hidden="true">' + trend.arrow + '</span>' : '') +
-    '<span class="muted" style="font-weight:750">mg/dL · capteur Dexcom</span></div>' +
+    '<span class="muted" style="font-weight:750">mg/dL · capteur Dexcom</span> ' + glucoseStateHtml(last.value) + '</div>' +
     '<p class="small" style="margin:2px 0 0">Dernière valeur capteur : <strong>' + esc(formatSensorValue(last)) + ' mg/dL</strong>' + esc(boundedNote) +
     ' le ' + esc(sensorDateTimeFr(last.t)) + ' (' + esc(sensorAgeFr(last.t, now)) + ')' +
     (trend ? ' · tendance : ' + esc(trend.arrow + ' ' + trend.label) + ' (pente sur ~30 min)'
@@ -2058,7 +2246,11 @@ function renderSessionHistory(){
   if(typeof renderReminderBanner === 'function') renderReminderBanner();
   const box = $('#session-history');
   if(!state.sessions.length){
-    box.innerHTML = '<p class="empty" style="margin:0">Aucune séance pour le moment.<br>Commence par la marche de 10 minutes après un repas.</p>';
+    box.innerHTML = `<div class="empty" style="margin:0"><p style="margin:0">${L('Aucune séance pour le moment. Commence par la marche de 10 minutes après un repas.','No workouts yet. Start with the 10-minute walk after a meal.')}</p><button class="btn secondary" id="session-first" type="button">${L('Voir les séances','See the workouts')}</button></div>`;
+    $('#session-first').addEventListener('click', ()=>{
+      const list = $('#session-list');
+      if(list) list.scrollIntoView({behavior:reducedMotion()?'auto':'smooth',block:'start'});
+    });
     return;
   }
   const sorted = [...state.sessions].sort((a,b)=> new Date(b.date)-new Date(a.date));
@@ -2071,8 +2263,15 @@ function renderSessionHistory(){
       <button class="del-btn" data-del-session="${s.id}" aria-label="Supprimer cette séance">${ICONS.trash}</button>
     </div>`).join('');
   box.querySelectorAll('[data-del-session]').forEach(b => b.addEventListener('click', ()=>{
+    const removed = state.sessions.find(s => s.id === b.dataset.delSession);
     state.sessions = state.sessions.filter(s => s.id !== b.dataset.delSession);
-    save(); renderSessionHistory(); renderWeek(); toast('Séance supprimée');
+    save(); renderSessionHistory(); renderWeek();
+    undoToast(L('Séance supprimée','Workout deleted'), ()=>{
+      if(removed && !state.sessions.some(s=>s.id===removed.id)){
+        state.sessions.push(removed);
+        save(); renderSessionHistory(); renderWeek();
+      }
+    });
   }));
 }
 
@@ -2096,8 +2295,8 @@ function exercisePairHTML(slug, alt, big){
   const base = 'media/exercises/' + slug;
   return `<div class="ex-media${big ? ' big' : ''}" data-ex-pair>
     <div class="ex-pair">
-      <img src="${base}.webp" alt="${alt}" loading="lazy" decoding="async">
-      <img src="${base}-fin.webp" alt="${alt}" loading="lazy" decoding="async">
+      <img src="${base}.webp" alt="${alt}" width="800" height="600" loading="lazy" decoding="async">
+      <img src="${base}-fin.webp" alt="${alt}" width="800" height="600" loading="lazy" decoding="async">
     </div>
   </div>`;
 }
@@ -2152,7 +2351,7 @@ function openStepsList(sessionId){
     <div class="steps-list">
       ${s.steps.map((step,i) => `
       <button type="button" class="step-row" data-demo="${i}">
-        <span class="step-thumb">${step.media ? `<img src="media/exercises/${esc(step.media.slug)}.webp" alt="${esc(step.media.alt || step.nom)}" loading="lazy" decoding="async">` : ''}</span>
+        <span class="step-thumb">${step.media ? `<img src="media/exercises/${esc(step.media.slug)}.webp" alt="${esc(step.media.alt || step.nom)}" width="800" height="600" loading="lazy" decoding="async">` : ''}</span>
         <span class="step-info"><strong>${esc(step.nom)}</strong><span class="small">${esc(step.detail||'')}</span></span>
         <span class="step-dur">${esc(stepDurationLabel(step))}</span>
       </button>`).join('')}
@@ -2204,6 +2403,7 @@ function openSafety(sessionId){
         ${SAFETY.map(t=>`<li>${esc(t)}</li>`).join('')}
       </ul>
     </div>
+    <div class="measure-reminder"><span aria-hidden="true">🩸</span><span>${L('Pense à mesurer ta glycémie avant la séance, puis après. Note les valeurs ici pour suivre l\'effet du sport.','Remember to check your glucose before the workout, then after. Log the values here to see how exercise affects you.')}</span></div>
     <div class="card">
       <label for="glucose-before" style="font-weight:700">Glycémie avant la séance (mg/dL, optionnel)</label>
       <input id="glucose-before" class="big-input" type="number" inputmode="numeric" min="20" max="600" placeholder="—" style="margin-top:8px">
@@ -2226,6 +2426,7 @@ function startPlayer(session, glucoseBefore){
     timerId:null, paused:false, startedAt:Date.now(), glucoseBefore,
     activeSeconds:0, lastTick:Date.now()
   };
+  acquireWakeLock();
   renderStep();
   player.timerId = setInterval(tick, 200);
 }
@@ -2240,7 +2441,7 @@ function renderStep(){
   const pct = Math.round(100 * player.idx / player.steps.length);
   $('#session-body').innerHTML = `
     <div class="player">
-      <div class="step-count">Étape ${player.idx+1} / ${player.steps.length}${step.repos?' · repos':''}</div>
+      <div class="step-count">Étape ${player.idx+1} / ${player.steps.length}${step.repos?`<span class="rest-badge">${L('Repos','Rest')}</span>`:''}</div>
       <div class="progress"><i style="width:${pct}%"></i></div>
       ${exerciseMediaHTML(step, false)}
       <div class="ex-name">${esc(step.nom)}</div>
@@ -2264,6 +2465,7 @@ function renderStep(){
   const doneBtn = $('#player-done');
   if(doneBtn) doneBtn.addEventListener('click', nextStep);
   bindExerciseMedia($('#session-body'));
+  speakCue(step.nom + (next ? '. ' + L('Ensuite : ','Next: ') + next.nom : '. ' + L('Dernier exercice','Last exercise')));
 }
 function fmtClock(sec){
   sec = Math.max(0, Math.ceil(sec));
@@ -2309,12 +2511,13 @@ function nextStep(){
 }
 function stopTimer(){ if(player && player.timerId) clearInterval(player.timerId); }
 function quitPlayer(){
-  stopTimer(); player = null;
+  stopTimer(); player = null; releaseWakeLock(); stopSpeaking();
   closeSessionSheet();
   toast('Séance interrompue, rien n\'a été enregistré');
 }
 function finishPlayer(){
-  stopTimer();
+  stopTimer(); releaseWakeLock();
+  speakCue(L('Séance terminée. Pense à mesurer ta glycémie.','Workout done. Remember to check your glucose.'));
   const s = player.session;
   const dureeMin = Math.max(1, Math.round(player.activeSeconds/60));
   const glucoseBefore = player.glucoseBefore;
@@ -2332,6 +2535,7 @@ function finishPlayer(){
         <button class="chip" data-feel="modérée">Modérée</button>
         <button class="chip" data-feel="difficile">Difficile</button>
       </div>
+      <div class="measure-reminder"><span aria-hidden="true">🩸</span><span>${L('Pense à mesurer ta glycémie maintenant, après la séance.','Remember to check your glucose now, after the workout.')}</span></div>
       <label for="glucose-after" style="font-weight:700">Glycémie après la séance (mg/dL, optionnel)</label>
       <input id="glucose-after" class="big-input" type="number" inputmode="numeric" min="20" max="600" placeholder="—" style="margin-top:8px">
       <div id="after-alert"></div>
@@ -2358,7 +2562,7 @@ function finishPlayer(){
   });
 }
 function closeSessionSheet(){
-  stopTimer(); player = null;
+  stopTimer(); player = null; releaseWakeLock(); stopSpeaking();
   $('#session-sheet').classList.add('hidden');
   $('#session-body').innerHTML=''; $('#session-title').textContent='';
   document.body.style.overflow = '';
@@ -2399,7 +2603,7 @@ function renderSummary(){
     ? [...state.measures].sort((a,b)=> new Date(b.date)-new Date(a.date))[0] : null;
   const today = (new Date().getDay()+6)%7;
   box.innerHTML = `
-    <button data-go="glycemie"><span class="summary-icon" aria-hidden="true">${ICONS.glycemie}</span><span class="lab">Dernière mesure au doigt</span><span class="num">${last ? last.valeur + ' mg/dL' : '—'}</span></button>
+    <button data-go="glycemie"><span class="summary-icon" aria-hidden="true">${ICONS.glycemie}</span><span class="lab">Dernière mesure au doigt</span><span class="num">${last ? last.valeur + ' mg/dL' : '—'}</span>${last ? glucoseStateHtml(last.valeur) : ''}</button>
     <button data-go="planning"><span class="summary-icon" aria-hidden="true">${ICONS.planning}</span><span class="lab">Glucides prévus aujourd'hui</span><span class="num">${fmtNum(dayCarbs(today))} g</span></button>`;
   box.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', ()=>showTab(b.dataset.go)));
 }
@@ -2433,9 +2637,14 @@ function renderPlanMeals(){
     toast('Choisis une recette, puis « Ajouter au planning »');
   }));
   $$('#plan-meals [data-unplan]').forEach(b => b.addEventListener('click', ()=>{
-    if(state.plan[planDay]) delete state.plan[planDay][b.dataset.unplan];
+    const day = planDay, meal = b.dataset.unplan;
+    const removed = state.plan[day] ? state.plan[day][meal] : null;
+    if(state.plan[day]) delete state.plan[day][meal];
     save(); renderPlanning(); renderSummary();
-    toast('Retiré du planning');
+    undoToast(L('Retiré du planning','Removed from the plan'), ()=>{
+      if(removed){ state.plan[day] = state.plan[day] || {}; state.plan[day][meal] = removed;
+        save(); renderPlanning(); renderSummary(); }
+    });
   }));
 }
 function renderPlanSport(){
@@ -2448,8 +2657,11 @@ function renderPlanSport(){
       <button class="del-btn" id="sport-unplan" aria-label="Retirer la séance du planning">${ICONS.trash}</button></div>
       <button class="btn" id="sport-start-planned" style="margin-top:10px">${ICONS.play} Commencer cette séance</button>`;
     $('#sport-unplan').addEventListener('click', ()=>{
-      delete state.sportPlan[planDay]; save(); renderPlanning();
-      toast('Séance retirée du planning');
+      const day = planDay, removed = state.sportPlan[day];
+      delete state.sportPlan[day]; save(); renderPlanning();
+      undoToast(L('Séance retirée du planning','Workout removed from the plan'), ()=>{
+        if(removed){ state.sportPlan[day] = removed; save(); renderPlanning(); }
+      });
     });
     $('#sport-start-planned').addEventListener('click', ()=>openSafety(s.id));
   }else{
@@ -2500,19 +2712,43 @@ function shoppingItems(){
   state.shopping.manual.forEach(name => items.push({key:'man:'+norm(name), name, qty:0, unit:'', hasQty:false, manual:true}));
   return items;
 }
+/* Rayons de courses, déduits du nom de l'ingrédient. */
+const SHOP_AISLES = [
+  {id:'frais', fr:'Fruits et légumes', en:'Fruit and vegetables', words:['epinard','tomate','oignon','citron','brocoli','poivron','courgette','concombre','carotte','chou','gombos','haricots verts','légumes','legumes','fruits rouges','pomme','avocat','ail','gingembre','coriandre','persil','menthe','patate douce']},
+  {id:'proteines', fr:'Viandes, poissons et œufs', en:'Meat, fish and eggs', words:['poulet','bœuf','boeuf','poisson','saumon','thon','œufs','oeufs','tofu']},
+  {id:'cremerie', fr:'Produits laitiers', en:'Dairy', words:['yaourt','feta','lait']},
+  {id:'epicerie', fr:'Épicerie', en:'Pantry', words:['riz','fonio','quinoa','lentilles','pois chiches','haricots blancs','avoine','pain','nouilles','chia','noix','amandes','cacahuète','cacao','huile','moutarde','bouillon','coco']},
+  {id:'epices', fr:'Épices et condiments', en:'Spices and condiments', words:['cannelle','cumin','curcuma','curry','paprika','thym','laurier','piment','vanille','édulcorant','edulcorant','sauce soja']},
+  {id:'autres', fr:'Autres', en:'Other', words:[]}
+];
+function aisleFor(item){
+  const name = norm(item.name);
+  for(const aisle of SHOP_AISLES){
+    if(aisle.words.some(w => name.includes(norm(w)))) return aisle;
+  }
+  return SHOP_AISLES[SHOP_AISLES.length-1];
+}
 function renderShopping(){
   const items = shoppingItems();
   const checked = state.shopping.checked;
+  const stock = state.shopping.stock || [];
   let html = '<h3 style="margin-top:0">Liste de courses</h3>';
   if(!items.length){
-    html += '<p class="empty" style="margin:0;padding:10px 0">Planifie des repas pour générer ta liste.</p>';
+    html += `<div class="empty" style="margin:0;padding:10px 0"><p style="margin:0">${L('Planifie des repas pour générer ta liste.','Plan meals to generate your list.')}</p><button class="btn secondary" id="shop-plan-first" type="button">${L('Choisir une recette','Choose a recipe')}</button></div>`;
   }else{
-    html += items.map(it=>{
+    const rowHtml = it=>{
       const done = checked.includes(it.key);
+      const inStock = stock.includes(it.key);
       const qty = it.hasQty && it.qty>0 ? ` <span class="qty">· ${fmtQty(it.qty)}${it.unit?' '+esc(it.unit):''}</span>` : '';
-      return `<div class="shop-row"><input type="checkbox" data-shop="${esc(it.key)}" ${done?'checked':''} aria-label="Cocher ${esc(it.name)}">
+      return `<div class="shop-row${inStock?' in-stock':''}"><label class="shop-check"><input type="checkbox" data-shop="${esc(it.key)}" ${done?'checked':''} aria-label="${L('Cocher','Check')} ${esc(it.name)}"></label>
         <span class="plan-main ${done?'done':''}" ${it.manual||it.product?'data-no-i18n':''}>${esc(it.name)}${it.brand?' <span class="small muted">· '+esc(it.brand)+'</span>':''}${qty}</span>
+        <button class="stock-btn" type="button" data-stock="${esc(it.key)}" aria-pressed="${inStock}" aria-label="${L('Déjà en stock','Already in stock')} : ${esc(it.name)}">${L('En stock','In stock')}</button>
         ${it.manual?`<button class="del-btn" data-shop-del="${esc(it.name)}" aria-label="Retirer cet article">${ICONS.trash}</button>`:''}${it.product?`<button class="del-btn" data-shop-product-del="${esc(it.barcode)}" aria-label="Retirer cet article">${ICONS.trash}</button>`:''}</div>`;
+    };
+    html += SHOP_AISLES.map(aisle=>{
+      const group = items.filter(it => aisleFor(it).id === aisle.id);
+      if(!group.length) return '';
+      return `<h4 class="shop-aisle">${esc(L(aisle.fr, aisle.en))}</h4>` + group.map(rowHtml).join('');
     }).join('');
   }
   html += `<div class="btn-row" style="margin-top:12px">
@@ -2522,6 +2758,15 @@ function renderShopping(){
     ${items.length?'<button class="btn secondary" id="shop-share" style="margin-top:10px">Partager la liste</button>':''}
     <p class="small muted" style="margin:10px 0 0">Quantités pour 1 portion de chaque repas planifié, à ajuster selon tes produits.</p>`;
   $('#plan-shopping').innerHTML = html;
+  const planFirst = $('#shop-plan-first');
+  if(planFirst) planFirst.addEventListener('click', ()=>showTab('recettes'));
+  $$('#plan-shopping [data-stock]').forEach(b => b.addEventListener('click', ()=>{
+    const key = b.dataset.stock;
+    state.shopping.stock = state.shopping.stock || [];
+    const i = state.shopping.stock.indexOf(key);
+    if(i>=0) state.shopping.stock.splice(i,1); else state.shopping.stock.push(key);
+    save(); renderShopping();
+  }));
   $$('#plan-shopping [data-shop]').forEach(c => c.addEventListener('change', ()=>{
     const key = c.dataset.shop;
     const i = state.shopping.checked.indexOf(key);
@@ -2530,12 +2775,21 @@ function renderShopping(){
     save(); renderShopping();
   }));
   $$('#plan-shopping [data-shop-del]').forEach(b => b.addEventListener('click', ()=>{
-    state.shopping.manual = state.shopping.manual.filter(n => n !== b.dataset.shopDel);
+    const removed = b.dataset.shopDel;
+    state.shopping.manual = state.shopping.manual.filter(n => n !== removed);
     save(); renderShopping();
+    undoToast(L('Article retiré','Item removed'), ()=>{
+      if(!state.shopping.manual.includes(removed)){ state.shopping.manual.push(removed); save(); renderShopping(); }
+    });
   }));
   $$('#plan-shopping [data-shop-product-del]').forEach(b => b.addEventListener('click', ()=>{
+    const removed = (state.shopping.products || []).filter(item => item.barcode === b.dataset.shopProductDel);
     state.shopping.products = (state.shopping.products || []).filter(item => item.barcode !== b.dataset.shopProductDel);
     save(); renderShopping();
+    undoToast(L('Article retiré','Item removed'), ()=>{
+      removed.forEach(item=>{ if(!state.shopping.products.some(x=>x.barcode===item.barcode)) state.shopping.products.push(item); });
+      save(); renderShopping();
+    });
   }));
   const addManual = ()=>{
     const v = $('#shop-manual').value.trim();
@@ -2547,9 +2801,16 @@ function renderShopping(){
   $('#shop-manual').addEventListener('keydown', e=>{ if(e.key==='Enter') addManual(); });
   const shareBtn = $('#shop-share');
   if(shareBtn) shareBtn.addEventListener('click', async ()=>{
-    const lines = shoppingItems().map(it=>{
-      const qty = it.hasQty && it.qty>0 ? ` — ${fmtQty(it.qty)}${it.unit?' '+it.unit:''}` : '';
-      return (state.shopping.checked.includes(it.key) ? '☑ ' : '☐ ') + it.name + qty;
+    const stockKeys = state.shopping.stock || [];
+    const lines = [];
+    SHOP_AISLES.forEach(aisle=>{
+      const group = shoppingItems().filter(it => aisleFor(it).id === aisle.id && !stockKeys.includes(it.key));
+      if(!group.length) return;
+      lines.push(L(aisle.fr, aisle.en).toUpperCase());
+      group.forEach(it=>{
+        const qty = it.hasQty && it.qty>0 ? ` — ${fmtQty(it.qty)}${it.unit?' '+it.unit:''}` : '';
+        lines.push((state.shopping.checked.includes(it.key) ? '☑ ' : '☐ ') + it.name + qty);
+      });
     });
     const text = L('Liste de courses GlucoCuisine','GlucoCuisine shopping list') + '\n' + lines.join('\n');
     try{
@@ -2994,6 +3255,9 @@ function renderProfile(){
   $('#p-target-max').value = p.targetMax;
   $('#p-level').value = p.level;
   $('#p-limits').value = (p.lang==='en' && p.limits==='Dos fragile (hernies lombaires)') ? 'Fragile back (lumbar hernias)' : p.limits;
+  const bigText = $('#p-big-text'); if(bigText) bigText.checked = !!p.bigText;
+  const voiceCues = $('#p-voice-cues'); if(voiceCues) voiceCues.checked = !!p.voiceCues;
+  applyTextSize();
   if(typeof renderReminders === 'function') renderReminders();
 }
 function bindProfile(){
@@ -3020,6 +3284,17 @@ function bindProfile(){
   $('#p-limits').addEventListener('change', e=>{ const v=e.target.value.trim(); state.profile.limits = v==='Fragile back (lumbar hernias)' ? 'Dos fragile (hernies lombaires)' : v; save(); toast('Profil enregistré'); });
   const langSelect = $('#p-lang');
   if(langSelect) langSelect.addEventListener('change', e=>setLanguage(e.target.value,true));
+  const bigText = $('#p-big-text');
+  if(bigText) bigText.addEventListener('change', e=>{
+    state.profile.bigText = !!e.target.checked; save(); applyTextSize(); drawChart();
+    toast(L('Profil enregistré','Profile saved'));
+  });
+  const voiceCues = $('#p-voice-cues');
+  if(voiceCues) voiceCues.addEventListener('change', e=>{
+    state.profile.voiceCues = !!e.target.checked; save();
+    if(!state.profile.voiceCues) stopSpeaking();
+    toast(L('Profil enregistré','Profile saved'));
+  });
 }
 function download(filename, content, type){
   const blob = new Blob([content], {type});
@@ -3049,11 +3324,13 @@ $('#delete-data').addEventListener('click', ()=>{
   if(!confirm('Supprimer toutes tes données (mesures au doigt, données capteur, séances, favoris, profil) ? C\'est définitif.')) return;
   try{ localStorage.removeItem(STORE_KEY); }catch(e){}
   const keepLang = state.profile.lang;
+  const keepBigText = state.profile.bigText, keepVoice = state.profile.voiceCues;
   state = clone(DEFAULT_STATE);
   state.profile.lang = keepLang;
+  state.profile.bigText = keepBigText; state.profile.voiceCues = keepVoice;
   save();
   if(typeof applyLanguage === 'function') applyLanguage(false);
-  applyTheme(); renderMealChips(); renderRecipes(); renderSummary(); renderPlanning(); renderSessions();
+  applyTheme(); applyTextSize(); renderMealChips(); renderRecipes(); renderSummary(); renderPlanning(); renderSessions();
   renderWeek(); renderSessionHistory(); renderGlucose(); renderProfile(); drawChart(); maybeOnboarding();
   const sensorStatus = $('#sensor-status'); if(sensorStatus) sensorStatus.textContent = '';
   toast('Données supprimées');
@@ -3253,7 +3530,7 @@ function mergeStates(local, cloud){
 
 function rerenderAll(){
   if(typeof applyLanguage === 'function') applyLanguage(false);
-  applyTheme(); renderMealChips(); renderRecipes(); renderSummary(); renderPlanning();
+  applyTheme(); applyTextSize(); renderMealChips(); renderRecipes(); renderSummary(); renderPlanning();
   renderSessions(); renderWeek(); renderSessionHistory(); renderGlucose();
   renderProfile(); drawChart(); renderAccount(true);
   if(state.onboarded) $('#onboarding').classList.add('hidden');
@@ -4176,6 +4453,12 @@ const I18N_EN = {
 Object.assign(I18N_EN,{
   "Recettes · Sport · Glycémie":"Recipes · Exercise · Glucose",
   "Glucides max / portion":"Max carbs / serving","Sans limite":"No limit",
+  "Trier":"Sort","Ordre habituel":"Usual order","Glucides croissants":"Lowest carbs first","Temps croissant":"Quickest first",
+  "Chercher une recette ou un ingrédient":"Search for a recipe or ingredient",
+  "Texte plus grand":"Larger text",
+  "Augmente la taille du texte dans toute l'application.":"Makes text bigger across the whole app.",
+  "Annonces vocales du sport":"Spoken exercise cues",
+  "Lit à voix haute le nom de chaque exercice pendant une séance.":"Reads each exercise name aloud during a workout.",
   "Légumes non féculents : salade, brocoli, haricots verts, chou, poivrons, gombos":
     "Non-starchy vegetables: salad, broccoli, green beans, cabbage, peppers, okra",
   "Protéines : poulet, poisson, œufs, tofu, lentilles":"Protein: chicken, fish, eggs, tofu, lentils",
@@ -5299,6 +5582,7 @@ window.GlucoCuisineBarcode = {
 selectedMoment = defaultMoment();
 applyLanguage(false);
 applyTheme();
+applyTextSize();
 renderNav();
 renderMealChips();
 renderRecipes();
