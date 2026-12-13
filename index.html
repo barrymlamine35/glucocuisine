@@ -7,6 +7,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="GlucoCuisine">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%230b6e4f'/%3E%3Cpath d='M12 4.5s5.5 5.7 5.5 9.3a5.5 5.5 0 0 1-11 0C6.5 10.2 12 4.5 12 4.5Z' fill='white'/%3E%3C/svg%3E">
 <title>GlucoCuisine</title>
 <style>
@@ -247,6 +251,50 @@ body{min-height:100vh;min-height:100dvh}
 #lock-screen h2{font-family:Georgia,serif;font-size:1.7rem;margin:.8rem 0 .4rem}
 #lock-screen .lock-error{background:var(--danger-bg);color:var(--danger);border:1px solid var(--danger);border-radius:14px;padding:10px 12px;font-size:.92rem;margin:0 0 12px}
 #account-card .acc-bio{border-top:1px solid var(--border);margin-top:14px;padding-top:14px}
+
+/* Rapport médecin, rappels, installation */
+.reminder-banner{{margin-bottom:15px}}
+.reminder-banner[hidden]{{display:none!important}}
+.reminder-item{{display:flex;align-items:center;gap:12px;background:linear-gradient(145deg,rgba(52,211,153,.20),rgba(45,212,191,.10));border:1px solid var(--border-strong);border-radius:22px;padding:14px 15px;margin-bottom:10px;box-shadow:var(--shadow-soft)}}
+.reminder-item p{{flex:1;margin:0;font-weight:750}}
+.reminder-item .btn{{width:auto;min-height:48px;padding:.65rem 1rem;flex:none}}
+.reminder-dismiss{{background:none;border:0;color:var(--muted);font-weight:750;min-height:44px;padding:6px;flex:none}}
+.report-periods{{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:13px 0}}
+.report-periods .chip{{border-radius:17px;min-height:52px}}
+.reminder-row{{display:grid;grid-template-columns:1fr auto;gap:8px 14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--border)}}
+.reminder-row:last-of-type{{border-bottom:0}}
+.reminder-row label{{font-weight:850}}
+.reminder-row .reminder-desc{{grid-column:1;color:var(--muted);font-size:.9rem;margin-top:-5px}}
+.reminder-controls{{display:flex;align-items:center;gap:10px}}
+.reminder-controls input[type="time"]{{width:122px;min-height:48px}}
+.reminder-controls input[type="checkbox"],.reminder-days input[type="checkbox"]{{width:26px;height:26px;flex:none;accent-color:var(--accent);padding:0}}
+.reminder-days{{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:7px}}
+.reminder-days label{{display:inline-flex;align-items:center;gap:6px;background:var(--chip);border:1px solid var(--border);border-radius:99px;padding:7px 10px;min-height:44px;font-size:.9rem}}
+.install-steps{{margin:.5rem 0 0;padding-left:1.25rem}}
+.install-steps li{{margin:.35rem 0}}
+@media (max-width:480px){{.reminder-item{{align-items:stretch;flex-wrap:wrap}}.reminder-item p{{flex-basis:calc(100% - 74px)}}.reminder-item .btn{{flex:1}}}}
+
+/* Rapport médecin imprimable */
+#print-report{display:none}
+@media print{
+  @page{margin:14mm}
+  html,body{background:#fff!important;color:#111!important}
+  body>*:not(#print-report){display:none!important}
+  #print-report{display:block!important;font-family:Arial,Helvetica,sans-serif;color:#111;font-size:11pt;line-height:1.4}
+  #print-report .report-head{border-bottom:3px solid #047857;padding-bottom:10px;margin-bottom:16px}
+  #print-report h1{font-family:Georgia,serif;font-size:24pt;margin:0;color:#064e3b}
+  #print-report h2{font-family:Georgia,serif;font-size:15pt;margin:20px 0 8px;color:#064e3b}
+  #print-report p{margin:5px 0}
+  #print-report .report-meta{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;margin-top:10px}
+  #print-report .report-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+  #print-report .report-summary div{border:1px solid #a7c4b5;border-radius:8px;padding:9px;background:#f2f8f5}
+  #print-report .report-summary strong{display:block;font-size:16pt;color:#064e3b}
+  #print-report table{width:100%;border-collapse:collapse;margin:8px 0 14px}
+  #print-report th,#print-report td{border-bottom:1px solid #ccd8d1;padding:6px 7px;text-align:left;vertical-align:top}
+  #print-report th{background:#e7f3ec;color:#064e3b}
+  #print-report tr{break-inside:avoid}
+  #print-report .report-note{border:1px solid #d6c48a;background:#fff8df;border-radius:8px;padding:10px;margin-top:18px}
+}
 </style>
 </head>
 <body>
@@ -259,6 +307,7 @@ body{min-height:100vh;min-height:100dvh}
 </header>
 
 <main class="wrap">
+  <div class="reminder-banner" id="reminder-banner" hidden aria-live="polite"></div>
   <!-- RECETTES -->
   <section id="view-recettes" class="view active" aria-label="Recettes">
     <div class="summary" id="home-summary"></div>
@@ -344,6 +393,18 @@ body{min-height:100vh;min-height:100dvh}
       <canvas id="chart" aria-label="Graphique des mesures des 14 derniers jours"></canvas>
       <p class="small muted" style="text-align:center;margin:4px 0 0" id="chart-caption">14 derniers jours · bande verte = ta plage cible</p>
     </div>
+    <div class="card" id="doctor-report-card">
+      <h3 style="margin-top:0">Rapport pour le médecin</h3>
+      <p class="small muted" style="margin:0">Choisis la période. Le rapport s’ouvre en version propre à imprimer : dans la fenêtre, choisis « Enregistrer au format PDF ».</p>
+      <div class="report-periods" role="group" aria-label="Période du rapport">
+        <button class="chip" type="button" data-report-days="7" aria-pressed="false">7 jours</button>
+        <button class="chip on" type="button" data-report-days="14" aria-pressed="true">14 jours</button>
+        <button class="chip" type="button" data-report-days="30" aria-pressed="false">30 jours</button>
+      </div>
+      <button class="btn" id="doctor-report" type="button">Rapport pour le médecin (PDF)</button>
+      <button class="btn secondary" id="doctor-report-text" type="button" style="margin-top:10px">Télécharger le rapport en texte</button>
+      <p class="small muted" id="doctor-report-status" role="status" style="margin:10px 0 0"></p>
+    </div>
     <h3>Historique</h3>
     <div class="card" id="measure-history"></div>
   </section>
@@ -385,13 +446,16 @@ body{min-height:100vh;min-height:100dvh}
         <input id="p-limits" type="text" placeholder="ex. dos fragile">
       </div>
     </div>
+    <div class="card" id="reminders-card"></div>
+    <div class="card" id="install-card"></div>
     <div class="card">
       <h3 style="margin-top:0">Mes données</h3>
-      <p class="small muted">Tout est gardé sur ce téléphone uniquement (pas de compte, pas de cloud).</p>
+      <p class="small muted">Exporte tes données, génère le rapport pour ton médecin ou supprime tout de cet appareil. Si tu es connecté, la suppression est aussi synchronisée.</p>
       <div class="btn-row" style="margin-bottom:10px">
         <button class="btn secondary" id="export-json">Exporter (JSON)</button>
         <button class="btn secondary" id="export-csv">Glycémie (CSV)</button>
       </div>
+      <button class="btn secondary" id="doctor-report-profile" type="button" style="margin-bottom:10px">Rapport pour le médecin</button>
       <button class="btn danger" id="delete-data">Supprimer mes données</button>
     </div>
     <div class="disclaimer">
@@ -452,6 +516,7 @@ body{min-height:100vh;min-height:100dvh}
     <button class="btn" id="ob-start">Commencer</button>
   </div>
 </div>
+<section id="print-report" aria-hidden="true"></section>
 <div id="toast" role="status"></div>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -697,13 +762,33 @@ const STORE_KEY = 'recettesGlycemie.v1';
 const clone = o => window.structuredClone ? structuredClone(o) : JSON.parse(JSON.stringify(o));
 const DEFAULT_STATE = {
   profile:{type:'type2',targetMin:70,targetMax:180,level:'debutant',limits:'Dos fragile (hernies lombaires)',theme:''},
+  reminders:{morning:{enabled:false,time:'07:30'},evening:{enabled:false,time:'21:00'},sport:{enabled:false,time:'18:00',days:[1,3,5]}},
   favorites:[], measures:[], sessions:[],
   plan:{}, sportPlan:{}, shopping:{checked:[],manual:[]}, onboarded:false, updatedAt:0
 };
+
+function normalizeReminderTime(value, fallback){
+  return /^\d{2}:\d{2}$/.test(String(value || '')) ? String(value) : fallback;
+}
+function normalizeReminders(data){
+  const src = (data && typeof data === 'object') ? data : {};
+  const one = (key) => {
+    const item = (src[key] && typeof src[key] === 'object') ? src[key] : {};
+    const base = DEFAULT_STATE.reminders[key];
+    const out = {enabled:!!item.enabled, time:normalizeReminderTime(item.time, base.time)};
+    if(key === 'sport'){
+      const days = Array.isArray(item.days) ? item.days.filter(d => Number.isInteger(d) && d >= 0 && d <= 6) : base.days;
+      out.days = [1,2,3,4,5,6,0].filter(d => days.includes(d));
+    }
+    return out;
+  };
+  return {morning:one('morning'), evening:one('evening'), sport:one('sport')};
+}
 function normalizeState(data){
   data = (data && typeof data==='object') ? data : {};
   return {
     profile:(()=>{ const p=Object.assign({}, DEFAULT_STATE.profile, data.profile||{}); delete p.carbsMeal; delete p.carbsDay; return p; })(),
+    reminders:normalizeReminders(data.reminders),
     favorites:Array.isArray(data.favorites)?data.favorites:[],
     measures:Array.isArray(data.measures)?data.measures:[],
     sessions:Array.isArray(data.sessions)?data.sessions:[],
@@ -1084,6 +1169,7 @@ function valClass(v){
   return 'val-ok';
 }
 function renderGlucose(){
+  if(typeof renderReminderBanner === 'function') renderReminderBanner();
   const ms = state.measures;
   const weekAgo = Date.now() - 7*24*3600*1000;
   const recent = ms.filter(m => new Date(m.date).getTime() >= weekAgo);
@@ -1234,6 +1320,7 @@ function renderWeek(){
   }).join('');
 }
 function renderSessionHistory(){
+  if(typeof renderReminderBanner === 'function') renderReminderBanner();
   const box = $('#session-history');
   if(!state.sessions.length){
     box.innerHTML = '<p class="empty" style="margin:0">Aucune séance pour le moment.<br>Commence par la marche de 10 minutes après un repas.</p>';
@@ -1595,6 +1682,380 @@ $('#ob-start').addEventListener('click', ()=>{
   toast('Bienvenue dans GlucoCuisine');
 });
 
+
+/* ============ Rapport pour le médecin + rappels ============ */
+const GC_WIDGET = !!document.getElementById('rg-app');
+const DIABETES_TYPE_LABELS = {type1:'Type 1',type2:'Type 2',prediabete:'Prédiabète',gestationnel:'Gestationnel'};
+let reportDays = 14;
+
+function reportDateFr(d){
+  return d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+}
+function reportShortDateFr(d){
+  return d.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric'});
+}
+function reportNumber(v, digits){
+  if(v === null || v === undefined || !isFinite(v)) return '—';
+  const n = Number(v.toFixed(digits === undefined ? 1 : digits));
+  return String(n).replace('.', ',');
+}
+function buildDoctorReport(days, now){
+  const period = [7,14,30].includes(Number(days)) ? Number(days) : 14;
+  const end = now instanceof Date ? new Date(now) : new Date();
+  const start = new Date(end);
+  start.setHours(0,0,0,0);
+  start.setDate(start.getDate() - (period - 1));
+  const inPeriod = item => {
+    const t = new Date(item && item.date).getTime();
+    return isFinite(t) && t >= start.getTime() && t <= end.getTime();
+  };
+  const measures = (state.measures || [])
+    .filter(m => inPeriod(m) && isFinite(Number(m.valeur)))
+    .map(m => Object.assign({}, m, {valeur:Number(m.valeur)}))
+    .sort((a,b) => new Date(a.date) - new Date(b.date));
+  const sessions = (state.sessions || []).filter(inPeriod)
+    .sort((a,b) => new Date(a.date) - new Date(b.date));
+  const values = measures.map(m => m.valeur);
+  const sum = values.reduce((a,b) => a+b, 0);
+  const inRange = measures.filter(m => m.valeur >= state.profile.targetMin && m.valeur <= state.profile.targetMax).length;
+  const moments = {};
+  Object.keys(MOMENTS).forEach(key => {
+    const list = measures.filter(m => m.moment === key);
+    moments[key] = {
+      count:list.length,
+      average:list.length ? list.reduce((a,m) => a+m.valeur,0) / list.length : null
+    };
+  });
+  return {
+    days:period, start, end, measures, sessions,
+    profile:Object.assign({}, state.profile),
+    count:measures.length,
+    average:measures.length ? sum / measures.length : null,
+    min:measures.length ? Math.min.apply(null, values) : null,
+    max:measures.length ? Math.max.apply(null, values) : null,
+    inRange,
+    inRangePct:measures.length ? 100 * inRange / measures.length : null,
+    below70:measures.filter(m => m.valeur < 70).length,
+    above180:measures.filter(m => m.valeur > 180).length,
+    above250:measures.filter(m => m.valeur > 250).length,
+    moments,
+    sessionMinutes:sessions.reduce((a,s) => a + (Number(s.dureeMin) || 0), 0)
+  };
+}
+function doctorReportText(report){
+  const r = report || buildDoctorReport(reportDays);
+  const lines = [
+    'GlucoCuisine — Rapport pour le médecin',
+    'Période : ' + reportDateFr(r.start) + ' au ' + reportDateFr(r.end) + ' (' + r.days + ' jours)',
+    'Profil : ' + (DIABETES_TYPE_LABELS[r.profile.type] || r.profile.type || 'Non renseigné'),
+    'Plage cible renseignée dans l’application : ' + r.profile.targetMin + '–' + r.profile.targetMax + ' mg/dL',
+    '',
+    'RÉSUMÉ DES MESURES',
+    'Nombre de mesures : ' + r.count,
+    'Moyenne : ' + (r.average === null ? '—' : reportNumber(r.average) + ' mg/dL'),
+    'Minimum : ' + (r.min === null ? '—' : r.min + ' mg/dL'),
+    'Maximum : ' + (r.max === null ? '—' : r.max + ' mg/dL'),
+    'Temps dans la plage cible : ' + (r.inRangePct === null ? '—' : reportNumber(r.inRangePct) + ' % (' + r.inRange + '/' + r.count + ')'),
+    'Mesures sous 70 mg/dL : ' + r.below70,
+    'Mesures au-dessus de 180 mg/dL : ' + r.above180,
+    'Mesures au-dessus de 250 mg/dL : ' + r.above250,
+    '',
+    'MOYENNES PAR MOMENT'
+  ];
+  Object.keys(MOMENTS).forEach(key => {
+    const m = r.moments[key];
+    lines.push(MOMENTS[key] + ' : ' + (m.average === null ? '—' : reportNumber(m.average) + ' mg/dL') + ' (' + m.count + ' mesure' + (m.count > 1 ? 's' : '') + ')');
+  });
+  lines.push('', 'MESURES (ordre chronologique)');
+  if(!r.measures.length) lines.push('Aucune mesure sur la période.');
+  r.measures.forEach(m => {
+    const d = new Date(m.date);
+    lines.push(reportShortDateFr(d) + ' | ' + fmtTime(m.date) + ' | ' + (MOMENTS[m.moment] || m.moment || 'Moment non renseigné') + ' | ' + m.valeur + ' mg/dL' + (m.note ? ' | Note : ' + m.note : ''));
+  });
+  lines.push('', 'SÉANCES DE SPORT (' + r.sessions.length + ' séance' + (r.sessions.length > 1 ? 's' : '') + ', ' + r.sessionMinutes + ' min au total)');
+  if(!r.sessions.length) lines.push('Aucune séance enregistrée sur la période.');
+  r.sessions.forEach(s => {
+    const details = [];
+    if(s.dureeMin) details.push(s.dureeMin + ' min');
+    if(s.ressenti) details.push('ressenti : ' + s.ressenti);
+    if(s.glycemieAvant) details.push('glycémie avant : ' + s.glycemieAvant + ' mg/dL');
+    if(s.glycemieApres) details.push('glycémie après : ' + s.glycemieApres + ' mg/dL');
+    lines.push(reportShortDateFr(new Date(s.date)) + ' | ' + fmtTime(s.date) + ' | ' + (s.titre || 'Séance') + (details.length ? ' | ' + details.join(' · ') : ''));
+  });
+  lines.push(
+    '',
+    'Notes : les valeurs nutritionnelles éventuellement associées aux recettes dans GlucoCuisine sont des estimations. Ce rapport présente uniquement les données saisies dans l’application ; il ne remplace pas un avis médical.'
+  );
+  return lines.join('\n');
+}
+function doctorReportHtml(report){
+  const r = report || buildDoctorReport(reportDays);
+  const summary = [
+    ['Mesures', r.count],
+    ['Moyenne', r.average === null ? '—' : reportNumber(r.average) + ' mg/dL'],
+    ['Minimum / maximum', r.min === null ? '—' : r.min + ' / ' + r.max + ' mg/dL'],
+    ['Dans la plage cible', r.inRangePct === null ? '—' : reportNumber(r.inRangePct) + ' %'],
+    ['Sous 70 mg/dL', r.below70],
+    ['Au-dessus de 180 mg/dL', r.above180],
+    ['Au-dessus de 250 mg/dL', r.above250],
+    ['Séances de sport', r.sessions.length + ' · ' + r.sessionMinutes + ' min']
+  ];
+  const momentRows = Object.keys(MOMENTS).map(key => {
+    const m = r.moments[key];
+    return '<tr><td>' + esc(MOMENTS[key]) + '</td><td>' + m.count + '</td><td>' +
+      (m.average === null ? '—' : reportNumber(m.average) + ' mg/dL') + '</td></tr>';
+  }).join('');
+  const measureRows = r.measures.length ? r.measures.map(m =>
+    '<tr><td>' + esc(reportShortDateFr(new Date(m.date))) + '</td><td>' + esc(fmtTime(m.date)) +
+    '</td><td>' + esc(MOMENTS[m.moment] || m.moment || 'Non renseigné') + '</td><td><strong>' +
+    esc(m.valeur) + ' mg/dL</strong></td><td>' + esc(m.note || '') + '</td></tr>'
+  ).join('') : '<tr><td colspan="5">Aucune mesure sur la période.</td></tr>';
+  const sessionRows = r.sessions.length ? r.sessions.map(s => {
+    const details = [];
+    if(s.ressenti) details.push('Ressenti : ' + s.ressenti);
+    if(s.glycemieAvant) details.push('Avant : ' + s.glycemieAvant + ' mg/dL');
+    if(s.glycemieApres) details.push('Après : ' + s.glycemieApres + ' mg/dL');
+    return '<tr><td>' + esc(reportShortDateFr(new Date(s.date))) + '</td><td>' + esc(fmtTime(s.date)) +
+      '</td><td>' + esc(s.titre || 'Séance') + '</td><td>' + esc(s.dureeMin || 0) + ' min</td><td>' +
+      esc(details.join(' · ')) + '</td></tr>';
+  }).join('') : '<tr><td colspan="5">Aucune séance enregistrée sur la période.</td></tr>';
+  return '<div class="report-head"><h1>GlucoCuisine</h1><p><strong>Rapport pour le médecin</strong></p>' +
+    '<div class="report-meta"><span><strong>Période :</strong> ' + esc(reportDateFr(r.start)) + ' au ' + esc(reportDateFr(r.end)) + ' (' + r.days + ' jours)</span>' +
+    '<span><strong>Profil :</strong> ' + esc(DIABETES_TYPE_LABELS[r.profile.type] || r.profile.type || 'Non renseigné') + '</span>' +
+    '<span><strong>Plage cible renseignée :</strong> ' + esc(r.profile.targetMin) + '–' + esc(r.profile.targetMax) + ' mg/dL</span>' +
+    '<span><strong>Rapport généré le :</strong> ' + esc(reportDateFr(new Date())) + '</span></div></div>' +
+    '<h2>Résumé</h2><div class="report-summary">' +
+    summary.map(x => '<div><strong>' + esc(x[1]) + '</strong>' + esc(x[0]) + '</div>').join('') + '</div>' +
+    '<p>Temps dans la plage cible : ' + (r.inRangePct === null ? '—' : reportNumber(r.inRangePct) + ' % (' + r.inRange + ' mesure' + (r.inRange > 1 ? 's' : '') + ' sur ' + r.count + ')') + '.</p>' +
+    '<h2>Moyennes par moment</h2><table><thead><tr><th>Moment</th><th>Mesures</th><th>Moyenne</th></tr></thead><tbody>' + momentRows + '</tbody></table>' +
+    '<h2>Mesures</h2><table><thead><tr><th>Date</th><th>Heure</th><th>Moment</th><th>Glycémie</th><th>Note</th></tr></thead><tbody>' + measureRows + '</tbody></table>' +
+    '<h2>Séances de sport</h2><table><thead><tr><th>Date</th><th>Heure</th><th>Séance</th><th>Durée</th><th>Détails saisis</th></tr></thead><tbody>' + sessionRows + '</tbody></table>' +
+    '<div class="report-note"><strong>Notes :</strong> les valeurs nutritionnelles éventuellement associées aux recettes dans GlucoCuisine sont des estimations. Ce rapport présente uniquement les données saisies dans l’application ; il ne remplace pas un avis médical.</div>';
+}
+function downloadDoctorReportText(){
+  const report = buildDoctorReport(reportDays);
+  download('glucocuisine-rapport-medecin-' + report.days + '-jours.txt', doctorReportText(report), 'text/plain;charset=utf-8');
+  const status = $('#doctor-report-status');
+  if(status) status.textContent = 'Rapport texte de ' + report.days + ' jours téléchargé.';
+}
+async function shareOrDownloadDoctorReport(){
+  const report = buildDoctorReport(reportDays);
+  const text = doctorReportText(report);
+  const status = $('#doctor-report-status');
+  if(navigator.share){
+    try{
+      await navigator.share({title:'GlucoCuisine — Rapport pour le médecin', text});
+      if(status) status.textContent = 'Rapport de ' + report.days + ' jours partagé.';
+      return;
+    }catch(e){
+      if(e && e.name === 'AbortError'){
+        if(status) status.textContent = 'Partage annulé. Tu peux aussi télécharger le rapport en texte.';
+        return;
+      }
+    }
+  }
+  downloadDoctorReportText();
+}
+function initDoctorReport(){
+  $$('#doctor-report-card [data-report-days]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      reportDays = Number(btn.dataset.reportDays) || 14;
+      $$('#doctor-report-card [data-report-days]').forEach(b => {
+        const on = Number(b.dataset.reportDays) === reportDays;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      const status = $('#doctor-report-status');
+      if(status) status.textContent = 'Période choisie : ' + reportDays + ' jours.';
+    });
+  });
+  const main = $('#doctor-report');
+  if(main) main.addEventListener('click', async () => {
+    if(GC_WIDGET){ await shareOrDownloadDoctorReport(); return; }
+    const report = buildDoctorReport(reportDays);
+    const printBox = document.getElementById('print-report');
+    const status = $('#doctor-report-status');
+    if(printBox){ printBox.innerHTML = doctorReportHtml(report); printBox.removeAttribute('aria-hidden'); }
+    if(status) status.textContent = 'Dans la fenêtre d’impression, choisis « Enregistrer au format PDF » pour obtenir le fichier.';
+    try{ window.print(); }
+    catch(e){ downloadDoctorReportText(); }
+  });
+  const textBtn = $('#doctor-report-text');
+  if(textBtn) textBtn.addEventListener('click', downloadDoctorReportText);
+  const profileBtn = $('#doctor-report-profile');
+  if(profileBtn) profileBtn.addEventListener('click', () => {
+    showTab('glycemie');
+    const target = $('#doctor-report');
+    if(target) setTimeout(() => target.focus(), 50);
+  });
+}
+window.GlucoCuisineReport = {build:buildDoctorReport, text:doctorReportText, html:doctorReportHtml};
+
+const REMINDER_DEFS = [
+  {key:'morning', label:'Mesure du matin', desc:'Un rappel doux pour ta mesure du matin.', message:'Pense à ta mesure du matin.', action:'Saisir la mesure'},
+  {key:'evening', label:'Mesure du soir', desc:'Un rappel doux pour ta mesure du soir.', message:'Pense à ta mesure du soir.', action:'Saisir la mesure'},
+  {key:'sport', label:'Séance de sport', desc:'Les jours choisis, à l’heure choisie.', message:'C’est le moment prévu pour ta séance de sport.', action:'Voir les séances'}
+];
+const REMINDER_DAY_LABELS = [[1,'Lun'],[2,'Mar'],[3,'Mer'],[4,'Jeu'],[5,'Ven'],[6,'Sam'],[0,'Dim']];
+const dismissedReminders = new Set();
+const notifiedReminders = new Set();
+let reminderPermissionMsg = '';
+
+function reminderMinutes(time){
+  const m = /^(\d{2}):(\d{2})$/.exec(String(time || ''));
+  return m ? Number(m[1]) * 60 + Number(m[2]) : 0;
+}
+function isTodayLocal(iso, now){
+  const d = new Date(iso);
+  return isFinite(d.getTime()) && d.getFullYear() === now.getFullYear() &&
+    d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
+}
+function reminderSatisfied(key, now){
+  if(key === 'sport') return (state.sessions || []).some(s => isTodayLocal(s.date, now));
+  return (state.measures || []).some(m => {
+    if(!isTodayLocal(m.date, now)) return false;
+    const hour = new Date(m.date).getHours();
+    return key === 'morning' ? (m.moment === 'jeun' || hour < 12) : (m.moment === 'coucher' || hour >= 18);
+  });
+}
+function dueReminders(now){
+  const current = now instanceof Date ? now : new Date();
+  const minutes = current.getHours() * 60 + current.getMinutes();
+  return REMINDER_DEFS.filter(def => {
+    const setting = state.reminders && state.reminders[def.key];
+    if(!setting || !setting.enabled) return false;
+    if(def.key === 'sport' && !(setting.days || []).includes(current.getDay())) return false;
+    return minutes >= reminderMinutes(setting.time) && !reminderSatisfied(def.key, current);
+  });
+}
+async function notifyDueReminders(due, now){
+  if(GC_WIDGET || !due.length || typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
+  const day = now.getFullYear() + '-' + (now.getMonth()+1) + '-' + now.getDate();
+  try{
+    const saved = JSON.parse(localStorage.getItem('glucocuisine.reminderNotifications') || '[]');
+    if(Array.isArray(saved)) saved.forEach(key => notifiedReminders.add(key));
+  }catch(e){}
+  for(const def of due){
+    const key = day + ':' + def.key;
+    if(notifiedReminders.has(key)) continue;
+    notifiedReminders.add(key);
+    try{ localStorage.setItem('glucocuisine.reminderNotifications', JSON.stringify(Array.from(notifiedReminders).slice(-20))); }catch(e){}
+    try{
+      let shown = false;
+      if('serviceWorker' in navigator && navigator.serviceWorker.ready){
+        const reg = await navigator.serviceWorker.ready;
+        if(reg && reg.showNotification){
+          await reg.showNotification('GlucoCuisine', {body:def.message, icon:'icon-192.png', badge:'icon-192.png', tag:'glucocuisine-' + def.key});
+          shown = true;
+        }
+      }
+      if(!shown) new Notification('GlucoCuisine', {body:def.message, icon:'icon-192.png', tag:'glucocuisine-' + def.key});
+    }catch(e){ /* le bandeau dans l’app reste le rappel principal */ }
+  }
+}
+function renderReminderBanner(now){
+  const box = $('#reminder-banner');
+  if(!box || !state.reminders) return;
+  const current = now instanceof Date ? now : new Date();
+  const day = current.getFullYear() + '-' + (current.getMonth()+1) + '-' + current.getDate();
+  const due = dueReminders(current).filter(def => !dismissedReminders.has(day + ':' + def.key));
+  if(!due.length){ box.hidden = true; box.innerHTML = ''; return; }
+  box.hidden = false;
+  box.innerHTML = due.map(def =>
+    '<div class="reminder-item" data-reminder-banner="' + def.key + '"><p>' + esc(def.message) + '</p>' +
+    '<button class="btn" type="button" data-reminder-action="' + def.key + '">' + esc(def.action) + '</button>' +
+    '<button class="reminder-dismiss" type="button" data-reminder-dismiss="' + def.key + '" aria-label="Masquer ce rappel pour cette ouverture">Plus tard</button></div>'
+  ).join('');
+  box.querySelectorAll('[data-reminder-action]').forEach(btn => btn.addEventListener('click', () => {
+    const key = btn.dataset.reminderAction;
+    if(key === 'sport'){ showTab('sport'); return; }
+    selectedMoment = key === 'morning' ? 'jeun' : 'coucher';
+    renderMomentChips();
+    showTab('glycemie');
+    const input = $('#glucose-input');
+    if(input) setTimeout(() => input.focus(), 50);
+  }));
+  box.querySelectorAll('[data-reminder-dismiss]').forEach(btn => btn.addEventListener('click', () => {
+    dismissedReminders.add(day + ':' + btn.dataset.reminderDismiss);
+    renderReminderBanner(current);
+  }));
+  notifyDueReminders(due, current);
+}
+function reminderStatusText(){
+  if(GC_WIDGET) return 'Ici, en test, les rappels s’affichent dans l’application à l’ouverture. Les notifications du téléphone sont disponibles sur la version en ligne installée.';
+  if(typeof Notification === 'undefined') return 'Ce navigateur ne propose pas les notifications web. Les bandeaux de rappel dans l’application restent actifs ; installer l’app sur l’écran d’accueil peut aider selon l’appareil.';
+  if(Notification.permission === 'granted') return 'Notifications autorisées. Sans serveur, elles ne sont jamais garanties si l’application est complètement fermée ; le bandeau à l’ouverture reste ton filet de sécurité.';
+  if(Notification.permission === 'denied') return 'Notifications refusées dans le navigateur. Tes rappels restent actifs en bandeau dans l’application ; tu peux changer l’autorisation dans les réglages du navigateur.';
+  return 'L’autorisation de notification te sera demandée seulement quand tu activeras un rappel. Sans serveur, une notification n’est jamais garantie si l’application est complètement fermée ; installer l’app sur l’écran d’accueil aide.';
+}
+function renderReminders(){
+  const card = $('#reminders-card');
+  if(!card || !state.reminders) return;
+  const rows = REMINDER_DEFS.map(def => {
+    const setting = state.reminders[def.key];
+    const days = def.key === 'sport' ? '<div class="reminder-days" aria-label="Jours du rappel sport">' +
+      REMINDER_DAY_LABELS.map(([value,label]) =>
+        '<label><input type="checkbox" data-reminder-day="' + value + '"' +
+        ((setting.days || []).includes(value) ? ' checked' : '') + '> ' + label + '</label>'
+      ).join('') + '</div>' : '';
+    return '<div class="reminder-row" data-reminder-row="' + def.key + '">' +
+      '<label for="reminder-' + def.key + '-enabled">' + esc(def.label) + '</label>' +
+      '<div class="reminder-controls"><input id="reminder-' + def.key + '-time" type="time" data-reminder-time="' + def.key + '" value="' + esc(setting.time) + '" aria-label="Heure du rappel ' + esc(def.label.toLowerCase()) + '">' +
+      '<input id="reminder-' + def.key + '-enabled" type="checkbox" data-reminder-enabled="' + def.key + '"' + (setting.enabled ? ' checked' : '') + ' aria-label="Activer le rappel ' + esc(def.label.toLowerCase()) + '"></div>' +
+      '<span class="reminder-desc">' + esc(def.desc) + '</span>' + days + '</div>';
+  }).join('');
+  card.innerHTML = '<h3 style="margin-top:0">Rappels</h3>' + rows +
+    '<p class="small muted" id="reminder-status" role="status" style="margin:12px 0 0">' + esc(reminderPermissionMsg || reminderStatusText()) + '</p>';
+  card.querySelectorAll('[data-reminder-enabled]').forEach(input => {
+    input.addEventListener('change', async () => {
+      const key = input.dataset.reminderEnabled;
+      state.reminders[key].enabled = !!input.checked;
+      save();
+      renderReminderBanner();
+      if(input.checked && !GC_WIDGET && typeof Notification !== 'undefined' && Notification.permission === 'default'){
+        try{
+          const permission = await Notification.requestPermission();
+          reminderPermissionMsg = permission === 'granted'
+            ? 'Notifications autorisées. Le bandeau dans l’application reste actif aussi.'
+            : 'Notifications non autorisées. Pas de souci : le bandeau de rappel dans l’application reste actif.';
+        }catch(e){
+          reminderPermissionMsg = 'La demande de notification n’a pas abouti. Le bandeau de rappel dans l’application reste actif.';
+        }
+        renderReminders();
+        renderReminderBanner();
+      }else if(input.checked){
+        reminderPermissionMsg = '';
+        renderReminders();
+        renderReminderBanner();
+      }
+    });
+  });
+  card.querySelectorAll('[data-reminder-time]').forEach(input => {
+    input.addEventListener('change', () => {
+      const key = input.dataset.reminderTime;
+      if(/^\d{2}:\d{2}$/.test(input.value)) state.reminders[key].time = input.value;
+      save();
+      renderReminderBanner();
+    });
+  });
+  card.querySelectorAll('[data-reminder-day]').forEach(input => {
+    input.addEventListener('change', () => {
+      const selected = Array.from(card.querySelectorAll('[data-reminder-day]:checked')).map(x => Number(x.dataset.reminderDay));
+      state.reminders.sport.days = REMINDER_DAY_LABELS.map(x => x[0]).filter(day => selected.includes(day));
+      save();
+      renderReminderBanner();
+    });
+  });
+}
+function initReminders(){
+  renderReminders();
+  renderReminderBanner();
+  setInterval(() => renderReminderBanner(), 30000);
+  document.addEventListener('visibilitychange', () => { if(!document.hidden) renderReminderBanner(); });
+  window.addEventListener('focus', () => renderReminderBanner());
+}
+window.GlucoCuisineReminders = {due:dueReminders, renderBanner:renderReminderBanner};
+
 /* ============ Profil ============ */
 function renderProfile(){
   const p = state.profile;
@@ -1603,6 +2064,7 @@ function renderProfile(){
   $('#p-target-max').value = p.targetMax;
   $('#p-level').value = p.level;
   $('#p-limits').value = p.limits;
+  if(typeof renderReminders === 'function') renderReminders();
 }
 function bindProfile(){
   const num = (id,key,min,max)=> {
@@ -2039,6 +2501,76 @@ function initBiometric(){
   });
 }
 
+
+/* ============ PWA installable ============ */
+let deferredInstallPrompt = null;
+let installMsg = '';
+function isStandaloneApp(){
+  return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+    window.navigator.standalone === true;
+}
+function renderInstall(){
+  const card = $('#install-card');
+  if(!card) return;
+  if(isStandaloneApp()){
+    card.innerHTML = '<h3 style="margin-top:0">Application installée</h3>' +
+      '<p class="small muted" style="margin:0">GlucoCuisine est ouverte depuis ton écran d’accueil. Les mises à jour arrivent quand tu es en ligne, et l’app garde un secours hors-ligne.</p>';
+    return;
+  }
+  const ua = navigator.userAgent || '';
+  const isIos = /iPhone|iPad|iPod/i.test(ua);
+  const isAndroid = /Android/i.test(ua);
+  let html = '<h3 style="margin-top:0">Installer l’app</h3>' +
+    '<p class="small muted" style="margin:0 0 12px">Installe GlucoCuisine sur ton écran d’accueil pour l’ouvrir comme tes autres applications et aider les rappels.</p>';
+  if(deferredInstallPrompt){
+    html += '<button class="btn" id="install-app" type="button">Installer l’app</button>';
+  }else if(isIos){
+    html += '<ol class="install-steps"><li>Touche <strong>Partager</strong> dans Safari.</li><li>Choisis <strong>Sur l’écran d’accueil</strong>.</li><li>Touche <strong>Ajouter</strong>.</li></ol>';
+  }else if(isAndroid){
+    html += '<ol class="install-steps"><li>Ouvre le menu du navigateur.</li><li>Choisis <strong>Installer l’application</strong> ou <strong>Ajouter à l’écran d’accueil</strong>.</li></ol>';
+  }else{
+    html += '<p class="small" style="margin:0"><strong>iPhone :</strong> Partager → Sur l’écran d’accueil.<br><strong>Android :</strong> menu du navigateur → Installer l’application.</p>';
+  }
+  if(installMsg) html += '<p class="small muted" role="status" style="margin:10px 0 0">' + esc(installMsg) + '</p>';
+  card.innerHTML = html;
+  const btn = $('#install-app');
+  if(btn) btn.addEventListener('click', async () => {
+    if(!deferredInstallPrompt) return;
+    try{
+      await deferredInstallPrompt.prompt();
+      const choice = await deferredInstallPrompt.userChoice;
+      installMsg = choice && choice.outcome === 'accepted'
+        ? 'Installation acceptée. Retrouve GlucoCuisine sur ton écran d’accueil.'
+        : 'Installation annulée. Tu pourras réessayer quand tu veux.';
+    }catch(e){
+      installMsg = 'L’installation directe n’a pas abouti. Utilise le menu du navigateur pour ajouter l’app à l’écran d’accueil.';
+    }
+    deferredInstallPrompt = null;
+    renderInstall();
+  });
+}
+function initPwa(){
+  renderInstall();
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+    installMsg = '';
+    renderInstall();
+  });
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    installMsg = 'GlucoCuisine est installée.';
+    renderInstall();
+  });
+  if('serviceWorker' in navigator && /^https?:$/.test(window.location.protocol)){
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js', {scope:'./'})
+        .then(reg => { if(reg && reg.update) return reg.update(); })
+        .catch(() => { /* l’app reste pleinement fonctionnelle sans service worker */ });
+    });
+  }
+}
+
 /* ============ Démarrage ============ */
 selectedMoment = defaultMoment();
 applyTheme();
@@ -2055,6 +2587,9 @@ renderMomentChips();
 renderGlucose();
 renderProfile();
 bindProfile();
+initDoctorReport();
+initReminders();
+initPwa();
 initBiometric();
 initCloud();
 </script>
