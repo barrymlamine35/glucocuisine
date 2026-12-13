@@ -190,6 +190,23 @@ nav.bottom button.on svg{transform:translateY(-1px) scale(1.12)}
 .player .next{color:var(--muted);margin:13px 0 19px}
 .player .controls{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:10px}
 .player .controls .btn{min-height:66px;font-size:1.05rem}
+/* Démonstrations d'exercices (images/vidéos locales media/exercises/) */
+.ex-media{position:relative;margin:14px auto 4px;max-width:520px;border-radius:20px;overflow:hidden;background:var(--chip);border:1px solid var(--border);box-shadow:var(--shadow-soft)}
+.ex-media video,.ex-media>img{display:block;width:100%;height:auto;max-height:35vh;object-fit:cover}
+.ex-media .ex-pair{display:grid;grid-template-columns:1fr 1fr}
+.ex-media .ex-pair img{display:block;width:100%;height:100%;max-height:35vh;object-fit:cover}
+.ex-media.big video,.ex-media.big>img,.ex-media.big .ex-pair img{max-height:52vh}
+.ex-media-toggle{position:absolute;right:10px;bottom:10px;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(8,20,16,.55);color:#fff;display:grid;place-items:center;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.ex-media-toggle svg{width:22px;height:22px}
+.session-card .btn-row{margin-top:10px}
+.steps-list{display:flex;flex-direction:column;gap:10px}
+.step-row{display:flex;gap:12px;align-items:center;text-align:left;width:100%;padding:10px;border-radius:18px;background:var(--chip);border:1px solid var(--border);color:var(--text);cursor:pointer}
+.step-thumb{flex:none;width:84px;height:63px;border-radius:13px;overflow:hidden;background:linear-gradient(135deg,var(--h1,#34d399),var(--h2,#2dd4bf))}
+.step-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.step-info{flex:1;min-width:0}
+.step-info strong{display:block;font-size:1rem}
+.step-info .small{display:block;color:var(--muted);margin-top:2px}
+.step-dur{flex:none;font-weight:850;color:var(--accent)}
 .feel-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:13px 0}
 .feel-row .chip{min-height:56px;border-radius:17px}
 .safety li{margin:.5rem 0}
@@ -790,87 +807,87 @@ const SESSIONS = [
  {id:'marche',titre:'Marche après le repas',duree:'10 min',niveau:'Facile',materiel:'Aucun',
   desc:'10 minutes de marche après le repas principal : simple, et ça aide à limiter le pic de glycémie.',
   steps:[
-   {nom:'Marche douce',detail:'Démarre tranquillement, respire par le nez.',type:'duree',secondes:120},
-   {nom:'Marche rythme modéré',detail:'Tu respires plus fort mais tu peux encore parler en phrases courtes.',type:'duree',secondes:360},
-   {nom:'Retour au calme',detail:'Ralentis, épaules relâchées.',type:'duree',secondes:120}
+   {nom:'Marche douce',media:{slug:'marche',alt:'Marche douce'},detail:'Démarre tranquillement, respire par le nez.',type:'duree',secondes:120},
+   {nom:'Marche rythme modéré',media:{slug:'marche',alt:'Marche rythme modéré'},detail:'Tu respires plus fort mais tu peux encore parler en phrases courtes.',type:'duree',secondes:360},
+   {nom:'Retour au calme',media:{slug:'respiration-lente',alt:'Retour au calme'},detail:'Ralentis, épaules relâchées.',type:'duree',secondes:120}
   ]},
  {id:'chaise-elastique',titre:'Séance chaise et élastique',duree:'environ 25 min',niveau:'Débutant',materiel:'Chaise stable, mur, bande élastique légère ou bouteilles d\'eau',
   desc:'Renforcement doux au poids du corps, pensé pour protéger le dos : pas de charges lourdes, pas de sauts, pas de torsions forcées.',
   steps:[
-   {nom:'Échauffement — marche sur place',detail:'Rythme doux, bras qui balancent.',type:'duree',secondes:60},
-   {nom:'Échauffement — épaules et bras',detail:'Cercles d\'épaules, bras qui montent et descendent.',type:'duree',secondes:60},
-   {nom:'Échauffement — chevilles',detail:'Montées sur pointes lentes, appui sur la chaise si besoin.',type:'duree',secondes:60},
-   {nom:'Lever de chaise assisté',detail:'Mains sur les cuisses si besoin, dos droit. Série 1 sur 2.',type:'reps',reps:'8 répétitions'},
-   {nom:'Repos',detail:'Respire, secoue les jambes.',type:'duree',secondes:45,repos:true},
-   {nom:'Lever de chaise assisté',detail:'Mains sur les cuisses si besoin, dos droit. Série 2 sur 2.',type:'reps',reps:'8 répétitions'},
-   {nom:'Repos',detail:'Respire tranquillement.',type:'duree',secondes:45,repos:true},
-   {nom:'Pompes au mur',detail:'Corps aligné, sans cambrer. Série 1 sur 2.',type:'reps',reps:'10 répétitions'},
-   {nom:'Repos',detail:'Respire, secoue les bras.',type:'duree',secondes:45,repos:true},
-   {nom:'Pompes au mur',detail:'Corps aligné, sans cambrer. Série 2 sur 2.',type:'reps',reps:'10 répétitions'},
-   {nom:'Repos',detail:'Respire tranquillement.',type:'duree',secondes:45,repos:true},
-   {nom:'Tirage élastique assis',detail:'Épaules basses, omoplates serrées. Série 1 sur 2.',type:'reps',reps:'10 répétitions'},
-   {nom:'Repos',detail:'Respire, relâche les épaules.',type:'duree',secondes:45,repos:true},
-   {nom:'Tirage élastique assis',detail:'Épaules basses, omoplates serrées. Série 2 sur 2.',type:'reps',reps:'10 répétitions'},
-   {nom:'Repos',detail:'Respire tranquillement.',type:'duree',secondes:45,repos:true},
-   {nom:'Marche sur place / pas latéraux',detail:'Rythme modéré, sans saut. Série 1 sur 2.',type:'duree',secondes:60},
-   {nom:'Repos',detail:'Respire, bois une gorgée d\'eau.',type:'duree',secondes:45,repos:true},
-   {nom:'Marche sur place / pas latéraux',detail:'Rythme modéré, sans saut. Série 2 sur 2.',type:'duree',secondes:60},
-   {nom:'Repos',detail:'Respire tranquillement.',type:'duree',secondes:45,repos:true},
-   {nom:'Montées sur pointes avec appui',detail:'Tiens la chaise, monte et descends lentement. Série 1 sur 2.',type:'reps',reps:'12 répétitions'},
-   {nom:'Repos',detail:'Respire, secoue les mollets.',type:'duree',secondes:45,repos:true},
-   {nom:'Montées sur pointes avec appui',detail:'Tiens la chaise, monte et descends lentement. Série 2 sur 2.',type:'reps',reps:'12 répétitions'},
-   {nom:'Repos',detail:'Respire tranquillement.',type:'duree',secondes:45,repos:true},
-   {nom:'Pont fessier au sol',detail:'Seulement si indolore, petit mouvement. Série 1 sur 2.',type:'reps',reps:'8 répétitions'},
-   {nom:'Repos',detail:'Respire, relâche le dos.',type:'duree',secondes:45,repos:true},
-   {nom:'Pont fessier au sol',detail:'Seulement si indolore, petit mouvement. Série 2 sur 2.',type:'reps',reps:'8 répétitions'},
-   {nom:'Repos',detail:'Respire tranquillement.',type:'duree',secondes:45,repos:true},
-   {nom:'Équilibre sur un pied',detail:'Près d\'un mur, côté droit puis côté gauche.',type:'duree',secondes:40},
-   {nom:'Retour au calme — respiration lente',detail:'Inspire 4 temps, expire 6 temps.',type:'duree',secondes:60},
-   {nom:'Étirements doux',detail:'Mollets, hanches, poitrine — sans forcer le dos.',type:'duree',secondes:120}
+   {nom:'Échauffement — marche sur place',media:{slug:'marche-sur-place',alt:'Échauffement — marche sur place'},detail:'Rythme doux, bras qui balancent.',type:'duree',secondes:60},
+   {nom:'Échauffement — épaules et bras',media:{slug:'cercles-epaules-bras',alt:'Échauffement — épaules et bras'},detail:'Cercles d\'épaules, bras qui montent et descendent.',type:'duree',secondes:60},
+   {nom:'Échauffement — chevilles',media:{slug:'chevilles',alt:'Échauffement — chevilles'},detail:'Montées sur pointes lentes, appui sur la chaise si besoin.',type:'duree',secondes:60},
+   {nom:'Lever de chaise assisté',media:{slug:'lever-chaise',alt:'Lever de chaise assisté'},detail:'Mains sur les cuisses si besoin, dos droit. Série 1 sur 2.',type:'reps',reps:'8 répétitions'},
+   {nom:'Repos',media:{slug:'relaxation-repos',alt:'Repos'},detail:'Respire, secoue les jambes.',type:'duree',secondes:45,repos:true},
+   {nom:'Lever de chaise assisté',media:{slug:'lever-chaise',alt:'Lever de chaise assisté'},detail:'Mains sur les cuisses si besoin, dos droit. Série 2 sur 2.',type:'reps',reps:'8 répétitions'},
+   {nom:'Repos',media:{slug:'relaxation-repos',alt:'Repos'},detail:'Respire tranquillement.',type:'duree',secondes:45,repos:true},
+   {nom:'Pompes au mur',media:{slug:'pompes-mur',alt:'Pompes au mur'},detail:'Corps aligné, sans cambrer. Série 1 sur 2.',type:'reps',reps:'10 répétitions'},
+   {nom:'Repos',media:{slug:'relaxation-repos',alt:'Repos'},detail:'Respire, secoue les bras.',type:'duree',secondes:45,repos:true},
+   {nom:'Pompes au mur',media:{slug:'pompes-mur',alt:'Pompes au mur'},detail:'Corps aligné, sans cambrer. Série 2 sur 2.',type:'reps',reps:'10 répétitions'},
+   {nom:'Repos',media:{slug:'relaxation-repos',alt:'Repos'},detail:'Respire tranquillement.',type:'duree',secondes:45,repos:true},
+   {nom:'Tirage élastique assis',media:{slug:'tirage-elastique',alt:'Tirage élastique assis'},detail:'Épaules basses, omoplates serrées. Série 1 sur 2.',type:'reps',reps:'10 répétitions'},
+   {nom:'Repos',media:{slug:'relaxation-repos',alt:'Repos'},detail:'Respire, relâche les épaules.',type:'duree',secondes:45,repos:true},
+   {nom:'Tirage élastique assis',media:{slug:'tirage-elastique',alt:'Tirage élastique assis'},detail:'Épaules basses, omoplates serrées. Série 2 sur 2.',type:'reps',reps:'10 répétitions'},
+   {nom:'Repos',media:{slug:'relaxation-repos',alt:'Repos'},detail:'Respire tranquillement.',type:'duree',secondes:45,repos:true},
+   {nom:'Marche sur place / pas latéraux',media:{slug:'pas-lateraux',alt:'Marche sur place / pas latéraux'},detail:'Rythme modéré, sans saut. Série 1 sur 2.',type:'duree',secondes:60},
+   {nom:'Repos',media:{slug:'relaxation-repos',alt:'Repos'},detail:'Respire, bois une gorgée d\'eau.',type:'duree',secondes:45,repos:true},
+   {nom:'Marche sur place / pas latéraux',media:{slug:'pas-lateraux',alt:'Marche sur place / pas latéraux'},detail:'Rythme modéré, sans saut. Série 2 sur 2.',type:'duree',secondes:60},
+   {nom:'Repos',media:{slug:'relaxation-repos',alt:'Repos'},detail:'Respire tranquillement.',type:'duree',secondes:45,repos:true},
+   {nom:'Montées sur pointes avec appui',media:{slug:'pointes-appui',alt:'Montées sur pointes avec appui'},detail:'Tiens la chaise, monte et descends lentement. Série 1 sur 2.',type:'reps',reps:'12 répétitions'},
+   {nom:'Repos',media:{slug:'relaxation-repos',alt:'Repos'},detail:'Respire, secoue les mollets.',type:'duree',secondes:45,repos:true},
+   {nom:'Montées sur pointes avec appui',media:{slug:'pointes-appui',alt:'Montées sur pointes avec appui'},detail:'Tiens la chaise, monte et descends lentement. Série 2 sur 2.',type:'reps',reps:'12 répétitions'},
+   {nom:'Repos',media:{slug:'relaxation-repos',alt:'Repos'},detail:'Respire tranquillement.',type:'duree',secondes:45,repos:true},
+   {nom:'Pont fessier au sol',media:{slug:'pont-fessier',alt:'Pont fessier au sol'},detail:'Seulement si indolore, petit mouvement. Série 1 sur 2.',type:'reps',reps:'8 répétitions'},
+   {nom:'Repos',media:{slug:'relaxation-repos',alt:'Repos'},detail:'Respire, relâche le dos.',type:'duree',secondes:45,repos:true},
+   {nom:'Pont fessier au sol',media:{slug:'pont-fessier',alt:'Pont fessier au sol'},detail:'Seulement si indolore, petit mouvement. Série 2 sur 2.',type:'reps',reps:'8 répétitions'},
+   {nom:'Repos',media:{slug:'relaxation-repos',alt:'Repos'},detail:'Respire tranquillement.',type:'duree',secondes:45,repos:true},
+   {nom:'Équilibre sur un pied',media:{slug:'equilibre-pied',alt:'Équilibre sur un pied'},detail:'Près d\'un mur, côté droit puis côté gauche.',type:'duree',secondes:40},
+   {nom:'Retour au calme — respiration lente',media:{slug:'respiration-lente',alt:'Retour au calme — respiration lente'},detail:'Inspire 4 temps, expire 6 temps.',type:'duree',secondes:60},
+   {nom:'Étirements doux',media:{slug:'etirements-doux',alt:'Étirements doux'},detail:'Mollets, hanches, poitrine — sans forcer le dos.',type:'duree',secondes:120}
   ]},
  {id:'mobilite',titre:'Mobilité et étirements doux',duree:'environ 12 min',niveau:'Très facile',materiel:'Chaise stable',
   desc:'Pour les jours de repos ou de fatigue : bouger en douceur, respirer, délier les articulations sans forcer le dos.',
   steps:[
-   {nom:'Respiration lente assis',detail:'Inspire 4 temps, expire 6 temps, épaules basses.',type:'duree',secondes:60},
-   {nom:'Mobilité du cou',detail:'Regards à droite et à gauche, lentement, sans forcer.',type:'duree',secondes:60},
-   {nom:'Cercles d\'épaules',detail:'Grands cercles lents, dans les deux sens.',type:'duree',secondes:60},
-   {nom:'Ouverture de la poitrine',detail:'Mains derrière le dos ou sur le cadre d\'une porte, étire doucement.',type:'duree',secondes:60},
-   {nom:'Marche sur place douce',detail:'Rythme tranquille, bras qui balancent.',type:'duree',secondes:120},
-   {nom:'Montées sur pointes avec appui',detail:'Tiens la chaise, monte et descends lentement.',type:'duree',secondes:60},
-   {nom:'Étirement des mollets',detail:'Un pied en arrière, talon au sol, 30 secondes par côté.',type:'duree',secondes:60},
-   {nom:'Étirement des hanches debout',detail:'Appui sur la chaise, avance doucement le bassin, 30 secondes par côté. Sans cambrer.',type:'duree',secondes:60},
-   {nom:'Équilibre sur un pied',detail:'Près d\'un mur, 20 secondes par côté.',type:'duree',secondes:40},
-   {nom:'Respiration lente',detail:'Termine au calme, épaules relâchées.',type:'duree',secondes:60}
+   {nom:'Respiration lente assis',media:{slug:'respiration-lente',alt:'Respiration lente assis'},detail:'Inspire 4 temps, expire 6 temps, épaules basses.',type:'duree',secondes:60},
+   {nom:'Mobilité du cou',media:{slug:'mobilite-cou',alt:'Mobilité du cou'},detail:'Regards à droite et à gauche, lentement, sans forcer.',type:'duree',secondes:60},
+   {nom:'Cercles d\'épaules',media:{slug:'cercles-epaules-bras',alt:'Cercles d\'épaules'},detail:'Grands cercles lents, dans les deux sens.',type:'duree',secondes:60},
+   {nom:'Ouverture de la poitrine',media:{slug:'ouverture-poitrine',alt:'Ouverture de la poitrine'},detail:'Mains derrière le dos ou sur le cadre d\'une porte, étire doucement.',type:'duree',secondes:60},
+   {nom:'Marche sur place douce',media:{slug:'marche-sur-place',alt:'Marche sur place douce'},detail:'Rythme tranquille, bras qui balancent.',type:'duree',secondes:120},
+   {nom:'Montées sur pointes avec appui',media:{slug:'pointes-appui',alt:'Montées sur pointes avec appui'},detail:'Tiens la chaise, monte et descends lentement.',type:'duree',secondes:60},
+   {nom:'Étirement des mollets',media:{slug:'etirement-mollets',alt:'Étirement des mollets'},detail:'Un pied en arrière, talon au sol, 30 secondes par côté.',type:'duree',secondes:60},
+   {nom:'Étirement des hanches debout',media:{slug:'etirement-hanches',alt:'Étirement des hanches debout'},detail:'Appui sur la chaise, avance doucement le bassin, 30 secondes par côté. Sans cambrer.',type:'duree',secondes:60},
+   {nom:'Équilibre sur un pied',media:{slug:'equilibre-pied',alt:'Équilibre sur un pied'},detail:'Près d\'un mur, 20 secondes par côté.',type:'duree',secondes:40},
+   {nom:'Respiration lente',media:{slug:'respiration-lente',alt:'Respiration lente'},detail:'Termine au calme, épaules relâchées.',type:'duree',secondes:60}
   ]},
  {id:'marche-mobilite',titre:'Marche sur place et mobilité',duree:'environ 6 min',niveau:'Débutant',materiel:'Aucun (chaise à portée de main)',
   desc:'Réveil en douceur : marche sur place, mobilité des bras et des hanches, lever de chaise.',
   steps:[
-   {nom:'Marche sur place',detail:'Rythme doux, bras qui balancent.',type:'duree',secondes:90},
-   {nom:'Cercles de bras',detail:'Grands cercles lents, dans les deux sens.',type:'duree',secondes:45},
-   {nom:'Montées de genoux lentes',detail:'Sans saut, dos droit, appui si besoin.',type:'duree',secondes:60},
-   {nom:'Rotations des hanches',detail:'Petits cercles, sans forcer le dos.',type:'duree',secondes:45},
-   {nom:'Lever de chaise assisté',detail:'Mains sur les cuisses si besoin, dos droit, à ton rythme.',type:'duree',secondes:60},
-   {nom:'Marche sur place',detail:'Retour au calme, respiration lente.',type:'duree',secondes:60}
+   {nom:'Marche sur place',media:{slug:'marche-sur-place',alt:'Marche sur place'},detail:'Rythme doux, bras qui balancent.',type:'duree',secondes:90},
+   {nom:'Cercles de bras',media:{slug:'cercles-epaules-bras',alt:'Cercles de bras'},detail:'Grands cercles lents, dans les deux sens.',type:'duree',secondes:45},
+   {nom:'Montées de genoux lentes',media:{slug:'montees-genoux',alt:'Montées de genoux lentes'},detail:'Sans saut, dos droit, appui si besoin.',type:'duree',secondes:60},
+   {nom:'Rotations des hanches',media:{slug:'rotations-hanches',alt:'Rotations des hanches'},detail:'Petits cercles, sans forcer le dos.',type:'duree',secondes:45},
+   {nom:'Lever de chaise assisté',media:{slug:'lever-chaise',alt:'Lever de chaise assisté'},detail:'Mains sur les cuisses si besoin, dos droit, à ton rythme.',type:'duree',secondes:60},
+   {nom:'Marche sur place',media:{slug:'marche-sur-place',alt:'Marche sur place'},detail:'Retour au calme, respiration lente.',type:'duree',secondes:60}
   ]},
  {id:'renforcement-corps',titre:'Renforcement au poids du corps',duree:'environ 5 min',niveau:'Débutant',materiel:'Chaise stable et mur',
   desc:'Renforcement court et doux, sans charges ni sauts, pensé pour protéger le dos.',
   steps:[
-   {nom:'Lever de chaise assisté',detail:'Dos droit, mains sur les cuisses si besoin, à ton rythme.',type:'duree',secondes:45},
-   {nom:'Pompes contre un mur',detail:'Corps aligné, sans cambrer.',type:'duree',secondes:45},
-   {nom:'Pont fessier au sol',detail:'Seulement si indolore, petit mouvement. Sinon, respiration lente assis.',type:'duree',secondes:45},
-   {nom:'Gainage doux debout contre un mur',detail:'Dos plaqué au mur, ventre rentré, respire normalement. Arrête si le dos tire.',type:'duree',secondes:30},
-   {nom:'Pas alternés avec appui',detail:'Petits pas avant-arrière en tenant la chaise, sans douleur.',type:'duree',secondes:45},
-   {nom:'Étirement des jambes',detail:'Mollets et cuisses, sans forcer.',type:'duree',secondes:45}
+   {nom:'Lever de chaise assisté',media:{slug:'lever-chaise',alt:'Lever de chaise assisté'},detail:'Dos droit, mains sur les cuisses si besoin, à ton rythme.',type:'duree',secondes:45},
+   {nom:'Pompes contre un mur',media:{slug:'pompes-mur',alt:'Pompes contre un mur'},detail:'Corps aligné, sans cambrer.',type:'duree',secondes:45},
+   {nom:'Pont fessier au sol',media:{slug:'pont-fessier',alt:'Pont fessier au sol'},detail:'Seulement si indolore, petit mouvement. Sinon, respiration lente assis.',type:'duree',secondes:45},
+   {nom:'Gainage doux debout contre un mur',media:{slug:'gainage-mur',alt:'Gainage doux debout contre un mur'},detail:'Dos plaqué au mur, ventre rentré, respire normalement. Arrête si le dos tire.',type:'duree',secondes:30},
+   {nom:'Pas alternés avec appui',media:{slug:'pas-alternes-appui',alt:'Pas alternés avec appui'},detail:'Petits pas avant-arrière en tenant la chaise, sans douleur.',type:'duree',secondes:45},
+   {nom:'Étirement des jambes',media:{slug:'etirement-cuisses',alt:'Étirement des jambes'},detail:'Mollets et cuisses, sans forcer.',type:'duree',secondes:45}
   ]},
  {id:'etirements-yoga',titre:'Étirements et yoga doux',duree:'environ 5 min',niveau:'Très facile',materiel:'Chaise stable',
   desc:'Respiration et étirements doux, amplitude réduite pour ménager le dos.',
   steps:[
-   {nom:'Respiration profonde',detail:'Assis ou debout, inspire 4 temps, expire 6 temps.',type:'duree',secondes:45},
-   {nom:'Mobilité du dos douce',detail:'À quatre pattes ou assis : arrondis et creuse très légèrement le dos, amplitude réduite, sans forcer. Arrête si ça tire.',type:'duree',secondes:45},
-   {nom:'Posture de repos adaptée',detail:"Assis, penche-toi légèrement en avant, bras relâchés. Seulement si c'est confortable pour ton dos.",type:'duree',secondes:60},
-   {nom:'Étirement des épaules',detail:'Un bras croise la poitrine, 20 secondes par côté.',type:'duree',secondes:45},
-   {nom:'Étirement arrière des cuisses',detail:'Talon au sol devant toi, dos droit, 30 secondes par côté.',type:'duree',secondes:60},
-   {nom:'Relaxation',detail:'Respiration lente, épaules basses.',type:'duree',secondes:60}
+   {nom:'Respiration profonde',media:{slug:'respiration-lente',alt:'Respiration profonde'},detail:'Assis ou debout, inspire 4 temps, expire 6 temps.',type:'duree',secondes:45},
+   {nom:'Mobilité du dos douce',media:{slug:'mobilite-dos',alt:'Mobilité du dos douce'},detail:'À quatre pattes ou assis : arrondis et creuse très légèrement le dos, amplitude réduite, sans forcer. Arrête si ça tire.',type:'duree',secondes:45},
+   {nom:'Posture de repos adaptée',media:{slug:'relaxation-repos',alt:'Posture de repos adaptée'},detail:"Assis, penche-toi légèrement en avant, bras relâchés. Seulement si c'est confortable pour ton dos.",type:'duree',secondes:60},
+   {nom:'Étirement des épaules',media:{slug:'etirement-epaules',alt:'Étirement des épaules'},detail:'Un bras croise la poitrine, 20 secondes par côté.',type:'duree',secondes:45},
+   {nom:'Étirement arrière des cuisses',media:{slug:'etirement-cuisses',alt:'Étirement arrière des cuisses'},detail:'Talon au sol devant toi, dos droit, 30 secondes par côté.',type:'duree',secondes:60},
+   {nom:'Relaxation',media:{slug:'relaxation-repos',alt:'Relaxation'},detail:'Respiration lente, épaules basses.',type:'duree',secondes:60}
   ]}
 ];
 
@@ -2007,9 +2024,13 @@ function renderSessions(){
         <span class="pill">${esc(s.niveau)}</span>
         <span class="pill">${esc(s.materiel)}</span>
       </div>
-      <button class="btn" data-start="${s.id}">${ICONS.play} Commencer</button>
+      <div class="btn-row">
+        <button class="btn secondary" data-steps="${s.id}">${L('Voir les exercices','See the exercises')}</button>
+        <button class="btn" data-start="${s.id}">${ICONS.play} Commencer</button>
+      </div>
     </div>`).join('');
   $$('#session-list [data-start]').forEach(b => b.addEventListener('click', ()=>openSafety(b.dataset.start)));
+  $$('#session-list [data-steps]').forEach(b => b.addEventListener('click', ()=>openStepsList(b.dataset.steps)));
 }
 function weekStart(d){
   const x = new Date(d); x.setHours(0,0,0,0);
@@ -2053,6 +2074,122 @@ function renderSessionHistory(){
     state.sessions = state.sessions.filter(s => s.id !== b.dataset.delSession);
     save(); renderSessionHistory(); renderWeek(); toast('Séance supprimée');
   }));
+}
+
+/* Démonstrations d'exercices : fichiers locaux media/exercises/<slug>.webp,
+   <slug>-fin.webp et <slug>.mp4. Replis : vidéo -> deux images -> texte seul. */
+function reducedMotion(){
+  return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
+function exerciseMediaHTML(step, big){
+  if(!step || !step.media || !step.media.slug) return '';
+  const slug = step.media.slug;
+  const alt = esc(step.media.alt || step.nom || '');
+  const base = 'media/exercises/' + slug;
+  const auto = reducedMotion() ? '' : ' autoplay';
+  return `<div class="ex-media${big ? ' big' : ''}" data-ex-media data-slug="${esc(slug)}" data-alt="${alt}">
+    <video src="${base}.mp4" poster="${base}.webp" preload="none" muted loop playsinline${auto} aria-label="${alt}"></video>
+    <button type="button" class="ex-media-toggle" aria-label="${L('Lecture ou pause de la démonstration','Play or pause the demonstration')}">${ICONS.pause}</button>
+  </div>`;
+}
+function exercisePairHTML(slug, alt, big){
+  const base = 'media/exercises/' + slug;
+  return `<div class="ex-media${big ? ' big' : ''}" data-ex-pair>
+    <div class="ex-pair">
+      <img src="${base}.webp" alt="${alt}" loading="lazy" decoding="async">
+      <img src="${base}-fin.webp" alt="${alt}" loading="lazy" decoding="async">
+    </div>
+  </div>`;
+}
+function bindExerciseMedia(root){
+  if(!root) return;
+  root.querySelectorAll('[data-ex-media]').forEach(box => {
+    const video = box.querySelector('video');
+    const toggle = box.querySelector('.ex-media-toggle');
+    if(!video) return;
+    const syncIcon = () => { if(toggle) toggle.innerHTML = video.paused ? ICONS.play : ICONS.pause; };
+    video.addEventListener('play', syncIcon);
+    video.addEventListener('pause', syncIcon);
+    if(toggle) toggle.addEventListener('click', () => {
+      if(video.paused){ const p = video.play(); if(p && p.catch) p.catch(()=>{}); }
+      else video.pause();
+    });
+    /* Pas de vidéo (fichier absent, hors-ligne…) : les deux images côte à côte. */
+    video.addEventListener('error', () => {
+      const pair = document.createElement('div');
+      pair.innerHTML = exercisePairHTML(box.dataset.slug, box.dataset.alt || '', box.classList.contains('big'));
+      const fresh = pair.firstElementChild;
+      box.replaceWith(fresh);
+      bindExercisePair(fresh);
+    }, {once:true});
+    if(reducedMotion()){ video.pause(); syncIcon(); }
+    else {
+      const p = video.play();
+      if(p && p.catch) p.catch(syncIcon);
+    }
+    syncIcon();
+  });
+  root.querySelectorAll('[data-ex-pair]').forEach(bindExercisePair);
+}
+function bindExercisePair(box){
+  if(!box) return;
+  const imgs = [...box.querySelectorAll('img')];
+  let failed = 0;
+  imgs.forEach(img => img.addEventListener('error', () => {
+    failed++;
+    img.remove();
+    if(failed >= imgs.length) box.remove(); /* aucune image : texte seul */
+  }, {once:true}));
+}
+function stepDurationLabel(step){
+  return step.type === 'duree' ? fmtClock(step.secondes) : (step.reps || '');
+}
+function openStepsList(sessionId){
+  const s = SESSIONS.find(x=>x.id===sessionId); if(!s) return;
+  $('#session-title').textContent = s.titre;
+  $('#session-body').innerHTML = `
+    <p class="muted" style="margin-top:0">${esc(s.desc)}</p>
+    <div class="steps-list">
+      ${s.steps.map((step,i) => `
+      <button type="button" class="step-row" data-demo="${i}">
+        <span class="step-thumb">${step.media ? `<img src="media/exercises/${esc(step.media.slug)}.webp" alt="${esc(step.media.alt || step.nom)}" loading="lazy" decoding="async">` : ''}</span>
+        <span class="step-info"><strong>${esc(step.nom)}</strong><span class="small">${esc(step.detail||'')}</span></span>
+        <span class="step-dur">${esc(stepDurationLabel(step))}</span>
+      </button>`).join('')}
+    </div>
+    <button class="btn" id="steps-start" style="margin-top:16px">${ICONS.play} Commencer</button>`;
+  $('#session-sheet').classList.remove('hidden');
+  $('#session-sheet').scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+  $$('#session-body .step-thumb img').forEach(img =>
+    img.addEventListener('error', () => img.remove(), {once:true}));
+  $$('#session-body [data-demo]').forEach(b =>
+    b.addEventListener('click', () => openDemo(s, Number(b.dataset.demo))));
+  $('#steps-start').addEventListener('click', () => openSafety(s.id));
+}
+function openDemo(session, idx){
+  const step = session.steps[idx]; if(!step) return;
+  $('#session-title').textContent = session.titre;
+  $('#session-body').innerHTML = `
+    <div class="player">
+      <div class="step-count">${L('Exercice','Exercise')} ${idx+1} / ${session.steps.length}</div>
+      ${exerciseMediaHTML(step, true)}
+      <div class="ex-name">${esc(step.nom)}</div>
+      <div class="ex-detail">${esc(step.detail||'')}</div>
+      <div class="next">${esc(stepDurationLabel(step))}</div>
+      <div class="controls">
+        <button class="btn secondary" id="demo-back">${L('Retour','Back')}</button>
+        <button class="btn" id="demo-start">${ICONS.play} Commencer</button>
+        <button class="btn secondary" id="demo-next" ${idx+1>=session.steps.length?'disabled style="opacity:.45"':''}>${L('Suivant','Next')}</button>
+      </div>
+    </div>`;
+  $('#session-sheet').scrollTop = 0;
+  bindExerciseMedia($('#session-body'));
+  $('#demo-back').addEventListener('click', () => openStepsList(session.id));
+  $('#demo-start').addEventListener('click', () => openSafety(session.id));
+  const nextBtn = $('#demo-next');
+  if(nextBtn && idx+1 < session.steps.length)
+    nextBtn.addEventListener('click', () => openDemo(session, idx+1));
 }
 
 /* Écran sécurité + lecteur de séance */
@@ -2105,6 +2242,7 @@ function renderStep(){
     <div class="player">
       <div class="step-count">Étape ${player.idx+1} / ${player.steps.length}${step.repos?' · repos':''}</div>
       <div class="progress"><i style="width:${pct}%"></i></div>
+      ${exerciseMediaHTML(step, false)}
       <div class="ex-name">${esc(step.nom)}</div>
       <div class="ex-detail">${esc(step.detail||'')}</div>
       ${step.type==='duree'
@@ -2125,6 +2263,7 @@ function renderStep(){
   if(pauseBtn) pauseBtn.addEventListener('click', togglePause);
   const doneBtn = $('#player-done');
   if(doneBtn) doneBtn.addEventListener('click', nextStep);
+  bindExerciseMedia($('#session-body'));
 }
 function fmtClock(sec){
   sec = Math.max(0, Math.ceil(sec));
@@ -2152,10 +2291,14 @@ function togglePause(){
     player.endAt = Date.now() + player.remaining*1000;
     player.lastTick = Date.now();
     if(btn) btn.innerHTML = ICONS.pause + ' Pause';
+    const v = $('#session-body [data-ex-media] video');
+    if(v && !reducedMotion()){ const p = v.play(); if(p && p.catch) p.catch(()=>{}); }
   }else{
     player.paused = true;
     player.remaining = Math.max(0,(player.endAt - Date.now())/1000);
     if(btn) btn.innerHTML = ICONS.play + ' Reprendre';
+    const v = $('#session-body [data-ex-media] video');
+    if(v) v.pause();
   }
 }
 function nextStep(){

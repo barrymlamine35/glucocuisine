@@ -2,7 +2,7 @@
 
 /* GlucoCuisine — secours hors-ligne de l’app shell uniquement.
    Les réponses Firebase/Auth/Firestore et tout le trafic tiers ne sont jamais mis en cache. */
-const CACHE_VERSION = 'glucocuisine-v13';
+const CACHE_VERSION = 'glucocuisine-v14';
 const APP_SHELL = [
   './',
   './index.html',
@@ -86,7 +86,7 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  const isShellAsset = /(?:manifest\.webmanifest|icon-(?:192|512)\.png)$/.test(url.pathname) || /\/images\/recipes\/[a-z-]+\.webp$/.test(url.pathname);
+  const isShellAsset = /(?:manifest\.webmanifest|icon-(?:192|512)\.png)$/.test(url.pathname) || /\/images\/recipes\/[a-z-]+\.webp$/.test(url.pathname) || /\/media\/exercises\/[a-z-]+\.(?:webp|mp4)$/.test(url.pathname);
   if (!isShellAsset) return;
 
   /* Manifeste, icônes et photos de recettes : cache d’abord, rafraîchissement en arrière-plan.
@@ -96,7 +96,8 @@ self.addEventListener('fetch', event => {
     const cache = await caches.open(CACHE_VERSION);
     const cached = await cache.match(request, { ignoreSearch: true });
     const network = fetch(request).then(async response => {
-      if (response && response.ok) await cache.put(request, response.clone());
+      /* 200 seulement : les réponses partielles (206, lecture vidéo) ne se mettent pas en cache. */
+      if (response && response.status === 200) await cache.put(request, response.clone());
       return response;
     }).catch(() => null);
     return cached || network;
