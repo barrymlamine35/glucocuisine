@@ -243,6 +243,24 @@ body{min-height:100vh;min-height:100dvh}
 #account-card .acc-link{background:none;border:0;color:var(--accent);font-weight:700;font-size:.95rem;padding:10px 2px;cursor:pointer;min-height:44px}
 #account-card button[disabled]{opacity:.55}
 
+/* Carte compte sur la première page (Recettes) */
+.home-account{background:linear-gradient(145deg,rgba(52,211,153,.20),rgba(45,212,191,.08)),var(--surface);border-color:var(--border-strong)}
+.home-account[hidden]{display:none}
+.home-account .ha-head{display:flex;gap:13px;align-items:center}
+.home-account .ha-logo{width:54px;height:54px;border-radius:18px;flex:none;object-fit:cover;border:1px solid var(--border-strong);box-shadow:0 10px 24px rgba(16,185,129,.35)}
+.home-account h3{margin:0 0 3px}
+.home-account .ha-head p{margin:0}
+.home-account .ha-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.home-account .ha-skip{display:block;margin:4px auto 0;background:none;border:0;color:var(--muted);font-weight:700;font-size:.92rem;padding:10px;cursor:pointer;min-height:44px}
+.home-account .ha-compact{display:flex;gap:12px;align-items:center}
+.home-account .ha-compact .ha-logo{width:44px;height:44px;border-radius:15px}
+.home-account .ha-compact .ha-main{flex:1;min-width:0}
+.home-account .ha-compact .ha-main strong{display:block;overflow-wrap:anywhere}
+.home-account .ha-compact .acc-status{display:flex;align-items:center;gap:8px;font-size:.88rem;color:var(--muted);margin:3px 0 0}
+.home-account .ha-compact .acc-dot{width:10px;height:10px;border-radius:50%;background:var(--warn);flex:none}
+.home-account .ha-compact .acc-dot.ok{background:var(--ok)}
+.home-account .ha-compact .btn{width:auto;flex:none;min-height:46px;padding:.6rem 1rem}
+
 /* Verrouillage biométrique */
 #lock-screen{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:24px;background:radial-gradient(560px 380px at 110% -70px,rgba(45,212,191,.34),transparent 65%),radial-gradient(480px 380px at -100px 90%,rgba(52,211,153,.26),transparent 66%),linear-gradient(165deg,var(--bg2),var(--bg))}
 #lock-screen.hidden{display:none}
@@ -352,6 +370,7 @@ body{min-height:100vh;min-height:100dvh}
   <div class="reminder-banner" id="reminder-banner" hidden aria-live="polite"></div>
   <!-- RECETTES -->
   <section id="view-recettes" class="view active" aria-label="Recettes">
+    <div class="card home-account" id="home-account"></div>
     <div class="summary" id="home-summary"></div>
     <button class="card scan-entry" id="scan-open-recipes" type="button"><span class="scan-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M7 8v8M11 8v8M14 8v8M17 8v8"/></svg></span><span><strong>Scanner un produit</strong><span class="small">Code-barres ou saisie manuelle · glucides par portion</span></span></button>
     <div class="card" id="saved-products" hidden></div>
@@ -2886,6 +2905,7 @@ const FIREBASE_CONFIG = {"apiKey":"AIzaSyCNdzGyCgQgKxc7_fIP07MBgW5J02g9BrE","app
 let fbAuth = null, fbDb = null, fbUser = null;
 let syncTimer = null, lastSyncAt = null, syncError = false, pushPending = false;
 let unsubSnap = null, accountMode = 'login', accountMsg = null;
+let homeAccountDismissed = false; /* « Continuer sans compte » : masque la carte d'accueil pour cette session seulement */
 
 function cloudSdkLoaded(){ return typeof firebase !== 'undefined' && !!firebase.auth && !!firebase.firestore; }
 
@@ -2918,6 +2938,51 @@ function syncStatusText(){
 
 const EYE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
 
+
+function openAccountFlow(mode){
+  accountMode = mode;
+  accountMsg = null;
+  renderAccount(true);
+  showTab('profil');
+  const card = $('#account-card');
+  if(card) card.scrollIntoView({behavior:'smooth', block:'start'});
+  const email = $('#acc-email');
+  if(email) setTimeout(() => email.focus({preventScroll:true}), 350);
+}
+
+function renderHomeAccount(){
+  const box = $('#home-account');
+  if(!box) return;
+  if(fbUser){
+    box.hidden = false;
+    box.innerHTML =
+      '<div class="ha-compact">' +
+      '<img class="ha-logo" src="logo.png" alt="" aria-hidden="true">' +
+      '<div class="ha-main"><strong data-no-i18n>' + esc(fbUser.email || '') + '</strong>' +
+      '<p class="acc-status"><span class="acc-dot' + ((navigator.onLine && !syncError) ? ' ok' : '') + '"></span>' + esc(syncStatusText()) + '</p></div>' +
+      '<button class="btn secondary" id="ha-profile" type="button">Profil</button>' +
+      '</div>';
+    $('#ha-profile').addEventListener('click', () => showTab('profil'));
+    return;
+  }
+  if(homeAccountDismissed){ box.hidden = true; box.innerHTML = ''; return; }
+  box.hidden = false;
+  box.innerHTML =
+    '<div class="ha-head">' +
+    '<img class="ha-logo" src="logo.png" alt="" aria-hidden="true">' +
+    '<div><h3>Ton compte GlucoCuisine</h3>' +
+    '<p class="small muted">Connecte-toi pour retrouver tes recettes, ton planning et tes mesures sur tous tes téléphones.</p></div>' +
+    '</div>' +
+    '<div class="ha-actions">' +
+    '<button class="btn" id="ha-login" type="button">Se connecter</button>' +
+    '<button class="btn secondary" id="ha-signup" type="button">Créer un compte</button>' +
+    '</div>' +
+    '<button class="ha-skip" id="ha-skip" type="button">Continuer sans compte</button>';
+  $('#ha-login').addEventListener('click', () => openAccountFlow('login'));
+  $('#ha-signup').addEventListener('click', () => openAccountFlow('signup'));
+  $('#ha-skip').addEventListener('click', () => { homeAccountDismissed = true; renderHomeAccount(); });
+}
+
 function renderAccount(force){
   const card = $('#account-card');
   if(!card) return;
@@ -2934,13 +2999,15 @@ function renderAccount(force){
       toast('Déconnecté — tes données restent sur cet appareil');
     });
     renderBioRow();
+    renderHomeAccount();
     return;
   }
-  if(!force && card.querySelector('#acc-email')) return; /* ne pas effacer une saisie en cours */
+  if(!force && card.querySelector('#acc-email')){ renderHomeAccount(); return; } /* ne pas effacer une saisie en cours */
   if(!cloudSdkLoaded() || !fbAuth){
     card.innerHTML =
       '<h3>Compte</h3>' +
       '<p class="small muted" style="margin:0">La connexion au compte n\'a pas pu se charger (réseau ?). Aucun souci : l\'application marche entièrement sans compte, et tes données sont gardées sur cet appareil. Recharge la page quand tu seras en ligne pour te connecter et synchroniser.</p>';
+    renderHomeAccount();
     return;
   }
   const isLogin = accountMode === 'login';
@@ -2998,6 +3065,7 @@ function renderAccount(force){
   });
   const pwd = $('#acc-password');
   pwd.addEventListener('keydown', e => { if(e.key === 'Enter') $('#acc-submit').click(); });
+  renderHomeAccount();
 }
 
 function mergeStates(local, cloud){
@@ -4155,6 +4223,10 @@ Object.assign(I18N_EN,{
   "Supprimer toutes tes données (mesures au doigt, données capteur, séances, favoris, profil) ? C'est définitif.":
     "Delete all your data (fingerstick readings, sensor data, workouts, favorites, profile)? This is permanent.",
   "Compte":"Account","Connecté avec":"Signed in as","Se déconnecter":"Sign out",
+  "Ton compte GlucoCuisine":"Your GlucoCuisine account",
+  "Connecte-toi pour retrouver tes recettes, ton planning et tes mesures sur tous tes téléphones.":
+    "Sign in to find your recipes, meal plan and readings on all your phones.",
+  "Continuer sans compte":"Continue without an account",
   "Tes recettes, ton planning et tes mesures sont sauvegardés dans le cloud et retrouvés sur tes autres appareils.":
     "Your recipes, meal plan and readings are saved in the cloud and available on your other devices.",
   "Déconnecté — tes données restent sur cet appareil":"Signed out — your data stays on this device",
