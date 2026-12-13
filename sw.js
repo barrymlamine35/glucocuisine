@@ -2,13 +2,16 @@
 
 /* GlucoCuisine — secours hors-ligne de l’app shell uniquement.
    Les réponses Firebase/Auth/Firestore et tout le trafic tiers ne sont jamais mis en cache. */
-const CACHE_VERSION = 'glucocuisine-v8';
+const CACHE_VERSION = 'glucocuisine-v9';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './logo.png',
+  './icon-192-maskable.png',
+  './icon-512-maskable.png'
 ];
 const NEVER_CACHE_HOSTS = [
   'firebaseio.com',
