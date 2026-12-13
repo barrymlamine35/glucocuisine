@@ -243,23 +243,24 @@ body{min-height:100vh;min-height:100dvh}
 #account-card .acc-link{background:none;border:0;color:var(--accent);font-weight:700;font-size:.95rem;padding:10px 2px;cursor:pointer;min-height:44px}
 #account-card button[disabled]{opacity:.55}
 
-/* Carte compte sur la première page (Recettes) */
-.home-account{background:linear-gradient(145deg,rgba(52,211,153,.20),rgba(45,212,191,.08)),var(--surface);border-color:var(--border-strong)}
-.home-account[hidden]{display:none}
-.home-account .ha-head{display:flex;gap:13px;align-items:center}
-.home-account .ha-logo{width:54px;height:54px;border-radius:18px;flex:none;object-fit:cover;border:1px solid var(--border-strong);box-shadow:0 10px 24px rgba(16,185,129,.35)}
-.home-account h3{margin:0 0 3px}
-.home-account .ha-head p{margin:0}
-.home-account .ha-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.home-account .ha-skip{display:block;margin:4px auto 0;background:none;border:0;color:var(--muted);font-weight:700;font-size:.92rem;padding:10px;cursor:pointer;min-height:44px}
-.home-account .ha-compact{display:flex;gap:12px;align-items:center}
-.home-account .ha-compact .ha-logo{width:44px;height:44px;border-radius:15px}
-.home-account .ha-compact .ha-main{flex:1;min-width:0}
-.home-account .ha-compact .ha-main strong{display:block;overflow-wrap:anywhere}
-.home-account .ha-compact .acc-status{display:flex;align-items:center;gap:8px;font-size:.88rem;color:var(--muted);margin:3px 0 0}
-.home-account .ha-compact .acc-dot{width:10px;height:10px;border-radius:50%;background:var(--warn);flex:none}
-.home-account .ha-compact .acc-dot.ok{background:var(--ok)}
-.home-account .ha-compact .btn{width:auto;flex:none;min-height:46px;padding:.6rem 1rem}
+/* Écran de connexion plein écran (première page, comme Nexus Guardian) */
+#auth-screen{position:fixed;inset:0;z-index:80;display:grid;align-items:center;overflow-y:auto;padding:calc(28px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));background:radial-gradient(560px 380px at 110% -70px,rgba(45,212,191,.34),transparent 65%),radial-gradient(480px 380px at -100px 90%,rgba(52,211,153,.26),transparent 66%),linear-gradient(165deg,var(--bg2),var(--bg));animation:gc-sheet-in .4s cubic-bezier(.22,1,.36,1)}
+#auth-screen.hidden{display:none}
+#auth-screen .auth-inner{width:min(440px,100%);margin:auto;background:var(--surface);border:1px solid var(--border);border-radius:30px;padding:30px 24px 22px;box-shadow:var(--shadow);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%)}
+#auth-screen .auth-logo{width:96px;height:96px;margin:0 auto;display:block;border-radius:29px;object-fit:cover;border:1px solid var(--border-strong);box-shadow:0 16px 34px rgba(16,185,129,.38)}
+#auth-screen h1{font-family:Georgia,serif;font-size:2.35rem;line-height:1.05;text-align:center;margin:.85rem 0 .35rem}
+#auth-screen .auth-tagline{text-align:center;color:var(--muted);font-weight:700;margin:0 0 22px}
+#auth-screen .acc-error{background:var(--danger-bg);color:var(--danger);border:1px solid var(--danger);border-radius:14px;padding:10px 12px;font-size:.92rem;margin:0 0 12px}
+#auth-screen .acc-ok{background:var(--surface2);color:var(--text);border:1px solid var(--border-strong);border-radius:14px;padding:10px 12px;font-size:.92rem;margin:0 0 12px}
+#auth-screen .pwd-wrap{position:relative}
+#auth-screen .pwd-wrap input{padding-right:52px;width:100%}
+#auth-screen .eye-btn{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:transparent;color:var(--muted);display:grid;place-items:center;cursor:pointer}
+#auth-screen .eye-btn svg{width:22px;height:22px}
+#auth-screen .auth-alt{margin-top:10px}
+#auth-screen .acc-links{display:flex;justify-content:center;margin-top:8px}
+#auth-screen .acc-link{background:none;border:0;color:var(--accent);font-weight:700;font-size:.95rem;padding:10px 2px;cursor:pointer;min-height:44px}
+#auth-screen .auth-skip{display:block;margin:8px auto 0;background:none;border:0;color:var(--muted);font-weight:700;font-size:.94rem;padding:10px;cursor:pointer;min-height:44px}
+#auth-screen button[disabled]{opacity:.55}
 
 /* Verrouillage biométrique */
 #lock-screen{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:24px;background:radial-gradient(560px 380px at 110% -70px,rgba(45,212,191,.34),transparent 65%),radial-gradient(480px 380px at -100px 90%,rgba(52,211,153,.26),transparent 66%),linear-gradient(165deg,var(--bg2),var(--bg))}
@@ -370,7 +371,6 @@ body{min-height:100vh;min-height:100dvh}
   <div class="reminder-banner" id="reminder-banner" hidden aria-live="polite"></div>
   <!-- RECETTES -->
   <section id="view-recettes" class="view active" aria-label="Recettes">
-    <div class="card home-account" id="home-account"></div>
     <div class="summary" id="home-summary"></div>
     <button class="card scan-entry" id="scan-open-recipes" type="button"><span class="scan-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M7 8v8M11 8v8M14 8v8M17 8v8"/></svg></span><span><strong>Scanner un produit</strong><span class="small">Code-barres ou saisie manuelle · glucides par portion</span></span></button>
     <div class="card" id="saved-products" hidden></div>
@@ -597,6 +597,14 @@ body{min-height:100vh;min-height:100dvh}
 <nav class="bottom" aria-label="Navigation principale">
   <div class="wrap" id="bottom-nav"></div>
 </nav>
+<div id="auth-screen" role="dialog" aria-modal="true" aria-label="Connexion">
+  <div class="auth-inner" id="auth-inner">
+    <img class="auth-logo" src="logo.png" alt="Logo GlucoCuisine">
+    <h1>GlucoCuisine</h1>
+    <p class="auth-tagline">Recettes · Sport · Glycémie</p>
+    <p class="small muted" style="text-align:center;margin:0">Chargement…</p>
+  </div>
+</div>
 <div id="lock-screen" class="hidden" role="dialog" aria-modal="true" aria-label="Application verrouillée">
   <div class="lock-inner">
     <img class="lock-logo-img" src="logo.png" alt="" aria-hidden="true">
@@ -2905,7 +2913,8 @@ const FIREBASE_CONFIG = {"apiKey":"AIzaSyCNdzGyCgQgKxc7_fIP07MBgW5J02g9BrE","app
 let fbAuth = null, fbDb = null, fbUser = null;
 let syncTimer = null, lastSyncAt = null, syncError = false, pushPending = false;
 let unsubSnap = null, accountMode = 'login', accountMsg = null;
-let homeAccountDismissed = false; /* « Continuer sans compte » : masque la carte d'accueil pour cette session seulement */
+let guestMode = false; /* entrée via « Continuer sans compte » pour cette ouverture */
+let authResolved = false; /* Firebase a répondu : connecté ou non */
 
 function cloudSdkLoaded(){ return typeof firebase !== 'undefined' && !!firebase.auth && !!firebase.firestore; }
 
@@ -2939,58 +2948,107 @@ function syncStatusText(){
 const EYE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
 
 
-function openAccountFlow(mode){
-  accountMode = mode;
-  accountMsg = null;
-  renderAccount(true);
-  showTab('profil');
-  const card = $('#account-card');
-  if(card) card.scrollIntoView({behavior:'smooth', block:'start'});
-  const email = $('#acc-email');
-  if(email) setTimeout(() => email.focus({preventScroll:true}), 350);
+function maybeOnboardingAfterEntry(){
+  if(fbUser || guestMode) maybeOnboarding();
 }
-
+function enterApp(){
+  $('#auth-screen').classList.add('hidden');
+  showTab('recettes');
+  maybeOnboarding();
+}
+function openAuthScreen(mode){
+  accountMode = mode || 'login';
+  accountMsg = null;
+  guestMode = false;
+  renderAuthScreen(true);
+  const email = $('#auth-email');
+  if(email) setTimeout(() => email.focus({preventScroll:true}), 250);
+}
 async function signOutAccount(){
-  homeAccountDismissed = false; /* la carte d'accueil repasse en mode connexion */
+  guestMode = false;
+  accountMode = 'login';
+  accountMsg = null;
   try{ await fbAuth.signOut(); }catch(e){}
   toast('Déconnecté — tes données restent sur cet appareil');
 }
-
-function renderHomeAccount(){
-  const box = $('#home-account');
-  if(!box) return;
-  if(fbUser){
-    box.hidden = false;
-    box.innerHTML =
-      '<div class="ha-compact">' +
-      '<img class="ha-logo" src="logo.png" alt="" aria-hidden="true">' +
-      '<div class="ha-main"><strong data-no-i18n>' + esc(fbUser.email || '') + '</strong>' +
-      '<p class="acc-status"><span class="acc-dot' + ((navigator.onLine && !syncError) ? ' ok' : '') + '"></span>' + esc(syncStatusText()) + '</p></div>' +
-      '</div>' +
-      '<div class="ha-actions">' +
-      '<button class="btn secondary" id="ha-profile" type="button">Profil</button>' +
-      '<button class="btn secondary" id="ha-logout" type="button">Se déconnecter</button>' +
-      '</div>';
-    $('#ha-profile').addEventListener('click', () => showTab('profil'));
-    $('#ha-logout').addEventListener('click', signOutAccount);
+function authHeaderHtml(){
+  return '<img class="auth-logo" src="logo.png" alt="Logo GlucoCuisine">' +
+    '<h1>GlucoCuisine</h1>' +
+    '<p class="auth-tagline">Recettes · Sport · Glycémie</p>';
+}
+function renderAuthScreen(force){
+  const screen = $('#auth-screen');
+  const inner = $('#auth-inner');
+  if(!screen || !inner) return;
+  if(fbUser || guestMode){ screen.classList.add('hidden'); return; }
+  screen.classList.remove('hidden');
+  const oldEmail = inner.querySelector('#auth-email');
+  const preservedEmail = oldEmail ? oldEmail.value : '';
+  if(!force && oldEmail) return; /* ne pas effacer une saisie en cours */
+  if(!authResolved){
+    inner.innerHTML = authHeaderHtml() +
+      '<p class="small muted" style="text-align:center;margin:0">Chargement…</p>';
     return;
   }
-  if(homeAccountDismissed){ box.hidden = true; box.innerHTML = ''; return; }
-  box.hidden = false;
-  box.innerHTML =
-    '<div class="ha-head">' +
-    '<img class="ha-logo" src="logo.png" alt="" aria-hidden="true">' +
-    '<div><h3>Ton compte GlucoCuisine</h3>' +
-    '<p class="small muted">Connecte-toi pour retrouver tes recettes, ton planning et tes mesures sur tous tes téléphones.</p></div>' +
-    '</div>' +
-    '<div class="ha-actions">' +
-    '<button class="btn" id="ha-login" type="button">Se connecter</button>' +
-    '<button class="btn secondary" id="ha-signup" type="button">Créer un compte</button>' +
-    '</div>' +
-    '<button class="ha-skip" id="ha-skip" type="button">Continuer sans compte</button>';
-  $('#ha-login').addEventListener('click', () => openAccountFlow('login'));
-  $('#ha-signup').addEventListener('click', () => openAccountFlow('signup'));
-  $('#ha-skip').addEventListener('click', () => { homeAccountDismissed = true; renderHomeAccount(); });
+  if(!cloudSdkLoaded() || !fbAuth){
+    inner.innerHTML = authHeaderHtml() +
+      '<p class="acc-error" role="alert">La connexion au compte n\'a pas pu se charger (réseau ?). Aucun souci : l\'application marche entièrement sans compte, et tes données sont gardées sur cet appareil. Recharge la page quand tu seras en ligne pour te connecter et synchroniser.</p>' +
+      '<button class="auth-skip" id="auth-skip" type="button">Continuer sans compte</button>';
+    $('#auth-skip').addEventListener('click', () => { guestMode = true; enterApp(); });
+    return;
+  }
+  const isLogin = accountMode === 'login';
+  inner.innerHTML = authHeaderHtml() +
+    (accountMsg ? '<p class="' + (accountMsg.ok ? 'acc-ok' : 'acc-error') + '" role="alert">' + esc(accountMsg.text) + '</p>' : '') +
+    '<div class="field"><label for="auth-email">E-mail</label>' +
+    '<input id="auth-email" type="email" autocomplete="email" inputmode="email" placeholder="ton@email.com"></div>' +
+    '<div class="field"><label for="auth-password">Mot de passe</label>' +
+    '<div class="pwd-wrap"><input id="auth-password" type="password" autocomplete="' + (isLogin ? 'current-password' : 'new-password') + '" placeholder="6 caractères minimum">' +
+    '<button class="eye-btn" id="auth-eye" type="button" aria-label="Voir le mot de passe">' + EYE_SVG + '</button></div></div>' +
+    '<button class="btn" id="auth-submit" type="button">' + (isLogin ? 'Se connecter' : 'Créer un compte') + '</button>' +
+    '<button class="btn secondary auth-alt" id="auth-toggle" type="button">' + (isLogin ? 'Créer un compte' : 'Se connecter') + '</button>' +
+    (isLogin ? '<div class="acc-links"><button class="acc-link" id="auth-forgot" type="button">Mot de passe oublié</button></div>' : '') +
+    '<button class="auth-skip" id="auth-skip" type="button">Continuer sans compte</button>';
+  if(preservedEmail) $('#auth-email').value = preservedEmail;
+  $('#auth-eye').addEventListener('click', () => {
+    const inp = $('#auth-password');
+    inp.type = inp.type === 'password' ? 'text' : 'password';
+    inp.focus();
+  });
+  $('#auth-toggle').addEventListener('click', () => {
+    accountMode = isLogin ? 'signup' : 'login';
+    accountMsg = null;
+    renderAuthScreen(true);
+  });
+  const forgot = $('#auth-forgot');
+  if(forgot) forgot.addEventListener('click', async () => {
+    const email = $('#auth-email').value.trim();
+    if(!email){ accountMsg = {ok:false, text:'Entre d\'abord ton adresse e-mail, puis touche « Mot de passe oublié ».'}; renderAuthScreen(true); return; }
+    try{
+      await fbAuth.sendPasswordResetEmail(email);
+      accountMsg = {ok:true, text:'E-mail de réinitialisation envoyé à ' + email + '. Pense à regarder dans les spams.'};
+    }catch(e){ accountMsg = {ok:false, text:authErrorFr(e)}; }
+    renderAuthScreen(true);
+  });
+  $('#auth-submit').addEventListener('click', async () => {
+    const email = $('#auth-email').value.trim();
+    const password = $('#auth-password').value;
+    if(!email || !password){ accountMsg = {ok:false, text:'Entre ton e-mail et ton mot de passe.'}; renderAuthScreen(true); return; }
+    const btn = $('#auth-submit');
+    btn.disabled = true;
+    btn.textContent = isLogin ? 'Connexion…' : 'Création du compte…';
+    try{
+      if(isLogin) await fbAuth.signInWithEmailAndPassword(email, password);
+      else await fbAuth.createUserWithEmailAndPassword(email, password);
+      accountMsg = null;
+      toast(isLogin ? 'Connecté, bienvenue !' : 'Compte créé, bienvenue !');
+    }catch(e){
+      accountMsg = {ok:false, text:authErrorFr(e)};
+      renderAuthScreen(true);
+    }
+  });
+  $('#auth-password').addEventListener('keydown', e => { if(e.key === 'Enter') $('#auth-submit').click(); });
+  $('#auth-skip').addEventListener('click', () => { guestMode = true; accountMsg = null; enterApp(); });
 }
 
 function renderAccount(force){
@@ -3006,73 +3064,17 @@ function renderAccount(force){
       '<div class="acc-bio" id="acc-bio"></div>';
     $('#acc-logout').addEventListener('click', signOutAccount);
     renderBioRow();
-    renderHomeAccount();
     return;
   }
-  if(!force && card.querySelector('#acc-email')){ renderHomeAccount(); return; } /* ne pas effacer une saisie en cours */
-  if(!cloudSdkLoaded() || !fbAuth){
-    card.innerHTML =
-      '<h3>Compte</h3>' +
-      '<p class="small muted" style="margin:0">La connexion au compte n\'a pas pu se charger (réseau ?). Aucun souci : l\'application marche entièrement sans compte, et tes données sont gardées sur cet appareil. Recharge la page quand tu seras en ligne pour te connecter et synchroniser.</p>';
-    renderHomeAccount();
-    return;
-  }
-  const isLogin = accountMode === 'login';
   card.innerHTML =
     '<h3>Compte</h3>' +
     '<p class="small muted" style="margin:0 0 12px">Connecte-toi pour sauvegarder tes données dans le cloud et les retrouver sur tes autres appareils. Sans compte, tout marche aussi, en local sur cet appareil.</p>' +
-    (accountMsg ? '<p class="' + (accountMsg.ok ? 'acc-ok' : 'acc-error') + '" role="alert">' + esc(accountMsg.text) + '</p>' : '') +
-    '<div class="field"><label for="acc-email">E-mail</label>' +
-    '<input id="acc-email" type="email" autocomplete="email" inputmode="email" placeholder="ton@email.com"></div>' +
-    '<div class="field"><label for="acc-password">Mot de passe</label>' +
-    '<div class="pwd-wrap"><input id="acc-password" type="password" autocomplete="' + (isLogin ? 'current-password' : 'new-password') + '" placeholder="6 caractères minimum">' +
-    '<button class="eye-btn" id="acc-eye" type="button" aria-label="Voir le mot de passe">' + EYE_SVG + '</button></div></div>' +
-    '<button class="btn" id="acc-submit" type="button">' + (isLogin ? 'Se connecter' : 'Créer un compte') + '</button>' +
-    '<div class="acc-links">' +
-    '<button class="acc-link" id="acc-toggle" type="button">' + (isLogin ? 'Pas encore de compte ? Créer un compte' : 'Déjà un compte ? Se connecter') + '</button>' +
-    (isLogin ? '<button class="acc-link" id="acc-forgot" type="button">Mot de passe oublié</button>' : '') +
-    '</div>' +
-    '<p class="small muted" style="margin:4px 0 0">Tu peux aussi continuer sans compte : rien n\'est bloqué.</p>';
-  $('#acc-eye').addEventListener('click', () => {
-    const inp = $('#acc-password');
-    inp.type = inp.type === 'password' ? 'text' : 'password';
-    inp.focus();
-  });
-  $('#acc-toggle').addEventListener('click', () => {
-    accountMode = isLogin ? 'signup' : 'login';
-    accountMsg = null;
-    renderAccount(true);
-  });
-  const forgot = $('#acc-forgot');
-  if(forgot) forgot.addEventListener('click', async () => {
-    const email = $('#acc-email').value.trim();
-    if(!email){ accountMsg = {ok:false, text:'Entre d\'abord ton adresse e-mail, puis touche « Mot de passe oublié ».'}; renderAccount(true); return; }
-    try{
-      await fbAuth.sendPasswordResetEmail(email);
-      accountMsg = {ok:true, text:'E-mail de réinitialisation envoyé à ' + email + '. Pense à regarder dans les spams.'};
-    }catch(e){ accountMsg = {ok:false, text:authErrorFr(e)}; }
-    renderAccount(true);
-  });
-  $('#acc-submit').addEventListener('click', async () => {
-    const email = $('#acc-email').value.trim();
-    const password = $('#acc-password').value;
-    if(!email || !password){ accountMsg = {ok:false, text:'Entre ton e-mail et ton mot de passe.'}; renderAccount(true); return; }
-    const btn = $('#acc-submit');
-    btn.disabled = true;
-    btn.textContent = isLogin ? 'Connexion…' : 'Création du compte…';
-    try{
-      if(isLogin) await fbAuth.signInWithEmailAndPassword(email, password);
-      else await fbAuth.createUserWithEmailAndPassword(email, password);
-      accountMsg = null;
-      toast(isLogin ? 'Connecté, bienvenue !' : 'Compte créé, bienvenue !');
-    }catch(e){
-      accountMsg = {ok:false, text:authErrorFr(e)};
-      renderAccount(true);
-    }
-  });
-  const pwd = $('#acc-password');
-  pwd.addEventListener('keydown', e => { if(e.key === 'Enter') $('#acc-submit').click(); });
-  renderHomeAccount();
+    '<div class="btn-row">' +
+    '<button class="btn" id="acc-login" type="button">Se connecter</button>' +
+    '<button class="btn secondary" id="acc-signup" type="button">Créer un compte</button>' +
+    '</div>';
+  $('#acc-login').addEventListener('click', () => openAuthScreen('login'));
+  $('#acc-signup').addEventListener('click', () => openAuthScreen('signup'));
 }
 
 function mergeStates(local, cloud){
@@ -3103,6 +3105,7 @@ function rerenderAll(){
   renderSessions(); renderWeek(); renderSessionHistory(); renderGlucose();
   renderProfile(); drawChart(); renderAccount(true);
   if(state.onboarded) $('#onboarding').classList.add('hidden');
+  else maybeOnboardingAfterEntry();
 }
 
 function applyMerged(merged){
@@ -3168,26 +3171,31 @@ async function syncFromCloud(){
 
 function initCloud(){
   renderAccount(true);
-  if(!cloudSdkLoaded()) return; /* hors-ligne ou SDK bloqué : tout le local continue */
+  renderAuthScreen(true);
+  if(!cloudSdkLoaded()){ authResolved = true; renderAuthScreen(true); return; } /* hors-ligne ou SDK bloqué : connexion indisponible, mode sans compte proposé */
   try{
     if(!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
     fbAuth = firebase.auth();
     fbDb = firebase.firestore();
     try{ const p = fbDb.enablePersistence({synchronizeTabs:true}); if(p && p.catch) p.catch(() => {}); }catch(e){}
     fbAuth.onAuthStateChanged(user => {
+      authResolved = true;
       fbUser = user;
       accountMsg = null;
       if(!user && unsubSnap){ unsubSnap(); unsubSnap = null; }
       renderAccount(true);
       if(user){
+        guestMode = false;
+        enterApp();
         if(bioEnabledFor(user) && !sessionUnlocked) showLock();
         else if(!bioEnabledFor(user)) hideLock();
         syncFromCloud();
       }else{
-        hideLock(); /* pas de session : écran de connexion classique, rien à verrouiller */
+        hideLock(); /* pas de session : écran de connexion plein écran, rien à verrouiller */
+        if(!guestMode) renderAuthScreen(true);
       }
     });
-  }catch(e){ fbAuth = null; fbDb = null; renderAccount(true); }
+  }catch(e){ fbAuth = null; fbDb = null; authResolved = true; renderAccount(true); renderAuthScreen(true); }
   window.addEventListener('online', () => { renderAccount(); if(fbUser && (pushPending || syncError)) pushCloud(); });
   window.addEventListener('offline', () => renderAccount());
 }
@@ -3322,8 +3330,9 @@ function initBiometric(){
     /* Repli toujours disponible : on sort du verrou et on repasse par le mot de passe. */
     sessionUnlocked = true;
     hideLock();
+    guestMode = false;
+    accountMode = 'login';
     try{ if(fbAuth) await fbAuth.signOut(); }catch(e){}
-    if(typeof showTab === 'function') showTab('profil');
     toast('Reconnecte-toi avec ton mot de passe');
   });
   document.addEventListener('visibilitychange', () => {
@@ -4233,7 +4242,7 @@ Object.assign(I18N_EN,{
   "Ton compte GlucoCuisine":"Your GlucoCuisine account",
   "Connecte-toi pour retrouver tes recettes, ton planning et tes mesures sur tous tes téléphones.":
     "Sign in to find your recipes, meal plan and readings on all your phones.",
-  "Continuer sans compte":"Continue without an account",
+  "Continuer sans compte":"Continue without an account","Chargement…":"Loading…","Connexion":"Sign in",
   "Tes recettes, ton planning et tes mesures sont sauvegardés dans le cloud et retrouvés sur tes autres appareils.":
     "Your recipes, meal plan and readings are saved in the cloud and available on your other devices.",
   "Déconnecté — tes données restent sur cet appareil":"Signed out — your data stays on this device",
@@ -4683,7 +4692,7 @@ function refreshLanguageUi(){
     if(r) $('#recipe-title').textContent = r.titre;
     if(typeof renderRecipeBody === 'function') renderRecipeBody();
   }
-  if(!GC_WIDGET && typeof renderAccount === 'function') renderAccount(true);
+  if(!GC_WIDGET && typeof renderAccount === 'function'){ renderAccount(true); if(typeof renderAuthScreen === 'function') renderAuthScreen(true); }
   if(!GC_WIDGET && typeof renderInstall === 'function') renderInstall();
   translateDom(document.getElementById('rg-app') || document.body);
 }
@@ -5143,7 +5152,6 @@ renderMealChips();
 renderRecipes();
 renderSummary();
 renderPlanning();
-maybeOnboarding();
 renderSessions();
 renderWeek();
 renderSessionHistory();
