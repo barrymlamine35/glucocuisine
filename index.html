@@ -1,0 +1,1673 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06120d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%230b6e4f'/%3E%3Cpath d='M12 4.5s5.5 5.7 5.5 9.3a5.5 5.5 0 0 1-11 0C6.5 10.2 12 4.5 12 4.5Z' fill='white'/%3E%3C/svg%3E">
+<title>GlucoCuisine</title>
+<style>
+:root{
+  --bg:#06120d;--bg2:#0a1f18;--surface:rgba(18,38,30,.72);--surface-solid:#12261e;--surface2:rgba(52,211,153,.12);
+  --text:#f2fbf5;--muted:#a9c6b5;--border:rgba(167,243,208,.17);--border-strong:rgba(167,243,208,.34);
+  --accent:#34d399;--accent2:#2dd4bf;--accent-deep:#047857;--accent-text:#04231a;--teal:#2dd4bf;
+  --ok:#34d399;--warn:#fbbf24;--warn-bg:rgba(251,191,36,.14);--danger:#fb7185;--danger-bg:rgba(251,113,133,.14);
+  --chip:rgba(255,255,255,.06);--shadow:0 18px 44px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.08);
+  --shadow-soft:0 10px 28px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.07);--radius:24px;--radius-sm:17px;
+  --glass:rgba(16,34,27,.72);--glass-strong:rgba(22,45,36,.86);--lamp-text:#03251c;color-scheme:dark;
+}
+html[data-theme="light"]{
+  --bg:#eaf5ee;--bg2:#dff2e7;--surface:rgba(255,255,255,.76);--surface-solid:#ffffff;--surface2:rgba(4,120,87,.09);
+  --text:#123328;--muted:#557065;--border:rgba(4,80,58,.15);--border-strong:rgba(4,80,58,.28);
+  --accent:#059669;--accent2:#0d9488;--accent-deep:#047857;--accent-text:#ffffff;--teal:#0f766e;
+  --ok:#059669;--warn:#b45309;--warn-bg:rgba(254,243,199,.86);--danger:#be123c;--danger-bg:rgba(255,228,230,.9);
+  --chip:rgba(255,255,255,.62);--shadow:0 18px 40px rgba(6,78,59,.14),inset 0 1px 0 rgba(255,255,255,.9);
+  --shadow-soft:0 10px 26px rgba(6,78,59,.11),inset 0 1px 0 rgba(255,255,255,.9);
+  --glass:rgba(255,255,255,.72);--glass-strong:rgba(255,255,255,.88);--lamp-text:#03251c;color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-size:17px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45;color:var(--text);
+ background:
+ radial-gradient(560px 360px at 110% -80px,rgba(45,212,191,.28),transparent 65%),
+ radial-gradient(520px 420px at -120px 18%,rgba(52,211,153,.22),transparent 66%),
+ radial-gradient(420px 320px at 55% 105%,rgba(20,184,166,.13),transparent 70%),
+ linear-gradient(165deg,var(--bg2),var(--bg) 58%)}
+button{font:inherit;cursor:pointer;color:inherit}
+button:active{transform:scale(.975)}
+input,select,textarea{font:inherit;color:var(--text);background:color-mix(in srgb,var(--surface-solid) 72%,transparent);border:1px solid var(--border);border-radius:16px;padding:.72rem .9rem;width:100%;box-shadow:inset 0 1px 0 rgba(255,255,255,.06);transition:border-color .2s,box-shadow .2s,background .2s}
+input::placeholder{color:var(--muted)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent2);box-shadow:0 0 0 4px rgba(45,212,191,.18)}
+:focus-visible{outline:2.5px solid var(--accent2);outline-offset:2px}
+.wrap{max-width:620px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:30;color:var(--text);padding-top:env(safe-area-inset-top);background:linear-gradient(180deg,color-mix(in srgb,var(--glass-strong) 92%,transparent),color-mix(in srgb,var(--glass) 72%,transparent));-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);border-bottom:1px solid var(--border)}
+header .wrap{display:flex;align-items:center;gap:12px;padding-top:12px;padding-bottom:12px}
+.brand-orb{width:46px;height:46px;border-radius:16px;flex:none;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#34d399,#0d9488 58%,#0f766e);box-shadow:0 10px 24px rgba(16,185,129,.38),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -8px 16px rgba(4,47,46,.22)}
+.brand-orb svg{width:27px;height:27px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+.brand-copy{flex:1;min-width:0}
+header h1{font-family:Georgia,"Times New Roman",serif;font-size:1.42rem;line-height:1;margin:0;letter-spacing:.1px}
+.brand-sub{display:block;margin-top:3px;color:var(--muted);font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon-btn{background:var(--chip);border:1px solid var(--border);color:var(--text);width:46px;height:46px;border-radius:16px;display:grid;place-items:center;flex:none;box-shadow:var(--shadow-soft);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.icon-btn svg{width:23px;height:23px}
+main{padding:18px 0 118px}
+.view{display:none}
+.view.active{display:block;animation:gc-view-in .34s cubic-bezier(.22,1,.36,1)}
+.view.from-right{--view-x:18px}.view.from-left{--view-x:-18px}
+@keyframes gc-view-in{from{opacity:0;transform:translateX(var(--view-x,0)) translateY(6px)}to{opacity:1;transform:none}}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:1.72rem;line-height:1.12;margin:.15rem 0 1rem;letter-spacing:-.02em}
+h3{font-size:1.08rem;margin:1.15rem 0 .55rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:17px;box-shadow:var(--shadow-soft);margin-bottom:15px;-webkit-backdrop-filter:blur(18px) saturate(145%);backdrop-filter:blur(18px) saturate(145%)}
+.muted{color:var(--muted)}.small{font-size:.88rem}
+.summary{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:15px}
+.summary button{position:relative;overflow:hidden;background:linear-gradient(145deg,color-mix(in srgb,var(--surface-solid) 82%,transparent),var(--surface));border:1px solid var(--border);border-radius:22px;box-shadow:var(--shadow-soft);padding:15px;text-align:left;min-height:92px;-webkit-backdrop-filter:blur(18px) saturate(145%);backdrop-filter:blur(18px) saturate(145%)}
+.summary button::after{content:"";position:absolute;width:92px;height:92px;border-radius:50%;right:-38px;top:-46px;background:radial-gradient(circle,rgba(45,212,191,.42),transparent 68%)}
+.summary .lab{display:block;font-size:.82rem;color:var(--muted);font-weight:750;position:relative;z-index:1}
+.summary .num{display:block;font:700 1.55rem Georgia,serif;margin-top:5px;position:relative;z-index:1}
+.summary-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:12px;margin-bottom:9px;color:#fff;background:linear-gradient(145deg,var(--accent),var(--accent2));box-shadow:0 8px 18px rgba(16,185,129,.32)}
+.summary-icon svg{width:20px;height:20px}
+.search-row{position:relative;margin-bottom:11px}
+.search-row svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--muted);z-index:1}
+.search-row input{padding:14px 16px 14px 44px;border-radius:99px;background:var(--glass);box-shadow:var(--shadow-soft);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 11px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--border);background:var(--chip);border-radius:99px;padding:.52rem .95rem;font-weight:750;min-height:44px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08);transition:background .2s,color .2s,transform .15s}
+.chip.on{background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--accent-text);border-color:transparent;box-shadow:0 9px 20px rgba(16,185,129,.30)}
+.filter-row{display:flex;align-items:center;gap:10px;margin-bottom:15px}
+.filter-row label{font-weight:750;flex:none}.filter-row select{width:auto;flex:1}
+.plate{display:grid;grid-template-columns:2fr 1fr 1fr;gap:9px;margin:12px 0}
+.plate div{border-radius:18px;padding:14px 9px;text-align:center;font:700 1.25rem Georgia,serif;color:#123328;box-shadow:inset 0 1px 0 rgba(255,255,255,.65)}
+.plate .veg{background:linear-gradient(145deg,#bbf7d0,#6ee7b7)}.plate .prot{background:linear-gradient(145deg,#fed7aa,#fdba74)}.plate .carb{background:linear-gradient(145deg,#fef3c7,#fde68a)}
+.plate span{display:block;font:500 .79rem/1.35 system-ui,sans-serif;margin-top:5px}
+details.card summary{cursor:pointer;font:700 1.08rem Georgia,serif;list-style:none;min-height:44px;display:flex;align-items:center}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary::after{content:"▾";margin-left:auto;color:var(--accent)}
+details.card[open] summary::after{content:"▴"}
+.recipe-card{display:block;width:100%;overflow:hidden;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:26px;padding:0;margin-bottom:15px;box-shadow:var(--shadow);color:var(--text);-webkit-backdrop-filter:blur(18px) saturate(145%);backdrop-filter:blur(18px) saturate(145%);transition:transform .18s,box-shadow .18s}
+.recipe-card:active{transform:scale(.988)}
+.recipe-hero{position:relative;display:flex;align-items:flex-end;gap:12px;min-height:112px;padding:16px;color:#fff;background:linear-gradient(135deg,var(--h1),var(--h2));overflow:hidden}
+.recipe-hero::before,.recipe-hero::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.recipe-hero::before{width:150px;height:150px;right:-48px;top:-78px}
+.recipe-hero::after{width:86px;height:86px;right:58px;bottom:-58px;background:rgba(255,255,255,.12)}
+.recipe-hero h3{position:relative;z-index:1;flex:1;margin:0;font-family:Georgia,"Times New Roman",serif;font-size:1.28rem;line-height:1.15;text-shadow:0 2px 12px rgba(0,0,0,.28)}
+.tile{position:relative;z-index:1;width:58px;height:58px;border-radius:19px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.38);display:grid;place-items:center;font-size:30px;flex:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 22px rgba(0,0,0,.18);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.recipe-content{display:block;padding:14px 16px 16px}
+.meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:2px}
+.pill{background:var(--chip);border:1px solid var(--border);border-radius:99px;padding:.24rem .72rem;font-size:.83rem;font-weight:750}
+.pill.carbs{background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--accent-text);border-color:transparent;box-shadow:0 7px 16px rgba(16,185,129,.26)}
+.pill.ig-bas{background:rgba(52,211,153,.18);color:var(--ok);border-color:rgba(52,211,153,.38)}
+.pill.ig-moyen{background:rgba(251,191,36,.18);color:var(--warn);border-color:rgba(251,191,36,.42)}
+.pill.ig-eleve{background:rgba(251,113,133,.16);color:var(--danger);border-color:rgba(251,113,133,.42)}
+.fav-btn{position:relative;z-index:2;background:rgba(6,24,18,.28);border:1px solid rgba(255,255,255,.34);border-radius:15px;width:44px;height:44px;display:grid;place-items:center;color:#fff;flex:none;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.fav-btn svg{width:25px;height:25px}.fav-btn.on{color:#fda4af}.fav-btn.on svg path{fill:currentColor}
+.sheet-head .fav-btn{background:var(--chip);color:var(--muted);border-color:var(--border)}.sheet-head .fav-btn.on{color:#e11d48}
+.carb-bar{display:block;height:9px;background:color-mix(in srgb,var(--muted) 18%,transparent);border-radius:99px;margin-top:12px;overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.18)}
+.carb-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent-deep),var(--accent),var(--accent2));box-shadow:0 0 14px rgba(52,211,153,.55);transition:width .45s cubic-bezier(.22,1,.36,1)}
+.carb-bar i.near{background:linear-gradient(90deg,#d97706,#f59e0b,#fbbf24);box-shadow:0 0 14px rgba(245,158,11,.5)}
+.carb-bar i.over{background:linear-gradient(90deg,#be123c,#f43f5e,#fb7185);box-shadow:0 0 14px rgba(244,63,94,.5)}
+.empty{text-align:center;color:var(--muted);padding:30px 14px}
+.sheet{position:fixed;inset:0;z-index:40;background:radial-gradient(520px 340px at 110% -80px,rgba(45,212,191,.24),transparent 65%),linear-gradient(165deg,var(--bg2),var(--bg));overflow-y:auto;overscroll-behavior:contain;animation:gc-sheet-in .34s cubic-bezier(.22,1,.36,1)}
+@keyframes gc-sheet-in{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.sheet.hidden{display:none}
+.sheet-head{position:sticky;top:0;background:var(--glass-strong);border-bottom:1px solid var(--border);padding-top:env(safe-area-inset-top);z-index:2;-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%)}
+.sheet-head .wrap{display:flex;align-items:center;gap:9px;padding-top:10px;padding-bottom:10px}
+.sheet-head h2{flex:1;margin:0;font-size:1.22rem}
+.sheet-body{padding:18px 0 44px}
+.portions-row{display:flex;align-items:center;gap:14px;margin:16px 0}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:48px;height:48px;border-radius:50%;border:1px solid var(--border);background:var(--chip);font-size:1.4rem;font-weight:800;display:grid;place-items:center;box-shadow:var(--shadow-soft)}
+.stepper .n{font-size:1.35rem;font-weight:850;min-width:2ch;text-align:center}
+table.nutri{width:100%;border-collapse:separate;border-spacing:0;margin:8px 0;overflow:hidden}
+table.nutri th,table.nutri td{padding:.58rem .45rem;border-bottom:1px solid var(--border);text-align:right}
+table.nutri th:first-child,table.nutri td:first-child{text-align:left}
+table.nutri th{color:var(--muted);font-size:.85rem}
+ul.ing{margin:.4rem 0;padding-left:1.2rem}ul.ing li{margin:.35rem 0}
+ol.steps{margin:.4rem 0;padding-left:1.3rem}ol.steps li{margin:.5rem 0}
+.note-box{background:linear-gradient(145deg,rgba(52,211,153,.16),rgba(45,212,191,.08));border:1px solid var(--border);border-radius:18px;padding:14px 15px;margin-top:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--accent-text);border:1px solid rgba(255,255,255,.22);border-radius:17px;padding:.85rem 1.2rem;font-weight:850;min-height:54px;width:100%;box-shadow:0 13px 28px rgba(16,185,129,.30),inset 0 1px 0 rgba(255,255,255,.42);transition:transform .15s,box-shadow .2s,filter .2s}
+.btn:hover{filter:brightness(1.04)}
+.btn.secondary{background:var(--chip);color:var(--text);border-color:var(--border);box-shadow:var(--shadow-soft)}
+.btn.danger{background:var(--danger-bg);color:var(--danger);border-color:color-mix(in srgb,var(--danger) 55%,transparent);box-shadow:none}
+.btn-row{display:flex;gap:10px}.btn-row .btn{flex:1}
+.session-card{position:relative;overflow:hidden;padding-top:0}
+.session-visual{height:76px;margin:0 -17px 15px;padding:15px 17px;display:flex;align-items:flex-end;color:#fff;background:linear-gradient(135deg,var(--h1),var(--h2));position:relative;overflow:hidden}
+.session-visual::after{content:"";position:absolute;width:130px;height:130px;border-radius:50%;right:-42px;top:-72px;background:rgba(255,255,255,.18)}
+.session-visual h3{position:relative;z-index:1;margin:0;font-family:Georgia,serif;font-size:1.28rem;text-shadow:0 2px 12px rgba(0,0,0,.28)}
+.session-card .meta{margin-bottom:13px}
+.week-dots{display:flex;gap:6px;margin-top:10px}
+.week-dots span{flex:1;text-align:center;font-size:.78rem;color:var(--muted)}
+.week-dots i{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 4px;border-radius:50%;background:var(--chip);border:1px solid var(--border);font-style:normal;font-weight:800;color:var(--muted)}
+.week-dots span.done i{background:linear-gradient(145deg,var(--accent),var(--accent2));color:var(--accent-text);border-color:transparent;box-shadow:0 8px 18px rgba(16,185,129,.32)}
+.week-dots span.today i{border-color:var(--accent2);border-width:2px;box-shadow:0 0 0 4px rgba(45,212,191,.14)}
+.big-input{font-size:3.2rem;font-weight:850;text-align:center;padding:.55rem;border-radius:22px;background:linear-gradient(145deg,color-mix(in srgb,var(--surface-solid) 78%,transparent),var(--surface));box-shadow:inset 0 2px 12px rgba(0,0,0,.12),0 0 0 1px var(--border)}
+.moment-chips{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:13px 0}
+.moment-chips .chip{border-radius:17px;min-height:54px}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;text-align:center;margin-bottom:8px}
+.stats>div{background:linear-gradient(160deg,rgba(52,211,153,.15),rgba(45,212,191,.05));border:1px solid var(--border);border-radius:19px;padding:13px 6px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.stats .num{font:700 1.72rem Georgia,serif;display:block;line-height:1.05}
+.stats .lab{font-size:.78rem;color:var(--muted);font-weight:700}
+canvas#chart{width:100%;height:220px;display:block}
+.measure-row{display:flex;align-items:center;gap:12px;padding:11px 2px;border-bottom:1px solid var(--border)}
+.measure-row:last-child{border-bottom:none}
+.measure-val{font:700 1.45rem Georgia,serif;min-width:3.4ch}
+.measure-val small{font:700 .7rem system-ui,sans-serif;color:var(--muted)}
+.val-ok{color:var(--ok)}.val-low{color:var(--danger)}.val-high{color:var(--warn)}
+.measure-info{flex:1;min-width:0}
+.del-btn{background:var(--chip);border:1px solid var(--border);border-radius:14px;color:var(--muted);width:44px;height:44px;display:grid;place-items:center;flex:none}
+.del-btn svg{width:20px;height:20px}
+.day-title{font:700 1rem Georgia,serif;margin:17px 0 5px}
+.alert{border-radius:18px;padding:14px 15px;margin:12px 0;font-weight:700;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.alert.low{background:var(--danger-bg);color:var(--danger);border:1px solid color-mix(in srgb,var(--danger) 55%,transparent)}
+.alert.high{background:var(--warn-bg);color:var(--warn);border:1px solid color-mix(in srgb,var(--warn) 55%,transparent)}
+.field{margin-bottom:15px}.field label{display:block;font-weight:800;margin-bottom:7px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.disclaimer{background:var(--warn-bg);border:1px solid color-mix(in srgb,var(--warn) 55%,transparent);border-radius:20px;padding:15px;margin:16px 0}
+nav.bottom{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:35;width:min(592px,calc(100% - 24px));border-radius:30px;background:linear-gradient(160deg,rgba(255,255,255,.20),rgba(255,255,255,.05) 42%,rgba(0,0,0,.08)),var(--glass);border:1px solid var(--border-strong);box-shadow:0 22px 48px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.34),inset 0 -1px 0 rgba(255,255,255,.08);-webkit-backdrop-filter:blur(26px) saturate(165%);backdrop-filter:blur(26px) saturate(165%);padding:7px}
+nav.bottom .wrap{position:relative;display:grid;grid-template-columns:repeat(5,1fr);max-width:none;margin:0;padding:0}
+.nav-lamp{position:absolute;z-index:0;top:0;left:0;height:100%;border-radius:24px;background:linear-gradient(145deg,#6ee7b7,#34d399 48%,#14b8a6);box-shadow:0 12px 28px rgba(16,185,129,.48),0 0 26px rgba(45,212,191,.42),inset 0 1px 0 rgba(255,255,255,.72),inset 0 -10px 18px rgba(4,47,46,.20);transition:transform .42s cubic-bezier(.22,1.25,.36,1),width .3s ease;will-change:transform}
+nav.bottom.dragging .nav-lamp{transition:none}
+nav.bottom button{position:relative;z-index:1;background:none;border:none;color:var(--muted);padding:7px 1px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.72rem;font-weight:800;min-height:60px;border-radius:24px;transition:color .25s,transform .15s;touch-action:none;user-select:none;-webkit-user-select:none}
+nav.bottom button svg{width:25px;height:25px;transition:transform .3s cubic-bezier(.22,1.4,.36,1)}
+nav.bottom button.on{color:var(--lamp-text)}
+nav.bottom button.on svg{transform:translateY(-1px) scale(1.12)}
+#toast{position:fixed;left:50%;transform:translateX(-50%) translateY(18px) scale(.97);bottom:calc(98px + env(safe-area-inset-bottom));background:var(--glass-strong);color:var(--text);border:1px solid var(--border-strong);padding:.78rem 1.15rem;border-radius:99px;font-weight:800;opacity:0;pointer-events:none;transition:.28s cubic-bezier(.22,1,.36,1);z-index:60;max-width:92%;text-align:center;box-shadow:var(--shadow);-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%)}
+#toast.show{opacity:1;transform:translateX(-50%)}
+.player{text-align:center;padding-top:8px}
+.player .step-count{display:inline-block;color:var(--accent);background:rgba(52,211,153,.13);border:1px solid var(--border);border-radius:99px;padding:.3rem .8rem;font-weight:850}
+.player .ex-name{font-family:Georgia,serif;font-size:2.05rem;font-weight:700;margin:15px 0 5px;line-height:1.15}
+.player .ex-detail{color:var(--muted);min-height:1.5em}
+.player .timer{font-size:4.6rem;font-weight:850;font-variant-numeric:tabular-nums;margin:14px 0;line-height:1}
+.player .reps{font:700 3.5rem Georgia,serif;margin:22px 0;line-height:1.1}
+.progress{height:10px;background:color-mix(in srgb,var(--muted) 18%,transparent);border-radius:99px;overflow:hidden;margin:16px 0;box-shadow:inset 0 1px 3px rgba(0,0,0,.18)}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--accent-deep),var(--accent),var(--accent2));border-radius:99px;box-shadow:0 0 14px rgba(52,211,153,.55);transition:width .35s}
+.player .next{color:var(--muted);margin:13px 0 19px}
+.player .controls{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:10px}
+.player .controls .btn{min-height:66px;font-size:1.05rem}
+.feel-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:13px 0}
+.feel-row .chip{min-height:56px;border-radius:17px}
+.safety li{margin:.5rem 0}
+.day-row{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:15px}
+.day-chip{border:1px solid var(--border);background:var(--surface);border-radius:17px;padding:8px 0 7px;font-weight:800;color:var(--muted);min-height:58px;font-size:.82rem;box-shadow:var(--shadow-soft);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:transform .15s,background .2s,color .2s}
+.day-chip b{display:block;font:700 1.12rem Georgia,serif;color:var(--text)}
+.day-chip.on{background:linear-gradient(145deg,var(--accent),var(--accent2));color:var(--accent-text);border-color:transparent;box-shadow:0 12px 26px rgba(16,185,129,.36)}
+.day-chip.on b{color:var(--accent-text)}
+.day-chip .dot{display:block;width:6px;height:6px;border-radius:50%;background:var(--accent2);margin:3px auto 0;visibility:hidden;box-shadow:0 0 10px rgba(45,212,191,.8)}
+.day-chip.has .dot{visibility:visible}.day-chip.on .dot{background:var(--accent-text)}
+.plan-row{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--border)}
+.plan-row:last-child{border-bottom:none}
+.plan-meal{flex:none;width:92px;font-weight:800;color:var(--muted);font-size:.9rem}
+.plan-main{flex:1;min-width:0}
+.plan-add{background:none;border:none;color:var(--accent);font-weight:850;padding:8px 0;text-align:left;min-height:44px}
+.day-gauge{margin-top:13px}
+.day-gauge .carb-bar{height:13px;margin-top:7px}
+.shop-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--border)}
+.shop-row:last-child{border-bottom:none}
+.shop-row input[type=checkbox]{width:25px;height:25px;flex:none;accent-color:var(--accent);padding:0}
+.shop-row .done{text-decoration:line-through;color:var(--muted)}
+.shop-row .qty{color:var(--muted);font-size:.9rem}
+#onboarding{position:fixed;inset:0;z-index:50;background:radial-gradient(560px 380px at 110% -70px,rgba(45,212,191,.34),transparent 65%),radial-gradient(480px 380px at -100px 90%,rgba(52,211,153,.26),transparent 66%),linear-gradient(165deg,var(--bg2),var(--bg));overflow-y:auto;padding:calc(34px + env(safe-area-inset-top)) 20px 34px;animation:gc-sheet-in .4s cubic-bezier(.22,1,.36,1)}
+#onboarding.hidden{display:none}
+#onboarding .inner{max-width:440px;margin:0 auto;background:var(--surface);border:1px solid var(--border);border-radius:30px;padding:26px 22px;box-shadow:var(--shadow);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%)}
+#onboarding .logo{width:78px;height:78px;border-radius:25px;display:grid;place-items:center;font-size:42px;background:linear-gradient(145deg,rgba(52,211,153,.34),rgba(45,212,191,.16));border:1px solid var(--border-strong);box-shadow:var(--shadow-soft)}
+#onboarding h1{font-family:Georgia,serif;font-size:2.25rem;margin:.75rem 0 .6rem}
+.ring{position:relative;width:min(246px,72vw);aspect-ratio:1;margin:16px auto 4px;filter:drop-shadow(0 16px 30px rgba(16,185,129,.24))}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .timer{position:absolute;inset:0;display:grid;place-items:center;margin:0;font-size:3.8rem}
+#ring-fg{transition:stroke-dashoffset .2s linear;filter:drop-shadow(0 0 7px rgba(52,211,153,.75))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:380px){
+ .wrap{padding:0 12px}main{padding-top:14px}h2{font-size:1.52rem}
+ .summary{gap:8px}.summary button{padding:12px;min-height:86px}.summary .num{font-size:1.32rem}
+ .recipe-hero{min-height:102px;padding:14px}.tile{width:52px;height:52px;font-size:27px}
+ .stats{gap:7px}.stats .num{font-size:1.42rem}.plan-meal{width:78px;font-size:.84rem}
+ nav.bottom{width:calc(100% - 16px);bottom:calc(8px + env(safe-area-inset-bottom));padding:6px;border-radius:27px}
+ nav.bottom button{font-size:.66rem;min-height:58px}nav.bottom button svg{width:23px;height:23px}
+ .player .controls{gap:7px}.player .controls .btn{padding:.75rem .45rem;font-size:.98rem}
+}
+@media (min-width:640px){.moment-chips{grid-template-columns:repeat(4,1fr)}}
+
+html{min-height:100%;background:#06120d}
+body{min-height:100vh;min-height:100dvh}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <span class="brand-orb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5s6.5 6.8 6.5 11a6.5 6.5 0 0 1-13 0c0-4.2 6.5-11 6.5-11Z"/><path d="M8.5 14.5h2l1.2-2.4 1.7 4 1.1-1.6h2"/></svg></span>
+    <span class="brand-copy"><h1>GlucoCuisine</h1><span class="brand-sub">Recettes · Sport · Glycémie</span></span>
+    <button class="icon-btn" id="theme-btn" aria-label="Basculer le thème clair / sombre"></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- RECETTES -->
+  <section id="view-recettes" class="view active" aria-label="Recettes">
+    <div class="summary" id="home-summary"></div>
+    <div class="search-row">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="search" type="search" placeholder="Chercher une recette ou un ingrédient…" autocomplete="off">
+    </div>
+    <div class="chips" id="meal-chips" role="tablist" aria-label="Type de repas"></div>
+    <div class="filter-row">
+      <label for="carbs-max">Glucides max / portion</label>
+      <select id="carbs-max">
+        <option value="0">Sans limite</option>
+        <option value="15">≤ 15 g</option>
+        <option value="25">≤ 25 g</option>
+        <option value="35">≤ 35 g</option>
+        <option value="45">≤ 45 g</option>
+      </select>
+    </div>
+    <details class="card">
+      <summary>L'assiette équilibrée</summary>
+      <div class="plate">
+        <div class="veg">1/2<span>Légumes non féculents : salade, brocoli, haricots verts, chou, poivrons, gombos</span></div>
+        <div class="prot">1/4<span>Protéines : poulet, poisson, œufs, tofu, lentilles</span></div>
+        <div class="carb">1/4<span>Glucides fibreux : riz complet, fonio, quinoa, patate douce, haricots</span></div>
+      </div>
+      <p>Commence par les légumes et les protéines, termine par le riz, le pain ou les pâtes. Eau, thé ou café sans sucre. Fruits entiers plutôt que jus.</p>
+      <p class="small muted">Repères : 150 g de riz complet cuit ≈ 35-40 g de glucides · 150 g de fonio ≈ 35 g · 180 g de lentilles ≈ 32 g · 150 g de patate douce ≈ 30 g · 1 tranche de pain complet ≈ 18 g.</p>
+    </details>
+    <div id="recipe-list"></div>
+    <p class="small muted" style="text-align:center">Valeurs nutritionnelles estimées par portion.</p>
+  </section>
+
+  <!-- PLANNING -->
+  <section id="view-planning" class="view" aria-label="Planning de la semaine">
+    <h2>Planning de la semaine</h2>
+    <div class="day-row" id="plan-days"></div>
+    <div class="card" id="plan-meals"></div>
+    <div class="card" id="plan-sport"></div>
+    <div class="card" id="plan-shopping"></div>
+  </section>
+
+  <!-- SPORT -->
+  <section id="view-sport" class="view" aria-label="Sport à la maison">
+    <h2>Sport à la maison</h2>
+    <div class="card">
+      <strong id="week-summary">Cette semaine</strong>
+      <div class="week-dots" id="week-dots"></div>
+      <p class="small muted" style="margin:10px 0 0">Objectif progressif : 150 minutes d'activité modérée par semaine, réparties sur au moins 3 jours, plus 2 à 3 séances de renforcement. Pas besoin d'y arriver dès la première semaine.</p>
+    </div>
+    <div id="session-list"></div>
+    <details class="card">
+      <summary>Programme sur 4 semaines</summary>
+      <table class="nutri">
+        <tr><th>Semaine</th><th>Marche</th><th>Renforcement</th></tr>
+        <tr><td>1</td><td>10 min après 1 repas, 5 jours</td><td>2 séances courtes</td></tr>
+        <tr><td>2</td><td>15 min, 5 jours</td><td>2 séances, +2 répétitions</td></tr>
+        <tr><td>3</td><td>20-25 min, 5 jours</td><td>2-3 séances</td></tr>
+        <tr><td>4</td><td>30 min, 5 jours = 150 min</td><td>3 séances si récupération bonne</td></tr>
+      </table>
+      <p class="small">Intensité modérée : tu respires plus fort mais tu peux encore parler en phrases courtes. Si tu restes assis longtemps, lève-toi 2-3 minutes toutes les 30 minutes.</p>
+    </details>
+    <h3>Historique</h3>
+    <div class="card" id="session-history"></div>
+  </section>
+
+  <!-- GLYCÉMIE -->
+  <section id="view-glycemie" class="view" aria-label="Journal de glycémie">
+    <h2>Journal de glycémie</h2>
+    <div class="card">
+      <label for="glucose-input" style="font-weight:700">Nouvelle mesure (mg/dL)</label>
+      <input id="glucose-input" class="big-input" type="number" inputmode="numeric" min="20" max="600" placeholder="—" style="margin-top:8px">
+      <div class="moment-chips" id="moment-chips"></div>
+      <input id="glucose-note" type="text" placeholder="Note (optionnel) : repas, ressenti…" style="margin-bottom:12px">
+      <div id="glucose-alert"></div>
+      <button class="btn" id="glucose-save">Enregistrer</button>
+    </div>
+    <div class="card">
+      <div class="stats">
+        <div><span class="num" id="stat-avg">—</span><span class="lab">Moyenne 7 jours (mg/dL)</span></div>
+        <div><span class="num" id="stat-tir">—</span><span class="lab" id="stat-tir-lab">Dans la plage cible</span></div>
+        <div><span class="num" id="stat-count">0</span><span class="lab">Mesures au total</span></div>
+      </div>
+      <canvas id="chart" aria-label="Graphique des mesures des 14 derniers jours"></canvas>
+      <p class="small muted" style="text-align:center;margin:4px 0 0" id="chart-caption">14 derniers jours · bande verte = ta plage cible</p>
+    </div>
+    <h3>Historique</h3>
+    <div class="card" id="measure-history"></div>
+  </section>
+
+  <!-- PROFIL -->
+  <section id="view-profil" class="view" aria-label="Profil">
+    <h2>Profil</h2>
+    <div class="card">
+      <div class="field">
+        <label for="p-type">Type de diabète</label>
+        <select id="p-type">
+          <option value="type1">Type 1</option>
+          <option value="type2">Type 2</option>
+          <option value="prediabete">Prédiabète</option>
+          <option value="gestationnel">Gestationnel</option>
+        </select>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="p-carbs-meal">Objectif glucides / repas (g)</label>
+          <input id="p-carbs-meal" type="number" inputmode="numeric" min="0" max="300">
+        </div>
+        <div class="field">
+          <label for="p-carbs-day">Objectif glucides / jour (g)</label>
+          <input id="p-carbs-day" type="number" inputmode="numeric" min="0" max="600">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="p-target-min">Plage cible min (mg/dL)</label>
+          <input id="p-target-min" type="number" inputmode="numeric" min="40" max="200">
+        </div>
+        <div class="field">
+          <label for="p-target-max">Plage cible max (mg/dL)</label>
+          <input id="p-target-max" type="number" inputmode="numeric" min="80" max="400">
+        </div>
+      </div>
+      <div class="field">
+        <label for="p-level">Niveau sportif</label>
+        <select id="p-level">
+          <option value="debutant">Débutant</option>
+          <option value="intermediaire">Intermédiaire</option>
+          <option value="actif">Actif</option>
+        </select>
+      </div>
+      <div class="field" style="margin-bottom:0">
+        <label for="p-limits">Limitations physiques</label>
+        <input id="p-limits" type="text" placeholder="ex. dos fragile">
+      </div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Mes données</h3>
+      <p class="small muted">Tout est gardé sur ce téléphone uniquement (pas de compte, pas de cloud).</p>
+      <div class="btn-row" style="margin-bottom:10px">
+        <button class="btn secondary" id="export-json">Exporter (JSON)</button>
+        <button class="btn secondary" id="export-csv">Glycémie (CSV)</button>
+      </div>
+      <button class="btn danger" id="delete-data">Supprimer mes données</button>
+    </div>
+    <div class="disclaimer">
+      <strong>Important :</strong> cette application ne remplace pas l'avis d'un professionnel de santé, ni ton traitement. Les objectifs et la plage cible sont à fixer avec ton médecin. Après un épisode de glycémie très élevée, reprends le sport progressivement et demande l'avis de l'équipe qui te suit.
+    </div>
+  </section>
+</main>
+
+<!-- Fiche recette -->
+<div class="sheet hidden" id="recipe-sheet" role="dialog" aria-modal="true">
+  <div class="sheet-head"><div class="wrap">
+    <button class="icon-btn" id="recipe-close" aria-label="Fermer" style="color:var(--text)"></button>
+    <h2 id="recipe-title"></h2>
+    <button class="fav-btn" id="recipe-fav" aria-label="Favori"></button>
+  </div></div>
+  <div class="sheet-body wrap" id="recipe-body"></div>
+</div>
+
+<!-- Séance : sécurité + lecteur -->
+<div class="sheet hidden" id="session-sheet" role="dialog" aria-modal="true">
+  <div class="sheet-head"><div class="wrap">
+    <button class="icon-btn" id="session-close" aria-label="Fermer" style="color:var(--text)"></button>
+    <h2 id="session-title"></h2>
+  </div></div>
+  <div class="sheet-body wrap" id="session-body"></div>
+</div>
+
+<nav class="bottom" aria-label="Navigation principale">
+  <div class="wrap" id="bottom-nav"></div>
+</nav>
+<div id="onboarding" class="hidden" role="dialog" aria-modal="true" aria-label="Bienvenue">
+  <div class="inner">
+    <div class="logo">🥗</div>
+    <h1>GlucoCuisine</h1>
+    <p>Des recettes adaptées, un planning de repas, du sport à la maison et le suivi de ta glycémie.</p>
+    <div class="field">
+      <label for="ob-type">Ton profil</label>
+      <select id="ob-type">
+        <option value="type1">Type 1</option>
+        <option value="type2">Type 2</option>
+        <option value="prediabete">Prédiabète</option>
+        <option value="gestationnel">Gestationnel</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="ob-carbs">Glucides visés par repas (g)</label>
+      <input id="ob-carbs" type="number" inputmode="numeric" min="0" max="300" value="45">
+    </div>
+    <div class="disclaimer">Cette application ne remplace pas l'avis d'un professionnel de santé. Définis tes objectifs avec lui.</div>
+    <button class="btn" id="ob-start">Commencer</button>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+<script>
+'use strict';
+/* ============ Icônes ============ */
+const ICONS = {
+  recettes:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3"/><path d="M6 3v18"/><path d="M20 15V3a5 5 0 0 0-4 5v6a2 2 0 0 0 2 2h2Zm0 0v6"/></svg>',
+  planning:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+  sport:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 8L9 4l-3 8H2"/></svg>',
+  glycemie:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5s6.5 6.8 6.5 11a6.5 6.5 0 0 1-13 0c0-4.2 6.5-11 6.5-11Z"/></svg>',
+  profil:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>',
+  heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S3.5 15.4 3.5 9.6A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 2.9c0 5.8-8.5 10.9-8.5 10.9Z"/></svg>',
+  close:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>',
+  trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13"/></svg>',
+  sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19"/></svg>',
+  moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>',
+  play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5Z"/></svg>',
+  pause:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg>'
+};
+
+/* ============ Recettes (base intégrée, valeurs estimées par portion) ============ */
+const MEALS = {tout:'Tout','petit-dejeuner':'Petit-déjeuner',dejeuner:'Déjeuner',diner:'Dîner',collation:'Collation',dessert:'Dessert',favoris:'Favoris'};
+const RECIPES = [
+ {id:'omelette',titre:'Omelette légumes + pain complet',repas:['petit-dejeuner'],temps:10,portions:1,ig:'bas',
+  nutri:{glucides:22,fibres:3,proteines:16,lipides:15,calories:290},
+  ingredients:[{q:2,u:'',n:'œufs'},{q:1,u:'poignée',n:"d'épinards"},{q:1,u:'',n:'tomate'},{q:0.5,u:'',n:'oignon'},{q:1,u:'tranche',n:'de pain complet'},{q:1,u:'c. à café',n:"d'huile d'olive"}],
+  etapes:['Fais revenir les légumes 3 minutes.','Ajoute les œufs battus, cuis à feu doux.','Sers avec le pain grillé.'],
+  note:'Protéines et fibres limitent le pic du matin.'},
+ {id:'yaourt-avoine',titre:'Yaourt grec, avoine et fruits rouges',repas:['petit-dejeuner'],temps:5,portions:1,ig:'bas',
+  nutri:{glucides:30,fibres:5,proteines:19,lipides:9,calories:285},
+  ingredients:[{q:170,u:'g',n:'de yaourt grec nature 0-2 %'},{q:30,u:'g',n:"de flocons d'avoine"},{q:100,u:'g',n:'de fruits rouges'},{q:1,u:'c. à soupe',n:'de noix concassées'},{q:null,u:'',n:'Cannelle'}],
+  etapes:['Mélange yaourt, avoine et cannelle.','Laisse reposer 10 minutes ou toute la nuit.','Ajoute fruits et noix.'],
+  note:'Sans sucre ajouté, riche en protéines.'},
+ {id:'yassa',titre:'Poulet yassa léger, riz complet et légumes',repas:['dejeuner','diner'],temps:35,portions:2,ig:'moyen',
+  nutri:{glucides:42,fibres:6,proteines:38,lipides:12,calories:445},
+  ingredients:[{q:300,u:'g',n:'de blanc de poulet'},{q:2,u:'',n:'oignons'},{q:2,u:'',n:'citrons (jus)'},{q:1,u:'c. à soupe',n:'de moutarde'},{q:300,u:'g',n:'de riz complet cuit'},{q:400,u:'g',n:'de légumes mélangés'},{q:1,u:'c. à soupe',n:"d'huile"}],
+  etapes:['Marine le poulet 15 minutes avec citron, moutarde, ail, poivre.','Fais revenir oignons et poulet dans peu d\'huile.','Ajoute un peu d\'eau, mijote 15 minutes.','Sers 150 g de riz par personne, légumes à volonté.'],
+  note:'On garde le goût du yassa, on contrôle surtout le riz et l\'huile.'},
+ {id:'poisson-fonio',titre:'Poisson grillé, gombos et fonio',repas:['dejeuner','diner'],temps:25,portions:2,ig:'moyen',
+  nutri:{glucides:38,fibres:5,proteines:34,lipides:7,calories:360},
+  ingredients:[{q:2,u:'',n:'filets de poisson'},{q:300,u:'g',n:'de gombos ou haricots verts'},{q:300,u:'g',n:'de fonio cuit'},{q:null,u:'',n:'Citron, ail, gingembre, piment'}],
+  etapes:['Assaisonne et grille le poisson 8-10 minutes.','Cuis les légumes à la vapeur ou poêlés avec ail.','Sers avec 150 g de fonio par personne.'],
+  note:'Poisson maigre, légumes fibreux, portion mesurée.'},
+ {id:'soupe-lentilles',titre:'Soupe de lentilles corail au gingembre',repas:['dejeuner','diner'],temps:30,portions:4,ig:'bas',
+  nutri:{glucides:34,fibres:9,proteines:13,lipides:3,calories:220},
+  ingredients:[{q:250,u:'g',n:'de lentilles corail sèches'},{q:1,u:'',n:'oignon'},{q:1,u:'',n:'carotte'},{q:1,u:'',n:'tomate'},{q:null,u:'',n:'Ail et gingembre'},{q:1,u:'c. à café',n:'de curcuma'},{q:1,u:'c. à café',n:'de cumin'},{q:1,u:'L',n:"d'eau ou bouillon peu salé"},{q:null,u:'',n:'Citron et coriandre'}],
+  etapes:['Fais revenir oignon, ail, gingembre et épices.','Ajoute lentilles, légumes et eau.','Mijote 20 minutes, mixe partiellement.','Termine au citron.'],
+  note:'Les lentilles apportent fibres et protéines, digestion plus lente.'},
+ {id:'curry-pois-chiches',titre:'Curry de pois chiches et chou-fleur',repas:['dejeuner','diner'],temps:30,portions:3,ig:'bas',
+  nutri:{glucides:40,fibres:10,proteines:12,lipides:9,calories:300},
+  ingredients:[{q:400,u:'g',n:'de pois chiches cuits rincés'},{q:400,u:'g',n:'de chou-fleur'},{q:400,u:'g',n:'de tomates concassées'},{q:1,u:'',n:'oignon'},{q:2,u:'c. à café',n:'de curry'},{q:100,u:'ml',n:'de lait de coco léger'}],
+  etapes:['Fais revenir oignon et curry.','Ajoute tomates, chou-fleur, pois chiches.','Mijote 18 minutes, ajoute le lait de coco.'],
+  note:'Plat complet ; si tu ajoutes du riz, garde une petite portion (120 g cuit).'},
+ {id:'salade-thon',titre:'Salade tiède thon, haricots blancs et concombre',repas:['dejeuner','diner'],temps:10,portions:1,ig:'bas',
+  nutri:{glucides:28,fibres:7,proteines:32,lipides:8,calories:320},
+  ingredients:[{q:1,u:'boîte',n:'de thon au naturel égoutté'},{q:120,u:'g',n:'de haricots blancs cuits'},{q:0.5,u:'',n:'concombre'},{q:1,u:'',n:'tomate'},{q:0.5,u:'',n:'oignon rouge'},{q:null,u:'',n:'Citron et moutarde'},{q:1,u:'c. à café',n:"d'huile d'olive"}],
+  etapes:['Rince les haricots.','Mélange tout, assaisonne.','Laisse reposer 5 minutes.'],
+  note:'Frais, protéiné, sans cuisson.'},
+ {id:'wok-boeuf',titre:'Wok bœuf maigre, brocoli et nouilles complètes',repas:['dejeuner','diner'],temps:20,portions:2,ig:'moyen',
+  nutri:{glucides:40,fibres:5,proteines:32,lipides:12,calories:400},
+  ingredients:[{q:250,u:'g',n:'de bœuf maigre émincé'},{q:400,u:'g',n:'de brocoli et poivrons'},{q:240,u:'g',n:'de nouilles complètes cuites'},{q:null,u:'',n:'Ail, gingembre, sauce soja peu salée'}],
+  etapes:['Saisis le bœuf, réserve.','Poêle les légumes croquants.','Remets bœuf et nouilles, sauce 2 minutes.'],
+  note:'Beaucoup de légumes pour une portion de nouilles raisonnable.'},
+ {id:'salade-quinoa',titre:'Salade de quinoa, pois chiches et légumes croquants',repas:['dejeuner'],temps:20,portions:2,ig:'bas',
+  nutri:{glucides:38,fibres:8,proteines:13,lipides:10,calories:330},
+  ingredients:[{q:240,u:'g',n:'de quinoa cuit'},{q:200,u:'g',n:'de pois chiches cuits rincés'},{q:1,u:'',n:'concombre'},{q:2,u:'',n:'tomates'},{q:1,u:'',n:'poivron'},{q:null,u:'',n:'Citron, menthe ou persil'},{q:1,u:'c. à soupe',n:"d'huile d'olive"}],
+  etapes:['Cuis le quinoa, laisse tiédir.','Coupe les légumes en petits dés.','Mélange tout, assaisonne au citron.'],
+  note:'Fibreux et rassasiant, parfait à emporter.'},
+ {id:'poulet-patate-douce',titre:'Poulet rôti, patate douce et haricots verts',repas:['diner'],temps:40,portions:2,ig:'moyen',
+  nutri:{glucides:34,fibres:6,proteines:40,lipides:11,calories:410},
+  ingredients:[{q:350,u:'g',n:'de poulet (cuisses sans peau ou blanc)'},{q:300,u:'g',n:'de patate douce'},{q:300,u:'g',n:'de haricots verts'},{q:null,u:'',n:'Ail, paprika, thym, citron'},{q:1,u:'c. à soupe',n:"d'huile d'olive"}],
+  etapes:['Assaisonne le poulet, enfourne 25 minutes à 200 °C.','Ajoute la patate douce en quartiers, poursuis 15 minutes.','Cuis les haricots verts à la vapeur, sers ensemble.'],
+  note:'Patate douce mesurée (150 g par personne), légumes verts à volonté.'},
+ {id:'soupe-legumes',titre:'Soupe de légumes et haricots blancs',repas:['diner'],temps:35,portions:4,ig:'bas',
+  nutri:{glucides:30,fibres:9,proteines:10,lipides:4,calories:205},
+  ingredients:[{q:400,u:'g',n:'de haricots blancs cuits rincés'},{q:2,u:'',n:'carottes'},{q:1,u:'',n:'courgette'},{q:1,u:'',n:'oignon'},{q:400,u:'g',n:'de tomates concassées'},{q:1,u:'L',n:'de bouillon peu salé'},{q:null,u:'',n:'Ail, laurier, thym'}],
+  etapes:['Fais revenir oignon et ail.','Ajoute légumes, tomates et bouillon.','Mijote 25 minutes, ajoute les haricots 5 minutes avant la fin.'],
+  note:'Légère mais rassasiante grâce aux haricots.'},
+ {id:'collation-pomme',titre:'Pomme et beurre de cacahuète',repas:['collation'],temps:5,portions:1,ig:'bas',
+  nutri:{glucides:20,fibres:4,proteines:4,lipides:8,calories:165},
+  ingredients:[{q:1,u:'',n:'pomme'},{q:1,u:'c. à soupe',n:'de beurre de cacahuète sans sucre ajouté'},{q:null,u:'',n:'Cannelle'}],
+  etapes:['Coupe la pomme en quartiers.','Trempe dans le beurre de cacahuète saupoudré de cannelle.'],
+  note:'Le gras et les fibres ralentissent le sucre de la pomme.'},
+ {id:'collation-yaourt-noix',titre:'Yaourt nature et poignée de noix',repas:['collation'],temps:2,portions:1,ig:'bas',
+  nutri:{glucides:9,fibres:2,proteines:14,lipides:16,calories:240},
+  ingredients:[{q:150,u:'g',n:'de yaourt grec nature'},{q:30,u:'g',n:'de noix mélangées'}],
+  etapes:['Verse le yaourt dans un bol.','Ajoute les noix, mélange.'],
+  note:'Collation protéinée quand la faim est réelle.'},
+ {id:'pudding-chia',titre:'Pudding de chia aux fruits rouges',repas:['dessert'],temps:10,portions:1,ig:'bas',
+  nutri:{glucides:20,fibres:8,proteines:7,lipides:12,calories:215},
+  ingredients:[{q:3,u:'c. à soupe',n:'de graines de chia'},{q:200,u:'ml',n:'de lait ou boisson soja sans sucre'},{q:null,u:'',n:'Vanille'},{q:100,u:'g',n:'de fruits rouges'}],
+  etapes:['Mélange chia, lait et vanille.','Repos 2 heures au réfrigérateur (remue après 10 minutes).','Ajoute les fruits rouges.'],
+  note:'Dessert après le repas plutôt que seul à jeun : le pic est plus doux.'},
+ {id:'yaourt-cacao',titre:'Yaourt grec, cacao et noix',repas:['dessert'],temps:5,portions:1,ig:'bas',
+  nutri:{glucides:10,fibres:2,proteines:16,lipides:11,calories:205},
+  ingredients:[{q:170,u:'g',n:'de yaourt grec nature'},{q:1,u:'c. à café',n:'de cacao non sucré'},{q:null,u:'',n:'Cannelle'},{q:15,u:'g',n:'de noix'}],
+  etapes:['Mélange yaourt, cacao et cannelle.','Parsème de noix concassées.'],
+  note:'Le plaisir du chocolat, très peu de glucides.'},
+ {id:'pomme-cuite',titre:'Pomme cuite cannelle',repas:['dessert'],temps:15,portions:1,ig:'bas',
+  nutri:{glucides:22,fibres:4,proteines:3,lipides:1,calories:115},
+  ingredients:[{q:1,u:'',n:'pomme'},{q:null,u:'',n:'Cannelle'},{q:1,u:'c. à soupe',n:'de yaourt nature'}],
+  etapes:['Coupe la pomme en quartiers, saupoudre de cannelle.','10 minutes au four ou au micro-ondes.','Sers avec le yaourt.'],
+  note:'Fruits entiers plutôt que jus : on garde les fibres.'},
+ {id:'mousse-avocat',titre:'Mousse chocolat-avocat',repas:['dessert'],temps:10,portions:1,ig:'bas',
+  nutri:{glucides:12,fibres:5,proteines:9,lipides:16,calories:225},
+  ingredients:[{q:0.5,u:'',n:'avocat'},{q:1,u:'c. à soupe',n:'de cacao non sucré'},{q:80,u:'g',n:'de yaourt grec nature'},{q:null,u:'',n:'Vanille, édulcorant si tu en utilises'}],
+  etapes:['Mixe tous les ingrédients jusqu\'à texture lisse.','Refroidis 30 minutes avant de servir.'],
+  note:'Onctueuse comme une vraie mousse, sans sucre ajouté.'},
+ {id:'omelette-epinards',titre:'Omelette aux épinards et feta',repas:['petit-dejeuner'],temps:10,portions:1,ig:'bas',igNum:15,
+  nutri:{glucides:4,fibres:2,proteines:18,lipides:20,calories:280},
+  ingredients:[{q:3,u:'',n:'œufs'},{q:80,u:'g',n:"d'épinards frais"},{q:30,u:'g',n:'de feta'},{q:1,u:'c. à café',n:"d'huile d'olive"}],
+  etapes:['Fais revenir les épinards 2 minutes.','Bats les œufs, verse dans la poêle, ajoute la feta émiettée.','Cuis 4 minutes à feu doux.'],
+  note:'Presque pas de glucides, beaucoup de protéines : pic du matin très doux.'},
+ {id:'porridge-avoine',titre:"Porridge d'avoine à la cannelle",repas:['petit-dejeuner'],temps:10,portions:1,ig:'moyen',igNum:55,
+  nutri:{glucides:32,fibres:6,proteines:10,lipides:6,calories:230},
+  ingredients:[{q:40,u:'g',n:"de flocons d'avoine"},{q:200,u:'ml',n:'de lait ou boisson végétale non sucrée'},{q:null,u:'',n:'Cannelle'},{q:15,u:'g',n:"d'amandes"}],
+  etapes:["Chauffe l'avoine et le lait 5 minutes en remuant.",'Ajoute la cannelle et les amandes concassées.'],
+  note:"L'avoine et la cannelle ralentissent la montée du sucre."},
+ {id:'salade-pois-chiches',titre:'Salade de pois chiches et concombre',repas:['dejeuner'],temps:15,portions:1,ig:'bas',igNum:28,
+  nutri:{glucides:28,fibres:9,proteines:11,lipides:10,calories:270},
+  ingredients:[{q:150,u:'g',n:'de pois chiches cuits rincés'},{q:0.5,u:'',n:'concombre'},{q:1,u:'',n:'tomate'},{q:null,u:'',n:'Citron'},{q:1,u:'c. à soupe',n:"d'huile d'olive"}],
+  etapes:['Rince les pois chiches.','Coupe les légumes en dés.','Assaisonne avec citron et huile d\'olive.'],
+  note:'Fibres et protéines végétales, digestion lente.'},
+ {id:'poulet-quinoa-brocoli',titre:'Poulet grillé, quinoa et brocoli',repas:['dejeuner','diner'],temps:30,portions:1,ig:'bas',igNum:50,
+  nutri:{glucides:34,fibres:6,proteines:38,lipides:9,calories:410},
+  ingredients:[{q:150,u:'g',n:'de blanc de poulet'},{q:150,u:'g',n:'de quinoa cuit'},{q:200,u:'g',n:'de brocoli'},{q:null,u:'',n:'Ail'},{q:1,u:'c. à café',n:"d'huile d'olive"}],
+  etapes:['Cuis le quinoa 12 minutes.','Grille le poulet 6 minutes par face.','Cuis le brocoli à la vapeur 5 minutes et sers.'],
+  note:"L'assiette équilibrée type : moitié légumes, quart protéines, quart quinoa."},
+ {id:'saumon-haricots-verts',titre:'Saumon au four et haricots verts',repas:['diner'],temps:25,portions:1,ig:'bas',igNum:20,
+  nutri:{glucides:8,fibres:4,proteines:32,lipides:20,calories:360},
+  ingredients:[{q:1,u:'',n:'pavé de saumon (environ 150 g)'},{q:200,u:'g',n:'de haricots verts'},{q:null,u:'',n:'Citron'},{q:1,u:'c. à café',n:"d'huile d'olive"}],
+  etapes:['Préchauffe le four à 200 °C.','Enfourne le saumon 12 minutes avec citron et huile.','Cuis les haricots verts 8 minutes à l\'eau.'],
+  note:'Très peu de glucides, bons gras du poisson.'},
+ {id:'curry-tofu',titre:'Curry de légumes au tofu',repas:['dejeuner','diner'],temps:30,portions:2,ig:'bas',igNum:35,
+  nutri:{glucides:22,fibres:7,proteines:17,lipides:14,calories:300},
+  ingredients:[{q:200,u:'g',n:'de tofu ferme'},{q:1,u:'',n:'courgette'},{q:1,u:'',n:'poivron'},{q:150,u:'ml',n:'de lait de coco léger'},{q:1,u:'c. à soupe',n:'de curry en poudre'}],
+  etapes:['Dore le tofu en cubes.','Ajoute les légumes et le curry.','Verse le lait de coco et mijote 15 minutes.'],
+  note:'Protéines végétales et légumes, lait de coco léger pour garder la main sur les lipides.'}
+];
+
+/* ============ Séances de sport (programme du guide) ============ */
+/* type 'duree' : secondes ; type 'reps' : répétitions, on valide en touchant « Fait » */
+const SESSIONS = [
+ {id:'marche',titre:'Marche après le repas',duree:'10 min',niveau:'Facile',materiel:'Aucun',
+  desc:'10 minutes de marche après le repas principal : simple, et ça aide à limiter le pic de glycémie.',
+  steps:[
+   {nom:'Marche douce',detail:'Démarre tranquillement, respire par le nez.',type:'duree',secondes:120},
+   {nom:'Marche rythme modéré',detail:'Tu respires plus fort mais tu peux encore parler en phrases courtes.',type:'duree',secondes:360},
+   {nom:'Retour au calme',detail:'Ralentis, épaules relâchées.',type:'duree',secondes:120}
+  ]},
+ {id:'chaise-elastique',titre:'Séance chaise et élastique',duree:'environ 25 min',niveau:'Débutant',materiel:'Chaise stable, mur, bande élastique légère ou bouteilles d\'eau',
+  desc:'Renforcement doux au poids du corps, pensé pour protéger le dos : pas de charges lourdes, pas de sauts, pas de torsions forcées.',
+  steps:[
+   {nom:'Échauffement — marche sur place',detail:'Rythme doux, bras qui balancent.',type:'duree',secondes:60},
+   {nom:'Échauffement — épaules et bras',detail:'Cercles d\'épaules, bras qui montent et descendent.',type:'duree',secondes:60},
+   {nom:'Échauffement — chevilles',detail:'Montées sur pointes lentes, appui sur la chaise si besoin.',type:'duree',secondes:60},
+   {nom:'Lever de chaise assisté',detail:'Mains sur les cuisses si besoin, dos droit. Série 1 sur 2.',type:'reps',reps:'8 répétitions'},
+   {nom:'Repos',detail:'Respire, secoue les jambes.',type:'duree',secondes:45,repos:true},
+   {nom:'Lever de chaise assisté',detail:'Mains sur les cuisses si besoin, dos droit. Série 2 sur 2.',type:'reps',reps:'8 répétitions'},
+   {nom:'Repos',detail:'Respire tranquillement.',type:'duree',secondes:45,repos:true},
+   {nom:'Pompes au mur',detail:'Corps aligné, sans cambrer. Série 1 sur 2.',type:'reps',reps:'10 répétitions'},
+   {nom:'Repos',detail:'Respire, secoue les bras.',type:'duree',secondes:45,repos:true},
+   {nom:'Pompes au mur',detail:'Corps aligné, sans cambrer. Série 2 sur 2.',type:'reps',reps:'10 répétitions'},
+   {nom:'Repos',detail:'Respire tranquillement.',type:'duree',secondes:45,repos:true},
+   {nom:'Tirage élastique assis',detail:'Épaules basses, omoplates serrées. Série 1 sur 2.',type:'reps',reps:'10 répétitions'},
+   {nom:'Repos',detail:'Respire, relâche les épaules.',type:'duree',secondes:45,repos:true},
+   {nom:'Tirage élastique assis',detail:'Épaules basses, omoplates serrées. Série 2 sur 2.',type:'reps',reps:'10 répétitions'},
+   {nom:'Repos',detail:'Respire tranquillement.',type:'duree',secondes:45,repos:true},
+   {nom:'Marche sur place / pas latéraux',detail:'Rythme modéré, sans saut. Série 1 sur 2.',type:'duree',secondes:60},
+   {nom:'Repos',detail:'Respire, bois une gorgée d\'eau.',type:'duree',secondes:45,repos:true},
+   {nom:'Marche sur place / pas latéraux',detail:'Rythme modéré, sans saut. Série 2 sur 2.',type:'duree',secondes:60},
+   {nom:'Repos',detail:'Respire tranquillement.',type:'duree',secondes:45,repos:true},
+   {nom:'Montées sur pointes avec appui',detail:'Tiens la chaise, monte et descends lentement. Série 1 sur 2.',type:'reps',reps:'12 répétitions'},
+   {nom:'Repos',detail:'Respire, secoue les mollets.',type:'duree',secondes:45,repos:true},
+   {nom:'Montées sur pointes avec appui',detail:'Tiens la chaise, monte et descends lentement. Série 2 sur 2.',type:'reps',reps:'12 répétitions'},
+   {nom:'Repos',detail:'Respire tranquillement.',type:'duree',secondes:45,repos:true},
+   {nom:'Pont fessier au sol',detail:'Seulement si indolore, petit mouvement. Série 1 sur 2.',type:'reps',reps:'8 répétitions'},
+   {nom:'Repos',detail:'Respire, relâche le dos.',type:'duree',secondes:45,repos:true},
+   {nom:'Pont fessier au sol',detail:'Seulement si indolore, petit mouvement. Série 2 sur 2.',type:'reps',reps:'8 répétitions'},
+   {nom:'Repos',detail:'Respire tranquillement.',type:'duree',secondes:45,repos:true},
+   {nom:'Équilibre sur un pied',detail:'Près d\'un mur, côté droit puis côté gauche.',type:'duree',secondes:40},
+   {nom:'Retour au calme — respiration lente',detail:'Inspire 4 temps, expire 6 temps.',type:'duree',secondes:60},
+   {nom:'Étirements doux',detail:'Mollets, hanches, poitrine — sans forcer le dos.',type:'duree',secondes:120}
+  ]},
+ {id:'mobilite',titre:'Mobilité et étirements doux',duree:'environ 12 min',niveau:'Très facile',materiel:'Chaise stable',
+  desc:'Pour les jours de repos ou de fatigue : bouger en douceur, respirer, délier les articulations sans forcer le dos.',
+  steps:[
+   {nom:'Respiration lente assis',detail:'Inspire 4 temps, expire 6 temps, épaules basses.',type:'duree',secondes:60},
+   {nom:'Mobilité du cou',detail:'Regards à droite et à gauche, lentement, sans forcer.',type:'duree',secondes:60},
+   {nom:'Cercles d\'épaules',detail:'Grands cercles lents, dans les deux sens.',type:'duree',secondes:60},
+   {nom:'Ouverture de la poitrine',detail:'Mains derrière le dos ou sur le cadre d\'une porte, étire doucement.',type:'duree',secondes:60},
+   {nom:'Marche sur place douce',detail:'Rythme tranquille, bras qui balancent.',type:'duree',secondes:120},
+   {nom:'Montées sur pointes avec appui',detail:'Tiens la chaise, monte et descends lentement.',type:'duree',secondes:60},
+   {nom:'Étirement des mollets',detail:'Un pied en arrière, talon au sol, 30 secondes par côté.',type:'duree',secondes:60},
+   {nom:'Étirement des hanches debout',detail:'Appui sur la chaise, avance doucement le bassin, 30 secondes par côté. Sans cambrer.',type:'duree',secondes:60},
+   {nom:'Équilibre sur un pied',detail:'Près d\'un mur, 20 secondes par côté.',type:'duree',secondes:40},
+   {nom:'Respiration lente',detail:'Termine au calme, épaules relâchées.',type:'duree',secondes:60}
+  ]},
+ {id:'marche-mobilite',titre:'Marche sur place et mobilité',duree:'environ 6 min',niveau:'Débutant',materiel:'Aucun (chaise à portée de main)',
+  desc:'Réveil en douceur : marche sur place, mobilité des bras et des hanches, lever de chaise.',
+  steps:[
+   {nom:'Marche sur place',detail:'Rythme doux, bras qui balancent.',type:'duree',secondes:90},
+   {nom:'Cercles de bras',detail:'Grands cercles lents, dans les deux sens.',type:'duree',secondes:45},
+   {nom:'Montées de genoux lentes',detail:'Sans saut, dos droit, appui si besoin.',type:'duree',secondes:60},
+   {nom:'Rotations des hanches',detail:'Petits cercles, sans forcer le dos.',type:'duree',secondes:45},
+   {nom:'Lever de chaise assisté',detail:'Mains sur les cuisses si besoin, dos droit, à ton rythme.',type:'duree',secondes:60},
+   {nom:'Marche sur place',detail:'Retour au calme, respiration lente.',type:'duree',secondes:60}
+  ]},
+ {id:'renforcement-corps',titre:'Renforcement au poids du corps',duree:'environ 5 min',niveau:'Débutant',materiel:'Chaise stable et mur',
+  desc:'Renforcement court et doux, sans charges ni sauts, pensé pour protéger le dos.',
+  steps:[
+   {nom:'Lever de chaise assisté',detail:'Dos droit, mains sur les cuisses si besoin, à ton rythme.',type:'duree',secondes:45},
+   {nom:'Pompes contre un mur',detail:'Corps aligné, sans cambrer.',type:'duree',secondes:45},
+   {nom:'Pont fessier au sol',detail:'Seulement si indolore, petit mouvement. Sinon, respiration lente assis.',type:'duree',secondes:45},
+   {nom:'Gainage doux debout contre un mur',detail:'Dos plaqué au mur, ventre rentré, respire normalement. Arrête si le dos tire.',type:'duree',secondes:30},
+   {nom:'Pas alternés avec appui',detail:'Petits pas avant-arrière en tenant la chaise, sans douleur.',type:'duree',secondes:45},
+   {nom:'Étirement des jambes',detail:'Mollets et cuisses, sans forcer.',type:'duree',secondes:45}
+  ]},
+ {id:'etirements-yoga',titre:'Étirements et yoga doux',duree:'environ 5 min',niveau:'Très facile',materiel:'Chaise stable',
+  desc:'Respiration et étirements doux, amplitude réduite pour ménager le dos.',
+  steps:[
+   {nom:'Respiration profonde',detail:'Assis ou debout, inspire 4 temps, expire 6 temps.',type:'duree',secondes:45},
+   {nom:'Mobilité du dos douce',detail:'À quatre pattes ou assis : arrondis et creuse très légèrement le dos, amplitude réduite, sans forcer. Arrête si ça tire.',type:'duree',secondes:45},
+   {nom:'Posture de repos adaptée',detail:"Assis, penche-toi légèrement en avant, bras relâchés. Seulement si c'est confortable pour ton dos.",type:'duree',secondes:60},
+   {nom:'Étirement des épaules',detail:'Un bras croise la poitrine, 20 secondes par côté.',type:'duree',secondes:45},
+   {nom:'Étirement arrière des cuisses',detail:'Talon au sol devant toi, dos droit, 30 secondes par côté.',type:'duree',secondes:60},
+   {nom:'Relaxation',detail:'Respiration lente, épaules basses.',type:'duree',secondes:60}
+  ]}
+];
+
+const MOMENTS = {jeun:'À jeun',avant:'Avant repas',apres:'Après repas',coucher:'Au coucher'};
+const SAFETY = [
+ 'Mesure ta glycémie avant et après la séance si tu peux : l\'activité peut la faire baisser, parfois plusieurs heures après.',
+ 'Arrête la séance en cas de malaise, douleur thoracique, essoufflement inhabituel, vertiges ou confusion, et suis les consignes de ton médecin.',
+ 'Protège ton dos : dos neutre, pas de charges lourdes, pas de torsions forcées, pas de sauts. Arrête si une douleur descend dans la jambe, ou en cas d\'engourdissement ou de faiblesse.',
+ 'Reprends progressivement, surtout après un épisode de glycémie très élevée. En cas de doute, demande l\'avis de l\'équipe qui te suit avant d\'intensifier.'
+];
+
+/* ============ État et persistance locale ============ */
+const STORE_KEY = 'recettesGlycemie.v1';
+const clone = o => window.structuredClone ? structuredClone(o) : JSON.parse(JSON.stringify(o));
+const DEFAULT_STATE = {
+  profile:{type:'type2',carbsMeal:45,carbsDay:150,targetMin:70,targetMax:180,level:'debutant',limits:'Dos fragile (hernies lombaires)',theme:''},
+  favorites:[], measures:[], sessions:[],
+  plan:{}, sportPlan:{}, shopping:{checked:[],manual:[]}, onboarded:false
+};
+function normalizeState(data){
+  data = (data && typeof data==='object') ? data : {};
+  return {
+    profile:Object.assign({}, DEFAULT_STATE.profile, data.profile||{}),
+    favorites:Array.isArray(data.favorites)?data.favorites:[],
+    measures:Array.isArray(data.measures)?data.measures:[],
+    sessions:Array.isArray(data.sessions)?data.sessions:[],
+    plan:(data.plan && typeof data.plan==='object')?data.plan:{},
+    sportPlan:(data.sportPlan && typeof data.sportPlan==='object')?data.sportPlan:{},
+    shopping:{
+      checked:Array.isArray(data.shopping&&data.shopping.checked)?data.shopping.checked:[],
+      manual:Array.isArray(data.shopping&&data.shopping.manual)?data.shopping.manual:[]
+    },
+    onboarded: data.onboarded===undefined ? true : !!data.onboarded
+  };
+}
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if(!raw) return clone(DEFAULT_STATE);
+    return normalizeState(JSON.parse(raw));
+  }catch(e){ return clone(DEFAULT_STATE); }
+}
+let state = loadState();
+function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){} }
+
+/* ============ Utilitaires ============ */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+function esc(s){ return String(s??'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function norm(s){ return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+function fmtQty(q){
+  if(q===null||q===undefined) return '';
+  const r = Math.round(q*2)/2;
+  return (Number.isInteger(r)? String(r) : String(r).replace('.',','));
+}
+function fmtTime(iso){ const d=new Date(iso); return d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}); }
+function dayKey(iso){ const d=new Date(iso); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+function dayLabel(iso){
+  const today = dayKey(new Date().toISOString());
+  const y = new Date(); y.setDate(y.getDate()-1);
+  if(dayKey(iso)===today) return "Aujourd'hui";
+  if(dayKey(iso)===dayKey(y.toISOString())) return 'Hier';
+  return new Date(iso).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+}
+let toastTimer=null;
+function toast(msg){
+  const t=$('#toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),2600);
+}
+function vibrate(ms){ if(navigator.vibrate) navigator.vibrate(ms); }
+
+/* ============ Thème ============ */
+function applyTheme(){
+  let theme = state.profile.theme;
+  if(theme!=='light' && theme!=='dark'){
+    theme = 'dark';
+  }
+  document.documentElement.dataset.theme = theme;
+  $('#theme-btn').innerHTML = theme==='dark' ? ICONS.sun : ICONS.moon;
+  document.querySelector('meta[name="theme-color"]').setAttribute('content', theme==='dark' ? '#06120d' : '#eaf5ee');
+}
+$('#theme-btn').addEventListener('click', ()=>{
+  state.profile.theme = document.documentElement.dataset.theme==='dark' ? 'light' : 'dark';
+  save(); applyTheme(); drawChart();
+});
+
+/* ============ Navigation ============ */
+const TABS = [
+  {id:'recettes',label:'Recettes',icon:ICONS.recettes},
+  {id:'planning',label:'Planning',icon:ICONS.planning},
+  {id:'sport',label:'Sport',icon:ICONS.sport},
+  {id:'glycemie',label:'Glycémie',icon:ICONS.glycemie},
+  {id:'profil',label:'Profil',icon:ICONS.profil}
+];
+let currentTab = 'recettes';
+let navReady = false, navDrag = null, suppressNavClick = false;
+function navIndex(id){ return Math.max(0, TABS.findIndex(t=>t.id===id)); }
+function positionLamp(animate){
+  const nav = $('#bottom-nav'); if(!nav) return;
+  const lamp = nav.querySelector('.nav-lamp');
+  const btn = nav.querySelector(`[data-tab="${currentTab}"]`);
+  if(!lamp || !btn) return;
+  if(animate===false) lamp.style.transition = 'none';
+  lamp.style.width = btn.offsetWidth + 'px';
+  lamp.style.transform = `translateX(${btn.offsetLeft}px)`;
+  if(animate===false) requestAnimationFrame(()=>{ lamp.style.transition = ''; });
+}
+function renderNav(){
+  const nav = $('#bottom-nav'); if(!nav) return;
+  if(!navReady){
+    nav.innerHTML = '<span class="nav-lamp" aria-hidden="true"></span>' + TABS.map(t =>
+      `<button data-tab="${t.id}" aria-label="${t.label}">${t.icon}<span>${t.label}</span></button>`
+    ).join('');
+    nav.querySelectorAll('button').forEach(b => b.addEventListener('click', e=>{
+      if(suppressNavClick){ e.preventDefault(); suppressNavClick = false; return; }
+      showTab(b.dataset.tab);
+    }));
+    const bar = nav.closest('nav.bottom') || nav;
+    bar.addEventListener('pointerdown', e=>{
+      const rect = nav.getBoundingClientRect();
+      navDrag = {id:e.pointerId,startX:e.clientX,x:e.clientX,rect,moved:false};
+      try{ bar.setPointerCapture(e.pointerId); }catch(err){}
+    });
+    bar.addEventListener('pointermove', e=>{
+      if(!navDrag || e.pointerId!==navDrag.id) return;
+      navDrag.x = e.clientX;
+      if(Math.abs(e.clientX-navDrag.startX) > 7){
+        navDrag.moved = true;
+        bar.classList.add('dragging');
+        const buttons = Array.from(nav.querySelectorAll('button'));
+        const lamp = nav.querySelector('.nav-lamp');
+        if(!buttons.length || !lamp) return;
+        const w = buttons[0].offsetWidth;
+        const center = e.clientX - navDrag.rect.left;
+        const x = Math.max(0, Math.min(nav.clientWidth-w, center-w/2));
+        lamp.style.width = w + 'px';
+        lamp.style.transform = `translateX(${x}px)`;
+      }
+    });
+    const finishDrag = e=>{
+      if(!navDrag || e.pointerId!==navDrag.id) return;
+      const wasDrag = navDrag.moved;
+      const x = e.clientX - navDrag.rect.left;
+      navDrag = null;
+      bar.classList.remove('dragging');
+      if(wasDrag){
+        suppressNavClick = true;
+        const buttons = Array.from(nav.querySelectorAll('button'));
+        let best = buttons[0], bestDist = Infinity;
+        buttons.forEach(b=>{
+          const c = b.offsetLeft + b.offsetWidth/2;
+          const dist = Math.abs(c-x);
+          if(dist<bestDist){ bestDist=dist; best=b; }
+        });
+        if(best) showTab(best.dataset.tab);
+        setTimeout(()=>{ suppressNavClick=false; }, 350);
+      }
+    };
+    bar.addEventListener('pointerup', finishDrag);
+    bar.addEventListener('pointercancel', finishDrag);
+    window.addEventListener('resize', ()=>positionLamp(false));
+    navReady = true;
+  }
+  nav.querySelectorAll('button').forEach(b=>{
+    const on = b.dataset.tab===currentTab;
+    b.classList.toggle('on', on);
+    if(on) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
+  });
+  requestAnimationFrame(()=>positionLamp(true));
+}
+function showTab(id){
+  const oldIndex = navIndex(currentTab), newIndex = navIndex(id);
+  currentTab = id;
+  TABS.forEach(t => {
+    const view = $('#view-'+t.id);
+    view.classList.toggle('active', t.id===id);
+    view.classList.toggle('from-right', t.id===id && newIndex>oldIndex);
+    view.classList.toggle('from-left', t.id===id && newIndex<oldIndex);
+  });
+  renderNav();
+  window.scrollTo(0,0);
+  if(id==='glycemie') drawChart();
+  if(id==='planning') renderPlanning();
+  if(id==='recettes') renderSummary();
+  if(id==='sport'){ renderWeek(); renderSessionHistory(); }
+}
+
+/* ============ Recettes ============ */
+let mealFilter = 'tout';
+function isFav(id){ return state.favorites.includes(id); }
+function toggleFav(id){
+  const i = state.favorites.indexOf(id);
+  if(i>=0) state.favorites.splice(i,1); else state.favorites.push(id);
+  save(); renderRecipes(); syncRecipeFavBtn();
+}
+const EMOJI = {omelette:'🍳','yaourt-avoine':'🥣',yassa:'🍗','poisson-fonio':'🐟','soupe-lentilles':'🍲','curry-pois-chiches':'🍛','salade-thon':'🥗','wok-boeuf':'🥩','salade-quinoa':'🥗','poulet-patate-douce':'🍠','soupe-legumes':'🍲','collation-pomme':'🍎','collation-yaourt-noix':'🥜','pudding-chia':'🫐','yaourt-cacao':'🍫','pomme-cuite':'🍏','mousse-avocat':'🥑','omelette-epinards':'🍳','porridge-avoine':'🥣','salade-pois-chiches':'🥗','poulet-quinoa-brocoli':'🍗','saumon-haricots-verts':'🐟','curry-tofu':'🍛'};
+const RECIPE_GRADIENTS = [['#047857','#14b8a6'],['#0f766e','#22c55e'],['#15803d','#84cc16'],['#0369a1','#14b8a6'],['#b45309','#f59e0b'],['#be123c','#fb7185'],['#6d28d9','#06b6d4'],['#0e7490','#34d399']];
+function gradientFor(id){
+  let h=0; for(const c of String(id)) h=(h*31+c.charCodeAt(0))>>>0;
+  const g=RECIPE_GRADIENTS[h%RECIPE_GRADIENTS.length];
+  return `--h1:${g[0]};--h2:${g[1]}`;
+}
+function igPill(ig, igNum){
+  if(!ig) return '';
+  const label = {bas:'IG bas',moyen:'IG moyen',eleve:'IG élevé'}[ig];
+  return `<span class="pill ig-${ig}">${label}${igNum?' '+igNum:''}</span>`;
+}
+function renderMealChips(){
+  $('#meal-chips').innerHTML = Object.keys(MEALS).map(k =>
+    `<button class="chip ${k===mealFilter?'on':''}" data-meal="${k}">${MEALS[k]}</button>`
+  ).join('');
+  $$('#meal-chips .chip').forEach(c => c.addEventListener('click', ()=>{
+    mealFilter = c.dataset.meal; renderMealChips(); renderRecipes();
+  }));
+}
+function filteredRecipes(){
+  const q = norm($('#search').value.trim());
+  const max = parseInt($('#carbs-max').value,10) || 0;
+  return RECIPES.filter(r=>{
+    if(mealFilter==='favoris' && !isFav(r.id)) return false;
+    if(mealFilter!=='tout' && mealFilter!=='favoris' && !r.repas.includes(mealFilter)) return false;
+    if(max && r.nutri.glucides > max) return false;
+    if(q){
+      const hay = norm(r.titre + ' ' + r.ingredients.map(i=>i.n).join(' '));
+      if(!q.split(/\s+/).every(w => hay.includes(w))) return false;
+    }
+    return true;
+  });
+}
+function renderRecipes(){
+  const list = filteredRecipes();
+  const box = $('#recipe-list');
+  if(!list.length){
+    box.innerHTML = `<div class="card empty">${mealFilter==='favoris' ? 'Aucun favori pour le moment. Touche le cœur sur une recette pour la garder ici.' : 'Aucune recette ne correspond. Essaie un autre mot ou élargis les filtres.'}</div>`;
+    return;
+  }
+  const goal = state.profile.carbsMeal || 45;
+  box.innerHTML = list.map(r => `
+    <button class="recipe-card" data-open="${r.id}" style="${gradientFor(r.id)}">
+      <span class="recipe-hero">
+        <span class="tile" aria-hidden="true">${EMOJI[r.id]||'🍽'}</span>
+        <h3>${esc(r.titre)}</h3>
+        <span class="fav-btn ${isFav(r.id)?'on':''}" data-fav="${r.id}" role="button" aria-label="Favori">${ICONS.heart}</span>
+      </span>
+      <span class="recipe-content">
+      <span class="meta">
+        <span class="pill carbs">${r.nutri.glucides} g glucides / portion</span>
+        ${igPill(r.ig, r.igNum)}
+        <span class="pill">${r.temps} min</span>
+        <span class="pill">${r.portions} portion${r.portions>1?'s':''}</span>
+        <span class="pill">${r.repas.map(m=>MEALS[m]).join(' · ')}</span>
+      </span>
+      <span class="carb-bar"><i class="${r.nutri.glucides>goal?'over':(r.nutri.glucides>=goal*.85?'near':'')}" style="width:${Math.min(100, r.nutri.glucides/goal*100)}%"></i></span>
+      </span>
+    </button>`).join('');
+  box.querySelectorAll('[data-open]').forEach(el => el.addEventListener('click', e=>{
+    const fav = e.target.closest('[data-fav]');
+    if(fav){ e.stopPropagation(); toggleFav(fav.dataset.fav); return; }
+    openRecipe(el.dataset.open);
+  }));
+}
+$('#search').addEventListener('input', renderRecipes);
+$('#carbs-max').addEventListener('change', renderRecipes);
+
+/* Fiche recette */
+let openRecipeId = null, openPortions = 1;
+function openRecipe(id){
+  const r = RECIPES.find(x=>x.id===id); if(!r) return;
+  openRecipeId = id; openPortions = r.portions;
+  $('#recipe-title').textContent = r.titre;
+  renderRecipeBody();
+  $('#recipe-sheet').classList.remove('hidden');
+  $('#recipe-sheet').scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+}
+function closeRecipe(){
+  $('#recipe-sheet').classList.add('hidden');
+  document.body.style.overflow = '';
+  openRecipeId = null;
+}
+function syncRecipeFavBtn(){
+  const b = $('#recipe-fav');
+  b.innerHTML = ICONS.heart;
+  b.classList.toggle('on', openRecipeId ? isFav(openRecipeId) : false);
+}
+function renderRecipeBody(){
+  const r = RECIPES.find(x=>x.id===openRecipeId); if(!r) return;
+  syncRecipeFavBtn();
+  const ratio = openPortions / r.portions;
+  const ing = r.ingredients.map(i=>{
+    const qty = i.q===null ? '' : `<strong>${fmtQty(i.q*ratio)}${i.u?' '+esc(i.u):''}</strong> `;
+    return `<li>${qty}${esc(i.n)}</li>`;
+  }).join('');
+  const n = r.nutri;
+  const row = (label,val,unit)=>`<tr><td>${label}</td><td><strong>${val} ${unit}</strong></td><td>${Math.round(val*openPortions)} ${unit}</td></tr>`;
+  $('#recipe-body').innerHTML = `
+    <div class="meta">
+      <span class="pill carbs">${n.glucides} g glucides / portion</span>
+      ${igPill(r.ig, r.igNum)}
+      <span class="pill">${r.temps} min</span>
+      <span class="pill">${r.repas.map(m=>MEALS[m]).join(' · ')}</span>
+    </div>
+    <div class="portions-row">
+      <strong>Portions</strong>
+      <div class="stepper">
+        <button id="portions-minus" aria-label="Moins de portions">−</button>
+        <span class="n">${openPortions}</span>
+        <button id="portions-plus" aria-label="Plus de portions">+</button>
+      </div>
+    </div>
+    <h3>Ingrédients</h3>
+    <ul class="ing">${ing}</ul>
+    <h3>Préparation</h3>
+    <ol class="steps">${r.etapes.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+    <h3>Valeurs estimées</h3>
+    <table class="nutri">
+      <tr><th></th><th>Par portion</th><th>Total (${openPortions} portion${openPortions>1?'s':''})</th></tr>
+      ${row('Glucides',n.glucides,'g')}
+      ${row('dont fibres',n.fibres,'g')}
+      ${row('Glucides nets',n.glucides-n.fibres,'g')}
+      ${row('Protéines',n.proteines,'g')}
+      ${row('Lipides',n.lipides,'g')}
+      ${row('Calories',n.calories,'kcal')}
+      ${r.igNum?`<tr><td>Charge glycémique</td><td><strong>${Math.round(r.igNum*(n.glucides-n.fibres)/100)}</strong></td><td>${Math.round(r.igNum*(n.glucides-n.fibres)*openPortions/100)}</td></tr>`:''}
+    </table>
+    <div class="note-box"><strong>Pourquoi ça marche :</strong> ${esc(r.note)}</div>
+    <h3>Ajouter au planning</h3>
+    <div class="field-row">
+      <div class="field"><label for="plan-day">Jour</label>
+        <select id="plan-day">${JOURS.map((d,i)=>`<option value="${i}" ${i===planDay?'selected':''}>${d} ${weekDate(i).getDate()}</option>`).join('')}</select></div>
+      <div class="field"><label for="plan-meal">Moment</label>
+        <select id="plan-meal">${PLAN_MEALS.map(m=>`<option value="${m}" ${m===(PLAN_MEALS.includes(r.repas[0])?r.repas[0]:'collation')?'selected':''}>${MEALS[m]}</option>`).join('')}</select></div>
+    </div>
+    <button class="btn" id="plan-add">Ajouter au planning</button>`;
+  $('#portions-minus').addEventListener('click', ()=>{ if(openPortions>1){ openPortions--; renderRecipeBody(); } });
+  $('#portions-plus').addEventListener('click', ()=>{ if(openPortions<12){ openPortions++; renderRecipeBody(); } });
+  $('#plan-add').addEventListener('click', ()=>{
+    const day = parseInt($('#plan-day').value,10);
+    const meal = $('#plan-meal').value;
+    state.plan[day] = state.plan[day] || {};
+    state.plan[day][meal] = r.id;
+    save();
+    planDay = day;
+    closeRecipe();
+    renderSummary();
+    showTab('planning');
+    toast('Ajouté au planning : ' + JOURS[day] + ' · ' + MEALS[meal]);
+  });
+}
+$('#recipe-close').innerHTML = ICONS.close;
+$('#recipe-close').addEventListener('click', closeRecipe);
+$('#recipe-fav').addEventListener('click', ()=>{ if(openRecipeId) toggleFav(openRecipeId); });
+
+/* ============ Journal de glycémie ============ */
+let selectedMoment = 'avant';
+function defaultMoment(){
+  const h = new Date().getHours();
+  if(h < 10) return 'jeun';
+  if(h >= 22 || h < 5) return 'coucher';
+  return 'avant';
+}
+function renderMomentChips(){
+  $('#moment-chips').innerHTML = Object.keys(MOMENTS).map(k =>
+    `<button class="chip ${k===selectedMoment?'on':''}" data-moment="${k}">${MOMENTS[k]}</button>`
+  ).join('');
+  $$('#moment-chips .chip').forEach(c => c.addEventListener('click', ()=>{
+    selectedMoment = c.dataset.moment; renderMomentChips();
+  }));
+}
+function addMeasure(valeur, moment, note, source){
+  const m = {id:uid(), valeur:Math.round(valeur), moment, note:note||'', date:new Date().toISOString(), source:source||'manuelle'};
+  state.measures.push(m);
+  state.measures.sort((a,b)=> new Date(a.date)-new Date(b.date));
+  save();
+  renderSummary();
+  return m;
+}
+function glucoseAlertHtml(v){
+  if(v < 70) return `<div class="alert low">Valeur basse (${v} mg/dL). Si tu as des signes d'hypoglycémie (tremblements, sueurs, faim brutale), suis le protocole convenu avec ton médecin. En cas de malaise, demande de l'aide.</div>`;
+  if(v > 300) return `<div class="alert high">Valeur élevée (${v} mg/dL). Suis les consignes de ton médecin. Si tu vomis, si tu as mal au ventre, si tu respires vite ou si tu te sens confus, contacte ton équipe soignante ou les urgences.</div>`;
+  return '';
+}
+$('#glucose-save').addEventListener('click', ()=>{
+  const input = $('#glucose-input');
+  const v = parseInt(input.value,10);
+  if(!v || v < 20 || v > 600){
+    $('#glucose-alert').innerHTML = `<div class="alert high">Entre une valeur entre 20 et 600 mg/dL.</div>`;
+    input.focus(); return;
+  }
+  addMeasure(v, selectedMoment, $('#glucose-note').value.trim());
+  $('#glucose-alert').innerHTML = glucoseAlertHtml(v);
+  input.value = ''; $('#glucose-note').value = '';
+  renderGlucose();
+  toast('Mesure enregistrée : ' + v + ' mg/dL');
+  vibrate(30);
+});
+function valClass(v){
+  if(v < state.profile.targetMin) return 'val-low';
+  if(v > state.profile.targetMax) return 'val-high';
+  return 'val-ok';
+}
+function renderGlucose(){
+  const ms = state.measures;
+  const weekAgo = Date.now() - 7*24*3600*1000;
+  const recent = ms.filter(m => new Date(m.date).getTime() >= weekAgo);
+  $('#stat-avg').textContent = recent.length ? Math.round(recent.reduce((s,m)=>s+m.valeur,0)/recent.length) : '—';
+  const inRange = recent.filter(m => m.valeur >= state.profile.targetMin && m.valeur <= state.profile.targetMax).length;
+  $('#stat-tir').textContent = recent.length ? Math.round(100*inRange/recent.length) + ' %' : '—';
+  $('#stat-tir-lab').textContent = `Dans la plage ${state.profile.targetMin}-${state.profile.targetMax} (7 jours)`;
+  $('#stat-count').textContent = ms.length;
+  const box = $('#measure-history');
+  if(!ms.length){
+    box.innerHTML = '<p class="empty" style="margin:0">Aucune mesure pour le moment.<br>Ta première mesure apparaîtra ici.</p>';
+    return;
+  }
+  const sorted = [...ms].sort((a,b)=> new Date(b.date)-new Date(a.date));
+  let html = '', lastDay = '';
+  for(const m of sorted){
+    const dk = dayKey(m.date);
+    if(dk !== lastDay){ html += `<div class="day-title">${esc(dayLabel(m.date))}</div>`; lastDay = dk; }
+    html += `<div class="measure-row">
+      <span class="measure-val ${valClass(m.valeur)}">${m.valeur}<small> mg/dL</small></span>
+      <span class="measure-info"><strong>${esc(MOMENTS[m.moment]||'')}</strong> · ${fmtTime(m.date)}${m.note?`<br><span class="small muted">${esc(m.note)}</span>`:''}</span>
+      <button class="del-btn" data-del-measure="${m.id}" aria-label="Supprimer cette mesure">${ICONS.trash}</button>
+    </div>`;
+  }
+  box.innerHTML = html;
+  box.querySelectorAll('[data-del-measure]').forEach(b => b.addEventListener('click', ()=>{
+    state.measures = state.measures.filter(m => m.id !== b.dataset.delMeasure);
+    save(); renderGlucose(); drawChart(); toast('Mesure supprimée');
+  }));
+}
+function drawChart(){
+  const canvas = $('#chart');
+  if(!canvas || currentTab !== 'glycemie') return;
+  const dpr = window.devicePixelRatio || 1;
+  const W = canvas.clientWidth, H = canvas.clientHeight;
+  if(!W || !H) return;
+  canvas.width = W*dpr; canvas.height = H*dpr;
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  const css = getComputedStyle(document.documentElement);
+  const colAccent = css.getPropertyValue('--accent').trim();
+  const colMuted = css.getPropertyValue('--muted').trim();
+  const colBorder = css.getPropertyValue('--border').trim();
+  const colTeal = css.getPropertyValue('--teal').trim() || colAccent;
+  const since = Date.now() - 14*24*3600*1000;
+  const pts = state.measures.filter(m => new Date(m.date).getTime() >= since)
+    .sort((a,b)=> new Date(a.date)-new Date(b.date));
+  const padL = 38, padR = 10, padT = 12, padB = 22;
+  const iw = W-padL-padR, ih = H-padT-padB;
+  let yMax = 220, yMin = 40;
+  pts.forEach(m => { yMax = Math.max(yMax, m.valeur+20); yMin = Math.min(yMin, m.valeur-10); });
+  yMin = Math.max(0, Math.floor(yMin/10)*10); yMax = Math.ceil(yMax/10)*10;
+  const x = t => padL + iw * (t - since) / (14*24*3600*1000);
+  const y = v => padT + ih * (1 - (v-yMin)/(yMax-yMin));
+  /* bande cible */
+  ctx.fillStyle = colAccent; ctx.globalAlpha = 0.13;
+  ctx.fillRect(padL, y(state.profile.targetMax), iw, y(state.profile.targetMin)-y(state.profile.targetMax));
+  ctx.globalAlpha = 1;
+  /* grille + étiquettes */
+  ctx.strokeStyle = colBorder; ctx.fillStyle = colMuted;
+  ctx.font = '11px system-ui'; ctx.textAlign = 'right';
+  [yMin, state.profile.targetMin, state.profile.targetMax, yMax].forEach(v=>{
+    if(v<yMin || v>yMax) return;
+    ctx.beginPath(); ctx.moveTo(padL, y(v)); ctx.lineTo(padL+iw, y(v)); ctx.stroke();
+    ctx.fillText(String(v), padL-5, y(v)+4);
+  });
+  ctx.textAlign = 'left';
+  ctx.fillText('Il y a 14 j', padL, H-6);
+  ctx.textAlign = 'right';
+  ctx.fillText("Aujourd'hui", padL+iw, H-6);
+  if(!pts.length){
+    ctx.textAlign = 'center'; ctx.fillStyle = colMuted; ctx.font = '13px system-ui';
+    ctx.fillText('Tes mesures apparaîtront ici.', padL+iw/2, padT+ih/2);
+    return;
+  }
+  /* courbe lissée, remplissage dégradé et points */
+  const coords = pts.map(m=>({x:x(new Date(m.date).getTime()), y:y(m.valeur), m}));
+  const traceCurve = ()=>{
+    ctx.beginPath();
+    coords.forEach((p,i)=>{
+      if(i===0){ ctx.moveTo(p.x,p.y); return; }
+      const prev = coords[i-1], mx = (prev.x+p.x)/2;
+      ctx.bezierCurveTo(mx,prev.y,mx,p.y,p.x,p.y);
+    });
+  };
+  if(coords.length>1){
+    traceCurve();
+    ctx.lineTo(coords[coords.length-1].x, padT+ih);
+    ctx.lineTo(coords[0].x, padT+ih);
+    ctx.closePath();
+    const fill = ctx.createLinearGradient(0,padT,0,padT+ih);
+    fill.addColorStop(0,'rgba(45,212,191,.34)');
+    fill.addColorStop(1,'rgba(52,211,153,0)');
+    ctx.fillStyle = fill; ctx.fill();
+  }
+  const stroke = ctx.createLinearGradient(padL,0,padL+iw,0);
+  stroke.addColorStop(0,colAccent); stroke.addColorStop(1,colTeal);
+  ctx.strokeStyle = stroke; ctx.lineWidth = 3; ctx.lineCap='round'; ctx.lineJoin='round';
+  ctx.shadowColor='rgba(45,212,191,.45)'; ctx.shadowBlur=8;
+  traceCurve(); ctx.stroke();
+  ctx.shadowBlur=0;
+  coords.forEach(p=>{
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,5,0,Math.PI*2);
+    ctx.fillStyle = (p.m.valeur < state.profile.targetMin || p.m.valeur > 300) ? '#f43f5e'
+      : (p.m.valeur > state.profile.targetMax ? '#f59e0b' : colAccent);
+    ctx.fill();
+    ctx.lineWidth=2; ctx.strokeStyle='rgba(255,255,255,.9)'; ctx.stroke();
+  });
+}
+window.addEventListener('resize', drawChart);
+
+/* ============ Sport ============ */
+function renderSessions(){
+  $('#session-list').innerHTML = SESSIONS.map(s => `
+    <div class="card session-card" style="${gradientFor(s.id)}">
+      <div class="session-visual"><h3>${esc(s.titre)}</h3></div>
+      <p style="margin:0 0 10px">${esc(s.desc)}</p>
+      <div class="meta">
+        <span class="pill">${esc(s.duree)}</span>
+        <span class="pill">${esc(s.niveau)}</span>
+        <span class="pill">${esc(s.materiel)}</span>
+      </div>
+      <button class="btn" data-start="${s.id}">${ICONS.play} Commencer</button>
+    </div>`).join('');
+  $$('#session-list [data-start]').forEach(b => b.addEventListener('click', ()=>openSafety(b.dataset.start)));
+}
+function weekStart(d){
+  const x = new Date(d); x.setHours(0,0,0,0);
+  const day = (x.getDay()+6)%7; /* lundi = 0 */
+  x.setDate(x.getDate()-day);
+  return x;
+}
+function renderWeek(){
+  const start = weekStart(new Date());
+  const end = new Date(start); end.setDate(end.getDate()+7);
+  const thisWeek = state.sessions.filter(s=>{
+    const t = new Date(s.date); return t>=start && t<end;
+  });
+  const minutes = thisWeek.reduce((sum,s)=>sum+(s.dureeMin||0),0);
+  $('#week-summary').textContent = `Cette semaine : ${thisWeek.length} séance${thisWeek.length>1?'s':''} · ${minutes} min`;
+  const labels = ['L','M','M','J','V','S','D'];
+  const todayIdx = (new Date().getDay()+6)%7;
+  $('#week-dots').innerHTML = labels.map((lab,i)=>{
+    const dayDate = new Date(start); dayDate.setDate(dayDate.getDate()+i);
+    const done = thisWeek.some(s => dayKey(s.date)===dayKey(dayDate.toISOString()));
+    return `<span class="${done?'done':''} ${i===todayIdx?'today':''}"><i>${done?'✓':lab}</i>${lab}</span>`;
+  }).join('');
+}
+function renderSessionHistory(){
+  const box = $('#session-history');
+  if(!state.sessions.length){
+    box.innerHTML = '<p class="empty" style="margin:0">Aucune séance pour le moment.<br>Commence par la marche de 10 minutes après un repas.</p>';
+    return;
+  }
+  const sorted = [...state.sessions].sort((a,b)=> new Date(b.date)-new Date(a.date));
+  box.innerHTML = sorted.map(s => `
+    <div class="measure-row">
+      <span class="measure-info">
+        <strong>${esc(s.titre)}</strong><br>
+        <span class="small muted">${esc(dayLabel(s.date))} · ${fmtTime(s.date)} · ${s.dureeMin} min${s.ressenti?' · ressenti : '+esc(s.ressenti):''}${s.glycemieAvant?' · avant : '+s.glycemieAvant+' mg/dL':''}${s.glycemieApres?' · après : '+s.glycemieApres+' mg/dL':''}</span>
+      </span>
+      <button class="del-btn" data-del-session="${s.id}" aria-label="Supprimer cette séance">${ICONS.trash}</button>
+    </div>`).join('');
+  box.querySelectorAll('[data-del-session]').forEach(b => b.addEventListener('click', ()=>{
+    state.sessions = state.sessions.filter(s => s.id !== b.dataset.delSession);
+    save(); renderSessionHistory(); renderWeek(); toast('Séance supprimée');
+  }));
+}
+
+/* Écran sécurité + lecteur de séance */
+let player = null;
+function openSafety(sessionId){
+  const s = SESSIONS.find(x=>x.id===sessionId); if(!s) return;
+  $('#session-title').textContent = s.titre;
+  $('#session-body').innerHTML = `
+    <div class="card">
+      <h3 style="margin-top:0">Avant de commencer</h3>
+      <ul class="safety" style="margin:0;padding-left:1.2rem">
+        ${SAFETY.map(t=>`<li>${esc(t)}</li>`).join('')}
+      </ul>
+    </div>
+    <div class="card">
+      <label for="glucose-before" style="font-weight:700">Glycémie avant la séance (mg/dL, optionnel)</label>
+      <input id="glucose-before" class="big-input" type="number" inputmode="numeric" min="20" max="600" placeholder="—" style="margin-top:8px">
+      <div id="before-alert"></div>
+    </div>
+    <button class="btn" id="session-go">${ICONS.play} C'est parti</button>`;
+  $('#session-sheet').classList.remove('hidden');
+  $('#session-sheet').scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+  $('#session-go').addEventListener('click', ()=>{
+    const v = parseInt($('#glucose-before').value,10);
+    const before = (v>=20 && v<=600) ? v : null;
+    if(before) addMeasure(before, 'avant', 'Avant séance : ' + s.titre, 'seance');
+    startPlayer(s, before);
+  });
+}
+function startPlayer(session, glucoseBefore){
+  player = {
+    session, steps:session.steps, idx:0, remaining:0, endAt:0,
+    timerId:null, paused:false, startedAt:Date.now(), glucoseBefore,
+    activeSeconds:0, lastTick:Date.now()
+  };
+  renderStep();
+  player.timerId = setInterval(tick, 200);
+}
+function currentStep(){ return player.steps[player.idx]; }
+function renderStep(){
+  const step = currentStep();
+  if(!step){ finishPlayer(); return; }
+  player.remaining = step.type==='duree' ? step.secondes : 0;
+  player.endAt = Date.now() + player.remaining*1000;
+  player.paused = false;
+  const next = player.steps[player.idx+1];
+  const pct = Math.round(100 * player.idx / player.steps.length);
+  $('#session-body').innerHTML = `
+    <div class="player">
+      <div class="step-count">Étape ${player.idx+1} / ${player.steps.length}${step.repos?' · repos':''}</div>
+      <div class="progress"><i style="width:${pct}%"></i></div>
+      <div class="ex-name">${esc(step.nom)}</div>
+      <div class="ex-detail">${esc(step.detail||'')}</div>
+      ${step.type==='duree'
+        ? `<div class="ring"><svg viewBox="0 0 120 120"><defs><linearGradient id="ring-gradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient></defs><circle cx="60" cy="60" r="54" fill="none" stroke="var(--surface2)" stroke-width="9"/><circle id="ring-fg" cx="60" cy="60" r="54" fill="none" stroke="url(#ring-gradient)" stroke-width="9" stroke-linecap="round" stroke-dasharray="339.3" stroke-dashoffset="0"/></svg><div class="timer" id="player-timer">${fmtClock(player.remaining)}</div></div>`
+        : `<div class="reps">${esc(step.reps)}</div>`}
+      <div class="next">${next ? 'Ensuite : ' + esc(next.nom) : 'Dernier exercice'}</div>
+      <div class="controls">
+        <button class="btn secondary" id="player-quit">Quitter</button>
+        ${step.type==='duree'
+          ? `<button class="btn" id="player-pause">${ICONS.pause} Pause</button>`
+          : `<button class="btn" id="player-done">Fait, suivant</button>`}
+        <button class="btn secondary" id="player-skip">Passer</button>
+      </div>
+    </div>`;
+  $('#player-quit').addEventListener('click', quitPlayer);
+  $('#player-skip').addEventListener('click', nextStep);
+  const pauseBtn = $('#player-pause');
+  if(pauseBtn) pauseBtn.addEventListener('click', togglePause);
+  const doneBtn = $('#player-done');
+  if(doneBtn) doneBtn.addEventListener('click', nextStep);
+}
+function fmtClock(sec){
+  sec = Math.max(0, Math.ceil(sec));
+  return Math.floor(sec/60) + ':' + String(sec%60).padStart(2,'0');
+}
+function tick(){
+  if(!player || player.paused) { if(player) player.lastTick = Date.now(); return; }
+  const now = Date.now();
+  player.activeSeconds += (now - player.lastTick)/1000;
+  player.lastTick = now;
+  const step = currentStep();
+  if(!step || step.type!=='duree') return;
+  player.remaining = (player.endAt - now)/1000;
+  const el = $('#player-timer');
+  if(el) el.textContent = fmtClock(player.remaining);
+  const ring = $('#ring-fg');
+  if(ring && step.secondes) ring.style.strokeDashoffset = (339.3*(1-Math.max(0,player.remaining)/step.secondes)).toFixed(1);
+  if(player.remaining <= 0){ vibrate([120,60,120]); nextStep(); }
+}
+function togglePause(){
+  if(!player) return;
+  const btn = $('#player-pause');
+  if(player.paused){
+    player.paused = false;
+    player.endAt = Date.now() + player.remaining*1000;
+    player.lastTick = Date.now();
+    if(btn) btn.innerHTML = ICONS.pause + ' Pause';
+  }else{
+    player.paused = true;
+    player.remaining = Math.max(0,(player.endAt - Date.now())/1000);
+    if(btn) btn.innerHTML = ICONS.play + ' Reprendre';
+  }
+}
+function nextStep(){
+  if(!player) return;
+  player.idx++;
+  if(player.idx >= player.steps.length){ finishPlayer(); return; }
+  renderStep();
+}
+function stopTimer(){ if(player && player.timerId) clearInterval(player.timerId); }
+function quitPlayer(){
+  stopTimer(); player = null;
+  closeSessionSheet();
+  toast('Séance interrompue, rien n\'a été enregistré');
+}
+function finishPlayer(){
+  stopTimer();
+  const s = player.session;
+  const dureeMin = Math.max(1, Math.round(player.activeSeconds/60));
+  const glucoseBefore = player.glucoseBefore;
+  player = null;
+  vibrate([150,80,150,80,300]);
+  $('#session-body').innerHTML = `
+    <div class="player">
+      <div class="ex-name">Séance terminée</div>
+      <p class="muted">${esc(s.titre)} · environ ${dureeMin} min. Bien joué.</p>
+    </div>
+    <div class="card">
+      <strong>Comment tu l'as ressentie ?</strong>
+      <div class="feel-row" id="feel-row">
+        <button class="chip" data-feel="facile">Facile</button>
+        <button class="chip" data-feel="modérée">Modérée</button>
+        <button class="chip" data-feel="difficile">Difficile</button>
+      </div>
+      <label for="glucose-after" style="font-weight:700">Glycémie après la séance (mg/dL, optionnel)</label>
+      <input id="glucose-after" class="big-input" type="number" inputmode="numeric" min="20" max="600" placeholder="—" style="margin-top:8px">
+      <div id="after-alert"></div>
+    </div>
+    <button class="btn" id="session-save">Enregistrer la séance</button>`;
+  let ressenti = '';
+  $$('#feel-row .chip').forEach(c => c.addEventListener('click', ()=>{
+    ressenti = c.dataset.feel;
+    $$('#feel-row .chip').forEach(x => x.classList.toggle('on', x===c));
+  }));
+  $('#session-save').addEventListener('click', ()=>{
+    const v = parseInt($('#glucose-after').value,10);
+    const after = (v>=20 && v<=600) ? v : null;
+    if(after) addMeasure(after, 'apres', 'Après séance : ' + s.titre, 'seance');
+    state.sessions.push({
+      id:uid(), sessionId:s.id, titre:s.titre, date:new Date().toISOString(),
+      dureeMin, ressenti, glycemieAvant:glucoseBefore, glycemieApres:after
+    });
+    save();
+    closeSessionSheet();
+    renderWeek(); renderSessionHistory(); renderGlucose();
+    toast('Séance enregistrée');
+    if(after && (after < 70 || after > 300)) showTab('glycemie');
+  });
+}
+function closeSessionSheet(){
+  stopTimer(); player = null;
+  $('#session-sheet').classList.add('hidden');
+  document.body.style.overflow = '';
+}
+$('#session-close').innerHTML = ICONS.close;
+$('#session-close').addEventListener('click', ()=>{
+  if(player && !confirm('Quitter la séance en cours ? Elle ne sera pas enregistrée.')) return;
+  closeSessionSheet();
+});
+
+
+/* ============ Planning, courses, résumé, onboarding (fusion GlucoCuisine) ============ */
+const JOURS = ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
+const PLAN_MEALS = ['petit-dejeuner','dejeuner','diner','collation'];
+let planDay = (new Date().getDay()+6)%7;
+function weekDate(i){ const d = weekStart(new Date()); d.setDate(d.getDate()+i); return d; }
+function plannedRecipe(day, meal){
+  const id = state.plan[day] && state.plan[day][meal];
+  return id ? RECIPES.find(r=>r.id===id) : null;
+}
+function dayCarbs(day){
+  return PLAN_MEALS.reduce((s,m)=>{ const r = plannedRecipe(day,m); return s + (r ? r.nutri.glucides : 0); }, 0);
+}
+function renderSummary(){
+  const box = $('#home-summary'); if(!box) return;
+  const last = state.measures.length
+    ? [...state.measures].sort((a,b)=> new Date(b.date)-new Date(a.date))[0] : null;
+  const today = (new Date().getDay()+6)%7;
+  box.innerHTML = `
+    <button data-go="glycemie"><span class="summary-icon" aria-hidden="true">${ICONS.glycemie}</span><span class="lab">Dernière glycémie</span><span class="num">${last ? last.valeur + ' mg/dL' : '—'}</span></button>
+    <button data-go="planning"><span class="summary-icon" aria-hidden="true">${ICONS.planning}</span><span class="lab">Glucides prévus aujourd'hui</span><span class="num">${dayCarbs(today)} g</span></button>`;
+  box.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', ()=>showTab(b.dataset.go)));
+}
+function renderPlanning(){ renderPlanDays(); renderPlanMeals(); renderPlanSport(); renderShopping(); }
+function renderPlanDays(){
+  $('#plan-days').innerHTML = JOURS.map((d,i)=>{
+    const has = (state.plan[i] && Object.keys(state.plan[i]).length) || state.sportPlan[i];
+    return `<button class="day-chip ${i===planDay?'on':''} ${has?'has':''}" data-day="${i}" aria-label="${d} ${weekDate(i).getDate()}">${d}<b>${weekDate(i).getDate()}</b><span class="dot"></span></button>`;
+  }).join('');
+  $$('#plan-days [data-day]').forEach(b => b.addEventListener('click', ()=>{
+    planDay = parseInt(b.dataset.day,10); renderPlanning();
+  }));
+}
+function renderPlanMeals(){
+  const goal = state.profile.carbsMeal || 45;
+  const dayGoal = state.profile.carbsDay || 150;
+  const total = dayCarbs(planDay);
+  const rows = PLAN_MEALS.map(m=>{
+    const r = plannedRecipe(planDay, m);
+    if(!r) return `<div class="plan-row"><span class="plan-meal">${MEALS[m]}</span><span class="plan-main"><button class="plan-add" data-choose="${m}">+ Choisir une recette</button></span></div>`;
+    const over = m!=='collation' && r.nutri.glucides > goal;
+    return `<div class="plan-row"><span class="plan-meal">${MEALS[m]}</span>
+      <span class="plan-main"><strong>${esc(r.titre)}</strong><br><span class="small" style="${over?'color:var(--danger);font-weight:700':''}">${r.nutri.glucides} g de glucides</span></span>
+      <button class="del-btn" data-unplan="${m}" aria-label="Retirer du planning">${ICONS.trash}</button></div>`;
+  }).join('');
+  $('#plan-meals').innerHTML = `<h3 style="margin-top:0">Repas du ${JOURS[planDay].toLowerCase()} ${weekDate(planDay).getDate()}</h3>${rows}
+    <p style="margin:12px 0 4px"><strong>Total du jour : ${total} g de glucides</strong> <span class="muted">/ objectif ${dayGoal} g</span></p>
+    <div class="day-gauge"><div class="carb-bar"><i class="${total>dayGoal?'over':(dayGoal && total>=dayGoal*.85?'near':'')}" style="width:${Math.min(100, dayGoal ? total/dayGoal*100 : 0)}%"></i></div></div>`;
+  $$('#plan-meals [data-choose]').forEach(b => b.addEventListener('click', ()=>{
+    mealFilter = b.dataset.choose;
+    renderMealChips(); renderRecipes(); showTab('recettes');
+    toast('Choisis une recette, puis « Ajouter au planning »');
+  }));
+  $$('#plan-meals [data-unplan]').forEach(b => b.addEventListener('click', ()=>{
+    if(state.plan[planDay]) delete state.plan[planDay][b.dataset.unplan];
+    save(); renderPlanning(); renderSummary();
+    toast('Retiré du planning');
+  }));
+}
+function renderPlanSport(){
+  const box = $('#plan-sport');
+  const id = state.sportPlan[planDay];
+  const s = id ? SESSIONS.find(x=>x.id===id) : null;
+  if(s){
+    box.innerHTML = `<h3 style="margin-top:0">Sport du jour</h3>
+      <div class="plan-row"><span class="plan-main"><strong>${esc(s.titre)}</strong><br><span class="small muted">${esc(s.duree)} · ${esc(s.niveau)}</span></span>
+      <button class="del-btn" id="sport-unplan" aria-label="Retirer la séance du planning">${ICONS.trash}</button></div>
+      <button class="btn" id="sport-start-planned" style="margin-top:10px">${ICONS.play} Commencer cette séance</button>`;
+    $('#sport-unplan').addEventListener('click', ()=>{
+      delete state.sportPlan[planDay]; save(); renderPlanning();
+      toast('Séance retirée du planning');
+    });
+    $('#sport-start-planned').addEventListener('click', ()=>openSafety(s.id));
+  }else{
+    box.innerHTML = `<h3 style="margin-top:0">Sport du jour</h3>
+      <div class="field"><label for="sport-pick">Séance à planifier</label>
+      <select id="sport-pick">${SESSIONS.map(x=>`<option value="${x.id}">${esc(x.titre)} · ${esc(x.duree)}</option>`).join('')}</select></div>
+      <button class="btn secondary" id="sport-plan">Planifier cette séance</button>`;
+    $('#sport-plan').addEventListener('click', ()=>{
+      state.sportPlan[planDay] = $('#sport-pick').value;
+      save(); renderPlanning();
+      toast('Séance planifiée le ' + JOURS[planDay]);
+    });
+  }
+}
+function shoppingItems(){
+  const map = new Map();
+  Object.keys(state.plan).forEach(d=>{
+    PLAN_MEALS.forEach(m=>{
+      const r = plannedRecipe(d, m); if(!r) return;
+      const ratio = 1 / r.portions;
+      r.ingredients.forEach(ing=>{
+        const key = norm(ing.n);
+        if(!map.has(key)) map.set(key, {key, name:ing.n, qty:0, unit:ing.u||'', hasQty:false, manual:false});
+        const it = map.get(key);
+        if(ing.q!==null && ing.q!==undefined){
+          if(!it.hasQty){ it.unit = ing.u||''; it.hasQty = true; }
+          if((ing.u||'')===it.unit) it.qty += ing.q * ratio;
+        }
+      });
+    });
+  });
+  const items = [...map.values()].sort((a,b)=>a.name.localeCompare(b.name,'fr'));
+  state.shopping.manual.forEach(name => items.push({key:'man:'+norm(name), name, qty:0, unit:'', hasQty:false, manual:true}));
+  return items;
+}
+function renderShopping(){
+  const items = shoppingItems();
+  const checked = state.shopping.checked;
+  let html = '<h3 style="margin-top:0">Liste de courses</h3>';
+  if(!items.length){
+    html += '<p class="empty" style="margin:0;padding:10px 0">Planifie des repas pour générer ta liste.</p>';
+  }else{
+    html += items.map(it=>{
+      const done = checked.includes(it.key);
+      const qty = it.hasQty && it.qty>0 ? ` <span class="qty">· ${fmtQty(it.qty)}${it.unit?' '+esc(it.unit):''}</span>` : '';
+      return `<div class="shop-row"><input type="checkbox" data-shop="${esc(it.key)}" ${done?'checked':''} aria-label="Cocher ${esc(it.name)}">
+        <span class="plan-main ${done?'done':''}">${esc(it.name)}${qty}</span>
+        ${it.manual?`<button class="del-btn" data-shop-del="${esc(it.name)}" aria-label="Retirer cet article">${ICONS.trash}</button>`:''}</div>`;
+    }).join('');
+  }
+  html += `<div class="btn-row" style="margin-top:12px">
+      <input id="shop-manual" type="text" placeholder="Ajouter un article" style="flex:1">
+      <button class="btn secondary" id="shop-add" style="flex:0 0 110px">Ajouter</button>
+    </div>
+    ${items.length?'<button class="btn secondary" id="shop-share" style="margin-top:10px">Partager la liste</button>':''}
+    <p class="small muted" style="margin:10px 0 0">Quantités pour 1 portion de chaque repas planifié, à ajuster selon tes produits.</p>`;
+  $('#plan-shopping').innerHTML = html;
+  $$('#plan-shopping [data-shop]').forEach(c => c.addEventListener('change', ()=>{
+    const key = c.dataset.shop;
+    const i = state.shopping.checked.indexOf(key);
+    if(c.checked && i<0) state.shopping.checked.push(key);
+    if(!c.checked && i>=0) state.shopping.checked.splice(i,1);
+    save(); renderShopping();
+  }));
+  $$('#plan-shopping [data-shop-del]').forEach(b => b.addEventListener('click', ()=>{
+    state.shopping.manual = state.shopping.manual.filter(n => n !== b.dataset.shopDel);
+    save(); renderShopping();
+  }));
+  const addManual = ()=>{
+    const v = $('#shop-manual').value.trim();
+    if(!v) return;
+    state.shopping.manual.push(v);
+    save(); renderShopping();
+  };
+  $('#shop-add').addEventListener('click', addManual);
+  $('#shop-manual').addEventListener('keydown', e=>{ if(e.key==='Enter') addManual(); });
+  const shareBtn = $('#shop-share');
+  if(shareBtn) shareBtn.addEventListener('click', async ()=>{
+    const lines = shoppingItems().map(it=>{
+      const qty = it.hasQty && it.qty>0 ? ` — ${fmtQty(it.qty)}${it.unit?' '+it.unit:''}` : '';
+      return (state.shopping.checked.includes(it.key) ? '☑ ' : '☐ ') + it.name + qty;
+    });
+    const text = 'Liste de courses GlucoCuisine\n' + lines.join('\n');
+    try{
+      if(navigator.share){ await navigator.share({title:'Liste de courses', text}); }
+      else if(navigator.clipboard){ await navigator.clipboard.writeText(text); toast('Liste copiée'); }
+      else toast('Partage non disponible sur cet appareil');
+    }catch(e){ /* partage annulé */ }
+  });
+}
+function maybeOnboarding(){
+  if(state.onboarded) return;
+  $('#ob-type').value = state.profile.type;
+  $('#ob-carbs').value = state.profile.carbsMeal;
+  $('#onboarding').classList.remove('hidden');
+}
+$('#ob-start').addEventListener('click', ()=>{
+  state.profile.type = $('#ob-type').value;
+  const g = parseInt($('#ob-carbs').value,10);
+  if(g>0) state.profile.carbsMeal = Math.min(300, g);
+  state.onboarded = true;
+  save();
+  $('#onboarding').classList.add('hidden');
+  renderProfile(); renderRecipes(); renderSummary(); renderPlanning();
+  toast('Bienvenue dans GlucoCuisine');
+});
+
+/* ============ Profil ============ */
+function renderProfile(){
+  const p = state.profile;
+  $('#p-type').value = p.type;
+  $('#p-carbs-meal').value = p.carbsMeal;
+  $('#p-carbs-day').value = p.carbsDay;
+  $('#p-target-min').value = p.targetMin;
+  $('#p-target-max').value = p.targetMax;
+  $('#p-level').value = p.level;
+  $('#p-limits').value = p.limits;
+}
+function bindProfile(){
+  const num = (id,key,min,max)=> {
+    $(id).addEventListener('change', e=>{
+      let v = parseInt(e.target.value,10);
+      if(isNaN(v)) v = DEFAULT_STATE.profile[key];
+      v = Math.min(max, Math.max(min, v));
+      e.target.value = v;
+      state.profile[key] = v;
+      if(state.profile.targetMin >= state.profile.targetMax){
+        if(key==='targetMin') state.profile.targetMax = v + 10;
+        else state.profile.targetMin = Math.max(40, v - 10);
+        renderProfile();
+      }
+      save(); renderGlucose(); drawChart(); renderRecipes(); renderPlanning(); renderSummary();
+      toast('Profil enregistré');
+    });
+  };
+  num('#p-carbs-meal','carbsMeal',0,300);
+  num('#p-carbs-day','carbsDay',0,600);
+  num('#p-target-min','targetMin',40,200);
+  num('#p-target-max','targetMax',80,400);
+  $('#p-type').addEventListener('change', e=>{ state.profile.type = e.target.value; save(); toast('Profil enregistré'); });
+  $('#p-level').addEventListener('change', e=>{ state.profile.level = e.target.value; save(); toast('Profil enregistré'); });
+  $('#p-limits').addEventListener('change', e=>{ state.profile.limits = e.target.value.trim(); save(); toast('Profil enregistré'); });
+}
+function download(filename, content, type){
+  const blob = new Blob([content], {type});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 4000);
+}
+$('#export-json').addEventListener('click', ()=>{
+  download('glucocuisine-donnees.json', JSON.stringify(state,null,2), 'application/json');
+  toast('Export JSON téléchargé');
+});
+$('#export-csv').addEventListener('click', ()=>{
+  const rows = [['date','heure','valeur_mg_dl','moment','note']];
+  [...state.measures].sort((a,b)=> new Date(a.date)-new Date(b.date)).forEach(m=>{
+    const d = new Date(m.date);
+    rows.push([
+      d.toLocaleDateString('fr-FR'), fmtTime(m.date), m.valeur,
+      MOMENTS[m.moment]||m.moment, '"' + String(m.note||'').replace(/"/g,'""') + '"'
+    ]);
+  });
+  download('glycemie.csv', rows.map(r=>r.join(';')).join('\n'), 'text/csv;charset=utf-8');
+  toast('Export CSV téléchargé');
+});
+$('#delete-data').addEventListener('click', ()=>{
+  if(!confirm('Supprimer toutes tes données (mesures, séances, favoris, profil) ? C\'est définitif.')) return;
+  try{ localStorage.removeItem(STORE_KEY); }catch(e){}
+  state = clone(DEFAULT_STATE);
+  save();
+  applyTheme(); renderMealChips(); renderRecipes(); renderSummary(); renderPlanning(); renderSessions();
+  renderWeek(); renderSessionHistory(); renderGlucose(); renderProfile(); drawChart(); maybeOnboarding();
+  toast('Données supprimées');
+});
+
+/* ============ Démarrage ============ */
+selectedMoment = defaultMoment();
+applyTheme();
+renderNav();
+renderMealChips();
+renderRecipes();
+renderSummary();
+renderPlanning();
+maybeOnboarding();
+renderSessions();
+renderWeek();
+renderSessionHistory();
+renderMomentChips();
+renderGlucose();
+renderProfile();
+bindProfile();
+</script>
+</body>
+</html>
