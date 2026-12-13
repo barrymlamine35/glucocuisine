@@ -2950,6 +2950,12 @@ function openAccountFlow(mode){
   if(email) setTimeout(() => email.focus({preventScroll:true}), 350);
 }
 
+async function signOutAccount(){
+  homeAccountDismissed = false; /* la carte d'accueil repasse en mode connexion */
+  try{ await fbAuth.signOut(); }catch(e){}
+  toast('Déconnecté — tes données restent sur cet appareil');
+}
+
 function renderHomeAccount(){
   const box = $('#home-account');
   if(!box) return;
@@ -2960,9 +2966,13 @@ function renderHomeAccount(){
       '<img class="ha-logo" src="logo.png" alt="" aria-hidden="true">' +
       '<div class="ha-main"><strong data-no-i18n>' + esc(fbUser.email || '') + '</strong>' +
       '<p class="acc-status"><span class="acc-dot' + ((navigator.onLine && !syncError) ? ' ok' : '') + '"></span>' + esc(syncStatusText()) + '</p></div>' +
+      '</div>' +
+      '<div class="ha-actions">' +
       '<button class="btn secondary" id="ha-profile" type="button">Profil</button>' +
+      '<button class="btn secondary" id="ha-logout" type="button">Se déconnecter</button>' +
       '</div>';
     $('#ha-profile').addEventListener('click', () => showTab('profil'));
+    $('#ha-logout').addEventListener('click', signOutAccount);
     return;
   }
   if(homeAccountDismissed){ box.hidden = true; box.innerHTML = ''; return; }
@@ -2994,10 +3004,7 @@ function renderAccount(force){
       '<p class="small muted" style="margin:0 0 12px">Tes recettes, ton planning et tes mesures sont sauvegardés dans le cloud et retrouvés sur tes autres appareils.</p>' +
       '<button class="btn secondary" id="acc-logout" type="button">Se déconnecter</button>' +
       '<div class="acc-bio" id="acc-bio"></div>';
-    $('#acc-logout').addEventListener('click', async () => {
-      try{ await fbAuth.signOut(); }catch(e){}
-      toast('Déconnecté — tes données restent sur cet appareil');
-    });
+    $('#acc-logout').addEventListener('click', signOutAccount);
     renderBioRow();
     renderHomeAccount();
     return;
