@@ -102,10 +102,6 @@ details.card[open] summary::after{content:"▴"}
 .fav-btn{position:relative;z-index:2;background:rgba(6,24,18,.28);border:1px solid rgba(255,255,255,.34);border-radius:15px;width:44px;height:44px;display:grid;place-items:center;color:#fff;flex:none;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .fav-btn svg{width:25px;height:25px}.fav-btn.on{color:#fda4af}.fav-btn.on svg path{fill:currentColor}
 .sheet-head .fav-btn{background:var(--chip);color:var(--muted);border-color:var(--border)}.sheet-head .fav-btn.on{color:#e11d48}
-.carb-bar{display:block;height:9px;background:color-mix(in srgb,var(--muted) 18%,transparent);border-radius:99px;margin-top:12px;overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.18)}
-.carb-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent-deep),var(--accent),var(--accent2));box-shadow:0 0 14px rgba(52,211,153,.55);transition:width .45s cubic-bezier(.22,1,.36,1)}
-.carb-bar i.near{background:linear-gradient(90deg,#d97706,#f59e0b,#fbbf24);box-shadow:0 0 14px rgba(245,158,11,.5)}
-.carb-bar i.over{background:linear-gradient(90deg,#be123c,#f43f5e,#fb7185);box-shadow:0 0 14px rgba(244,63,94,.5)}
 .empty{text-align:center;color:var(--muted);padding:30px 14px}
 .sheet{position:fixed;inset:0;z-index:40;background:radial-gradient(520px 340px at 110% -80px,rgba(45,212,191,.24),transparent 65%),linear-gradient(165deg,var(--bg2),var(--bg));overflow-y:auto;overscroll-behavior:contain;animation:gc-sheet-in .34s cubic-bezier(.22,1,.36,1)}
 @keyframes gc-sheet-in{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
@@ -199,8 +195,6 @@ nav.bottom button.on svg{transform:translateY(-1px) scale(1.12)}
 .plan-meal{flex:none;width:92px;font-weight:800;color:var(--muted);font-size:.9rem}
 .plan-main{flex:1;min-width:0}
 .plan-add{background:none;border:none;color:var(--accent);font-weight:850;padding:8px 0;text-align:left;min-height:44px}
-.day-gauge{margin-top:13px}
-.day-gauge .carb-bar{height:13px;margin-top:7px}
 .shop-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--border)}
 .shop-row:last-child{border-bottom:none}
 .shop-row input[type=checkbox]{width:25px;height:25px;flex:none;accent-color:var(--accent);padding:0}
@@ -345,16 +339,6 @@ body{min-height:100vh;min-height:100dvh}
       </div>
       <div class="field-row">
         <div class="field">
-          <label for="p-carbs-meal">Objectif glucides / repas (g)</label>
-          <input id="p-carbs-meal" type="number" inputmode="numeric" min="0" max="300">
-        </div>
-        <div class="field">
-          <label for="p-carbs-day">Objectif glucides / jour (g)</label>
-          <input id="p-carbs-day" type="number" inputmode="numeric" min="0" max="600">
-        </div>
-      </div>
-      <div class="field-row">
-        <div class="field">
           <label for="p-target-min">Plage cible min (mg/dL)</label>
           <input id="p-target-min" type="number" inputmode="numeric" min="40" max="200">
         </div>
@@ -386,7 +370,7 @@ body{min-height:100vh;min-height:100dvh}
       <button class="btn danger" id="delete-data">Supprimer mes données</button>
     </div>
     <div class="disclaimer">
-      <strong>Important :</strong> cette application ne remplace pas l'avis d'un professionnel de santé, ni ton traitement. Les objectifs et la plage cible sont à fixer avec ton médecin. Après un épisode de glycémie très élevée, reprends le sport progressivement et demande l'avis de l'équipe qui te suit.
+      <strong>Important :</strong> cette application ne remplace pas l'avis d'un professionnel de santé, ni ton traitement. La plage cible est à fixer avec ton médecin. Après un épisode de glycémie très élevée, reprends le sport progressivement et demande l'avis de l'équipe qui te suit.
     </div>
   </section>
 </main>
@@ -427,11 +411,7 @@ body{min-height:100vh;min-height:100dvh}
         <option value="gestationnel">Gestationnel</option>
       </select>
     </div>
-    <div class="field">
-      <label for="ob-carbs">Glucides visés par repas (g)</label>
-      <input id="ob-carbs" type="number" inputmode="numeric" min="0" max="300" value="45">
-    </div>
-    <div class="disclaimer">Cette application ne remplace pas l'avis d'un professionnel de santé. Définis tes objectifs avec lui.</div>
+    <div class="disclaimer">Cette application ne remplace pas l'avis d'un professionnel de santé. Fixe ta plage cible avec lui.</div>
     <button class="btn" id="ob-start">Commencer</button>
   </div>
 </div>
@@ -676,14 +656,14 @@ const SAFETY = [
 const STORE_KEY = 'recettesGlycemie.v1';
 const clone = o => window.structuredClone ? structuredClone(o) : JSON.parse(JSON.stringify(o));
 const DEFAULT_STATE = {
-  profile:{type:'type2',carbsMeal:45,carbsDay:150,targetMin:70,targetMax:180,level:'debutant',limits:'Dos fragile (hernies lombaires)',theme:''},
+  profile:{type:'type2',targetMin:70,targetMax:180,level:'debutant',limits:'Dos fragile (hernies lombaires)',theme:''},
   favorites:[], measures:[], sessions:[],
   plan:{}, sportPlan:{}, shopping:{checked:[],manual:[]}, onboarded:false
 };
 function normalizeState(data){
   data = (data && typeof data==='object') ? data : {};
   return {
-    profile:Object.assign({}, DEFAULT_STATE.profile, data.profile||{}),
+    profile:(()=>{ const p=Object.assign({}, DEFAULT_STATE.profile, data.profile||{}); delete p.carbsMeal; delete p.carbsDay; return p; })(),
     favorites:Array.isArray(data.favorites)?data.favorites:[],
     measures:Array.isArray(data.measures)?data.measures:[],
     sessions:Array.isArray(data.sessions)?data.sessions:[],
@@ -898,7 +878,6 @@ function renderRecipes(){
     box.innerHTML = `<div class="card empty">${mealFilter==='favoris' ? 'Aucun favori pour le moment. Touche le cœur sur une recette pour la garder ici.' : 'Aucune recette ne correspond. Essaie un autre mot ou élargis les filtres.'}</div>`;
     return;
   }
-  const goal = state.profile.carbsMeal || 45;
   box.innerHTML = list.map(r => `
     <button class="recipe-card" data-open="${r.id}" style="${gradientFor(r.id)}">
       <span class="recipe-hero">
@@ -914,7 +893,6 @@ function renderRecipes(){
         <span class="pill">${r.portions} portion${r.portions>1?'s':''}</span>
         <span class="pill">${r.repas.map(m=>MEALS[m]).join(' · ')}</span>
       </span>
-      <span class="carb-bar"><i class="${r.nutri.glucides>goal?'over':(r.nutri.glucides>=goal*.85?'near':'')}" style="width:${Math.min(100, r.nutri.glucides/goal*100)}%"></i></span>
       </span>
     </button>`).join('');
   box.querySelectorAll('[data-open]').forEach(el => el.addEventListener('click', e=>{
@@ -1438,20 +1416,16 @@ function renderPlanDays(){
   }));
 }
 function renderPlanMeals(){
-  const goal = state.profile.carbsMeal || 45;
-  const dayGoal = state.profile.carbsDay || 150;
   const total = dayCarbs(planDay);
   const rows = PLAN_MEALS.map(m=>{
     const r = plannedRecipe(planDay, m);
     if(!r) return `<div class="plan-row"><span class="plan-meal">${MEALS[m]}</span><span class="plan-main"><button class="plan-add" data-choose="${m}">+ Choisir une recette</button></span></div>`;
-    const over = m!=='collation' && r.nutri.glucides > goal;
     return `<div class="plan-row"><span class="plan-meal">${MEALS[m]}</span>
-      <span class="plan-main"><strong>${esc(r.titre)}</strong><br><span class="small" style="${over?'color:var(--danger);font-weight:700':''}">${r.nutri.glucides} g de glucides</span></span>
+      <span class="plan-main"><strong>${esc(r.titre)}</strong><br><span class="small muted">${r.nutri.glucides} g de glucides</span></span>
       <button class="del-btn" data-unplan="${m}" aria-label="Retirer du planning">${ICONS.trash}</button></div>`;
   }).join('');
   $('#plan-meals').innerHTML = `<h3 style="margin-top:0">Repas du ${JOURS[planDay].toLowerCase()} ${weekDate(planDay).getDate()}</h3>${rows}
-    <p style="margin:12px 0 4px"><strong>Total du jour : ${total} g de glucides</strong> <span class="muted">/ objectif ${dayGoal} g</span></p>
-    <div class="day-gauge"><div class="carb-bar"><i class="${total>dayGoal?'over':(dayGoal && total>=dayGoal*.85?'near':'')}" style="width:${Math.min(100, dayGoal ? total/dayGoal*100 : 0)}%"></i></div></div>`;
+    <p style="margin:12px 0 4px"><strong>Total du jour : ${total} g de glucides</strong></p>`;
   $$('#plan-meals [data-choose]').forEach(b => b.addEventListener('click', ()=>{
     mealFilter = b.dataset.choose;
     renderMealChips(); renderRecipes(); showTab('recettes');
@@ -1568,13 +1542,10 @@ function renderShopping(){
 function maybeOnboarding(){
   if(state.onboarded) return;
   $('#ob-type').value = state.profile.type;
-  $('#ob-carbs').value = state.profile.carbsMeal;
   $('#onboarding').classList.remove('hidden');
 }
 $('#ob-start').addEventListener('click', ()=>{
   state.profile.type = $('#ob-type').value;
-  const g = parseInt($('#ob-carbs').value,10);
-  if(g>0) state.profile.carbsMeal = Math.min(300, g);
   state.onboarded = true;
   save();
   $('#onboarding').classList.add('hidden');
@@ -1586,8 +1557,6 @@ $('#ob-start').addEventListener('click', ()=>{
 function renderProfile(){
   const p = state.profile;
   $('#p-type').value = p.type;
-  $('#p-carbs-meal').value = p.carbsMeal;
-  $('#p-carbs-day').value = p.carbsDay;
   $('#p-target-min').value = p.targetMin;
   $('#p-target-max').value = p.targetMax;
   $('#p-level').value = p.level;
@@ -1610,8 +1579,6 @@ function bindProfile(){
       toast('Profil enregistré');
     });
   };
-  num('#p-carbs-meal','carbsMeal',0,300);
-  num('#p-carbs-day','carbsDay',0,600);
   num('#p-target-min','targetMin',40,200);
   num('#p-target-max','targetMax',80,400);
   $('#p-type').addEventListener('change', e=>{ state.profile.type = e.target.value; save(); toast('Profil enregistré'); });
