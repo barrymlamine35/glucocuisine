@@ -432,6 +432,16 @@ body{font-size:1.0625rem}
 .skeleton{border-radius:var(--r-md);background:linear-gradient(100deg,var(--surface2) 40%,var(--chip) 50%,var(--surface2) 60%);background-size:200% 100%;animation:gc-skeleton 1.4s infinite}
 @keyframes gc-skeleton{from{background-position:180% 0}to{background-position:-20% 0}}
 @media (prefers-reduced-motion:reduce){.skeleton{animation:none}}
+
+/* Filtres Profil / Type / Origine + badge Adaptée/Plaisir (13 déc. 2026) */
+.recipes-tools .chips{padding-bottom:7px}
+.filter-label{font-weight:750;font-size:.92rem;margin:2px 2px 5px}
+.count-row{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.count-row .recipe-count{margin:0;flex:1}
+.reset-btn{flex:none;min-height:44px;border:1px solid var(--border);background:var(--chip);color:var(--text);border-radius:99px;padding:.4rem .95rem;font-weight:800;cursor:pointer}
+.pill.profil-adapte{background:rgba(52,211,153,.20);color:var(--ok);border-color:rgba(52,211,153,.45)}
+.pill.profil-standard{background:rgba(245,158,11,.20);color:var(--warn);border-color:rgba(245,158,11,.45)}
+.plaisir-note{background:linear-gradient(145deg,rgba(245,158,11,.16),rgba(245,158,11,.06));border:1px solid rgba(245,158,11,.40);border-radius:18px;padding:14px 15px;margin-top:15px}
 </style>
 </head>
 <body>
@@ -458,7 +468,15 @@ body{font-size:1.0625rem}
     </div>
     <div class="recipes-tools-more"><div class="recipes-tools-more-inner">
     <div class="chips" id="meal-chips" role="group" aria-label="Type de repas"></div>
+    <p class="filter-label" id="profil-label">Profil</p>
+    <div class="chips" id="profil-chips" role="group" aria-label="Profil"></div>
+    <p class="filter-label" id="type-label">Type</p>
+    <div class="chips" id="type-chips" role="group" aria-label="Type de plat"></div>
     <div class="filter-row">
+      <div class="filter-field">
+        <label for="origine-select">Origine</label>
+        <select id="origine-select"><option value="">Toutes les origines</option></select>
+      </div>
       <div class="filter-field">
         <label for="carbs-max">Glucides max / portion</label>
         <select id="carbs-max">
@@ -469,6 +487,8 @@ body{font-size:1.0625rem}
           <option value="45">≤ 45 g</option>
         </select>
       </div>
+    </div>
+    <div class="filter-row" style="grid-template-columns:1fr">
       <div class="filter-field">
         <label for="recipe-sort">Trier</label>
         <select id="recipe-sort">
@@ -478,7 +498,7 @@ body{font-size:1.0625rem}
         </select>
       </div>
     </div>
-    <p class="recipe-count small" id="recipe-count" aria-live="polite"></p>
+    <div class="count-row"><p class="recipe-count small" id="recipe-count" aria-live="polite"></p><button class="reset-btn" id="recipes-reset-top" type="button">Réinitialiser</button></div>
     </div></div>
     </div>
     <details class="card">
@@ -876,6 +896,182 @@ const RECIPES = [
   etapes:['Dore le tofu en cubes.','Ajoute les légumes et le curry.','Verse le lait de coco et mijote 15 minutes.'],
   note:'Protéines végétales et légumes, lait de coco léger pour garder la main sur les lipides.'}
 ];
+
+/* ============ Recettes supplémentaires (import du 13 déc. 2026, 38 recettes) ============
+   Même schéma que RECIPES ; champs en plus : profil ('adapte'|'standard'), cat, origine.
+   Pas de photo : repli dégradé + emoji. */
+const _ing = a => a.map(x => { const [q, u, n] = x.split('|'); return {q: q === '' ? null : +q, u, n}; });
+const _r = (id, titre, repas, cat, profil, origine, temps, portions, ig, n, ing, etapes, note) => ({
+  id, titre, repas, cat, profil, origine, temps, portions, ig,
+  nutri: {glucides: n[0], fibres: n[1], proteines: n[2], lipides: n[3], calories: n[4]},
+  ingredients: _ing(ing), etapes, note
+});
+const PLAISIR = 'Recette plaisir : riche en glucides. Garde une portion modérée et compose le reste de l\'assiette avec des légumes et des protéines.';
+
+const EXTRA_RECIPES = [
+/* ---------- Adaptées : plats, salades, soupes ---------- */
+_r('shakshuka','Shakshuka aux œufs et poivrons',['dejeuner','diner'],'plat','adapte','Maghreb',30,2,'bas',[15,5,14,14,240],
+  ['1||oignon','1||poivron','400|g|de tomates concassées','1|c. à café|de cumin','4||œufs','1|c. à soupe|d\'huile d\'olive'],
+  ['Fais revenir l\'oignon et le poivron 5 minutes dans l\'huile.','Ajoute les tomates et le cumin, laisse mijoter 10 minutes.','Creuse 4 petits puits, casse les œufs dedans et cuis à couvert 6 à 8 minutes.'],
+  'Riche en protéines et en légumes.'),
+_r('salade-lentilles-feta','Salade de lentilles, concombre et feta',['dejeuner'],'salade','adapte','Méditerranée',15,2,'bas',[28,10,17,12,290],
+  ['200|g|de lentilles vertes cuites','1||concombre','2||tomates','60|g|de feta','1|c. à soupe|d\'huile d\'olive','1||citron (jus)'],
+  ['Coupe le concombre et les tomates en dés.','Mélange avec les lentilles et la feta émiettée.','Assaisonne avec l\'huile d\'olive et le jus de citron.'],
+  'Les lentilles apportent fibres et protéines.'),
+_r('ratatouille-oeuf','Ratatouille et œuf au plat',['diner'],'plat','adapte','France',40,2,'bas',[16,6,9,10,190],
+  ['1||aubergine','2||courgettes','2||poivrons','3||tomates','1||oignon','2||œufs','1|c. à soupe|d\'huile d\'olive','|| thym, sel, poivre'],
+  ['Coupe tous les légumes en dés.','Fais revenir l\'oignon puis ajoute les légumes ; cuis 25 minutes à feu doux avec le thym.','Cuis les œufs au plat et pose-les sur la ratatouille.'],
+  'Légère, riche en fibres.'),
+_r('soupe-courgette-menthe','Soupe de courgettes à la menthe',['diner'],'soupe','adapte','Méditerranée',25,2,'bas',[9,3,4,6,105],
+  ['500|g|de courgettes','1||oignon','500|ml|de bouillon de légumes','1|poignée|de menthe fraîche','2|c. à soupe|de fromage frais'],
+  ['Fais revenir l\'oignon, ajoute les courgettes en rondelles et le bouillon.','Cuis 15 minutes.','Mixe avec la menthe et le fromage frais.'],
+  'Se sert chaude ou froide.'),
+_r('poulet-citron-courgettes','Poulet citron et courgettes sautées',['dejeuner','diner'],'plat','adapte','Méditerranée',25,2,'bas',[8,3,34,10,260],
+  ['300|g|d\'escalopes de poulet','2||courgettes','1||citron','1||gousse d\'ail','1|c. à soupe|d\'huile d\'olive'],
+  ['Dore le poulet en lanières 5 minutes dans l\'huile.','Ajoute l\'ail et les courgettes en rondelles, cuis 8 minutes.','Termine avec le jus et le zeste du citron.'],
+  'Beaucoup de protéines, très peu de glucides.'),
+_r('mafe-leger','Mafé de poulet allégé',['dejeuner','diner'],'plat','adapte','Afrique de l\'Ouest',45,4,'bas',[18,5,30,16,335],
+  ['600|g|de poulet sans peau','2||carottes','1||oignon','3|c. à soupe|de tomate concentrée','2|c. à soupe|de beurre de cacahuète nature','500|ml|d\'eau'],
+  ['Fais dorer le poulet et l\'oignon.','Ajoute tomate concentrée, carottes et eau ; cuis 25 minutes.','Délaye le beurre de cacahuète dans la sauce et laisse épaissir 10 minutes.'],
+  'Sers avec une petite portion de riz complet ou de fonio (non comptée ici).'),
+_r('dal-epinards','Dal de lentilles corail aux épinards',['diner'],'plat','adapte','Inde',30,3,'bas',[30,11,16,8,255],
+  ['150|g|de lentilles corail','200|g|d\'épinards','1||oignon','1||tomate','1|c. à café|de curcuma','1|c. à soupe|d\'huile'],
+  ['Fais revenir l\'oignon avec le curcuma.','Ajoute les lentilles, la tomate et 500 ml d\'eau ; cuis 15 minutes.','Incorpore les épinards en fin de cuisson.'],
+  'Riche en fibres, rassasiant.'),
+_r('brochettes-dinde-poivrons','Brochettes de dinde et poivrons',['dejeuner','diner'],'plat','adapte','Méditerranée',25,2,'bas',[9,3,36,8,250],
+  ['300|g|d\'escalope de dinde','2||poivrons','1||oignon','1|c. à soupe|d\'huile d\'olive','1|c. à café|de paprika'],
+  ['Coupe la dinde, les poivrons et l\'oignon en gros dés.','Enfile sur des piques et badigeonne d\'huile et de paprika.','Cuis 12 minutes en les retournant.'],
+  'À servir avec une salade verte.'),
+_r('galette-sarrasin','Galette de sarrasin jambon, œuf et fromage',['dejeuner'],'plat','adapte','France',25,1,'moyen',[27,4,20,15,325],
+  ['1||galette de sarrasin (environ 60 g)','1||tranche de jambon blanc','1||œuf','20|g|de gruyère râpé'],
+  ['Pose la galette chaude dans une poêle.','Ajoute le jambon, le fromage et casse l\'œuf au centre.','Replie les bords et cuis jusqu\'à ce que le blanc soit pris.'],
+  'Le sarrasin est plus riche en fibres que la farine blanche.'),
+_r('gratin-chou-fleur','Gratin de chou-fleur',['diner'],'accompagnement','adapte','France',40,4,'bas',[9,4,11,13,195],
+  ['600|g|de chou-fleur','100|ml|de crème légère','60|g|de gruyère râpé','|| muscade, sel, poivre'],
+  ['Cuis le chou-fleur 8 minutes à la vapeur.','Dispose dans un plat, nappe de crème et de gruyère.','Gratine 20 minutes à 200 °C.'],
+  'Alternative légère au gratin de pommes de terre.'),
+_r('tajine-poulet-olives','Tajine de poulet, olives et citron',['dejeuner','diner'],'plat','adapte','Maghreb',60,4,'bas',[12,3,32,15,310],
+  ['600|g|de cuisses de poulet sans peau','2||oignons','80|g|d\'olives vertes','1||citron confit','1|c. à café|de gingembre','1|c. à café|de curcuma'],
+  ['Fais dorer le poulet avec les oignons et les épices.','Ajoute 250 ml d\'eau, le citron confit et cuis 35 minutes à couvert.','Ajoute les olives 10 minutes avant la fin.'],
+  'Sers avec des légumes ou une petite portion de semoule complète.'),
+_r('bowl-thon-avocat','Bowl thon, avocat et quinoa',['dejeuner'],'plat','adapte','Méditerranée',10,1,'bas',[14,8,28,22,365],
+  ['1||boîte de thon au naturel (110 g égoutté)','0.5||avocat','60|g|de quinoa cuit','1||tomate','1|c. à café|de graines de sésame'],
+  ['Dispose le quinoa dans un bol.','Ajoute le thon émietté, l\'avocat en tranches et la tomate.','Parsème de sésame.'],
+  'Prêt en 10 minutes.'),
+
+/* ---------- Adaptées : petit-déjeuner, snacks, boissons ---------- */
+_r('muffins-oeuf-legumes','Muffins aux œufs et légumes',['petit-dejeuner','collation'],'snack','adapte','France',25,3,'bas',[4,1,12,10,155],
+  ['6||œufs','1||poivron','1|poignée|d\'épinards','2||oignons verts','40|g|de fromage râpé'],
+  ['Préchauffe le four à 180 °C.','Bats les œufs, ajoute les légumes coupés fin et le fromage.','Verse dans 6 moules et cuis 15 minutes.'],
+  'Une portion = 2 muffins. Se conservent 3 jours au frais.'),
+_r('smoothie-vert','Smoothie vert avocat-épinards',['petit-dejeuner','collation'],'boisson','adapte','USA',5,1,'bas',[13,4,9,9,170],
+  ['1|poignée|d\'épinards','0.5||avocat','150|ml|de kéfir ou yaourt à boire nature','0.5||pomme verte'],
+  ['Mets tous les ingrédients dans un blender.','Mixe 1 minute et sers frais.'],
+  'Sans sucre ajouté.'),
+_r('houmous-crudites','Houmous maison et crudités',['collation'],'snack','adapte','Levant',10,4,'bas',[14,5,5,8,150],
+  ['240|g|de pois chiches cuits','1|c. à soupe|de tahini','1||citron (jus)','1||gousse d\'ail','2|c. à soupe|d\'huile d\'olive','|| bâtonnets de concombre, carotte, céleri'],
+  ['Mixe les pois chiches, le tahini, le citron, l\'ail et l\'huile.','Ajoute un peu d\'eau pour la texture.','Sers avec les crudités.'],
+  'Une portion = environ 60 g de houmous avec crudités.'),
+_r('tzatziki','Tzatziki concombre-menthe',['collation','diner'],'accompagnement','adapte','Grèce',10,4,'bas',[4,1,4,3,60],
+  ['300|g|de yaourt grec nature','1||concombre','1||gousse d\'ail','1|c. à soupe|de menthe','1|c. à café|d\'huile d\'olive'],
+  ['Râpe le concombre et presse-le pour retirer l\'eau.','Mélange avec le yaourt, l\'ail, la menthe et l\'huile.','Laisse reposer 30 minutes au frais.'],
+  'Idéal avec des brochettes ou des crudités.'),
+
+/* ---------- Adaptées : desserts ---------- */
+_r('creme-ricotta-cannelle','Crème de ricotta à la cannelle',['dessert'],'dessert','adapte','Italie',5,2,'bas',[7,0,9,6,120],
+  ['150|g|de ricotta','1|c. à café|de cannelle','1|c. à café|d\'extrait de vanille','1|c. à café|de miel (facultatif)'],
+  ['Fouette la ricotta avec la cannelle et la vanille.','Ajoute le miel si tu le souhaites.','Sers frais.'],
+  'Dessert crémeux, peu sucré.'),
+_r('fraises-yaourt-menthe','Fraises, yaourt grec et menthe',['dessert','collation'],'dessert','adapte','France',5,1,'bas',[14,3,8,3,115],
+  ['150|g|de fraises','100|g|de yaourt grec nature','4|feuilles|de menthe'],
+  ['Coupe les fraises en morceaux.','Verse le yaourt, ajoute les fraises et la menthe ciselée.'],
+  'Frais et sans sucre ajouté.'),
+_r('biscuits-amande-cannelle','Biscuits à l\'amande et à la cannelle',['dessert','collation'],'dessert','adapte','France',20,4,'bas',[8,2,5,10,140],
+  ['120|g|de poudre d\'amande','1||œuf','20|g|de sucre','1|c. à café|de cannelle'],
+  ['Mélange tous les ingrédients en une pâte.','Forme 8 petits biscuits sur une plaque.','Cuis 12 minutes à 170 °C.'],
+  'Une portion = 2 biscuits.'),
+_r('poire-pochee','Poire pochée à la cannelle',['dessert'],'dessert','adapte','France',25,2,'bas',[24,5,1,0,100],
+  ['2||poires','1||bâton de cannelle','500|ml|d\'eau'],
+  ['Épluche les poires et mets-les dans l\'eau avec la cannelle.','Fais frémir 20 minutes à couvert.','Sers tiède ou froid.'],
+  'Compte environ 24 g de glucides par poire.'),
+_r('salade-fruits','Salade de fruits frais',['dessert','collation'],'dessert','adapte','France',10,2,'moyen',[28,4,1,0,115],
+  ['1||pomme','1||orange','100|g|de fraises','1||kiwi','1||citron (jus)'],
+  ['Coupe tous les fruits en morceaux.','Arrose de jus de citron et mélange.','Sers frais, sans sucre ajouté.'],
+  'Garde la portion raisonnable : les fruits contiennent des glucides.'),
+
+/* ---------- Plaisir : desserts ---------- */
+_r('tarte-pommes','Tarte aux pommes',['dessert'],'dessert','standard','France',60,8,'eleve',[38,2,3,10,255],
+  ['1||pâte brisée','4||pommes','40|g|de sucre','20|g|de beurre','1|c. à café|de cannelle'],
+  ['Étale la pâte dans un moule et pique-la.','Dispose les pommes en lamelles, parsème de sucre, cannelle et noisettes de beurre.','Cuis 30 minutes à 180 °C.'],
+  PLAISIR),
+_r('fondant-chocolat','Fondant au chocolat',['dessert'],'dessert','standard','France',30,6,'eleve',[33,3,6,28,410],
+  ['200|g|de chocolat noir','100|g|de beurre','100|g|de sucre','4||œufs','40|g|de farine'],
+  ['Fais fondre le chocolat avec le beurre.','Ajoute le sucre, les œufs puis la farine.','Cuis 10 à 12 minutes à 200 °C : le centre doit rester coulant.'],
+  PLAISIR),
+_r('crepes','Crêpes maison',['dessert','petit-dejeuner'],'dessert','standard','France',25,4,'eleve',[27,1,7,6,190],
+  ['125|g|de farine','2||œufs','250|ml|de lait','1|c. à soupe|d\'huile','|| 1 pincée de sel'],
+  ['Mélange la farine, les œufs et le lait jusqu\'à une pâte lisse.','Laisse reposer 30 minutes.','Cuis dans une poêle chaude, 1 minute par face.'],
+  'Une portion = 2 crêpes nature. ' + PLAISIR),
+_r('riz-au-lait','Riz au lait',['dessert'],'dessert','standard','France',40,4,'eleve',[42,0,8,9,280],
+  ['100|g|de riz rond','1|l|de lait entier','40|g|de sucre','1|c. à café|de vanille'],
+  ['Fais bouillir le lait avec la vanille.','Ajoute le riz et cuis 30 minutes à feu doux en remuant.','Ajoute le sucre en fin de cuisson.'],
+  PLAISIR),
+_r('gateau-yaourt','Gâteau au yaourt',['dessert'],'dessert','standard','France',45,8,'eleve',[36,1,5,9,245],
+  ['1||pot de yaourt nature (sert de mesure)','3||pots de farine','2||pots de sucre','1||pot d\'huile','3||œufs','1||sachet de levure'],
+  ['Mélange le yaourt, le sucre et les œufs.','Ajoute la farine, la levure puis l\'huile.','Cuis 35 minutes à 180 °C.'],
+  PLAISIR),
+_r('panna-cotta','Panna cotta aux fruits rouges',['dessert'],'dessert','standard','Italie',15,4,'moyen',[20,1,4,20,275],
+  ['300|ml|de crème liquide','100|ml|de lait','40|g|de sucre','2||feuilles de gélatine','150|g|de fruits rouges'],
+  ['Chauffe crème, lait et sucre sans bouillir.','Ajoute la gélatine ramollie, verse dans des verrines.','Laisse prendre 4 heures au frais et garnis de fruits rouges.'],
+  PLAISIR),
+_r('pain-perdu','Pain perdu',['dessert','petit-dejeuner'],'dessert','standard','France',20,2,'eleve',[38,2,10,12,300],
+  ['4|tranches|de pain rassis','2||œufs','150|ml|de lait','1|c. à soupe|de sucre','10|g|de beurre'],
+  ['Mélange œufs, lait et sucre.','Trempe les tranches 1 minute de chaque côté.','Dore-les dans le beurre.'],
+  PLAISIR),
+_r('banana-bread','Banana bread',['dessert','petit-dejeuner'],'dessert','standard','USA',60,8,'eleve',[38,2,4,9,250],
+  ['3||bananes mûres','200|g|de farine','80|g|de sucre','2||œufs','60|g|de beurre fondu','1||sachet de levure'],
+  ['Écrase les bananes et mélange avec œufs, sucre et beurre.','Ajoute farine et levure.','Cuis 45 minutes à 170 °C.'],
+  PLAISIR),
+
+/* ---------- Plaisir : plats et accompagnements ---------- */
+_r('spaghetti-bolognaise','Spaghetti bolognaise',['dejeuner','diner'],'plat','standard','Italie',40,4,'moyen',[66,6,30,16,530],
+  ['320|g|de spaghetti','400|g|de bœuf haché','1||oignon','400|g|de tomates concassées','1||carotte','|| ail, basilic'],
+  ['Fais revenir l\'oignon, la carotte et la viande.','Ajoute les tomates et laisse mijoter 25 minutes.','Cuis les pâtes al dente et sers avec la sauce.'],
+  PLAISIR + ' Une petite portion de pâtes et plus de légumes à côté équilibre le repas.'),
+_r('lasagnes','Lasagnes à la viande',['dejeuner','diner'],'plat','standard','Italie',70,6,'moyen',[42,4,26,22,470],
+  ['12||feuilles de lasagne','400|g|de bœuf haché','500|g|de sauce tomate','400|ml|de béchamel','100|g|de gruyère râpé'],
+  ['Prépare la sauce à la viande avec la tomate.','Alterne pâtes, sauce et béchamel dans un plat.','Parsème de gruyère et cuis 35 minutes à 190 °C.'],
+  PLAISIR),
+_r('poulet-curry-riz','Poulet au curry et riz basmati',['dejeuner','diner'],'plat','standard','Inde',35,4,'moyen',[55,3,32,14,475],
+  ['500|g|de poulet','200|g|de riz basmati','1||oignon','200|ml|de lait de coco','2|c. à soupe|de curry'],
+  ['Fais dorer le poulet et l\'oignon avec le curry.','Ajoute le lait de coco et laisse mijoter 15 minutes.','Cuis le riz et sers ensemble.'],
+  PLAISIR),
+_r('pizza-margherita','Pizza margherita',['dejeuner','diner'],'plat','standard','Italie',45,2,'eleve',[80,5,22,18,570],
+  ['200|g|de farine','1||sachet de levure','150|ml|d\'eau tiède','150|g|de sauce tomate','125|g|de mozzarella','|| basilic'],
+  ['Pétris la pâte et laisse-la lever 30 minutes.','Étale, ajoute la sauce et la mozzarella.','Cuis 12 minutes à 240 °C.'],
+  'Une portion = la moitié de la pizza. ' + PLAISIR),
+_r('jollof-rice','Riz jollof',['dejeuner','diner'],'plat','standard','Afrique de l\'Ouest',50,4,'eleve',[64,4,20,14,460],
+  ['300|g|de riz long grain étuvé','400|g|de tomates mixées','1||poivron','1||oignon','2|c. à soupe|d\'huile','300|g|de poulet'],
+  ['Fais revenir oignon et poivron, ajoute la tomate mixée et cuis 15 minutes.','Ajoute le poulet et le riz avec 400 ml d\'eau.','Cuis à couvert 25 minutes à feu doux.'],
+  PLAISIR + ' Ajoute une salade ou des légumes pour équilibrer.'),
+_r('thieboudienne','Thiéboudienne (riz au poisson)',['dejeuner'],'plat','standard','Afrique de l\'Ouest',70,4,'eleve',[58,6,32,16,505],
+  ['600|g|de poisson blanc','300|g|de riz','2||carottes','1||aubergine','1||chou','3|c. à soupe|de tomate concentrée'],
+  ['Fais dorer le poisson puis réserve-le.','Cuis les légumes dans le bouillon tomaté.','Cuis le riz dans ce bouillon et sers avec le poisson et les légumes.'],
+  PLAISIR + ' Remplis la moitié de l\'assiette de légumes.'),
+_r('couscous-poulet','Couscous au poulet et légumes',['dejeuner'],'plat','standard','Maghreb',50,4,'moyen',[60,8,32,12,475],
+  ['500|g|de poulet','250|g|de semoule','2||carottes','2||courgettes','150|g|de pois chiches cuits','2|c. à café|de ras el hanout'],
+  ['Fais dorer le poulet avec les épices, couvre d\'eau et cuis 20 minutes.','Ajoute les légumes et les pois chiches.','Prépare la semoule et sers avec le bouillon.'],
+  PLAISIR + ' La semoule complète a plus de fibres.'),
+_r('quiche-lorraine','Quiche lorraine',['dejeuner','diner'],'plat','standard','France',55,6,'moyen',[20,1,14,28,390],
+  ['1||pâte brisée','150|g|de lardons','3||œufs','200|ml|de crème','100|ml|de lait','50|g|de gruyère râpé'],
+  ['Fais revenir les lardons.','Mélange œufs, crème, lait et fromage, ajoute les lardons.','Verse sur la pâte et cuis 35 minutes à 180 °C.'],
+  PLAISIR),
+_r('gratin-dauphinois','Gratin dauphinois',['diner'],'accompagnement','standard','France',75,6,'eleve',[26,3,7,16,275],
+  ['800|g|de pommes de terre','300|ml|de crème','200|ml|de lait','1||gousse d\'ail','|| muscade, sel, poivre'],
+  ['Émince les pommes de terre finement.','Dispose-les dans un plat frotté à l\'ail, couvre de crème et de lait.','Cuis 55 minutes à 170 °C.'],
+  PLAISIR)
+];
+RECIPES.push(...EXTRA_RECIPES);
 
 /* ============ Séances de sport (programme du guide) ============ */
 /* type 'duree' : secondes ; type 'reps' : répétitions, on valide en touchant « Fait » */
@@ -1514,7 +1710,7 @@ function toggleFav(id){
   if(i>=0) state.favorites.splice(i,1); else state.favorites.push(id);
   save(); renderRecipes(); syncRecipeFavBtn();
 }
-const EMOJI = {omelette:'🍳','yaourt-avoine':'🥣',yassa:'🍗','poisson-fonio':'🐟','soupe-lentilles':'🍲','curry-pois-chiches':'🍛','salade-thon':'🥗','wok-boeuf':'🥩','salade-quinoa':'🥗','poulet-patate-douce':'🍠','soupe-legumes':'🍲','collation-pomme':'🍎','collation-yaourt-noix':'🥜','pudding-chia':'🫐','yaourt-cacao':'🍫','pomme-cuite':'🍏','mousse-avocat':'🥑','omelette-epinards':'🍳','porridge-avoine':'🥣','salade-pois-chiches':'🥗','poulet-quinoa-brocoli':'🍗','saumon-haricots-verts':'🐟','curry-tofu':'🍛'};
+const EMOJI = {omelette:'🍳','yaourt-avoine':'🥣',yassa:'🍗','poisson-fonio':'🐟','soupe-lentilles':'🍲','curry-pois-chiches':'🍛','salade-thon':'🥗','wok-boeuf':'🥩','salade-quinoa':'🥗','poulet-patate-douce':'🍠','soupe-legumes':'🍲','collation-pomme':'🍎','collation-yaourt-noix':'🥜','pudding-chia':'🫐','yaourt-cacao':'🍫','pomme-cuite':'🍏','mousse-avocat':'🥑','omelette-epinards':'🍳','porridge-avoine':'🥣','salade-pois-chiches':'🥗','poulet-quinoa-brocoli':'🍗','saumon-haricots-verts':'🐟','curry-tofu':'🍛','shakshuka':'🍳','salade-lentilles-feta':'🥗','ratatouille-oeuf':'🍆','soupe-courgette-menthe':'🍲','poulet-citron-courgettes':'🍋','mafe-leger':'🥜','dal-epinards':'🍛','brochettes-dinde-poivrons':'🍢','galette-sarrasin':'🥞','gratin-chou-fleur':'🧀','tajine-poulet-olives':'🫒','bowl-thon-avocat':'🥑','muffins-oeuf-legumes':'🧁','smoothie-vert':'🥤','houmous-crudites':'🥕','tzatziki':'🥒','creme-ricotta-cannelle':'🍮','fraises-yaourt-menthe':'🍓','biscuits-amande-cannelle':'🍪','poire-pochee':'🍐','salade-fruits':'🍎','tarte-pommes':'🥧','fondant-chocolat':'🍫','crepes':'🥞','riz-au-lait':'🍚','gateau-yaourt':'🍰','panna-cotta':'🍮','pain-perdu':'🍞','banana-bread':'🍌','spaghetti-bolognaise':'🍝','lasagnes':'🍝','poulet-curry-riz':'🍛','pizza-margherita':'🍕','jollof-rice':'🍚','thieboudienne':'🐟','couscous-poulet':'🍗','quiche-lorraine':'🥧','gratin-dauphinois':'🥔'};
 const RECIPE_GRADIENTS = [['#047857','#14b8a6'],['#0f766e','#22c55e'],['#15803d','#84cc16'],['#0369a1','#14b8a6'],['#b45309','#f59e0b'],['#be123c','#fb7185'],['#6d28d9','#06b6d4'],['#0e7490','#34d399']];
 function gradientFor(id){
   let h=0; for(const c of String(id)) h=(h*31+c.charCodeAt(0))>>>0;
@@ -1533,6 +1729,56 @@ function renderMealChips(){
   $$('#meal-chips .chip').forEach(c => c.addEventListener('click', ()=>{
     mealFilter = c.dataset.meal; renderMealChips(); renderRecipes();
   }));
+  if(typeof renderRecipeFilterChips === 'function') renderRecipeFilterChips();
+}
+
+/* Filtres Profil / Type / Origine (13 déc. 2026) ; sans champ profil = Adaptée. */
+let profilFilter = 'tout', typeFilter = 'tout';
+const PROFILS = {tout:['Toutes','All'],adapte:['Adaptées au diabète','Diabetes-friendly'],standard:['Plaisir','Treat']};
+const RECIPE_TYPES = {tout:['Tous','All'],plat:['Plat','Main'],soupe:['Soupe','Soup'],salade:['Salade','Salad'],accompagnement:['Accompagnement','Side'],snack:['Snack','Snack'],boisson:['Boisson','Drink'],dessert:['Dessert','Dessert']};
+function profilOf(r){ return r.profil === 'standard' ? 'standard' : 'adapte'; }
+function profilBadge(r){
+  const p = profilOf(r);
+  return `<span class="pill profil-${p}">${p==='standard' ? L('Plaisir','Treat') : L('Adaptée','Diabetes-friendly')}</span>`;
+}
+function renderRecipeFilterChips(){
+  const pl = $('#profil-label'), tl = $('#type-label');
+  if(pl) pl.textContent = L('Profil','Profile');
+  if(tl) tl.textContent = L('Type','Type');
+  const pc = $('#profil-chips'), tc = $('#type-chips');
+  if(pc){
+    pc.innerHTML = Object.keys(PROFILS).map(k =>
+      `<button class="chip ${k===profilFilter?'on':''}" data-profil="${k}" aria-pressed="${k===profilFilter}">${L(PROFILS[k][0],PROFILS[k][1])}</button>`).join('');
+    pc.querySelectorAll('.chip').forEach(c => c.addEventListener('click', ()=>{
+      profilFilter = c.dataset.profil; renderRecipeFilterChips(); renderRecipes();
+    }));
+  }
+  if(tc){
+    tc.innerHTML = Object.keys(RECIPE_TYPES).map(k =>
+      `<button class="chip ${k===typeFilter?'on':''}" data-type="${k}" aria-pressed="${k===typeFilter}">${L(RECIPE_TYPES[k][0],RECIPE_TYPES[k][1])}</button>`).join('');
+    tc.querySelectorAll('.chip').forEach(c => c.addEventListener('click', ()=>{
+      typeFilter = c.dataset.type; renderRecipeFilterChips(); renderRecipes();
+    }));
+  }
+  const sel = $('#origine-select');
+  if(sel){
+    const current = sel.value;
+    const origines = [...new Set(RECIPES.map(r=>r.origine).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
+    sel.innerHTML = `<option value="">${L('Toutes les origines','All origins')}</option>` +
+      origines.map(o=>`<option value="${esc(o)}">${esc(o)}</option>`).join('');
+    sel.value = origines.includes(current) ? current : '';
+    const lab = document.querySelector('label[for="origine-select"]');
+    if(lab) lab.textContent = L('Origine','Origin');
+  }
+  const rb = $('#recipes-reset-top');
+  if(rb) rb.textContent = L('Réinitialiser','Reset');
+}
+function resetRecipeFilters(){
+  $('#search').value = ''; $('#carbs-max').value = '0';
+  const sort = $('#recipe-sort'); if(sort) sort.value = 'defaut';
+  const orig = $('#origine-select'); if(orig) orig.value = '';
+  mealFilter = 'tout'; profilFilter = 'tout'; typeFilter = 'tout';
+  renderMealChips(); renderRecipes();
 }
 function filteredRecipes(){
   const q = norm($('#search').value.trim());
@@ -1541,6 +1787,10 @@ function filteredRecipes(){
     if(mealFilter==='favoris' && !isFav(r.id)) return false;
     if(mealFilter!=='tout' && mealFilter!=='favoris' && !r.repas.includes(mealFilter)) return false;
     if(max && r.nutri.glucides > max) return false;
+    if(profilFilter!=='tout' && profilOf(r)!==profilFilter) return false;
+    if(typeFilter!=='tout' && r.cat!==typeFilter) return false;
+    const origSel = $('#origine-select');
+    if(origSel && origSel.value && r.origine!==origSel.value) return false;
     if(q){
       const alt = (typeof RECIPE_EN !== 'undefined' && RECIPE_EN[r.id]) ? RECIPE_EN[r.id] : null;
       const hay = norm(r.titre + ' ' + r.ingredients.map(i=>i.n).join(' ') + (alt ? ' ' + alt.titre + ' ' + alt.ingredients.map(i=>i.n).join(' ') : ''));
@@ -1566,11 +1816,7 @@ function renderRecipes(){
     : L('Aucune recette','No recipes');
   if(!list.length){
     box.innerHTML = `<div class="card empty"><p style="margin:0">${mealFilter==='favoris' ? L('Aucun favori pour le moment. Touche le cœur sur une recette pour la garder ici.','No favorites yet. Tap the heart on a recipe to keep it here.') : L('Aucune recette ne correspond. Essaie un autre mot ou élargis les filtres.','No recipe matches. Try another word or widen the filters.')}</p><button class="btn secondary" id="recipes-reset" type="button">${L('Réinitialiser les filtres','Reset filters')}</button></div>`;
-    $('#recipes-reset').addEventListener('click', ()=>{
-      $('#search').value = ''; $('#carbs-max').value = '0';
-      const sort = $('#recipe-sort'); if(sort) sort.value = 'defaut';
-      mealFilter = 'tout'; renderMealChips(); renderRecipes();
-    });
+    $('#recipes-reset').addEventListener('click', resetRecipeFilters);
     return;
   }
   box.innerHTML = list.map(r => `
@@ -1584,6 +1830,7 @@ function renderRecipes(){
       </span>
       <span class="recipe-content">
       <span class="meta">
+        ${profilBadge(r)}
         <span class="pill carbs">${r.nutri.glucides} g glucides / portion</span>
         ${igPill(r.ig, r.igNum)}
         <span class="pill">${r.temps} min</span>
@@ -1600,6 +1847,8 @@ function renderRecipes(){
 $('#search').addEventListener('input', renderRecipes);
 $('#carbs-max').addEventListener('change', renderRecipes);
 $('#recipe-sort').addEventListener('change', renderRecipes);
+$('#origine-select').addEventListener('change', renderRecipes);
+$('#recipes-reset-top').addEventListener('click', resetRecipeFilters);
 
 /* Bloc Recettes : replié au défilement (recherche seule), déplié seulement en haut de page.
    Hystérésis large (repli > 200 px, dépliage < 24 px) pour éviter tout clignotement. */
@@ -1697,6 +1946,7 @@ function renderRecipeBody(){
   $('#recipe-body').innerHTML = `
     ${r.img?`<img class="recipe-photo" src="${r.img}" alt="${esc(r.titre)}" width="800" height="600" loading="lazy" decoding="async" onerror="this.remove()">`:''}
     <div class="meta">
+      ${profilBadge(r)}
       <span class="pill carbs">${n.glucides} g glucides / portion</span>
       ${igPill(r.ig, r.igNum)}
       <span class="pill">${r.temps} min</span>
@@ -1726,7 +1976,9 @@ function renderRecipeBody(){
       ${row('Calories',n.calories,'kcal')}
       ${r.igNum?`<tr><td>Charge glycémique</td><td><strong>${Math.round(r.igNum*(n.glucides-n.fibres)/100)}</strong></td><td>${Math.round(r.igNum*(n.glucides-n.fibres)*openPortions/100)}</td></tr>`:''}
     </table>
-    <div class="note-box"><strong>Pourquoi ça marche :</strong> ${esc(r.note)}</div>
+    ${profilOf(r)==='standard'
+      ? `<div class="plaisir-note">${esc(r.note)}</div>`
+      : `<div class="note-box"><strong>${L('Pourquoi ça marche :','Why it works:')}</strong> ${esc(r.note)}</div>`}
     <h3>Ajouter au planning</h3>
     <div class="field-row">
       <div class="field"><label for="plan-day">Jour</label>
@@ -2758,15 +3010,16 @@ function shoppingItems(){
 }
 /* Rayons de courses, déduits du nom de l'ingrédient. */
 const SHOP_AISLES = [
-  {id:'frais', fr:'Fruits et légumes', en:'Fruit and vegetables', words:['epinard','tomate','oignon','citron','brocoli','poivron','courgette','concombre','carotte','chou','gombos','haricots verts','légumes','legumes','fruits rouges','pomme','avocat','ail','gingembre','coriandre','persil','menthe','patate douce']},
-  {id:'proteines', fr:'Viandes, poissons et œufs', en:'Meat, fish and eggs', words:['poulet','bœuf','boeuf','poisson','saumon','thon','œufs','oeufs','tofu']},
-  {id:'cremerie', fr:'Produits laitiers', en:'Dairy', words:['yaourt','feta','lait']},
-  {id:'epicerie', fr:'Épicerie', en:'Pantry', words:['riz','fonio','quinoa','lentilles','pois chiches','haricots blancs','avoine','pain','nouilles','chia','noix','amandes','cacahuète','cacao','huile','moutarde','bouillon','coco']},
-  {id:'epices', fr:'Épices et condiments', en:'Spices and condiments', words:['cannelle','cumin','curcuma','curry','paprika','thym','laurier','piment','vanille','édulcorant','edulcorant','sauce soja']},
+  {id:'frais', fr:'Fruits et légumes', en:'Fruit and vegetables', words:['epinard','tomate','oignon','citron','brocoli','poivron','courgette','concombre','carotte','chou','gombos','haricots verts','légumes','legumes','fruits rouges','pomme','avocat','ail','gingembre','coriandre','persil','menthe','patate douce','aubergine','banane','céleri','celeri','fraise','kiwi','orange','poire','olives vertes','basilic']},
+  {id:'proteines', fr:'Viandes, poissons et œufs', en:'Meat, fish and eggs', words:['poulet','bœuf','boeuf','poisson','saumon','thon','œuf','oeuf','tofu','dinde','jambon','lardons']},
+  {id:'cremerie', fr:'Produits laitiers', en:'Dairy', words:['yaourt','feta','lait','crème','creme','fromage','gruyère','gruyere','mozzarella','ricotta','kéfir','kefir','béchamel','bechamel','beurre']},
+  {id:'epicerie', fr:'Épicerie', en:'Pantry', words:['riz','fonio','quinoa','lentilles','pois chiches','haricots blancs','avoine','pain','nouilles','chia','noix','amande','cacahuète','cacao','huile','moutarde','bouillon','coco','farine','sucre','chocolat','semoule','spaghetti','lasagne','pâte brisée','pate brisee','levure','gélatine','gelatine','tahini','sésame','sesame','miel','sarrasin','sauce tomate']},
+  {id:'epices', fr:'Épices et condiments', en:'Spices and condiments', words:['cannelle','cumin','curcuma','curry','paprika','thym','laurier','piment','vanille','édulcorant','edulcorant','sauce soja','muscade','sel','poivre','ras el hanout']},
   {id:'autres', fr:'Autres', en:'Other', words:[]}
 ];
 function aisleFor(item){
   const name = norm(item.name);
+  if(name.includes('cacahuete') || name.includes('tomate concentree') || name.includes('sauce tomate') || name.includes('bouillon')) return SHOP_AISLES.find(a=>a.id==='epicerie');
   for(const aisle of SHOP_AISLES){
     if(aisle.words.some(w => name.includes(norm(w)))) return aisle;
   }
