@@ -90,13 +90,13 @@ details.card summary::after{content:"▾";margin-left:auto;color:var(--accent)}
 details.card[open] summary::after{content:"▴"}
 .recipe-card{display:block;width:100%;overflow:hidden;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:26px;padding:0;margin-bottom:15px;box-shadow:var(--shadow);color:var(--text);-webkit-backdrop-filter:blur(18px) saturate(145%);backdrop-filter:blur(18px) saturate(145%);transition:transform .18s,box-shadow .18s}
 .recipe-card:active{transform:scale(.988)}
-.recipe-hero{position:relative;display:flex;align-items:flex-end;gap:12px;min-height:112px;padding:16px;color:#fff;background:linear-gradient(135deg,var(--h1),var(--h2));overflow:hidden}
+.recipe-hero{position:relative;display:flex;align-items:flex-end;gap:12px;aspect-ratio:16/9;min-height:0;padding:16px;color:#fff;background:linear-gradient(135deg,var(--h1),var(--h2));overflow:hidden}
 .recipe-hero::before,.recipe-hero::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
 .recipe-hero::before{width:150px;height:150px;right:-48px;top:-78px}
 .recipe-hero::after{width:86px;height:86px;right:58px;bottom:-58px;background:rgba(255,255,255,.12)}
 .recipe-hero h3{position:relative;z-index:1;flex:1;margin:0;font-family:Georgia,"Times New Roman",serif;font-size:1.28rem;line-height:1.15;text-shadow:0 2px 12px rgba(0,0,0,.28)}
 .tile{position:relative;z-index:1;width:58px;height:58px;border-radius:19px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.38);display:grid;place-items:center;font-size:30px;flex:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 22px rgba(0,0,0,.18);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.recipe-hero.has-photo{aspect-ratio:4/3;min-height:0}
+.recipe-hero.has-photo{aspect-ratio:16/9;min-height:0}
 .recipe-hero .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .recipe-hero.has-photo::before,.recipe-hero.has-photo::after{display:none}
 .recipe-hero .shade{position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(to top,rgba(0,0,0,.55),transparent);z-index:1;pointer-events:none}
@@ -240,7 +240,7 @@ nav.bottom button.on svg{transform:translateY(-1px) scale(1.12)}
 @media (max-width:380px){
  .wrap{padding:0 12px}main{padding-top:14px}h2{font-size:1.52rem}
  .summary{gap:8px}.summary button{padding:12px;min-height:86px}.summary .num{font-size:1.32rem}
- .recipe-hero{min-height:102px;padding:14px}.tile{width:52px;height:52px;font-size:27px}
+ .recipe-hero{min-height:0;padding:14px}.tile{width:52px;height:52px;font-size:27px}
  .stats{gap:7px}.stats .num{font-size:1.42rem}.plan-meal{width:78px;font-size:.84rem}
  nav.bottom{width:calc(100% - 16px);bottom:calc(8px + env(safe-area-inset-bottom));padding:6px;border-radius:27px}
  nav.bottom button{font-size:.66rem;min-height:58px}nav.bottom button svg{width:23px;height:23px}
@@ -472,6 +472,8 @@ body{font-size:1.0625rem}
     <div class="chips" id="profil-chips" role="group" aria-label="Profil"></div>
     <p class="filter-label" id="type-label">Type</p>
     <div class="chips" id="type-chips" role="group" aria-label="Type de plat"></div>
+    <p class="filter-label" id="base-label">Féculent</p>
+    <div class="chips" id="base-chips" role="group" aria-label="Féculent"></div>
     <div class="filter-row">
       <div class="filter-field">
         <label for="origine-select">Origine</label>
@@ -899,12 +901,13 @@ const RECIPES = [
 
 /* ============ Recettes supplémentaires (import du 13 déc. 2026, 38 recettes) ============
    Même schéma que RECIPES ; champs en plus : profil ('adapte'|'standard'), cat, origine.
-   Pas de photo : repli dégradé + emoji. */
+   Photos libres de droits dans images/recipes/ (voir CREDITS.md). */
 const _ing = a => a.map(x => { const [q, u, n] = x.split('|'); return {q: q === '' ? null : +q, u, n}; });
 const _r = (id, titre, repas, cat, profil, origine, temps, portions, ig, n, ing, etapes, note) => ({
   id, titre, repas, cat, profil, origine, temps, portions, ig,
   nutri: {glucides: n[0], fibres: n[1], proteines: n[2], lipides: n[3], calories: n[4]},
-  ingredients: _ing(ing), etapes, note
+  ingredients: _ing(ing), etapes, note,
+  img: 'images/recipes/'+id+'.webp'
 });
 const PLAISIR = 'Recette plaisir : riche en glucides. Garde une portion modérée et compose le reste de l\'assiette avec des légumes et des protéines.';
 
@@ -1072,6 +1075,96 @@ _r('gratin-dauphinois','Gratin dauphinois',['diner'],'accompagnement','standard'
   PLAISIR)
 ];
 RECIPES.push(...EXTRA_RECIPES);
+
+/* ============ Recettes guinéennes (import du 13 déc. 2026, 16 recettes) ============ */
+/* ============ Recettes guinéennes GlucoCuisine (riz remplacé) ============
+   16 recettes (plats, sauces, soupe, accompagnements, petit-déjeuner, dessert), textes originaux,
+   valeurs ESTIMÉES par portion. Le riz est remplacé par du quinoa, du fonio ou du mil.
+   Même format que les autres recettes, avec les champs :
+   profil ('adapte' | 'standard'), cat, origine ('Guinée') et base ('quinoa' | 'fonio' | 'mil' | 'aucun').
+   Alternatives au féculent : quinoa, fonio, mil, sorgho, ou chou-fleur râpé (pour réduire les glucides).
+   Intégration : après la définition de RECIPES, ajouter  RECIPES.push(...GUINEE_RECIPES);
+   Ingrédients : "quantité|unité|nom" (quantité vide = sans quantité). */
+const GUINEE_RECIPES = (() => {
+  const ing = a => a.map(x => { const [q, u, n] = x.split('|'); return {q: q === '' ? null : +q, u, n}; });
+  const r = (id, titre, repas, cat, profil, base, temps, portions, ig, n, ingr, etapes, note) => ({
+    id, titre, repas, cat, profil, origine: 'Guinée', base, temps, portions, ig,
+    nutri: {glucides: n[0], fibres: n[1], proteines: n[2], lipides: n[3], calories: n[4]},
+    ingredients: ing(ingr), etapes, note, img: 'images/recipes/'+id+'.webp'
+  });
+  const PLAISIR = 'Recette plaisir : plus riche en matières grasses ou en glucides. Garde une portion modérée et ajoute des légumes à côté.';
+  return [
+/* ---------- Plats avec féculent remplacé ---------- */
+r('sauce-feuille-quinoa','Sauce feuille de patate douce, poisson fumé et quinoa',['dejeuner','diner'],'plat','adapte','quinoa',45,4,'moyen',[27,6,15,12,275],
+  ['400|g|de feuilles de patate douce (ou d\'épinards)','120|g|de poisson fumé émietté','1||oignon','2||gousses d\'ail','1|c. à soupe|d\'huile de palme ou d\'arachide','1|c. à soupe|de pâte d\'arachide','1||piment (facultatif)','130|g|de quinoa cru (≈ 400 g cuit)'],
+  ['Lave les feuilles, hache-les finement et cuis-les 15 minutes à l\'eau, puis égoutte.','Fais revenir oignon, ail et piment dans l\'huile ; ajoute le poisson fumé, la pâte d\'arachide et les feuilles ; mijote 15 minutes.','Cuis le quinoa 12 à 15 minutes dans 2 volumes d\'eau et sers avec la sauce.'],
+  'Version allégée en huile de palme. Le quinoa peut être remplacé par du fonio ou du mil.'),
+r('sauce-graine-poulet-quinoa','Sauce graine allégée, poulet et quinoa',['dejeuner'],'plat','standard','quinoa',60,4,'moyen',[28,4,33,22,440],
+  ['500|g|de poulet sans peau','200|ml|de sauce graine (purée de noix de palme du commerce)','1||oignon','2||tomates','1||piment (facultatif)','130|g|de quinoa cru (≈ 400 g cuit)'],
+  ['Fais dorer le poulet avec l\'oignon.','Ajoute tomates, piment et la sauce graine diluée avec un peu d\'eau ; laisse mijoter 30 minutes.','Cuis le quinoa et sers avec une louche de sauce par personne.'],
+  'La noix de palme est très riche en matières grasses : garde la sauce en quantité modérée. ' + PLAISIR),
+r('maffe-boeuf-quinoa','Maffé guinéen au bœuf maigre et quinoa',['dejeuner','diner'],'plat','adapte','quinoa',60,4,'moyen',[29,6,34,20,430],
+  ['500|g|de bœuf maigre en cubes','3|c. à soupe|de pâte d\'arachide nature','2||carottes','1||oignon','2|c. à soupe|de tomate concentrée','130|g|de quinoa cru (≈ 400 g cuit)'],
+  ['Fais dorer le bœuf avec l\'oignon.','Ajoute la tomate concentrée, les carottes et 600 ml d\'eau ; cuis 40 minutes.','Délaye la pâte d\'arachide dans la sauce, laisse épaissir 10 minutes et sers sur le quinoa.'],
+  'Utilise une pâte d\'arachide 100 % arachide, sans sucre ajouté.'),
+r('sauce-gombo-fonio','Sauce gombo au poisson et fonio',['dejeuner'],'plat','adapte','fonio',35,4,'moyen',[29,4,29,9,315],
+  ['400|g|de gombos','500|g|de poisson blanc','2||tomates','1||oignon','1|c. à soupe|d\'huile','1||piment (facultatif)','110|g|de fonio cru (≈ 320 g cuit)'],
+  ['Fais revenir l\'oignon, les tomates et le piment 5 minutes.','Ajoute les gombos en rondelles, le poisson et 300 ml d\'eau ; cuis 15 minutes.','Verse le fonio dans 1,5 volume d\'eau bouillante salée, couvre et laisse gonfler 5 minutes hors du feu ; sers avec la sauce.'],
+  'Le gombo apporte des fibres et donne à la sauce sa texture onctueuse.'),
+r('poisson-braise-quinoa','Poisson braisé, sauce oignon-moutarde et quinoa',['dejeuner','diner'],'plat','adapte','quinoa',40,2,'moyen',[28,4,33,13,360],
+  ['300|g|de poisson entier ou en pavés','3||oignons','1|c. à soupe|de moutarde','1||citron (jus)','1|c. à soupe|d\'huile','2||tomates','55|g|de quinoa cru (≈ 160 g cuit)'],
+  ['Marine le poisson avec le citron, du sel et du piment ; grille-le 6 à 8 minutes par face.','Fais fondre les oignons émincés dans l\'huile 10 minutes, ajoute la moutarde et un peu d\'eau.','Sers le poisson nappé de sauce, avec le quinoa et les tomates en salade.'],
+  'Cuis bien le poisson jusqu\'au cœur.'),
+r('poulet-braise-quinoa','Poulet braisé épicé, salade et quinoa',['dejeuner','diner'],'plat','adapte','quinoa',45,2,'moyen',[25,5,39,10,345],
+  ['300|g|de poulet (cuisses sans peau ou blanc)','1||citron (jus)','2||gousses d\'ail','1|c. à café|de gingembre','1||piment (facultatif)','1|c. à soupe|d\'huile','65|g|de quinoa cru (≈ 200 g cuit)','2||tomates','1||concombre'],
+  ['Marine le poulet 30 minutes avec citron, ail, gingembre, piment et huile.','Grille ou cuis au four 30 minutes à 200 °C en retournant.','Cuis le quinoa et sers avec la salade de tomates et concombre.'],
+  'Marinade sans sucre ajouté.'),
+r('quinoa-gras','Quinoa gras guinéen (version du riz gras)',['dejeuner'],'plat','standard','quinoa',45,4,'moyen',[40,6,38,18,475],
+  ['500|g|de poulet','200|g|de quinoa cru (≈ 600 g cuit)','3||tomates','2||oignons','1||poivron','2|c. à soupe|de tomate concentrée','2|c. à soupe|d\'huile','500|ml|de bouillon'],
+  ['Dore le poulet dans l\'huile puis retire-le.','Fais revenir oignons, poivron, tomates et tomate concentrée 10 minutes.','Ajoute le bouillon, le poulet et le quinoa rincé ; cuis à couvert 15 minutes.'],
+  'Version quinoa du riz gras. ' + PLAISIR),
+/* ---------- Plats sans féculent, soupe, légumineuses ---------- */
+r('haricots-sauce-tomate','Haricots rouges à la sauce tomate-oignon',['dejeuner','diner'],'plat','adapte','aucun',40,4,'bas',[29,8,9,5,195],
+  ['400|g|de haricots rouges cuits','2||oignons','3||tomates','1|c. à soupe|d\'huile de palme ou d\'arachide','1||piment (facultatif)','|| sel, poivre'],
+  ['Fais revenir les oignons dans l\'huile.','Ajoute les tomates et le piment, cuis 10 minutes.','Ajoute les haricots et laisse mijoter 15 minutes.'],
+  'Complète avec du poisson ou du poulet grillé pour plus de protéines.'),
+r('brochettes-soya','Brochettes de bœuf façon soya',['dejeuner','diner'],'plat','adapte','aucun',30,2,'bas',[6,2,38,18,340],
+  ['300|g|de bœuf maigre','2|c. à soupe|de poudre d\'arachide non sucrée','1|c. à café|de paprika','1|c. à café|de gingembre en poudre','1||oignon','1||tomate','1|c. à soupe|d\'huile','1||piment (facultatif)'],
+  ['Coupe le bœuf en cubes et enrobe-le d\'huile et du mélange d\'épices avec la poudre d\'arachide.','Enfile sur des piques et grille 8 à 10 minutes en retournant.','Sers avec oignon et tomate en salade.'],
+  'Épices à l\'arachide inspirées du « soya » (viande grillée), sans sucre ajouté.'),
+r('soupe-poulet-gingembre','Soupe de poulet épicée au gingembre',['diner'],'soupe','adapte','aucun',40,4,'bas',[10,3,28,6,205],
+  ['500|g|de poulet sans peau','1||oignon','2||carottes','3|cm|de gingembre','2||gousses d\'ail','1||piment (facultatif)','1|l|d\'eau','|| sel, poivre, persil'],
+  ['Mets le poulet, l\'oignon, l\'ail, le gingembre et le piment dans l\'eau et porte à ébullition.','Écume, ajoute les carottes et cuis 30 minutes.','Rectifie l\'assaisonnement et parsème de persil.'],
+  'Réconfortante et riche en protéines.'),
+/* ---------- Sauces et accompagnements ---------- */
+r('sauce-arachide-base','Sauce arachide maison (sauce de base)',['dejeuner','diner'],'sauce','adapte','aucun',20,4,'bas',[6,2,5,9,125],
+  ['4|c. à soupe|de pâte d\'arachide nature','1||oignon','2|c. à soupe|de tomate concentrée','300|ml|d\'eau','1||piment (facultatif)','|| sel'],
+  ['Fais revenir l\'oignon.','Ajoute tomate concentrée, eau, puis la pâte d\'arachide délayée.','Laisse épaissir 15 minutes à feu doux et sers sur poulet, poisson ou légumes.'],
+  'Une portion = environ 3 cuillères à soupe de sauce.'),
+r('sauce-pimentee-maison','Sauce pimentée tomate-oignon maison',['dejeuner','diner'],'sauce','adapte','aucun',15,8,'bas',[2,1,1,2,30],
+  ['3||tomates','1||oignon','1||piment (à ajuster à ton goût)','1|c. à soupe|d\'huile','1||citron (jus)','|| sel'],
+  ['Mixe tomates, oignon et piment.','Cuis 10 minutes dans l\'huile en remuant.','Ajoute le citron et laisse refroidir ; se garde 4 jours au frais.'],
+  'Une portion = 1 cuillère à soupe.'),
+r('salade-fraiche-guinee','Salade fraîche tomate-concombre-oignon',['dejeuner','diner'],'accompagnement','adapte','aucun',10,2,'bas',[7,2,1,5,75],
+  ['2||tomates','1||concombre','1||oignon rouge','1||citron (jus)','1|c. à soupe|d\'huile d\'arachide','|| sel, poivre'],
+  ['Coupe les légumes en dés.','Assaisonne avec citron, huile, sel et poivre.','Sers frais en accompagnement.'],
+  'Accompagne bien le poisson et le poulet braisés.'),
+r('aubergines-sauce-arachide','Aubergines grillées, sauce arachide',['dejeuner','diner'],'accompagnement','adapte','aucun',30,2,'bas',[14,6,7,11,185],
+  ['2||aubergines','2|c. à soupe|de pâte d\'arachide nature','1||citron (jus)','1||gousse d\'ail','1|c. à soupe|d\'huile'],
+  ['Coupe les aubergines en tranches, badigeonne d\'huile et grille-les 10 minutes de chaque côté.','Délaye la pâte d\'arachide avec le citron, l\'ail et un peu d\'eau.','Nappe les aubergines de sauce.'],
+  'Peut aussi accompagner du poisson grillé.'),
+/* ---------- Petit-déjeuner et dessert ---------- */
+r('bouillie-mil-cannelle','Bouillie de mil à la cannelle et au chia',['petit-dejeuner'],'petit-dejeuner','adapte','mil',15,2,'moyen',[28,6,9,8,220],
+  ['60|g|de farine de mil','300|ml|de lait ou de boisson végétale non sucrée','2|c. à soupe|de graines de chia','1|c. à café|de cannelle','1|c. à café|de vanille'],
+  ['Délaye la farine de mil dans le lait froid.','Cuis 8 à 10 minutes en remuant jusqu\'à épaississement.','Ajoute chia, cannelle et vanille ; sers tiède.'],
+  'Sans sucre ajouté.'),
+r('degue-fonio-yaourt','Dégué allégé au fonio et yaourt grec',['dessert','collation'],'dessert','adapte','fonio',15,2,'moyen',[28,2,17,8,250],
+  ['60|g|de fonio cru (≈ 180 g cuit)','300|g|de yaourt grec nature','1|c. à café|de vanille','1|c. à café|de miel (facultatif)','|| une pincée de cannelle'],
+  ['Cuis le fonio : verse-le dans 1,5 volume d\'eau bouillante salée, couvre et laisse gonfler 5 minutes ; laisse refroidir.','Mélange avec le yaourt, la vanille et le miel si tu le souhaites.','Saupoudre de cannelle et sers frais.']
+  ,'Version allégée du dégué, dessert traditionnel au yaourt.')
+  ];
+})();
+RECIPES.push(...GUINEE_RECIPES);
 
 /* ============ Séances de sport (programme du guide) ============ */
 /* type 'duree' : secondes ; type 'reps' : répétitions, on valide en touchant « Fait » */
@@ -1710,7 +1803,7 @@ function toggleFav(id){
   if(i>=0) state.favorites.splice(i,1); else state.favorites.push(id);
   save(); renderRecipes(); syncRecipeFavBtn();
 }
-const EMOJI = {omelette:'🍳','yaourt-avoine':'🥣',yassa:'🍗','poisson-fonio':'🐟','soupe-lentilles':'🍲','curry-pois-chiches':'🍛','salade-thon':'🥗','wok-boeuf':'🥩','salade-quinoa':'🥗','poulet-patate-douce':'🍠','soupe-legumes':'🍲','collation-pomme':'🍎','collation-yaourt-noix':'🥜','pudding-chia':'🫐','yaourt-cacao':'🍫','pomme-cuite':'🍏','mousse-avocat':'🥑','omelette-epinards':'🍳','porridge-avoine':'🥣','salade-pois-chiches':'🥗','poulet-quinoa-brocoli':'🍗','saumon-haricots-verts':'🐟','curry-tofu':'🍛','shakshuka':'🍳','salade-lentilles-feta':'🥗','ratatouille-oeuf':'🍆','soupe-courgette-menthe':'🍲','poulet-citron-courgettes':'🍋','mafe-leger':'🥜','dal-epinards':'🍛','brochettes-dinde-poivrons':'🍢','galette-sarrasin':'🥞','gratin-chou-fleur':'🧀','tajine-poulet-olives':'🫒','bowl-thon-avocat':'🥑','muffins-oeuf-legumes':'🧁','smoothie-vert':'🥤','houmous-crudites':'🥕','tzatziki':'🥒','creme-ricotta-cannelle':'🍮','fraises-yaourt-menthe':'🍓','biscuits-amande-cannelle':'🍪','poire-pochee':'🍐','salade-fruits':'🍎','tarte-pommes':'🥧','fondant-chocolat':'🍫','crepes':'🥞','riz-au-lait':'🍚','gateau-yaourt':'🍰','panna-cotta':'🍮','pain-perdu':'🍞','banana-bread':'🍌','spaghetti-bolognaise':'🍝','lasagnes':'🍝','poulet-curry-riz':'🍛','pizza-margherita':'🍕','jollof-rice':'🍚','thieboudienne':'🐟','couscous-poulet':'🍗','quiche-lorraine':'🥧','gratin-dauphinois':'🥔'};
+const EMOJI = {omelette:'🍳','yaourt-avoine':'🥣',yassa:'🍗','poisson-fonio':'🐟','soupe-lentilles':'🍲','curry-pois-chiches':'🍛','salade-thon':'🥗','wok-boeuf':'🥩','salade-quinoa':'🥗','poulet-patate-douce':'🍠','soupe-legumes':'🍲','collation-pomme':'🍎','collation-yaourt-noix':'🥜','pudding-chia':'🫐','yaourt-cacao':'🍫','pomme-cuite':'🍏','mousse-avocat':'🥑','omelette-epinards':'🍳','porridge-avoine':'🥣','salade-pois-chiches':'🥗','poulet-quinoa-brocoli':'🍗','saumon-haricots-verts':'🐟','curry-tofu':'🍛','shakshuka':'🍳','salade-lentilles-feta':'🥗','ratatouille-oeuf':'🍆','soupe-courgette-menthe':'🍲','poulet-citron-courgettes':'🍋','mafe-leger':'🥜','dal-epinards':'🍛','brochettes-dinde-poivrons':'🍢','galette-sarrasin':'🥞','gratin-chou-fleur':'🧀','tajine-poulet-olives':'🫒','bowl-thon-avocat':'🥑','muffins-oeuf-legumes':'🧁','smoothie-vert':'🥤','houmous-crudites':'🥕','tzatziki':'🥒','creme-ricotta-cannelle':'🍮','fraises-yaourt-menthe':'🍓','biscuits-amande-cannelle':'🍪','poire-pochee':'🍐','salade-fruits':'🍎','tarte-pommes':'🥧','fondant-chocolat':'🍫','crepes':'🥞','riz-au-lait':'🍚','gateau-yaourt':'🍰','panna-cotta':'🍮','pain-perdu':'🍞','banana-bread':'🍌','spaghetti-bolognaise':'🍝','lasagnes':'🍝','poulet-curry-riz':'🍛','pizza-margherita':'🍕','jollof-rice':'🍚','thieboudienne':'🐟','couscous-poulet':'🍗','quiche-lorraine':'🥧','gratin-dauphinois':'🥔','sauce-feuille-quinoa':'🍃','sauce-graine-poulet-quinoa':'🍗','maffe-boeuf-quinoa':'🥜','sauce-gombo-fonio':'🍲','poisson-braise-quinoa':'🐟','poulet-braise-quinoa':'🍗','quinoa-gras':'🍚','haricots-sauce-tomate':'🫘','brochettes-soya':'🍢','soupe-poulet-gingembre':'🍲','sauce-arachide-base':'🥜','sauce-pimentee-maison':'🌶️','salade-fraiche-guinee':'🥗','aubergines-sauce-arachide':'🍆','bouillie-mil-cannelle':'🥣','degue-fonio-yaourt':'🥛'};
 const RECIPE_GRADIENTS = [['#047857','#14b8a6'],['#0f766e','#22c55e'],['#15803d','#84cc16'],['#0369a1','#14b8a6'],['#b45309','#f59e0b'],['#be123c','#fb7185'],['#6d28d9','#06b6d4'],['#0e7490','#34d399']];
 function gradientFor(id){
   let h=0; for(const c of String(id)) h=(h*31+c.charCodeAt(0))>>>0;
@@ -1733,16 +1826,18 @@ function renderMealChips(){
 }
 
 /* Filtres Profil / Type / Origine (13 déc. 2026) ; sans champ profil = Adaptée. */
-let profilFilter = 'tout', typeFilter = 'tout';
+let profilFilter = 'tout', typeFilter = 'tout', baseFilter = 'tout';
+const RECIPE_BASES = {tout:['Tous','All'],quinoa:['Quinoa','Quinoa'],fonio:['Fonio','Fonio'],mil:['Mil','Millet'],aucun:['Sans féculent','No starch']};
 const PROFILS = {tout:['Toutes','All'],adapte:['Adaptées au diabète','Diabetes-friendly'],standard:['Plaisir','Treat']};
-const RECIPE_TYPES = {tout:['Tous','All'],plat:['Plat','Main'],soupe:['Soupe','Soup'],salade:['Salade','Salad'],accompagnement:['Accompagnement','Side'],snack:['Snack','Snack'],boisson:['Boisson','Drink'],dessert:['Dessert','Dessert']};
+const RECIPE_TYPES = {tout:['Tous','All'],plat:['Plat','Main'],soupe:['Soupe','Soup'],salade:['Salade','Salad'],accompagnement:['Accompagnement','Side'],snack:['Snack','Snack'],boisson:['Boisson','Drink'],dessert:['Dessert','Dessert'],sauce:['Sauce','Sauce'],'petit-dejeuner':['Petit-déjeuner','Breakfast']};
 function profilOf(r){ return r.profil === 'standard' ? 'standard' : 'adapte'; }
 function profilBadge(r){
   const p = profilOf(r);
   return `<span class="pill profil-${p}">${p==='standard' ? L('Plaisir','Treat') : L('Adaptée','Diabetes-friendly')}</span>`;
 }
 function renderRecipeFilterChips(){
-  const pl = $('#profil-label'), tl = $('#type-label');
+  const pl = $('#profil-label'), tl = $('#type-label'), bl = $('#base-label');
+  if(bl) bl.textContent = L('Féculent','Starch');
   if(pl) pl.textContent = L('Profil','Profile');
   if(tl) tl.textContent = L('Type','Type');
   const pc = $('#profil-chips'), tc = $('#type-chips');
@@ -1758,6 +1853,14 @@ function renderRecipeFilterChips(){
       `<button class="chip ${k===typeFilter?'on':''}" data-type="${k}" aria-pressed="${k===typeFilter}">${L(RECIPE_TYPES[k][0],RECIPE_TYPES[k][1])}</button>`).join('');
     tc.querySelectorAll('.chip').forEach(c => c.addEventListener('click', ()=>{
       typeFilter = c.dataset.type; renderRecipeFilterChips(); renderRecipes();
+    }));
+  }
+  const bc = $('#base-chips');
+  if(bc){
+    bc.innerHTML = Object.keys(RECIPE_BASES).map(k =>
+      `<button class="chip ${k===baseFilter?'on':''}" data-base="${k}" aria-pressed="${k===baseFilter}">${L(RECIPE_BASES[k][0],RECIPE_BASES[k][1])}</button>`).join('');
+    bc.querySelectorAll('.chip').forEach(c => c.addEventListener('click', ()=>{
+      baseFilter = c.dataset.base; renderRecipeFilterChips(); renderRecipes();
     }));
   }
   const sel = $('#origine-select');
@@ -1777,7 +1880,7 @@ function resetRecipeFilters(){
   $('#search').value = ''; $('#carbs-max').value = '0';
   const sort = $('#recipe-sort'); if(sort) sort.value = 'defaut';
   const orig = $('#origine-select'); if(orig) orig.value = '';
-  mealFilter = 'tout'; profilFilter = 'tout'; typeFilter = 'tout';
+  mealFilter = 'tout'; profilFilter = 'tout'; typeFilter = 'tout'; baseFilter = 'tout';
   renderMealChips(); renderRecipes();
 }
 function filteredRecipes(){
@@ -1789,6 +1892,7 @@ function filteredRecipes(){
     if(max && r.nutri.glucides > max) return false;
     if(profilFilter!=='tout' && profilOf(r)!==profilFilter) return false;
     if(typeFilter!=='tout' && r.cat!==typeFilter) return false;
+    if(baseFilter!=='tout' && r.base!==baseFilter) return false;
     const origSel = $('#origine-select');
     if(origSel && origSel.value && r.origine!==origSel.value) return false;
     if(q){
@@ -3010,10 +3114,10 @@ function shoppingItems(){
 }
 /* Rayons de courses, déduits du nom de l'ingrédient. */
 const SHOP_AISLES = [
-  {id:'frais', fr:'Fruits et légumes', en:'Fruit and vegetables', words:['epinard','tomate','oignon','citron','brocoli','poivron','courgette','concombre','carotte','chou','gombos','haricots verts','légumes','legumes','fruits rouges','pomme','avocat','ail','gingembre','coriandre','persil','menthe','patate douce','aubergine','banane','céleri','celeri','fraise','kiwi','orange','poire','olives vertes','basilic']},
+  {id:'frais', fr:'Fruits et légumes', en:'Fruit and vegetables', words:['epinard','tomate','oignon','citron','brocoli','poivron','courgette','concombre','carotte','chou','gombos','haricots verts','légumes','legumes','fruits rouges','pomme','avocat','ail','gingembre','coriandre','persil','menthe','patate douce','aubergine','banane','céleri','celeri','fraise','kiwi','orange','poire','olives vertes','basilic','gombo','plantain','manioc','feuilles']},
   {id:'proteines', fr:'Viandes, poissons et œufs', en:'Meat, fish and eggs', words:['poulet','bœuf','boeuf','poisson','saumon','thon','œuf','oeuf','tofu','dinde','jambon','lardons']},
   {id:'cremerie', fr:'Produits laitiers', en:'Dairy', words:['yaourt','feta','lait','crème','creme','fromage','gruyère','gruyere','mozzarella','ricotta','kéfir','kefir','béchamel','bechamel','beurre']},
-  {id:'epicerie', fr:'Épicerie', en:'Pantry', words:['riz','fonio','quinoa','lentilles','pois chiches','haricots blancs','avoine','pain','nouilles','chia','noix','amande','cacahuète','cacao','huile','moutarde','bouillon','coco','farine','sucre','chocolat','semoule','spaghetti','lasagne','pâte brisée','pate brisee','levure','gélatine','gelatine','tahini','sésame','sesame','miel','sarrasin','sauce tomate']},
+  {id:'epicerie', fr:'Épicerie', en:'Pantry', words:['riz','fonio','quinoa','lentilles','pois chiches','haricots blancs','avoine','pain','nouilles','chia','noix','amande','cacahuète','cacao','huile','moutarde','bouillon','coco','farine','sucre','chocolat','semoule','spaghetti','lasagne','pâte brisée','pate brisee','levure','gélatine','gelatine','tahini','sésame','sesame','miel','sarrasin','sauce tomate','arachide','sauce graine','palme','haricots rouges','de mil']},
   {id:'epices', fr:'Épices et condiments', en:'Spices and condiments', words:['cannelle','cumin','curcuma','curry','paprika','thym','laurier','piment','vanille','édulcorant','edulcorant','sauce soja','muscade','sel','poivre','ras el hanout']},
   {id:'autres', fr:'Autres', en:'Other', words:[]}
 ];
