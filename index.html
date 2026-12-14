@@ -385,11 +385,19 @@ body{min-height:100vh;min-height:100dvh}
 html.big-text{font-size:19px}
 body{font-size:1.0625rem}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.recipes-tools{position:sticky;top:calc(72px + env(safe-area-inset-top));z-index:20;background:var(--glass-strong);border:1px solid var(--border);border-radius:var(--r-lg);padding:12px 12px 4px;margin-bottom:var(--space-3);box-shadow:var(--shadow-soft);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%)}
-.recipes-tools .search-row{margin-bottom:9px}
+.recipes-tools{position:sticky;top:calc(72px + env(safe-area-inset-top));z-index:20;background:var(--glass-strong);border:1px solid var(--border);border-radius:var(--r-lg);padding:12px 12px 4px;margin-bottom:var(--space-3);box-shadow:var(--shadow-soft);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);transition:padding-bottom .3s ease}
+.recipes-tools .search-row{margin-bottom:9px;transition:margin-bottom .3s ease}
 .recipes-tools .chips{padding-bottom:9px}
-.recipes-tools .filter-row{margin-bottom:9px;flex-wrap:wrap}
-.recipes-tools .filter-row select{flex:1 1 128px;min-height:48px}
+.recipes-tools .filter-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end;margin-bottom:9px}
+.recipes-tools .filter-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.recipes-tools .filter-field label{font-weight:750;font-size:.92rem;line-height:1.25}
+.recipes-tools .filter-row select{width:100%;min-height:48px;flex:none}
+/* Repli au défilement : seule la barre de recherche reste collante (demande de Barry, 13 déc. 2026) */
+.recipes-tools-more{display:grid;grid-template-rows:1fr;transition:grid-template-rows .32s ease,opacity .25s ease,visibility 0s}
+.recipes-tools-more-inner{overflow:hidden;min-height:0}
+.recipes-tools.collapsed{padding-bottom:12px}
+.recipes-tools.collapsed .search-row{margin-bottom:0}
+.recipes-tools.collapsed .recipes-tools-more{grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .32s ease,opacity .2s ease,visibility 0s linear .32s}
 .recipe-count{margin:0 2px 10px;font-weight:750;color:var(--muted)}
 .recipe-card{position:relative}
 .recipe-open{display:block;width:100%;background:none;border:0;padding:0;text-align:left;color:inherit;cursor:pointer}
@@ -448,24 +456,30 @@ body{font-size:1.0625rem}
       <label class="sr-only" for="search">Chercher une recette ou un ingrédient</label>
       <input id="search" type="search" placeholder="Chercher une recette ou un ingrédient…" autocomplete="off">
     </div>
+    <div class="recipes-tools-more"><div class="recipes-tools-more-inner">
     <div class="chips" id="meal-chips" role="group" aria-label="Type de repas"></div>
     <div class="filter-row">
-      <label for="carbs-max">Glucides max / portion</label>
-      <select id="carbs-max">
-        <option value="0">Sans limite</option>
-        <option value="15">≤ 15 g</option>
-        <option value="25">≤ 25 g</option>
-        <option value="35">≤ 35 g</option>
-        <option value="45">≤ 45 g</option>
-      </select>
-      <label for="recipe-sort">Trier</label>
-      <select id="recipe-sort">
-        <option value="defaut">Ordre habituel</option>
-        <option value="glucides">Glucides croissants</option>
-        <option value="temps">Temps croissant</option>
-      </select>
+      <div class="filter-field">
+        <label for="carbs-max">Glucides max / portion</label>
+        <select id="carbs-max">
+          <option value="0">Sans limite</option>
+          <option value="15">≤ 15 g</option>
+          <option value="25">≤ 25 g</option>
+          <option value="35">≤ 35 g</option>
+          <option value="45">≤ 45 g</option>
+        </select>
+      </div>
+      <div class="filter-field">
+        <label for="recipe-sort">Trier</label>
+        <select id="recipe-sort">
+          <option value="defaut">Ordre habituel</option>
+          <option value="glucides">Glucides croissants</option>
+          <option value="temps">Temps croissant</option>
+        </select>
+      </div>
     </div>
     <p class="recipe-count small" id="recipe-count" aria-live="polite"></p>
+    </div></div>
     </div>
     <details class="card">
       <summary>L'assiette équilibrée</summary>
@@ -1586,6 +1600,36 @@ function renderRecipes(){
 $('#search').addEventListener('input', renderRecipes);
 $('#carbs-max').addEventListener('change', renderRecipes);
 $('#recipe-sort').addEventListener('change', renderRecipes);
+
+/* Bloc Recettes : replié au défilement (recherche seule), déplié seulement en haut de page.
+   Hystérésis large (repli > 200 px, dépliage < 24 px) pour éviter tout clignotement. */
+(function(){
+  const tools = document.querySelector('.recipes-tools');
+  const more = tools && tools.querySelector('.recipes-tools-more');
+  if(!tools || !more) return;
+  let ticking = false, keyboardNav = false;
+  window.addEventListener('keydown', e=>{ if(e.key === 'Tab') keyboardNav = true; }, true);
+  window.addEventListener('pointerdown', ()=>{ keyboardNav = false; }, true);
+  function update(){
+    ticking = false;
+    const y = window.scrollY || document.documentElement.scrollTop || 0;
+    if(!tools.classList.contains('collapsed')){
+      const focusInside = keyboardNav && more.contains(document.activeElement);
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      if(y > 200 && scrollable > 320 && !focusInside){
+        tools.classList.add('collapsed');
+        if('inert' in more) more.inert = true;
+      }
+    } else if(y < 24){
+      tools.classList.remove('collapsed');
+      if('inert' in more) more.inert = false;
+    }
+  }
+  window.addEventListener('scroll', ()=>{
+    if(!ticking){ ticking = true; requestAnimationFrame(update); }
+  }, {passive:true});
+  update();
+})();
 
 /* Fiche recette */
 let openRecipeId = null, openPortions = 1;
