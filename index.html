@@ -59,7 +59,7 @@ main{padding:18px 0 118px}
 .view{display:none}
 .view.active{display:block;animation:gc-view-in .34s cubic-bezier(.22,1,.36,1)}
 .view.from-right{--view-x:18px}.view.from-left{--view-x:-18px}
-@keyframes gc-view-in{from{opacity:0;transform:translateX(var(--view-x,0)) translateY(6px)}to{opacity:1;transform:none}
+@keyframes gc-view-in{from{opacity:0;transform:translateX(var(--view-x,0)) translateY(6px)}to{opacity:1;transform:none}}
 h2{font-family:Georgia,"Times New Roman",serif;font-size:1.72rem;line-height:1.12;margin:.15rem 0 1rem;letter-spacing:-.02em}
 h3{font-size:1.08rem;margin:1.15rem 0 .55rem}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:17px;box-shadow:var(--shadow-soft);margin-bottom:15px;-webkit-backdrop-filter:blur(18px) saturate(145%);backdrop-filter:blur(18px) saturate(145%)}
@@ -114,7 +114,7 @@ details.card[open] summary::after{content:"▴"}
 .sheet-head .fav-btn{background:var(--chip);color:var(--muted);border-color:var(--border)}.sheet-head .fav-btn.on{color:#e11d48}
 .empty{text-align:center;color:var(--muted);padding:30px 14px}
 .sheet{position:fixed;inset:0;z-index:40;background:radial-gradient(520px 340px at 110% -80px,rgba(45,212,191,.24),transparent 65%),linear-gradient(165deg,var(--bg2),var(--bg));overflow-y:auto;overscroll-behavior:contain;animation:gc-sheet-in .34s cubic-bezier(.22,1,.36,1)}
-@keyframes gc-sheet-in{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}
+@keyframes gc-sheet-in{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 .sheet.hidden{display:none}
 .sheet-head{position:sticky;top:0;background:var(--glass-strong);border-bottom:1px solid var(--border);padding-top:env(safe-area-inset-top);z-index:2;-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%)}
 .sheet-head .wrap{display:flex;align-items:center;gap:9px;padding-top:10px;padding-bottom:10px}
@@ -236,7 +236,7 @@ nav.bottom button.on svg{transform:translateY(-1px) scale(1.12)}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring .timer{position:absolute;inset:0;display:grid;place-items:center;margin:0;font-size:3.8rem}
 #ring-fg{transition:stroke-dashoffset .2s linear;filter:drop-shadow(0 0 7px rgba(52,211,153,.75))}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media (max-width:380px){
  .wrap{padding:0 12px}main{padding-top:14px}h2{font-size:1.52rem}
  .summary{gap:8px}.summary button{padding:12px;min-height:86px}.summary .num{font-size:1.32rem}
@@ -246,7 +246,7 @@ nav.bottom button.on svg{transform:translateY(-1px) scale(1.12)}
  nav.bottom button{font-size:.66rem;min-height:58px}nav.bottom button svg{width:23px;height:23px}
  .player .controls{gap:7px}.player .controls .btn{padding:.75rem .45rem;font-size:.98rem}
 }
-@media (min-width:640px){.moment-chips{grid-template-columns:repeat(4,1fr)}
+@media (min-width:640px){.moment-chips{grid-template-columns:repeat(4,1fr)}}
 
 html{min-height:100%;background:#06120d}
 body{min-height:100vh;min-height:100dvh}
@@ -419,8 +419,8 @@ body{font-size:1.0625rem}
 .toggle-row .toggle-copy strong{display:block}
 .toggle-row input[type=checkbox]{width:30px;height:30px;flex:none;accent-color:var(--accent);padding:0;cursor:pointer}
 .skeleton{border-radius:var(--r-md);background:linear-gradient(100deg,var(--surface2) 40%,var(--chip) 50%,var(--surface2) 60%);background-size:200% 100%;animation:gc-skeleton 1.4s infinite}
-@keyframes gc-skeleton{from{background-position:180% 0}to{background-position:-20% 0}
-@media (prefers-reduced-motion:reduce){.skeleton{animation:none}
+@keyframes gc-skeleton{from{background-position:180% 0}to{background-position:-20% 0}}
+@media (prefers-reduced-motion:reduce){.skeleton{animation:none}}
 
 /* Badge Adaptée/Plaisir (13 déc. 2026) */
 .pill.profil-adapte{background:rgba(52,211,153,.20);color:var(--ok);border-color:rgba(52,211,153,.45)}
