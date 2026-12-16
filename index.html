@@ -64,7 +64,7 @@ h2{font-family:Georgia,"Times New Roman",serif;font-size:1.72rem;line-height:1.1
 h3{font-size:1.08rem;margin:1.15rem 0 .55rem}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:17px;box-shadow:var(--shadow-soft);margin-bottom:15px;-webkit-backdrop-filter:blur(18px) saturate(145%);backdrop-filter:blur(18px) saturate(145%)}
 .muted{color:var(--muted)}.small{font-size:.88rem}
-.summary{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:15px}
+.summary{display:grid;grid-template-columns:1fr;gap:11px;margin-bottom:15px}
 .summary button{position:relative;overflow:hidden;background:linear-gradient(145deg,color-mix(in srgb,var(--surface-solid) 82%,transparent),var(--surface));border:1px solid var(--border);border-radius:22px;box-shadow:var(--shadow-soft);padding:15px;text-align:left;min-height:92px;-webkit-backdrop-filter:blur(18px) saturate(145%);backdrop-filter:blur(18px) saturate(145%)}
 .summary button::after{content:"";position:absolute;width:92px;height:92px;border-radius:50%;right:-38px;top:-46px;background:radial-gradient(circle,rgba(45,212,191,.42),transparent 68%)}
 .summary .lab{display:block;font-size:.82rem;color:var(--muted);font-weight:750;position:relative;z-index:1}
@@ -146,31 +146,16 @@ ol.steps{margin:.4rem 0;padding-left:1.3rem}ol.steps li{margin:.5rem 0}
 .week-dots i{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 4px;border-radius:50%;background:var(--chip);border:1px solid var(--border);font-style:normal;font-weight:800;color:var(--muted)}
 .week-dots span.done i{background:linear-gradient(145deg,var(--accent),var(--accent2));color:var(--accent-text);border-color:transparent;box-shadow:0 8px 18px rgba(16,185,129,.32)}
 .week-dots span.today i{border-color:var(--accent2);border-width:2px;box-shadow:0 0 0 4px rgba(45,212,191,.14)}
-.big-input{font-size:3.2rem;font-weight:850;text-align:center;padding:.55rem;border-radius:22px;background:linear-gradient(145deg,color-mix(in srgb,var(--surface-solid) 78%,transparent),var(--surface));box-shadow:inset 0 2px 12px rgba(0,0,0,.12),0 0 0 1px var(--border)}
-.moment-chips{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:13px 0}
-.moment-chips .chip{border-radius:17px;min-height:54px}
-.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;text-align:center;margin-bottom:8px}
-.stats>div{background:linear-gradient(160deg,rgba(52,211,153,.15),rgba(45,212,191,.05));border:1px solid var(--border);border-radius:19px;padding:13px 6px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
-.stats .num{font:700 1.72rem Georgia,serif;display:block;line-height:1.05}
-.stats .lab{font-size:.78rem;color:var(--muted);font-weight:700}
-canvas#chart{width:100%;height:220px;display:block}
 .measure-row{display:flex;align-items:center;gap:12px;padding:11px 2px;border-bottom:1px solid var(--border)}
 .measure-row:last-child{border-bottom:none}
-.measure-val{font:700 1.45rem Georgia,serif;min-width:3.4ch}
-.measure-val small{font:700 .7rem system-ui,sans-serif;color:var(--muted)}
-.val-ok{color:var(--ok)}.val-low{color:var(--danger)}.val-high{color:var(--warn)}
 .measure-info{flex:1;min-width:0}
 .del-btn{background:var(--chip);border:1px solid var(--border);border-radius:14px;color:var(--muted);width:44px;height:44px;display:grid;place-items:center;flex:none}
 .del-btn svg{width:20px;height:20px}
-.day-title{font:700 1rem Georgia,serif;margin:17px 0 5px}
-.alert{border-radius:18px;padding:14px 15px;margin:12px 0;font-weight:700;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.alert.low{background:var(--danger-bg);color:var(--danger);border:1px solid color-mix(in srgb,var(--danger) 55%,transparent)}
-.alert.high{background:var(--warn-bg);color:var(--warn);border:1px solid color-mix(in srgb,var(--warn) 55%,transparent)}
 .field{margin-bottom:15px}.field label{display:block;font-weight:800;margin-bottom:7px}
 .field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .disclaimer{background:var(--warn-bg);border:1px solid color-mix(in srgb,var(--warn) 55%,transparent);border-radius:20px;padding:15px;margin:16px 0}
 nav.bottom{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:35;width:min(592px,calc(100% - 24px));border-radius:30px;background:linear-gradient(160deg,rgba(255,255,255,.20),rgba(255,255,255,.05) 42%,rgba(0,0,0,.08)),var(--glass);border:1px solid var(--border-strong);box-shadow:0 22px 48px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.34),inset 0 -1px 0 rgba(255,255,255,.08);-webkit-backdrop-filter:blur(26px) saturate(165%);backdrop-filter:blur(26px) saturate(165%);padding:7px}
-nav.bottom .wrap{position:relative;display:grid;grid-template-columns:repeat(5,1fr);max-width:none;margin:0;padding:0}
+nav.bottom .wrap{position:relative;display:grid;grid-template-columns:repeat(4,1fr);max-width:none;margin:0;padding:0}
 .nav-lamp{position:absolute;z-index:0;top:0;left:0;height:100%;border-radius:24px;background:linear-gradient(145deg,#6ee7b7,#34d399 48%,#14b8a6);box-shadow:0 12px 28px rgba(16,185,129,.48),0 0 26px rgba(45,212,191,.42),inset 0 1px 0 rgba(255,255,255,.72),inset 0 -10px 18px rgba(4,47,46,.20);transition:transform .42s cubic-bezier(.22,1.25,.36,1),width .3s ease;will-change:transform}
 nav.bottom.dragging .nav-lamp{transition:none}
 nav.bottom button{position:relative;z-index:1;background:none;border:none;color:var(--muted);padding:7px 1px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.72rem;font-weight:800;min-height:60px;border-radius:24px;transition:color .25s,transform .15s;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -241,12 +226,11 @@ nav.bottom button.on svg{transform:translateY(-1px) scale(1.12)}
  .wrap{padding:0 12px}main{padding-top:14px}h2{font-size:1.52rem}
  .summary{gap:8px}.summary button{padding:12px;min-height:86px}.summary .num{font-size:1.32rem}
  .recipe-hero{min-height:0;padding:14px}.tile{width:52px;height:52px;font-size:27px}
- .stats{gap:7px}.stats .num{font-size:1.42rem}.plan-meal{width:78px;font-size:.84rem}
+ .plan-meal{width:78px;font-size:.84rem}
  nav.bottom{width:calc(100% - 16px);bottom:calc(8px + env(safe-area-inset-bottom));padding:6px;border-radius:27px}
  nav.bottom button{font-size:.66rem;min-height:58px}nav.bottom button svg{width:23px;height:23px}
  .player .controls{gap:7px}.player .controls .btn{padding:.75rem .45rem;font-size:.98rem}
 }
-@media (min-width:640px){.moment-chips{grid-template-columns:repeat(4,1fr)}}
 
 html{min-height:100%;background:#06120d}
 body{min-height:100vh;min-height:100dvh}
@@ -294,33 +278,9 @@ body{min-height:100vh;min-height:100dvh}
 #lock-screen .lock-error{background:var(--danger-bg);color:var(--danger);border:1px solid var(--danger);border-radius:14px;padding:10px 12px;font-size:.92rem;margin:0 0 12px}
 #account-card .acc-bio{border-top:1px solid var(--border);margin-top:14px;padding-top:14px}
 
-/* Rapport médecin, installation */
-.report-periods{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:13px 0}
-.report-periods .chip{border-radius:17px;min-height:52px}
 .install-steps{margin:.5rem 0 0;padding-left:1.25rem}
 .install-steps li{margin:.35rem 0}
 
-/* Rapport médecin imprimable */
-#print-report{display:none}
-@media print{
-  @page{margin:14mm}
-  html,body{background:#fff!important;color:#111!important}
-  body>*:not(#print-report){display:none!important}
-  #print-report{display:block!important;font-family:Arial,Helvetica,sans-serif;color:#111;font-size:11pt;line-height:1.4}
-  #print-report .report-head{border-bottom:3px solid #047857;padding-bottom:10px;margin-bottom:16px}
-  #print-report h1{font-family:Georgia,serif;font-size:24pt;margin:0;color:#064e3b}
-  #print-report h2{font-family:Georgia,serif;font-size:15pt;margin:20px 0 8px;color:#064e3b}
-  #print-report p{margin:5px 0}
-  #print-report .report-meta{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;margin-top:10px}
-  #print-report .report-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
-  #print-report .report-summary div{border:1px solid #a7c4b5;border-radius:8px;padding:9px;background:#f2f8f5}
-  #print-report .report-summary strong{display:block;font-size:16pt;color:#064e3b}
-  #print-report table{width:100%;border-collapse:collapse;margin:8px 0 14px}
-  #print-report th,#print-report td{border-bottom:1px solid #ccd8d1;padding:6px 7px;text-align:left;vertical-align:top}
-  #print-report th{background:#e7f3ec;color:#064e3b}
-  #print-report tr{break-inside:avoid}
-  #print-report .report-note{border:1px solid #d6c48a;background:#fff8df;border-radius:8px;padding:10px;margin-top:18px}
-}
 .brand-logo{width:46px;height:46px;border-radius:16px;flex:none;object-fit:cover;box-shadow:0 10px 24px rgba(16,185,129,.38)}
 #onboarding .logo-img{width:78px;height:78px;border-radius:25px;object-fit:cover;border:1px solid var(--border-strong);box-shadow:var(--shadow-soft)}
 #lock-screen .lock-logo-img{width:78px;height:78px;margin:0 auto;display:block;border-radius:25px;object-fit:cover;border:1px solid var(--border-strong);box-shadow:var(--shadow-soft)}
@@ -338,11 +298,6 @@ body{font-size:1.0625rem}
 .recipe-card>.fav-btn{position:absolute;top:12px;right:12px;z-index:3}
 .chip[aria-pressed="true"]{background:linear-gradient(145deg,var(--accent),var(--accent2));color:var(--accent-text);border-color:transparent}
 .empty .btn{margin-top:14px}
-.glucose-state{display:inline-flex;align-items:center;gap:5px;border-radius:99px;padding:.14rem .6rem;font-size:.78rem;font-weight:850;border:1px solid var(--border);vertical-align:middle}
-.glucose-state.low{color:var(--danger);background:var(--danger-bg)}
-.glucose-state.ok{color:var(--ok);background:var(--surface2)}
-.glucose-state.high{color:var(--warn);background:var(--warn-bg)}
-.summary .glucose-state{margin-top:6px}
 .shop-aisle{margin:16px 0 2px;font-size:.92rem;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
 .shop-aisle:first-of-type{margin-top:6px}
 .shop-check{width:44px;height:44px;flex:none;display:grid;place-items:center;cursor:pointer;margin:-6px 0 -6px -8px}
@@ -358,7 +313,6 @@ body{font-size:1.0625rem}
 .cook-progress{height:10px;border-radius:99px;background:var(--surface2);overflow:hidden;margin:14px 0}
 .cook-progress i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;transition:width .25s}
 .player .rest-badge{display:inline-block;margin-left:8px;background:var(--warn-bg);color:var(--warn);border:1px solid var(--border);border-radius:99px;padding:.18rem .65rem;font-weight:900;font-size:.85rem}
-.measure-note{display:flex;gap:10px;align-items:flex-start;background:var(--surface2);border:1px solid var(--border);border-radius:var(--r-md);padding:12px 14px;margin:12px 0;font-weight:700}
 .toggle-row{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 0}
 .toggle-row .toggle-copy{flex:1}
 .toggle-row .toggle-copy strong{display:block}
@@ -382,7 +336,7 @@ body{font-size:1.0625rem}
 <header>
   <div class="wrap">
     <img class="brand-logo" src="logo.png" alt="" aria-hidden="true">
-    <span class="brand-copy"><h1>GlucoCuisine</h1><span class="brand-sub">Recettes · Sport · Glycémie</span></span>
+    <span class="brand-copy"><h1>GlucoCuisine</h1><span class="brand-sub">Recettes · Planning · Sport</span></span>
     <button class="icon-btn" id="theme-btn" aria-label="Basculer le thème clair / sombre"></button>
   </div>
 </header>
@@ -445,44 +399,6 @@ body{font-size:1.0625rem}
     <div class="card" id="session-history"></div>
   </section>
 
-  <!-- GLYCÉMIE -->
-  <section id="view-glycemie" class="view" aria-label="Journal de glycémie">
-    <h2>Journal de glycémie</h2>
-    <div class="card">
-      <label for="glucose-input" style="font-weight:700">Nouvelle mesure (mg/dL)</label>
-      <input id="glucose-input" class="big-input" type="number" inputmode="numeric" min="20" max="600" placeholder="—" style="margin-top:8px">
-      <div class="moment-chips" id="moment-chips"></div>
-      <input id="glucose-note" type="text" placeholder="Note (optionnel) : repas, ressenti…" style="margin-bottom:12px">
-      <div id="glucose-alert"></div>
-      <button class="btn" id="glucose-save">Enregistrer</button>
-    </div>
-    <div class="card">
-      <h3 style="margin-top:0">Mesures au doigt</h3>
-      <p class="small muted" style="margin:0 0 10px">Saisie manuelle de tes mesures au doigt.</p>
-      <div class="stats">
-        <div><span class="num" id="stat-avg">—</span><span class="lab">Moyenne au doigt, 7 jours (mg/dL)</span></div>
-        <div><span class="num" id="stat-tir">—</span><span class="lab" id="stat-tir-lab">Dans la plage cible</span></div>
-        <div><span class="num" id="stat-count">0</span><span class="lab">Mesures au doigt au total</span></div>
-      </div>
-      <canvas id="chart" role="img" aria-label="Graphique des mesures des 14 derniers jours, avec la bande de la plage cible"></canvas>
-      <p class="small muted" style="text-align:center;margin:4px 0 0" id="chart-caption">14 derniers jours · bande verte = ta plage cible</p>
-    </div>
-    <div class="card" id="doctor-report-card">
-      <h3 style="margin-top:0">Rapport pour le médecin</h3>
-      <p class="small muted" style="margin:0">Choisis la période. Le rapport s’ouvre en version propre à imprimer : dans la fenêtre, choisis « Enregistrer au format PDF ».</p>
-      <div class="report-periods" role="group" aria-label="Période du rapport">
-        <button class="chip" type="button" data-report-days="7" aria-pressed="false">7 jours</button>
-        <button class="chip on" type="button" data-report-days="14" aria-pressed="true">14 jours</button>
-        <button class="chip" type="button" data-report-days="30" aria-pressed="false">30 jours</button>
-      </div>
-      <button class="btn" id="doctor-report" type="button">Rapport pour le médecin (PDF)</button>
-      <button class="btn secondary" id="doctor-report-text" type="button" style="margin-top:10px">Télécharger le rapport en texte</button>
-      <p class="small muted" id="doctor-report-status" role="status" style="margin:10px 0 0"></p>
-    </div>
-    <h3>Historique — mesures au doigt</h3>
-    <div class="card" id="measure-history"></div>
-  </section>
-
   <!-- PROFIL -->
   <section id="view-profil" class="view" aria-label="Profil">
     <h2>Profil</h2>
@@ -494,25 +410,6 @@ body{font-size:1.0625rem}
           <option value="fr">Français</option>
           <option value="en">English</option>
         </select>
-      </div>
-      <div class="field">
-        <label for="p-type">Type de diabète</label>
-        <select id="p-type">
-          <option value="type1">Type 1</option>
-          <option value="type2">Type 2</option>
-          <option value="prediabete">Prédiabète</option>
-          <option value="gestationnel">Gestationnel</option>
-        </select>
-      </div>
-      <div class="field-row">
-        <div class="field">
-          <label for="p-target-min">Plage cible min (mg/dL)</label>
-          <input id="p-target-min" type="number" inputmode="numeric" min="40" max="200">
-        </div>
-        <div class="field">
-          <label for="p-target-max">Plage cible max (mg/dL)</label>
-          <input id="p-target-max" type="number" inputmode="numeric" min="80" max="400">
-        </div>
       </div>
       <div class="field">
         <label for="p-level">Niveau sportif</label>
@@ -538,16 +435,12 @@ body{font-size:1.0625rem}
     <div class="card" id="install-card"></div>
     <div class="card">
       <h3 style="margin-top:0">Mes données</h3>
-      <p class="small muted">Exporte tes données, génère le rapport pour ton médecin ou supprime tout de cet appareil. Si tu es connecté, la suppression est aussi synchronisée.</p>
-      <div class="btn-row" style="margin-bottom:10px">
-        <button class="btn secondary" id="export-json">Exporter (JSON)</button>
-        <button class="btn secondary" id="export-csv">Glycémie au doigt (CSV)</button>
-      </div>
-      <button class="btn secondary" id="doctor-report-profile" type="button" style="margin-bottom:10px">Rapport pour le médecin</button>
+      <p class="small muted">Exporte tes données ou supprime tout de cet appareil. Si tu es connecté, la suppression est aussi synchronisée.</p>
+      <button class="btn secondary" id="export-json" style="margin-bottom:10px">Exporter (JSON)</button>
       <button class="btn danger" id="delete-data">Supprimer mes données</button>
     </div>
     <div class="disclaimer">
-      <strong>Important :</strong> cette application ne remplace pas l'avis d'un professionnel de santé, ni ton traitement. La plage cible est à fixer avec ton médecin. Après un épisode de glycémie très élevée, reprends le sport progressivement et demande l'avis de l'équipe qui te suit.
+      <strong>Important :</strong> cette application ne remplace pas l'avis d'un professionnel de santé, ni un traitement. Les valeurs nutritionnelles des recettes sont des estimations ; en cas de doute sur l'alimentation ou l'activité, demande l'avis d'un professionnel de santé.
     </div>
   </section>
 </main>
@@ -578,7 +471,7 @@ body{font-size:1.0625rem}
   <div class="auth-inner" id="auth-inner">
     <img class="auth-logo" src="logo.png" alt="Logo GlucoCuisine">
     <h1>GlucoCuisine</h1>
-    <p class="auth-tagline">Recettes · Sport · Glycémie</p><div class="skeleton" style="height:52px;margin:18px 0 10px" aria-hidden="true"></div><div class="skeleton" style="height:52px" aria-hidden="true"></div><p class="small muted" style="text-align:center;margin:12px 0 0" role="status">Chargement…</p>
+    <p class="auth-tagline">Recettes · Planning · Sport</p><div class="skeleton" style="height:52px;margin:18px 0 10px" aria-hidden="true"></div><div class="skeleton" style="height:52px" aria-hidden="true"></div><p class="small muted" style="text-align:center;margin:12px 0 0" role="status">Chargement…</p>
   </div>
 </div>
 <div id="lock-screen" class="hidden" role="dialog" aria-modal="true" aria-label="Application verrouillée">
@@ -597,21 +490,11 @@ body{font-size:1.0625rem}
   <div class="inner">
     <img class="logo-img" src="logo.png" alt="Logo GlucoCuisine">
     <h1>GlucoCuisine</h1>
-    <p>Des recettes adaptées, un planning de repas, du sport à la maison et le suivi de ta glycémie.</p>
-    <div class="field">
-      <label for="ob-type">Ton profil</label>
-      <select id="ob-type">
-        <option value="type1">Type 1</option>
-        <option value="type2">Type 2</option>
-        <option value="prediabete">Prédiabète</option>
-        <option value="gestationnel">Gestationnel</option>
-      </select>
-    </div>
-    <div class="disclaimer">Cette application ne remplace pas l'avis d'un professionnel de santé. Fixe ta plage cible avec lui.</div>
+    <p>Des recettes adaptées pour toute la famille, un planning de repas et du sport à la maison.</p>
+    <div class="disclaimer">Cette application ne remplace pas l'avis d'un professionnel de santé. Les valeurs nutritionnelles des recettes sont des estimations.</div>
     <button class="btn" id="ob-start">Commencer</button>
   </div>
 </div>
-<section id="print-report" aria-hidden="true"></section>
 <div id="toast" role="status"></div>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -623,7 +506,6 @@ const ICONS = {
   recettes:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3"/><path d="M6 3v18"/><path d="M20 15V3a5 5 0 0 0-4 5v6a2 2 0 0 0 2 2h2Zm0 0v6"/></svg>',
   planning:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
   sport:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 8L9 4l-3 8H2"/></svg>',
-  glycemie:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5s6.5 6.8 6.5 11a6.5 6.5 0 0 1-13 0c0-4.2 6.5-11 6.5-11Z"/></svg>',
   profil:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>',
   heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S3.5 15.4 3.5 9.6A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 2.9c0 5.8-8.5 10.9-8.5 10.9Z"/></svg>',
   close:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>',
@@ -1103,7 +985,7 @@ RECIPES.forEach(r => { if (r.igNum === undefined && IG_NUM_ESTIMES[r.id] !== und
 /* type 'duree' : secondes ; type 'reps' : répétitions, on valide en touchant « Fait » */
 const SESSIONS = [
  {id:'marche',titre:'Marche après le repas',duree:'10 min',niveau:'Facile',materiel:'Aucun',
-  desc:'10 minutes de marche après le repas principal : simple, et ça aide à limiter le pic de glycémie.',
+  desc:'10 minutes de marche après le repas principal : simple, doux et bon pour la digestion.',
   steps:[
    {nom:'Marche douce',media:{slug:'marche',alt:'Marche douce'},detail:'Démarre tranquillement, respire par le nez.',type:'duree',secondes:120},
    {nom:'Marche rythme modéré',media:{slug:'marche',alt:'Marche rythme modéré'},detail:'Tu respires plus fort mais tu peux encore parler en phrases courtes.',type:'duree',secondes:360},
@@ -1189,20 +1071,18 @@ const SESSIONS = [
   ]}
 ];
 
-const MOMENTS = {jeun:'À jeun',avant:'Avant repas',apres:'Après repas',coucher:'Au coucher'};
 const SAFETY = [
- 'Mesure ta glycémie avant et après la séance si tu peux : l\'activité peut la faire baisser, parfois plusieurs heures après.',
  'Arrête la séance en cas de malaise, douleur thoracique, essoufflement inhabituel, vertiges ou confusion, et suis les consignes de ton médecin.',
  'Protège ton dos : dos neutre, pas de charges lourdes, pas de torsions forcées, pas de sauts. Arrête si une douleur descend dans la jambe, ou en cas d\'engourdissement ou de faiblesse.',
- 'Reprends progressivement, surtout après un épisode de glycémie très élevée. En cas de doute, demande l\'avis de l\'équipe qui te suit avant d\'intensifier.'
+ 'Reprends progressivement après une pause ou une maladie. En cas de doute, demande l\'avis d\'un professionnel de santé avant d\'intensifier.'
 ];
 
 /* ============ État et persistance locale ============ */
 const STORE_KEY = 'recettesGlycemie.v1';
 const clone = o => window.structuredClone ? structuredClone(o) : JSON.parse(JSON.stringify(o));
 const DEFAULT_STATE = {
-  profile:{type:'type2',targetMin:70,targetMax:180,level:'debutant',limits:'Dos fragile (hernies lombaires)',theme:'',lang:'fr',bigText:false,voiceCues:false},
-  favorites:[], measures:[], sessions:[],
+  profile:{level:'debutant',limits:'Dos fragile (hernies lombaires)',theme:'',lang:'fr',bigText:false,voiceCues:false},
+  favorites:[], sessions:[],
   plan:{}, sportPlan:{}, shopping:{checked:[],manual:[],stock:[]}, onboarded:false, updatedAt:0,
   deleted:emptyDeleted(), favAt:{}, dataDeletedAt:0, ownerUid:null
 };
@@ -1222,17 +1102,17 @@ function normalizePlan(data){
   return out;
 }
 /* ============ Suppressions : tombstones horodatés ============
-   state.deleted = {measures:{id:ts}, sessions:{id:ts}, favorites:{id:ts}}
+   state.deleted = {sessions:{id:ts}, favorites:{id:ts}}
    Une suppression laisse un marqueur daté qui se synchronise comme le
    reste de l'état : un autre appareil (ou un ancien état cloud) qui
    contient encore l'élément ne le fait pas ressusciter, car l'élément
    n'est conservé que s'il a été (ré)ajouté APRÈS le marqueur
-   (measures/sessions : updatedAt, sinon date ; favoris : favAt).
+   (sessions : updatedAt, sinon date ; favoris : favAt).
    Les anciens états sans deleted/favAt sont
    acceptés tels quels. Marqueurs purgés après 180 jours. */
-const TOMBSTONE_KINDS = ['measures','sessions','favorites'];
+const TOMBSTONE_KINDS = ['sessions','favorites'];
 const TOMBSTONE_MAX_AGE_MS = 180 * 24 * 3600 * 1000;
-function emptyDeleted(){ return {measures:{}, sessions:{}, favorites:{}}; }
+function emptyDeleted(){ return {sessions:{}, favorites:{}}; }
 function normalizeDeleted(data, nowMs){
   const out = emptyDeleted();
   if(!data || typeof data !== 'object' || Array.isArray(data)) return out;
@@ -1299,7 +1179,6 @@ function applyDeleted(st){
     if(datedItemTs(item) > tomb){ delete del[kind][item.id]; return true; }
     return false;
   });
-  st.measures = keepDated(st.measures, 'measures');
   st.sessions = keepDated(st.sessions, 'sessions');
   st.favorites = (st.favorites || []).filter(id => {
     const tomb = del.favorites[id];
@@ -1309,39 +1188,6 @@ function applyDeleted(st){
   });
   st.deleted = del;
   return st;
-}
-function normalizeMeasure(raw, idx){
-  if(!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
-  const valeur = Number(raw.valeur);
-  if(!isFinite(valeur) || valeur < 20 || valeur > 600) return null;
-  const t = new Date(raw.date).getTime();
-  if(!isFinite(t)) return null;
-  const out = {
-    id:(typeof raw.id === 'string' && raw.id) ? raw.id.slice(0,200)
-      : 'legacy-' + t + '-' + Math.round(valeur) + '-' + idx,
-    valeur:Math.round(valeur),
-    moment:Object.prototype.hasOwnProperty.call(MOMENTS, raw.moment) ? raw.moment : 'avant',
-    note:(typeof raw.note === 'string' ? raw.note : '').slice(0,500),
-    date:new Date(t).toISOString(),
-    source:(typeof raw.source === 'string' && raw.source ? raw.source : 'manuelle').slice(0,40)
-  };
-  const upd = Number(raw.updatedAt);
-  if(isFinite(upd) && upd > 0) out.updatedAt = upd;
-  return out;
-}
-function normalizeMeasures(list){
-  const byId = new Map();
-  (Array.isArray(list) ? list : []).forEach((raw, idx) => {
-    const m = normalizeMeasure(raw, idx);
-    if(!m) return;
-    const old = byId.get(m.id);
-    if(!old || datedItemTs(m) >= datedItemTs(old)) byId.set(m.id, m);
-  });
-  return [...byId.values()].sort((a,b) => new Date(a.date) - new Date(b.date));
-}
-function glucoseOrNull(v){
-  const n = Number(v);
-  return (isFinite(n) && n >= 20 && n <= 600) ? Math.round(n) : null;
 }
 function normalizeSession(raw, idx){
   if(!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
@@ -1355,9 +1201,7 @@ function normalizeSession(raw, idx){
     titre:(typeof raw.titre === 'string' ? raw.titre : '').slice(0,200),
     date:new Date(t).toISOString(),
     dureeMin:isFinite(duree) ? Math.min(1440, Math.max(0, Math.round(duree))) : 0,
-    ressenti:(typeof raw.ressenti === 'string' ? raw.ressenti : '').slice(0,40),
-    glycemieAvant:glucoseOrNull(raw.glycemieAvant),
-    glycemieApres:glucoseOrNull(raw.glycemieApres)
+    ressenti:(typeof raw.ressenti === 'string' ? raw.ressenti : '').slice(0,40)
   };
   const upd = Number(raw.updatedAt);
   if(isFinite(upd) && upd > 0) out.updatedAt = upd;
@@ -1377,17 +1221,10 @@ function normalizeProfile(data){
   const p = Object.assign({}, DEFAULT_STATE.profile,
     (data && typeof data === 'object' && !Array.isArray(data)) ? data : {});
   delete p.carbsMeal; delete p.carbsDay;
-  ['type','level','theme','limits'].forEach(k => {
+  delete p.type; delete p.targetMin; delete p.targetMax;
+  ['level','theme','limits'].forEach(k => {
     p[k] = (typeof p[k] === 'string') ? p[k].slice(0,300) : DEFAULT_STATE.profile[k];
   });
-  const numOrNaN = v => (v === null || v === undefined || v === '' || typeof v === 'boolean') ? NaN : Number(v);
-  const tMin = numOrNaN(p.targetMin), tMax = numOrNaN(p.targetMax);
-  p.targetMin = isFinite(tMin) ? Math.min(200, Math.max(40, Math.round(tMin))) : DEFAULT_STATE.profile.targetMin;
-  p.targetMax = isFinite(tMax) ? Math.min(400, Math.max(80, Math.round(tMax))) : DEFAULT_STATE.profile.targetMax;
-  if(p.targetMin >= p.targetMax){
-    p.targetMin = DEFAULT_STATE.profile.targetMin;
-    p.targetMax = DEFAULT_STATE.profile.targetMax;
-  }
   p.lang = p.lang === 'en' ? 'en' : 'fr';
   p.bigText = !!p.bigText;
   p.voiceCues = !!p.voiceCues;
@@ -1408,7 +1245,6 @@ function normalizeState(data){
     favorites:[...new Set((Array.isArray(data.favorites)?data.favorites:[])
       .filter(id => typeof id === 'string' && id).map(id => id.slice(0,200)))],
     favAt:normalizeFavAt(data.favAt),
-    measures:normalizeMeasures(data.measures),
     sessions:normalizeSessions(data.sessions),
     plan:normalizePlan(data.plan),
     sportPlan:normalizeSportPlan(data.sportPlan),
@@ -1428,14 +1264,21 @@ function normalizeState(data){
   };
   return applyDeleted(st);
 }
-/* Migration (16 déc. 2026) : les fonctions capteur, scan et rappels ont
-   été retirées. normalizeState ignore déjà leurs anciens champs ; ce
-   contrôle sert à purger les copies locales (état + archives par compte)
-   et à forcer la réécriture du document cloud sans ces données, pour
-   qu'elles ne reviennent pas par la synchro. */
+/* Migration (16 déc. 2026) : les fonctions capteur, scan, rappels puis
+   le suivi glycémique ont été retirés (app familiale). normalizeState
+   ignore déjà leurs anciens champs ; ce contrôle sert à purger les
+   copies locales (état + archives par compte) et à forcer la
+   réécriture du document cloud sans ces données, pour qu'elles ne
+   reviennent pas par la synchro. */
 function hasLegacyRemovedData(raw){
   if(!raw || typeof raw !== 'object') return false;
   if(raw.sensor || raw.reminders || raw.products) return true;
+  if(raw.measures) return true;
+  if(raw.deleted && raw.deleted.measures) return true;
+  if(raw.profile && (raw.profile.type !== undefined ||
+     raw.profile.targetMin !== undefined || raw.profile.targetMax !== undefined)) return true;
+  if(Array.isArray(raw.sessions) && raw.sessions.some(x => x &&
+     (x.glycemieAvant != null || x.glycemieApres != null))) return true;
   if(raw.shopping && raw.shopping.products) return true;
   if(raw.deleted && raw.deleted.products) return true;
   if(raw.plan && typeof raw.plan === 'object'){
@@ -1563,17 +1406,6 @@ function applyTextSize(){
   root.classList.toggle('big-text', !!state.profile.bigText);
 }
 
-/* Glycémie : jamais la seule couleur, toujours un libellé. */
-function glucoseState(v){
-  if(v < state.profile.targetMin) return {cls:'low', icon:'▼', text:L('bas','low')};
-  if(v > state.profile.targetMax) return {cls:'high', icon:'▲', text:L('haut','high')};
-  return {cls:'ok', icon:'●', text:L('dans la cible','in range')};
-}
-function glucoseStateHtml(v){
-  const g = glucoseState(v);
-  return `<span class="glucose-state ${g.cls}"><span aria-hidden="true">${g.icon}</span>${esc(g.text)}</span>`;
-}
-
 /* ============ Thème ============ */
 function applyTheme(){
   let theme = state.profile.theme;
@@ -1586,7 +1418,7 @@ function applyTheme(){
 }
 $('#theme-btn').addEventListener('click', ()=>{
   state.profile.theme = document.documentElement.dataset.theme==='dark' ? 'light' : 'dark';
-  save(); applyTheme(); drawChart();
+  save(); applyTheme();
 });
 
 /* ============ Navigation ============ */
@@ -1594,7 +1426,6 @@ const TABS = [
   {id:'recettes',label:'Recettes',icon:ICONS.recettes},
   {id:'planning',label:'Planning',icon:ICONS.planning},
   {id:'sport',label:'Sport',icon:ICONS.sport},
-  {id:'glycemie',label:'Glycémie',icon:ICONS.glycemie},
   {id:'profil',label:'Profil',icon:ICONS.profil}
 ];
 let currentTab = 'recettes';
@@ -1686,7 +1517,6 @@ function showTab(id){
   });
   renderNav();
   window.scrollTo(0,0);
-  if(id==='glycemie') drawChart();
   if(id==='planning') renderPlanning();
   if(id==='recettes') renderSummary();
   if(id==='sport'){ renderWeek(); renderSessionHistory(); }
@@ -1729,7 +1559,7 @@ function resetRecipeFilterState(){
 function profilOf(r){ return r.profil === 'standard' ? 'standard' : 'adapte'; }
 function profilBadge(r){
   const p = profilOf(r);
-  return `<span class="pill profil-${p}">${p==='standard' ? L('Plaisir','Treat') : L('Adaptée','Diabetes-friendly')}</span>`;
+  return `<span class="pill profil-${p}">${p==='standard' ? L('Plaisir','Treat') : L('Adaptée','Adapted')}</span>`;
 }
 function resetRecipeFilters(){
   $('#search').value = '';
@@ -1850,7 +1680,7 @@ function applyDialogInert(){
   const root = dialogRoot();
   const top = dialogStack[dialogStack.length - 1];
   [...root.children].forEach(child => {
-    const keep = !top || child === top.el || child.id === 'toast' || child.id === 'print-report';
+    const keep = !top || child === top.el || child.id === 'toast';
     if('inert' in child) child.inert = !keep;
     if(!keep) child.setAttribute('aria-hidden','true');
     else child.removeAttribute('aria-hidden');
@@ -2043,183 +1873,6 @@ $('#recipe-close').innerHTML = ICONS.close;
 $('#recipe-close').addEventListener('click', closeRecipe);
 $('#recipe-fav').addEventListener('click', ()=>{ if(openRecipeId) toggleFav(openRecipeId); });
 
-/* ============ Journal de glycémie ============ */
-let selectedMoment = 'avant';
-function defaultMoment(){
-  const h = new Date().getHours();
-  if(h < 10) return 'jeun';
-  if(h >= 22 || h < 5) return 'coucher';
-  return 'avant';
-}
-function renderMomentChips(){
-  $('#moment-chips').innerHTML = Object.keys(MOMENTS).map(k =>
-    `<button class="chip ${k===selectedMoment?'on':''}" data-moment="${k}" aria-pressed="${k===selectedMoment}">${MOMENTS[k]}</button>`
-  ).join('');
-  $$('#moment-chips .chip').forEach(c => c.addEventListener('click', ()=>{
-    selectedMoment = c.dataset.moment; renderMomentChips();
-  }));
-}
-function addMeasure(valeur, moment, note, source){
-  const nowMs = Date.now();
-  const m = {id:uid(), valeur:Math.round(valeur), moment, note:note||'', date:new Date(nowMs).toISOString(), source:source||'manuelle', updatedAt:nowMs};
-  state.measures.push(m);
-  state.measures.sort((a,b)=> new Date(a.date)-new Date(b.date));
-  save();
-  renderSummary();
-  return m;
-}
-function glucoseAlertHtml(v){
-  if(v < 70) return `<div class="alert low">Valeur basse (${esc(v)} mg/dL). Si tu as des signes d'hypoglycémie (tremblements, sueurs, faim brutale), suis le protocole convenu avec ton médecin. En cas de malaise, demande de l'aide.</div>`;
-  if(v > 300) return `<div class="alert high">Valeur élevée (${esc(v)} mg/dL). Suis les consignes de ton médecin. Si tu vomis, si tu as mal au ventre, si tu respires vite ou si tu te sens confus, contacte ton équipe soignante ou les urgences.</div>`;
-  return '';
-}
-$('#glucose-save').addEventListener('click', ()=>{
-  const input = $('#glucose-input');
-  const v = parseInt(input.value,10);
-  if(!v || v < 20 || v > 600){
-    $('#glucose-alert').innerHTML = `<div class="alert high">Entre une valeur entre 20 et 600 mg/dL.</div>`;
-    input.focus(); return;
-  }
-  addMeasure(v, selectedMoment, $('#glucose-note').value.trim());
-  $('#glucose-alert').innerHTML = glucoseAlertHtml(v);
-  input.value = ''; $('#glucose-note').value = '';
-  renderGlucose();
-  toast(L('Mesure enregistrée : ','Reading saved: ') + v + ' mg/dL · ' + glucoseState(v).text);
-  vibrate(30);
-});
-$('#glucose-input').addEventListener('keydown', e=>{
-  if(e.key==='Enter'){ e.preventDefault(); $('#glucose-save').click(); }
-});
-function valClass(v){
-  if(v < state.profile.targetMin) return 'val-low';
-  if(v > state.profile.targetMax) return 'val-high';
-  return 'val-ok';
-}
-function renderGlucose(){
-  const ms = state.measures;
-  const weekAgo = Date.now() - 7*24*3600*1000;
-  const recent = ms.filter(m => new Date(m.date).getTime() >= weekAgo);
-  $('#stat-avg').textContent = recent.length ? Math.round(recent.reduce((s,m)=>s+m.valeur,0)/recent.length) : '—';
-  const inRange = recent.filter(m => m.valeur >= state.profile.targetMin && m.valeur <= state.profile.targetMax).length;
-  $('#stat-tir').textContent = recent.length ? Math.round(100*inRange/recent.length) + ' %' : '—';
-  $('#stat-tir-lab').textContent = `Au doigt, dans la plage ${state.profile.targetMin}-${state.profile.targetMax} (7 jours)`;
-  $('#stat-count').textContent = ms.length;
-  const box = $('#measure-history');
-  if(!ms.length){
-    box.innerHTML = `<div class="empty" style="margin:0"><p style="margin:0">${L('Aucune mesure pour le moment. Ta première mesure apparaîtra ici.','No readings yet. Your first reading will appear here.')}</p><button class="btn secondary" id="measure-first" type="button">${L('Saisir une mesure','Enter a reading')}</button></div>`;
-    $('#measure-first').addEventListener('click', ()=>{ const i=$('#glucose-input'); i.scrollIntoView({behavior:reducedMotion()?'auto':'smooth',block:'center'}); i.focus(); });
-    return;
-  }
-  const sorted = [...ms].sort((a,b)=> new Date(b.date)-new Date(a.date));
-  let html = '', lastDay = '';
-  for(const m of sorted){
-    const dk = dayKey(m.date);
-    if(dk !== lastDay){ html += `<div class="day-title">${esc(dayLabel(m.date))}</div>`; lastDay = dk; }
-    html += `<div class="measure-row">
-      <span class="measure-val ${valClass(m.valeur)}">${esc(m.valeur)}<small> mg/dL</small></span>
-      <span class="measure-info"><strong>${esc(MOMENTS[m.moment]||'')}</strong> · ${esc(fmtTime(m.date))} ${glucoseStateHtml(m.valeur)}${m.note?`<br><span class="small muted" data-no-i18n>${esc(m.note)}</span>`:''}</span>
-      <button class="del-btn" data-del-measure="${esc(m.id)}" aria-label="Supprimer cette mesure">${ICONS.trash}</button>
-    </div>`;
-  }
-  box.innerHTML = html;
-  box.querySelectorAll('[data-del-measure]').forEach(b => b.addEventListener('click', ()=>{
-    const removed = state.measures.find(m => m.id === b.dataset.delMeasure);
-    state.measures = state.measures.filter(m => m.id !== b.dataset.delMeasure);
-    if(removed) markDeleted('measures', removed.id, Math.max(Date.now(), datedItemTs(removed) + 1));
-    save(); renderGlucose(); drawChart(); renderSummary();
-    undoToast(L('Mesure supprimée','Reading deleted'), ()=>{
-      if(removed && !state.measures.some(m=>m.id===removed.id)){
-        clearDeleted('measures', removed.id);
-        removed.updatedAt = Date.now();
-        state.measures.push(removed);
-        state.measures.sort((a,b2)=> new Date(a.date)-new Date(b2.date));
-        save(); renderGlucose(); drawChart(); renderSummary();
-      }
-    });
-  }));
-}
-function drawChart(){
-  const canvas = $('#chart');
-  if(!canvas || currentTab !== 'glycemie') return;
-  const dpr = window.devicePixelRatio || 1;
-  const W = canvas.clientWidth, H = canvas.clientHeight;
-  if(!W || !H) return;
-  canvas.width = W*dpr; canvas.height = H*dpr;
-  const ctx = canvas.getContext('2d');
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-  const css = getComputedStyle(document.documentElement);
-  const colAccent = css.getPropertyValue('--accent').trim();
-  const colMuted = css.getPropertyValue('--muted').trim();
-  const colBorder = css.getPropertyValue('--border').trim();
-  const colTeal = css.getPropertyValue('--teal').trim() || colAccent;
-  const since = Date.now() - 14*24*3600*1000;
-  const pts = state.measures.filter(m => new Date(m.date).getTime() >= since)
-    .sort((a,b)=> new Date(a.date)-new Date(b.date));
-  const padL = 38, padR = 10, padT = 12, padB = 22;
-  const iw = W-padL-padR, ih = H-padT-padB;
-  let yMax = 220, yMin = 40;
-  pts.forEach(m => { yMax = Math.max(yMax, m.valeur+20); yMin = Math.min(yMin, m.valeur-10); });
-  yMin = Math.max(0, Math.floor(yMin/10)*10); yMax = Math.ceil(yMax/10)*10;
-  const x = t => padL + iw * (t - since) / (14*24*3600*1000);
-  const y = v => padT + ih * (1 - (v-yMin)/(yMax-yMin));
-  /* bande cible */
-  ctx.fillStyle = colAccent; ctx.globalAlpha = 0.13;
-  ctx.fillRect(padL, y(state.profile.targetMax), iw, y(state.profile.targetMin)-y(state.profile.targetMax));
-  ctx.globalAlpha = 1;
-  /* grille + étiquettes */
-  ctx.strokeStyle = colBorder; ctx.fillStyle = colMuted;
-  ctx.font = '11px system-ui'; ctx.textAlign = 'right';
-  [yMin, state.profile.targetMin, state.profile.targetMax, yMax].forEach(v=>{
-    if(v<yMin || v>yMax) return;
-    ctx.beginPath(); ctx.moveTo(padL, y(v)); ctx.lineTo(padL+iw, y(v)); ctx.stroke();
-    ctx.fillText(String(v), padL-5, y(v)+4);
-  });
-  ctx.textAlign = 'left';
-  ctx.fillText(L('Il y a 14 j','14 days ago'), padL, H-6);
-  ctx.textAlign = 'right';
-  ctx.fillText(L("Aujourd'hui",'Today'), padL+iw, H-6);
-  if(!pts.length){
-    ctx.textAlign = 'center'; ctx.fillStyle = colMuted; ctx.font = '13px system-ui';
-    ctx.fillText('Tes mesures apparaîtront ici.', padL+iw/2, padT+ih/2);
-    return;
-  }
-  /* courbe lissée, remplissage dégradé et points */
-  const coords = pts.map(m=>({x:x(new Date(m.date).getTime()), y:y(m.valeur), m}));
-  const traceCurve = ()=>{
-    ctx.beginPath();
-    coords.forEach((p,i)=>{
-      if(i===0){ ctx.moveTo(p.x,p.y); return; }
-      const prev = coords[i-1], mx = (prev.x+p.x)/2;
-      ctx.bezierCurveTo(mx,prev.y,mx,p.y,p.x,p.y);
-    });
-  };
-  if(coords.length>1){
-    traceCurve();
-    ctx.lineTo(coords[coords.length-1].x, padT+ih);
-    ctx.lineTo(coords[0].x, padT+ih);
-    ctx.closePath();
-    const fill = ctx.createLinearGradient(0,padT,0,padT+ih);
-    fill.addColorStop(0,'rgba(45,212,191,.34)');
-    fill.addColorStop(1,'rgba(52,211,153,0)');
-    ctx.fillStyle = fill; ctx.fill();
-  }
-  const stroke = ctx.createLinearGradient(padL,0,padL+iw,0);
-  stroke.addColorStop(0,colAccent); stroke.addColorStop(1,colTeal);
-  ctx.strokeStyle = stroke; ctx.lineWidth = 3; ctx.lineCap='round'; ctx.lineJoin='round';
-  ctx.shadowColor='rgba(45,212,191,.45)'; ctx.shadowBlur=8;
-  if(coords.length) traceCurve(), ctx.stroke();
-  ctx.shadowBlur=0;
-  coords.forEach(p=>{
-    ctx.beginPath();
-    ctx.arc(p.x,p.y,5,0,Math.PI*2);
-    ctx.fillStyle = (p.m.valeur < state.profile.targetMin || p.m.valeur > 300) ? '#f43f5e'
-      : (p.m.valeur > state.profile.targetMax ? '#f59e0b' : colAccent);
-    ctx.fill();
-    ctx.lineWidth=2; ctx.strokeStyle='rgba(255,255,255,.9)'; ctx.stroke();
-  });
-}
-window.addEventListener('resize', drawChart);
-
 /* ============ Sport ============ */
 function renderSessions(){
   $('#session-list').innerHTML = SESSIONS.map(s => `
@@ -2276,7 +1929,7 @@ function renderSessionHistory(){
     <div class="measure-row">
       <span class="measure-info">
         <strong>${esc(sessionTitleFor(s))}</strong><br>
-        <span class="small muted">${esc(dayLabel(s.date))} · ${esc(fmtTime(s.date))} · ${esc(s.dureeMin)} min${s.ressenti?' · ressenti : '+esc(feelingLabel(s.ressenti)):''}${s.glycemieAvant?' · '+L('avant','before')+' : '+esc(s.glycemieAvant)+' mg/dL':''}${s.glycemieApres?' · '+L('après','after')+' : '+esc(s.glycemieApres)+' mg/dL':''}</span>
+        <span class="small muted">${esc(dayLabel(s.date))} · ${esc(fmtTime(s.date))} · ${esc(s.dureeMin)} min${s.ressenti?' · ressenti : '+esc(feelingLabel(s.ressenti)):''}</span>
       </span>
       <button class="del-btn" data-del-session="${esc(s.id)}" aria-label="Supprimer cette séance">${ICONS.trash}</button>
     </div>`).join('');
@@ -2418,19 +2071,6 @@ function openDemo(session, idx){
 /* Écran sécurité + lecteur de séance */
 let player = null;
 let pendingSessionSave = null; /* séance terminée, pas encore enregistrée */
-/* Glycémie sport : vide = optionnel, sinon 20–600 mg/dL, sinon message clair
-   (avant : 700 ou 10 étaient silencieusement ignorés). */
-function parseSportGlucose(raw){
-  const text = String(raw || '').trim();
-  if(!text) return {value:null, invalid:false};
-  const v = Number(text.replace(',','.'));
-  if(!isFinite(v) || v < 20 || v > 600) return {value:null, invalid:true};
-  return {value:Math.round(v), invalid:false};
-}
-function sportGlucoseErrorHtml(){
-  return '<div class="alert high">' + L('Entre une glycémie entre 20 et 600 mg/dL, ou laisse le champ vide.',
-    'Enter a glucose value between 20 and 600 mg/dL, or leave the field empty.') + '</div>';
-}
 function openSafety(sessionId){
   const s = SESSIONS.find(x=>x.id===sessionId); if(!s) return;
   $('#session-title').textContent = s.titre;
@@ -2441,34 +2081,18 @@ function openSafety(sessionId){
         ${SAFETY.map(t=>`<li>${esc(t)}</li>`).join('')}
       </ul>
     </div>
-    <div class="measure-note"><span aria-hidden="true">🩸</span><span>${L('Pense à mesurer ta glycémie avant la séance, puis après. Note les valeurs ici pour suivre l\'effet du sport.','Remember to check your glucose before the workout, then after. Log the values here to see how exercise affects you.')}</span></div>
-    <div class="card">
-      <label for="glucose-before" style="font-weight:700">Glycémie avant la séance (mg/dL, optionnel)</label>
-      <input id="glucose-before" class="big-input" type="number" inputmode="numeric" min="20" max="600" placeholder="—" style="margin-top:8px">
-      <div id="before-alert"></div>
-    </div>
     <button class="btn" id="session-go">${ICONS.play} C'est parti</button>`;
   sessionView = 'safety';
   showDialog($('#session-sheet'));
   $('#session-sheet').scrollTop = 0;
   document.body.style.overflow = 'hidden';
   ensureDialogFocus($('#session-sheet'));
-  $('#session-go').addEventListener('click', ()=>{
-    const parsed = parseSportGlucose($('#glucose-before').value);
-    if(parsed.invalid){
-      $('#before-alert').innerHTML = sportGlucoseErrorHtml();
-      $('#glucose-before').focus();
-      return;
-    }
-    const before = parsed.value;
-    if(before) addMeasure(before, 'avant', 'Avant séance : ' + s.titre, 'seance');
-    startPlayer(s, before);
-  });
+  $('#session-go').addEventListener('click', ()=>startPlayer(s));
 }
-function startPlayer(session, glucoseBefore){
+function startPlayer(session){
   player = {
     session, steps:session.steps, idx:0, remaining:0, endAt:0,
-    timerId:null, paused:false, startedAt:Date.now(), glucoseBefore,
+    timerId:null, paused:false, startedAt:Date.now(),
     activeSeconds:0, stepCounted:0, lastTick:Date.now()
   };
   acquireWakeLock();
@@ -2568,17 +2192,13 @@ function nextStep(){
 }
 function stopTimer(){ if(player && player.timerId) clearInterval(player.timerId); }
 function quitPlayer(){
-  const hadBefore = !!(player && player.glucoseBefore);
   stopTimer(); player = null; pendingSessionSave = null; releaseWakeLock(); stopSpeaking();
   closeSessionSheet();
-  toast(hadBefore
-    ? L('Séance interrompue : la séance n’est pas enregistrée, mais ta glycémie d’avant séance l’est déjà.',
-        'Workout stopped: the workout is not saved, but your pre-workout glucose already is.')
-    : L('Séance interrompue, rien n’a été enregistré','Workout stopped, nothing was saved'));
+  toast(L('Séance interrompue, rien n’a été enregistré','Workout stopped, nothing was saved'));
 }
 function finishPlayer(){
   stopTimer(); releaseWakeLock();
-  speakCue(L('Séance terminée. Pense à mesurer ta glycémie.','Workout done. Remember to check your glucose.'));
+  speakCue(L('Séance terminée. Bien joué.','Workout done. Well done.'));
   const s = player.session;
   /* Plafond global en plus du plafond par étape : durée prévue des étapes
      chronométrées + 2 min par étape en répétitions, marge de 50 % + 2 min. */
@@ -2586,10 +2206,9 @@ function finishPlayer(){
     sum + (st.type === 'duree' ? (st.secondes || 0) : 120), 0);
   const boundedSeconds = Math.min(player.activeSeconds, plannedSeconds * 1.5 + 120);
   const dureeMin = Math.max(1, Math.round(boundedSeconds/60));
-  const glucoseBefore = player.glucoseBefore;
   player = null;
   sessionView = 'finish';
-  pendingSessionSave = {session:s, dureeMin, glucoseBefore};
+  pendingSessionSave = {session:s, dureeMin};
   vibrate([150,80,150,80,300]);
   $('#session-body').innerHTML = `
     <div class="player">
@@ -2603,10 +2222,6 @@ function finishPlayer(){
         <button class="chip" data-feel="modérée">Modérée</button>
         <button class="chip" data-feel="difficile">Difficile</button>
       </div>
-      <div class="measure-note"><span aria-hidden="true">🩸</span><span>${L('Pense à mesurer ta glycémie maintenant, après la séance.','Remember to check your glucose now, after the workout.')}</span></div>
-      <label for="glucose-after" style="font-weight:700">Glycémie après la séance (mg/dL, optionnel)</label>
-      <input id="glucose-after" class="big-input" type="number" inputmode="numeric" min="20" max="600" placeholder="—" style="margin-top:8px">
-      <div id="after-alert"></div>
     </div>
     <button class="btn" id="session-save">Enregistrer la séance</button>`;
   let ressenti = '';
@@ -2616,25 +2231,15 @@ function finishPlayer(){
   }));
   ensureDialogFocus($('#session-sheet'));
   $('#session-save').addEventListener('click', ()=>{
-    const parsed = parseSportGlucose($('#glucose-after').value);
-    if(parsed.invalid){
-      $('#after-alert').innerHTML = sportGlucoseErrorHtml();
-      $('#glucose-after').focus();
-      return;
-    }
-    const after = parsed.value;
     pendingSessionSave = null;
-    if(after) addMeasure(after, 'apres', 'Après séance : ' + s.titre, 'seance');
     state.sessions.push({
       id:uid(), sessionId:s.id, titre:s.titre, date:new Date().toISOString(),
-      dureeMin, ressenti, glycemieAvant:glucoseBefore, glycemieApres:after,
-      updatedAt:Date.now()
+      dureeMin, ressenti, updatedAt:Date.now()
     });
     save();
     closeSessionSheet();
-    renderWeek(); renderSessionHistory(); renderGlucose();
+    renderWeek(); renderSessionHistory();
     toast('Séance enregistrée');
-    if(after && (after < 70 || after > 300)) showTab('glycemie');
   });
 }
 function closeSessionSheet(){
@@ -2648,12 +2253,8 @@ function closeSessionSheet(){
    ou terminée mais pas encore enregistrée (sinon elle serait perdue). */
 function requestCloseSession(){
   if(player){
-    const msg = player.glucoseBefore
-      ? L('Quitter la séance en cours ? La séance ne sera pas enregistrée (ta glycémie d’avant séance, elle, l’est déjà).',
-          'Leave the workout in progress? The workout will not be saved (your pre-workout glucose already is).')
-      : L('Quitter la séance en cours ? Elle ne sera pas enregistrée.',
-          'Leave the workout in progress? It will not be saved.');
-    if(!confirm(msg)) return;
+    if(!confirm(L('Quitter la séance en cours ? Elle ne sera pas enregistrée.',
+      'Leave the workout in progress? It will not be saved.'))) return;
   }else if(pendingSessionSave){
     if(!confirm(L('Fermer sans enregistrer la séance terminée ? Elle sera perdue.',
       'Close without saving the finished workout? It will be lost.'))) return;
@@ -2688,11 +2289,8 @@ function dayCarbs(day){
 }
 function renderSummary(){
   const box = $('#home-summary'); if(!box) return;
-  const last = state.measures.length
-    ? [...state.measures].sort((a,b)=> new Date(b.date)-new Date(a.date))[0] : null;
   const today = (new Date().getDay()+6)%7;
   box.innerHTML = `
-    <button data-go="glycemie"><span class="summary-icon" aria-hidden="true">${ICONS.glycemie}</span><span class="lab">Dernière mesure au doigt</span><span class="num">${last ? esc(last.valeur) + ' mg/dL' : '—'}</span>${last ? glucoseStateHtml(last.valeur) : ''}</button>
     <button data-go="planning"><span class="summary-icon" aria-hidden="true">${ICONS.planning}</span><span class="lab">Glucides prévus aujourd'hui</span><span class="num">${fmtNum(dayCarbs(today))} g</span></button>`;
   box.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', ()=>showTab(b.dataset.go)));
 }
@@ -2979,11 +2577,9 @@ function renderShopping(){
 }
 function maybeOnboarding(){
   if(state.onboarded) return;
-  $('#ob-type').value = state.profile.type;
   openDialog($('#onboarding'));
 }
 $('#ob-start').addEventListener('click', ()=>{
-  state.profile.type = $('#ob-type').value;
   state.onboarded = true;
   save();
   closeDialog($('#onboarding'));
@@ -2992,228 +2588,12 @@ $('#ob-start').addEventListener('click', ()=>{
 });
 
 
-/* ============ Rapport pour le médecin ============ */
 const GC_WIDGET = !!document.getElementById('rg-app');
-const DIABETES_TYPE_LABELS = {type1:'Type 1',type2:'Type 2',prediabete:'Prédiabète',gestationnel:'Gestationnel'};
-let reportDays = 14;
-
-function reportDateFr(d){
-  return d.toLocaleDateString(locale(),{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-}
-function reportShortDateFr(d){
-  return d.toLocaleDateString(locale(),{day:'2-digit',month:'2-digit',year:'numeric'});
-}
-function reportNumber(v, digits){
-  if(v === null || v === undefined || !isFinite(v)) return '—';
-  const n = Number(v.toFixed(digits === undefined ? 1 : digits));
-  return new Intl.NumberFormat(locale(),{maximumFractionDigits:digits===undefined?1:digits}).format(n);
-}
-function buildDoctorReport(days, now){
-  const period = [7,14,30].includes(Number(days)) ? Number(days) : 14;
-  const end = now instanceof Date ? new Date(now) : new Date();
-  const start = new Date(end);
-  start.setHours(0,0,0,0);
-  start.setDate(start.getDate() - (period - 1));
-  const inPeriod = item => {
-    const t = new Date(item && item.date).getTime();
-    return isFinite(t) && t >= start.getTime() && t <= end.getTime();
-  };
-  const measures = (state.measures || [])
-    .filter(m => inPeriod(m) && isFinite(Number(m.valeur)))
-    .map(m => Object.assign({}, m, {valeur:Number(m.valeur)}))
-    .sort((a,b) => new Date(a.date) - new Date(b.date));
-  const sessions = (state.sessions || []).filter(inPeriod)
-    .sort((a,b) => new Date(a.date) - new Date(b.date));
-  const values = measures.map(m => m.valeur);
-  const sum = values.reduce((a,b) => a+b, 0);
-  const inRange = measures.filter(m => m.valeur >= state.profile.targetMin && m.valeur <= state.profile.targetMax).length;
-  const moments = {};
-  Object.keys(MOMENTS).forEach(key => {
-    const list = measures.filter(m => m.moment === key);
-    moments[key] = {
-      count:list.length,
-      average:list.length ? list.reduce((a,m) => a+m.valeur,0) / list.length : null
-    };
-  });
-  return {
-    days:period, start, end, measures, sessions,
-    profile:Object.assign({}, state.profile),
-    count:measures.length,
-    average:measures.length ? sum / measures.length : null,
-    min:measures.length ? Math.min.apply(null, values) : null,
-    max:measures.length ? Math.max.apply(null, values) : null,
-    inRange,
-    inRangePct:measures.length ? 100 * inRange / measures.length : null,
-    below70:measures.filter(m => m.valeur < 70).length,
-    above180:measures.filter(m => m.valeur > 180).length,
-    above250:measures.filter(m => m.valeur > 250).length,
-    moments,
-    sessionMinutes:sessions.reduce((a,s) => a + (Number(s.dureeMin) || 0), 0)
-  };
-}
-function doctorReportText(report){
-  const r = report || buildDoctorReport(reportDays);
-  const lines = [
-    'GlucoCuisine — Rapport pour le médecin',
-    'Période : ' + reportDateFr(r.start) + ' au ' + reportDateFr(r.end) + ' (' + r.days + ' jours)',
-    'Profil : ' + (DIABETES_TYPE_LABELS[r.profile.type] || r.profile.type || 'Non renseigné'),
-    'Plage cible renseignée dans l’application : ' + r.profile.targetMin + '–' + r.profile.targetMax + ' mg/dL',
-    '',
-    'RÉSUMÉ DES MESURES AU DOIGT (saisie manuelle)',
-    'Nombre de mesures : ' + r.count,
-    'Moyenne : ' + (r.average === null ? '—' : reportNumber(r.average) + ' mg/dL'),
-    'Minimum : ' + (r.min === null ? '—' : r.min + ' mg/dL'),
-    'Maximum : ' + (r.max === null ? '—' : r.max + ' mg/dL'),
-    'Temps dans la plage cible : ' + (r.inRangePct === null ? '—' : reportNumber(r.inRangePct) + ' % (' + r.inRange + '/' + r.count + ')'),
-    'Mesures sous 70 mg/dL : ' + r.below70,
-    'Mesures au-dessus de 180 mg/dL : ' + r.above180,
-    'Mesures au-dessus de 250 mg/dL : ' + r.above250,
-    '',
-    'MOYENNES PAR MOMENT'
-  ];
-  Object.keys(MOMENTS).forEach(key => {
-    const m = r.moments[key];
-    lines.push(MOMENTS[key] + ' : ' + (m.average === null ? '—' : reportNumber(m.average) + ' mg/dL') + ' (' + m.count + ' mesure' + (m.count > 1 ? 's' : '') + ')');
-  });
-  lines.push('', 'MESURES AU DOIGT (ordre chronologique)');
-  if(!r.measures.length) lines.push('Aucune mesure sur la période.');
-  r.measures.forEach(m => {
-    const d = new Date(m.date);
-    lines.push(reportShortDateFr(d) + ' | ' + fmtTime(m.date) + ' | ' + (MOMENTS[m.moment] || m.moment || 'Moment non renseigné') + ' | ' + m.valeur + ' mg/dL' + (m.note ? ' | Note : ' + m.note : ''));
-  });
-  lines.push('', 'SÉANCES DE SPORT (' + r.sessions.length + ' séance' + (r.sessions.length > 1 ? 's' : '') + ', ' + r.sessionMinutes + ' min au total)');
-  if(!r.sessions.length) lines.push('Aucune séance enregistrée sur la période.');
-  r.sessions.forEach(s => {
-    const details = [];
-    if(s.dureeMin) details.push(s.dureeMin + ' min');
-    if(s.ressenti) details.push('ressenti : ' + feelingLabel(s.ressenti));
-    if(s.glycemieAvant) details.push('glycémie avant : ' + s.glycemieAvant + ' mg/dL');
-    if(s.glycemieApres) details.push('glycémie après : ' + s.glycemieApres + ' mg/dL');
-    lines.push(reportShortDateFr(new Date(s.date)) + ' | ' + fmtTime(s.date) + ' | ' + (sessionTitleFor(s) || 'Séance') + (details.length ? ' | ' + details.join(' · ') : ''));
-  });
-  lines.push(
-    '',
-    'Notes : les valeurs nutritionnelles éventuellement associées aux recettes dans GlucoCuisine sont des estimations. Ce rapport présente uniquement les données saisies dans l’application ; il ne remplace pas un avis médical.'
-  );
-  return lines.map(line=>{ const t = trText(line.replace(/(\d{4}) au (?=[A-ZÀ-Ÿ])/g,'$1 to ')); return currentLang()==='en' ? t.replace(/ : /g,': ') : t; }).join('\n');
-}
-function doctorReportHtml(report){
-  const r = report || buildDoctorReport(reportDays);
-  const summary = [
-    ['Mesures', r.count],
-    ['Moyenne', r.average === null ? '—' : reportNumber(r.average) + ' mg/dL'],
-    ['Minimum / maximum', r.min === null ? '—' : r.min + ' / ' + r.max + ' mg/dL'],
-    ['Dans la plage cible', r.inRangePct === null ? '—' : reportNumber(r.inRangePct) + ' %'],
-    ['Sous 70 mg/dL', r.below70],
-    ['Au-dessus de 180 mg/dL', r.above180],
-    ['Au-dessus de 250 mg/dL', r.above250],
-    ['Séances de sport', r.sessions.length + ' · ' + r.sessionMinutes + ' min']
-  ];
-  const momentRows = Object.keys(MOMENTS).map(key => {
-    const m = r.moments[key];
-    return '<tr><td>' + esc(MOMENTS[key]) + '</td><td>' + m.count + '</td><td>' +
-      (m.average === null ? '—' : reportNumber(m.average) + ' mg/dL') + '</td></tr>';
-  }).join('');
-  const measureRows = r.measures.length ? r.measures.map(m =>
-    '<tr><td>' + esc(reportShortDateFr(new Date(m.date))) + '</td><td>' + esc(fmtTime(m.date)) +
-    '</td><td>' + esc(MOMENTS[m.moment] || m.moment || 'Non renseigné') + '</td><td><strong>' +
-    esc(m.valeur) + ' mg/dL</strong></td><td data-no-i18n>' + esc(m.note || '') + '</td></tr>'
-  ).join('') : '<tr><td colspan="5">Aucune mesure sur la période.</td></tr>';
-  const sessionRows = r.sessions.length ? r.sessions.map(s => {
-    const details = [];
-    if(s.ressenti) details.push('Ressenti : ' + feelingLabel(s.ressenti));
-    if(s.glycemieAvant) details.push('Avant : ' + s.glycemieAvant + ' mg/dL');
-    if(s.glycemieApres) details.push('Après : ' + s.glycemieApres + ' mg/dL');
-    return '<tr><td>' + esc(reportShortDateFr(new Date(s.date))) + '</td><td>' + esc(fmtTime(s.date)) +
-      '</td><td>' + esc(sessionTitleFor(s) || 'Séance') + '</td><td>' + esc(s.dureeMin || 0) + ' min</td><td>' +
-      esc(details.join(' · ')) + '</td></tr>';
-  }).join('') : '<tr><td colspan="5">Aucune séance enregistrée sur la période.</td></tr>';
-  const html = '<div class="report-head"><h1>GlucoCuisine</h1><p><strong>Rapport pour le médecin</strong></p>' +
-    '<div class="report-meta"><span><strong>Période :</strong> ' + esc(reportDateFr(r.start)) + ' au ' + esc(reportDateFr(r.end)) + ' (' + r.days + ' jours)</span>' +
-    '<span><strong>Profil :</strong> ' + esc(DIABETES_TYPE_LABELS[r.profile.type] || r.profile.type || 'Non renseigné') + '</span>' +
-    '<span><strong>Plage cible renseignée :</strong> ' + esc(r.profile.targetMin) + '–' + esc(r.profile.targetMax) + ' mg/dL</span>' +
-    '<span><strong>Rapport généré le :</strong> ' + esc(reportDateFr(new Date())) + '</span></div></div>' +
-    '<h2>Résumé — mesures au doigt</h2><div class="report-summary">' +
-    summary.map(x => '<div><strong>' + esc(x[1]) + '</strong>' + esc(x[0]) + '</div>').join('') + '</div>' +
-    '<p>Temps dans la plage cible : ' + (r.inRangePct === null ? '—' : reportNumber(r.inRangePct) + ' % (' + r.inRange + ' mesure' + (r.inRange > 1 ? 's' : '') + ' sur ' + r.count + ')') + '.</p>' +
-    '<h2>Moyennes par moment (mesures au doigt)</h2><table><thead><tr><th>Moment</th><th>Mesures</th><th>Moyenne</th></tr></thead><tbody>' + momentRows + '</tbody></table>' +
-    '<h2>Mesures au doigt</h2><table><thead><tr><th>Date</th><th>Heure</th><th>Moment</th><th>Glycémie</th><th>Note</th></tr></thead><tbody>' + measureRows + '</tbody></table>' +
-    '<h2>Séances de sport</h2><table><thead><tr><th>Date</th><th>Heure</th><th>Séance</th><th>Durée</th><th>Détails saisis</th></tr></thead><tbody>' + sessionRows + '</tbody></table>' +
-    '<div class="report-note"><strong>Notes :</strong> les valeurs nutritionnelles éventuellement associées aux recettes dans GlucoCuisine sont des estimations. Ce rapport présente uniquement les données saisies dans l’application ; il ne remplace pas un avis médical.</div>';
-  if(currentLang() === 'en'){
-    const holder = document.createElement('div');
-    holder.innerHTML = html;
-    translateDom(holder);
-    return holder.innerHTML;
-  }
-  return html;
-}
-function downloadDoctorReportText(){
-  const report = buildDoctorReport(reportDays);
-  download(L('glucocuisine-rapport-medecin-','glucocuisine-doctor-report-') + report.days + L('-jours.txt','-days.txt'), doctorReportText(report), 'text/plain;charset=utf-8');
-  const status = $('#doctor-report-status');
-  if(status) status.textContent = 'Rapport texte de ' + report.days + ' jours téléchargé.';
-}
-async function shareOrDownloadDoctorReport(){
-  const report = buildDoctorReport(reportDays);
-  const text = doctorReportText(report);
-  const status = $('#doctor-report-status');
-  if(navigator.share){
-    try{
-      await navigator.share({title:L('GlucoCuisine — Rapport pour le médecin','GlucoCuisine — Doctor report'), text});
-      if(status) status.textContent = 'Rapport de ' + report.days + ' jours partagé.';
-      return;
-    }catch(e){
-      if(e && e.name === 'AbortError'){
-        if(status) status.textContent = 'Partage annulé. Tu peux aussi télécharger le rapport en texte.';
-        return;
-      }
-    }
-  }
-  downloadDoctorReportText();
-}
-function initDoctorReport(){
-  $$('#doctor-report-card [data-report-days]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      reportDays = Number(btn.dataset.reportDays) || 14;
-      $$('#doctor-report-card [data-report-days]').forEach(b => {
-        const on = Number(b.dataset.reportDays) === reportDays;
-        b.classList.toggle('on', on);
-        b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      });
-      const status = $('#doctor-report-status');
-      if(status) status.textContent = 'Période choisie : ' + reportDays + ' jours.';
-    });
-  });
-  const main = $('#doctor-report');
-  if(main) main.addEventListener('click', async () => {
-    if(GC_WIDGET){ await shareOrDownloadDoctorReport(); return; }
-    const report = buildDoctorReport(reportDays);
-    const printBox = document.getElementById('print-report');
-    const status = $('#doctor-report-status');
-    if(printBox){ printBox.innerHTML = doctorReportHtml(report); printBox.removeAttribute('aria-hidden'); }
-    if(status) status.textContent = 'Dans la fenêtre d’impression, choisis « Enregistrer au format PDF » pour obtenir le fichier.';
-    try{ window.print(); }
-    catch(e){ downloadDoctorReportText(); }
-  });
-  const textBtn = $('#doctor-report-text');
-  if(textBtn) textBtn.addEventListener('click', downloadDoctorReportText);
-  const profileBtn = $('#doctor-report-profile');
-  if(profileBtn) profileBtn.addEventListener('click', () => {
-    showTab('glycemie');
-    const target = $('#doctor-report');
-    if(target) setTimeout(() => target.focus(), 50);
-  });
-}
-window.GlucoCuisineReport = {build:buildDoctorReport, text:doctorReportText, html:doctorReportHtml};
 
 /* ============ Profil ============ */
 function renderProfile(){
   const p = state.profile;
   const langSelect = $('#p-lang'); if(langSelect) langSelect.value = p.lang === 'en' ? 'en' : 'fr';
-  $('#p-type').value = p.type;
-  $('#p-target-min').value = p.targetMin;
-  $('#p-target-max').value = p.targetMax;
   $('#p-level').value = p.level;
   $('#p-limits').value = (p.lang==='en' && p.limits==='Dos fragile (hernies lombaires)') ? 'Fragile back (lumbar hernias)' : p.limits;
   const bigText = $('#p-big-text'); if(bigText) bigText.checked = !!p.bigText;
@@ -3221,32 +2601,13 @@ function renderProfile(){
   applyTextSize();
 }
 function bindProfile(){
-  const num = (id,key,min,max)=> {
-    $(id).addEventListener('change', e=>{
-      let v = parseInt(e.target.value,10);
-      if(isNaN(v)) v = DEFAULT_STATE.profile[key];
-      v = Math.min(max, Math.max(min, v));
-      e.target.value = v;
-      state.profile[key] = v;
-      if(state.profile.targetMin >= state.profile.targetMax){
-        if(key==='targetMin') state.profile.targetMax = v + 10;
-        else state.profile.targetMin = Math.max(40, v - 10);
-        renderProfile();
-      }
-      save(); renderGlucose(); drawChart(); renderRecipes(); renderPlanning(); renderSummary();
-      toast('Profil enregistré');
-    });
-  };
-  num('#p-target-min','targetMin',40,200);
-  num('#p-target-max','targetMax',80,400);
-  $('#p-type').addEventListener('change', e=>{ state.profile.type = e.target.value; save(); toast('Profil enregistré'); });
   $('#p-level').addEventListener('change', e=>{ state.profile.level = e.target.value; save(); toast('Profil enregistré'); });
   $('#p-limits').addEventListener('change', e=>{ const v=e.target.value.trim(); state.profile.limits = v==='Fragile back (lumbar hernias)' ? 'Dos fragile (hernies lombaires)' : v; save(); toast('Profil enregistré'); });
   const langSelect = $('#p-lang');
   if(langSelect) langSelect.addEventListener('change', e=>setLanguage(e.target.value,true));
   const bigText = $('#p-big-text');
   if(bigText) bigText.addEventListener('change', e=>{
-    state.profile.bigText = !!e.target.checked; save(); applyTextSize(); drawChart();
+    state.profile.bigText = !!e.target.checked; save(); applyTextSize();
     toast(L('Profil enregistré','Profile saved'));
   });
   const voiceCues = $('#p-voice-cues');
@@ -3267,18 +2628,6 @@ function download(filename, content, type){
 $('#export-json').addEventListener('click', ()=>{
   download(L('glucocuisine-donnees.json','glucocuisine-data.json'), JSON.stringify(state,null,2), 'application/json');
   toast('Export JSON téléchargé');
-});
-$('#export-csv').addEventListener('click', ()=>{
-  const rows = [currentLang()==='en' ? ['date','time','value_mg_dl','moment','note'] : ['date','heure','valeur_mg_dl','moment','note']];
-  [...state.measures].sort((a,b)=> new Date(a.date)-new Date(b.date)).forEach(m=>{
-    const d = new Date(m.date);
-    rows.push([
-      d.toLocaleDateString(locale()), fmtTime(m.date), m.valeur,
-      MOMENTS[m.moment]||m.moment, '"' + String(m.note||'').replace(/"/g,'""') + '"'
-    ]);
-  });
-  download(L('glycemie.csv','glucose.csv'), rows.map(r=>r.join(currentLang()==='en'?',':';')).join('\n'), 'text/csv;charset=utf-8');
-  toast('Export CSV téléchargé');
 });
 $('#delete-data').addEventListener('click', ()=>{ deleteAllData(); });
 
@@ -3353,7 +2702,7 @@ async function signOutAccount(){
 function authHeaderHtml(){
   return '<img class="auth-logo" src="logo.png" alt="Logo GlucoCuisine">' +
     '<h1>GlucoCuisine</h1>' +
-    '<p class="auth-tagline">Recettes · Sport · Glycémie</p>';
+    '<p class="auth-tagline">Recettes · Planning · Sport</p>';
 }
 function renderAuthScreen(force){
   const screen = $('#auth-screen');
@@ -3438,7 +2787,7 @@ function renderAccount(force){
       '<h3>Compte</h3>' +
       '<p style="margin:0">Connecté avec <strong>' + esc(fbUser.email || '') + '</strong></p>' +
       '<p class="acc-status"><span class="acc-dot' + ((navigator.onLine && !syncError) ? ' ok' : '') + '"></span>' + esc(syncStatusText()) + '</p>' +
-      '<p class="small muted" style="margin:0 0 12px">Tes recettes, ton planning et tes mesures sont sauvegardés dans le cloud et retrouvés sur tes autres appareils.</p>' +
+      '<p class="small muted" style="margin:0 0 12px">Tes recettes, ton planning et tes séances sont sauvegardés dans le cloud et retrouvés sur tes autres appareils.</p>' +
       '<button class="btn secondary" id="acc-logout" type="button">Se déconnecter</button>' +
       '<div class="acc-bio" id="acc-bio"></div>';
     $('#acc-logout').addEventListener('click', signOutAccount);
@@ -3485,7 +2834,6 @@ function mergeStates(local, cloud){
     });
     return [...seen.values()];
   };
-  base.measures = unionById(local.measures, cloud.measures);
   base.sessions = unionById(local.sessions, cloud.sessions);
   base.favorites = [...new Set([...(local.favorites || []), ...(cloud.favorites || [])])];
   base.favAt = mergeFavAt(local.favAt, cloud.favAt);
@@ -3502,8 +2850,8 @@ function mergeStates(local, cloud){
 function rerenderAll(){
   if(typeof applyLanguage === 'function') applyLanguage(false);
   applyTheme(); applyTextSize(); resetRecipeFilterState(); renderRecipes(); renderSummary(); renderPlanning();
-  renderSessions(); renderWeek(); renderSessionHistory(); renderGlucose();
-  renderProfile(); drawChart(); renderAccount(true);
+  renderSessions(); renderWeek(); renderSessionHistory();
+  renderProfile(); renderAccount(true);
   if(state.onboarded) $('#onboarding').classList.add('hidden');
   else maybeOnboardingAfterEntry();
 }
@@ -3660,16 +3008,15 @@ function ensureStateForUid(uid){
 async function deleteAllData(){
   const loggedIn = !!(fbUser && fbDb);
   const confirmText = loggedIn
-    ? L('Supprimer toutes tes données (mesures au doigt, séances, favoris, profil) sur cet appareil ET dans le cloud ? C’est définitif. Ton compte (e-mail et mot de passe) est conservé, seules les données sont supprimées.',
-        'Delete all your data (fingerstick readings, workouts, favorites, profile) on this device AND in the cloud? This is permanent. Your account (email and password) is kept; only the data is deleted.')
-    : L('Supprimer toutes tes données (mesures au doigt, séances, favoris, profil) sur cet appareil ? C’est définitif.' +
+    ? L('Supprimer toutes tes données (séances, favoris, profil) sur cet appareil ET dans le cloud ? C’est définitif. Ton compte (e-mail et mot de passe) est conservé, seules les données sont supprimées.',
+        'Delete all your data (workouts, favorites, profile) on this device AND in the cloud? This is permanent. Your account (email and password) is kept; only the data is deleted.')
+    : L('Supprimer toutes tes données (séances, favoris, profil) sur cet appareil ? C’est définitif.' +
         (state.ownerUid ? ' Tu n’es pas connecté : la copie cloud de ton compte, si elle existe, ne sera pas supprimée. Connecte-toi d’abord pour la supprimer aussi.' : ''),
-        'Delete all your data (fingerstick readings, workouts, favorites, profile) on this device? This is permanent.' +
+        'Delete all your data (workouts, favorites, profile) on this device? This is permanent.' +
         (state.ownerUid ? ' You are not signed in: your account’s cloud copy, if any, will not be deleted. Sign in first to delete it too.' : ''));
   if(!confirm(confirmText)) return;
   const now = Date.now();
   const deleted = mergeDeleted(state.deleted, null);
-  (state.measures || []).forEach(m => { deleted.measures[m.id] = Math.max(now, datedItemTs(m) + 1); });
   (state.sessions || []).forEach(s => { deleted.sessions[s.id] = Math.max(now, datedItemTs(s) + 1); });
   (state.favorites || []).forEach(id => { deleted.favorites[id] = Math.max(now, ((state.favAt || {})[id] || 0) + 1); });
   const keepProfile = Object.assign({}, DEFAULT_STATE.profile, {
@@ -3689,7 +3036,7 @@ async function deleteAllData(){
   persistLocal();
   if(typeof applyLanguage === 'function') applyLanguage(false);
   applyTheme(); applyTextSize(); resetRecipeFilterState(); renderRecipes(); renderSummary(); renderPlanning(); renderSessions();
-  renderWeek(); renderSessionHistory(); renderGlucose(); renderProfile(); drawChart(); maybeOnboarding();
+  renderWeek(); renderSessionHistory(); renderProfile(); maybeOnboarding();
 
   let cloudMsg = '';
   if(loggedIn){
@@ -5264,7 +4611,7 @@ const SESSION_EN = {
     duree: "10 min",
     niveau: "Easy",
     materiel: "None",
-    desc: "10 minutes of walking after your main meal: simple, and it helps limit the blood sugar spike.",
+    desc: "10 minutes of walking after your main meal: simple, gentle and good for digestion.",
     steps: [
       {nom: "Gentle walk", detail: "Start slowly, breathing through your nose."},
       {nom: "Moderate-pace walk", detail: "You are breathing harder but can still speak in short sentences."},
@@ -5379,13 +4726,13 @@ const SESSION_EN = {
 
 /* ============ Français / English ============ */
 const I18N_EN = {
-  "Saisie manuelle de tes mesures au doigt.":"Manual entry of your fingerstick readings.",
+  
   "Installe GlucoCuisine sur ton écran d’accueil pour l’ouvrir comme tes autres applications.":
     "Install GlucoCuisine on your home screen to open it like your other apps.",
-  "GlucoCuisine — recettes, glycémie, sport":"GlucoCuisine — recipes, glucose, exercise",
+  "GlucoCuisine — recettes, planning, sport":"GlucoCuisine — recipes, meal plan, exercise",
   "GlucoCuisine — test":"GlucoCuisine — test",
-  "Des idées simples, des glucides clairs, un suivi tranquille.":"Simple ideas, clear carb counts, calm tracking.",
-  "Recettes":"Recipes","Planning":"Meal plan","Sport":"Exercise","Glycémie":"Glucose","Profil":"Profile",
+  
+  "Recettes":"Recipes","Planning":"Meal plan","Sport":"Exercise","Profil":"Profile",
   "Navigation principale":"Main navigation","Fermer":"Close","Retour":"Back","Annuler":"Cancel","Enregistrer":"Save",
   "Rechercher une recette ou un ingrédient":"Search for a recipe or ingredient",
   "Rechercher une recette ou un ingrédient…":"Search for a recipe or ingredient…",
@@ -5427,25 +4774,24 @@ const I18N_EN = {
     "No workout recorded yet. The first one, even a short one, already counts.",
   "Planifier":"Schedule","Planifier une séance":"Schedule a workout","Date":"Date",
   "Séances planifiées":"Scheduled workouts","Retirer cette séance planifiée":"Remove this scheduled workout",
-  "Ton journal, sans jugement : juste des repères.":"Your journal, without judgment: just reference points.",
-  "Nouvelle mesure":"New reading","Valeur (mg/dL)":"Value (mg/dL)","Note (optionnel)":"Note (optional)",
+  
+  "Note (optionnel)":"Note (optional)",
   "Ex. après le déjeuner, marche 15 min…":"E.g. after lunch, 15-min walk…",
-  "À jeun":"Fasting","Avant repas":"Before meal","Après repas":"After meal","Avant coucher":"Bedtime","Autre":"Other",
-  "Enregistrer la mesure":"Save reading","Évolution":"Trend","Dernières mesures":"Latest readings",
-  "Supprimer cette mesure":"Delete this reading","Aucune mesure pour l'instant.":
-    "No readings yet.","Aucune mesure pour l’instant.":"No readings yet.",
-  "Moyenne":"Average","Dans la plage":"In range","Minimum":"Minimum","Maximum":"Maximum",
-  "mesures":"readings","mesure":"reading","sur 7 jours":"over 7 days","sur 14 jours":"over 14 days","sur 30 jours":"over 30 days",
+  "Autre":"Other",
+  
+  
+  
+  "sur 7 jours":"over 7 days","sur 14 jours":"over 14 days","sur 30 jours":"over 30 days",
   "7 jours":"7 days","14 jours":"14 days","30 jours":"30 days",
-  "Rapport pour le médecin":"Doctor report","Période":"Period",
+  "Période":"Period",
   "Imprimer / PDF":"Print / PDF","Télécharger le texte":"Download text","Partager":"Share",
   "Un résumé clair à montrer ou à envoyer à ton médecin.":"A clear summary to show or send to your doctor.",
   "Tes informations et tes réglages.":"Your information and settings.",
-  "Compte et synchronisation":"Account and sync","Profil santé":"Health profile",
+  "Compte et synchronisation":"Account and sync",
   "Langue / Language":"Language / Langue","Français":"Français","English":"English",
-  "Type de diabète":"Diabetes type","Type 1":"Type 1","Type 2":"Type 2","Prédiabète":"Prediabetes","Gestationnel":"Gestational",
-  "Plage cible — minimum (mg/dL)":"Target range — minimum (mg/dL)",
-  "Plage cible — maximum (mg/dL)":"Target range — maximum (mg/dL)",
+  
+  
+  
   "Niveau d'activité":"Activity level","Niveau d’activité":"Activity level",
   "Débutant":"Beginner","Intermédiaire":"Intermediate","Confirmé":"Advanced",
   "Limites à respecter (dos, genoux…)":"Limits to respect (back, knees…)",
@@ -5454,16 +4800,13 @@ const I18N_EN = {
 
   "Séance de sport":"Workout","Heure":"Time",
   "Données":"Data","Exporter mes données (JSON)":"Export my data (JSON)",
-  "Exporter la glycémie (CSV)":"Export glucose (CSV)","Supprimer toutes mes données":"Delete all my data",
+  "Supprimer toutes mes données":"Delete all my data",
   "À propos":"About",
-  "GlucoCuisine t'aide à organiser tes repas, ton activité et ton suivi. Elle ne remplace ni un médecin, ni un traitement, et ne calcule aucune dose d'insuline. En cas de malaise ou de valeur inhabituelle, suis ton plan habituel et demande un avis médical.":
-    "GlucoCuisine helps you organize your meals, activity and tracking. It does not replace a doctor or treatment, and it does not calculate any insulin dose. If you feel unwell or see an unusual value, follow your usual plan and seek medical advice.",
-  "GlucoCuisine t’aide à organiser tes repas, ton activité et ton suivi. Elle ne remplace ni un médecin, ni un traitement, et ne calcule aucune dose d’insuline. En cas de malaise ou de valeur inhabituelle, suis ton plan habituel et demande un avis médical.":
-    "GlucoCuisine helps you organize your meals, activity and tracking. It does not replace a doctor or treatment, and it does not calculate any insulin dose. If you feel unwell or see an unusual value, follow your usual plan and seek medical advice.",
+  
+  
   "Bienvenue sur GlucoCuisine":"Welcome to GlucoCuisine",
-  "Recettes avec glucides, planning, sport à la maison et journal de glycémie — au même endroit, sans publicité.":
-    "Recipes with carb counts, meal planning, home exercise and a glucose journal — all in one place, with no ads.",
-  "Ton type de diabète":"Your diabetes type","Commencer":"Get started",
+  
+  "Commencer":"Get started",
   "Tu pourras changer tout ça dans Profil.":"You can change all of this in Profile.",
   "Application verrouillée":"App locked",
   "Déverrouille avec ton visage ou ton empreinte pour continuer.":"Unlock with your face or fingerprint to continue.",
@@ -5487,16 +4830,24 @@ const I18N_EN = {
   "Plus tard":"Later","Installer":"Install","Ne plus proposer":"Don’t show again",
 
 
-  "Temps dans la plage":"Time in range",
-  "Lectures":"Readings",
-  "Stable":"Steady",
+  
+  
+  
   "Lun":"Mon","Mar":"Tue","Mer":"Wed","Jeu":"Thu","Ven":"Fri","Sam":"Sat","Dim":"Sun",
   "Lundi":"Monday","Mardi":"Tuesday","Mercredi":"Wednesday","Jeudi":"Thursday","Vendredi":"Friday","Samedi":"Saturday","Dimanche":"Sunday",
   "janvier":"January","février":"February","mars":"March","avril":"April","mai":"May","juin":"June",
   "juillet":"July","août":"August","septembre":"September","octobre":"October","novembre":"November","décembre":"December"
 };
 Object.assign(I18N_EN,{
-  "Recettes · Sport · Glycémie":"Recipes · Exercise · Glucose",
+  "Recettes · Planning · Sport":"Recipes · Meal plan · Exercise",
+  "Des recettes adaptées pour toute la famille, un planning de repas et du sport à la maison.":
+    "Adapted recipes for the whole family, a meal plan and home exercise.",
+  "Cette application ne remplace pas l'avis d'un professionnel de santé. Les valeurs nutritionnelles des recettes sont des estimations.":
+    "This app does not replace the advice of a healthcare professional. Recipe nutrition values are estimates.",
+  "cette application ne remplace pas l'avis d'un professionnel de santé, ni un traitement. Les valeurs nutritionnelles des recettes sont des estimations ; en cas de doute sur l'alimentation ou l'activité, demande l'avis d'un professionnel de santé.":
+    "this app does not replace the advice of a healthcare professional or a treatment. Recipe nutrition values are estimates; if in doubt about food or activity, ask a healthcare professional for advice.",
+  "Exporte tes données ou supprime tout de cet appareil. Si tu es connecté, la suppression est aussi synchronisée.":
+    "Export your data or delete everything from this device. If you are signed in, the deletion is also synced.",
   "Glucides max / portion":"Max carbs / serving","Sans limite":"No limit",
   "Trier":"Sort","Ordre habituel":"Usual order","Glucides croissants":"Lowest carbs first","Temps croissant":"Quickest first",
   "Chercher une recette ou un ingrédient":"Search for a recipe or ingredient",
@@ -5527,60 +4878,46 @@ Object.assign(I18N_EN,{
   "3 séances si récupération bonne":"3 sessions if recovery is good",
   "Intensité modérée : tu respires plus fort mais tu peux encore parler en phrases courtes. Si tu restes assis longtemps, lève-toi 2-3 minutes toutes les 30 minutes.":
     "Moderate intensity: you breathe harder but can still speak in short sentences. If you sit for a long time, stand up for 2–3 minutes every 30 minutes.",
-  "Historique":"History","Journal de glycémie":"Glucose journal",
-  "Nouvelle mesure (mg/dL)":"New reading (mg/dL)","Mesures au doigt":"Fingerstick readings",
+  "Historique":"History",
+  
 
-  "Moyenne au doigt, 7 jours (mg/dL)":"Fingerstick average, 7 days (mg/dL)",
-  "Dans la plage cible":"In target range","Mesures au doigt au total":"Total fingerstick readings",
-  "14 derniers jours · bande verte = ta plage cible":"Last 14 days · green band = your target range",
+  
+  
+  
 
 
-  "Rapport":"Report","(ou":"(or","Exporter":"Export",
+  "(ou":"(or","Exporter":"Export",
   "), puis choisis la période à exporter.":"), then choose the period to export.",
   "Télécharge le fichier":"Download the file",", puis importe-le ici avec le bouton ci-dessous.":
     ", then import it here with the button below.",
-
-
-
-  "Choisis la période. Le rapport s’ouvre en version propre à imprimer : dans la fenêtre, choisis « Enregistrer au format PDF ».":
-    "Choose the period. The report opens in a clean printable version: in the print window, choose “Save as PDF.”",
-  "Rapport pour le médecin (PDF)":"Doctor report (PDF)",
-  "Télécharger le rapport en texte":"Download the report as text",
-  "Historique — mesures au doigt":"History — fingerstick readings",
-  "Plage cible min (mg/dL)":"Target range min (mg/dL)","Plage cible max (mg/dL)":"Target range max (mg/dL)",
+  
+  
   "Niveau sportif":"Fitness level","Actif":"Active","Limitations physiques":"Physical limitations",
   "Mes données":"My data",
-  "Exporte tes données, génère le rapport pour ton médecin ou supprime tout de cet appareil. Si tu es connecté, la suppression est aussi synchronisée.":
-    "Export your data, generate the report for your doctor, or delete everything from this device. If you are signed in, the deletion is also synced.",
-  "Exporter (JSON)":"Export (JSON)","Glycémie au doigt (CSV)":"Fingerstick glucose (CSV)",
+  
+  "Exporter (JSON)":"Export (JSON)",
 
   "Supprimer mes données":"Delete my data","Important :":"Important:",
-  "cette application ne remplace pas l'avis d'un professionnel de santé, ni ton traitement. La plage cible est à fixer avec ton médecin. Après un épisode de glycémie très élevée, reprends le sport progressivement et demande l'avis de l'équipe qui te suit.":
-    "this app does not replace the advice of a healthcare professional or your treatment. Your target range should be set with your doctor. After an episode of very high glucose, resume exercise gradually and ask the team caring for you for advice.",
-  "cette application ne remplace pas l’avis d’un professionnel de santé, ni ton traitement. La plage cible est à fixer avec ton médecin. Après un épisode de glycémie très élevée, reprends le sport progressivement et demande l’avis de l’équipe qui te suit.":
-    "this app does not replace the advice of a healthcare professional or your treatment. Your target range should be set with your doctor. After an episode of very high glucose, resume exercise gradually and ask the team caring for you for advice.",
+  
+  
   "GlucoCuisine verrouillée":"GlucoCuisine locked",
   "Déverrouille avec Face ID ou ton empreinte pour voir tes données.":
     "Unlock with Face ID or your fingerprint to see your data.",
   "Utiliser mon mot de passe":"Use my password",
-  "Des recettes adaptées, un planning de repas, du sport à la maison et le suivi de ta glycémie.":
-    "Adapted recipes, a meal plan, home exercise and glucose tracking.",
+  
   "Ton profil":"Your profile",
-  "Cette application ne remplace pas l'avis d'un professionnel de santé. Fixe ta plage cible avec lui.":
-    "This app does not replace the advice of a healthcare professional. Set your target range with them.",
-  "Cette application ne remplace pas l’avis d’un professionnel de santé. Fixe ta plage cible avec lui.":
-    "This app does not replace the advice of a healthcare professional. Set your target range with them.",
+  
+  
   "Basculer le thème clair / sombre":"Toggle light / dark theme",
   "Chercher une recette ou un ingrédient…":"Search for a recipe or ingredient…",
-  "Type de repas":"Meal type","Note (optionnel) : repas, ressenti…":"Note (optional): meal, how you feel…",
-  "Graphique des mesures des 14 derniers jours":"Chart of readings from the last 14 days",
+  "Type de repas":"Meal type",
+  
 
-  "Période du rapport":"Report period","ex. dos fragile":"e.g. fragile back",
+  "ex. dos fragile":"e.g. fragile back",
   "Application verrouillée":"App locked","Bienvenue":"Welcome",
-  "Période :":"Period:","Profil :":"Profile:",
-  "Plage cible renseignée :":"Target range entered:",
-  "Rapport généré le :":"Report generated on:"
-});
+  
+  
+  });
 Object.assign(I18N_EN,{
   "Féculent":"Starch","Type de plat":"Dish type","Type":"Type","Autre féculent":"Other starch",
   "Sans féculent":"No starch","Origine":"Origin","Toutes les origines":"All origins",
@@ -5595,11 +4932,10 @@ Object.assign(I18N_EN,{
   "Valeurs estimées":"Estimated values","Par portion":"Per serving",
   "dont fibres":"of which fiber","Glucides nets":"Net carbs","Calories":"Calories",
   "Charge glycémique":"Glycemic load","Pourquoi ça marche :":"Why it works:",
-  "Valeur basse":"Low value","Valeur élevée":"High value",
-  "Entre une valeur entre 20 et 600 mg/dL.":"Enter a value between 20 and 600 mg/dL.",
-  "Aucune mesure pour le moment.":"No readings yet.","Ta première mesure apparaîtra ici.":
-    "Your first reading will appear here.",
-  "Supprimer cette mesure":"Delete this reading","Mesure supprimée":"Reading deleted",
+  
+  
+  
+  
   "Il y a 14 j":"14 days ago","Hier":"Yesterday","Aujourd'hui":"Today","Aujourd’hui":"Today",
 
 
@@ -5613,7 +4949,7 @@ Object.assign(I18N_EN,{
     "Start with the 10-minute walk after a meal.",
   "Supprimer cette séance":"Delete this workout","Séance supprimée":"Workout deleted",
   "Avant de commencer":"Before you start",
-  "Glycémie avant la séance (mg/dL, optionnel)":"Glucose before the workout (mg/dL, optional)",
+  
   "C'est parti":"Let's go","C’est parti":"Let's go","Étape":"Step","repos":"rest",
   "Ensuite :":"Next:","Dernier exercice":"Last exercise","Quitter":"Quit","Passer":"Skip",
   "Pause":"Pause","Reprendre":"Resume","Fait, suivant":"Done, next",
@@ -5621,11 +4957,11 @@ Object.assign(I18N_EN,{
   "Séance terminée":"Workout complete","Comment tu l'as ressentie ?":"How did it feel?",
   "Comment tu l’as ressentie ?":"How did it feel?",
   "Facile":"Easy","Modérée":"Moderate","Difficile":"Hard",
-  "Glycémie après la séance (mg/dL, optionnel)":"Glucose after the workout (mg/dL, optional)",
+  
   "Enregistrer la séance":"Save workout","Séance enregistrée":"Workout saved",
   "Quitter la séance en cours ? Elle ne sera pas enregistrée.":
     "Leave the current workout? It will not be saved.",
-  "Dernière mesure au doigt":"Latest fingerstick reading",
+  
   "Glucides prévus aujourd'hui":"Planned carbs today","Glucides prévus aujourd’hui":"Planned carbs today",
   "+ Choisir une recette":"+ Choose a recipe","Sport du jour":"Today's workout",
   "Retirer la séance du planning":"Remove workout from plan",
@@ -5639,46 +4975,45 @@ Object.assign(I18N_EN,{
   "Liste copiée":"List copied","Partage non disponible sur cet appareil":
     "Sharing is not available on this device",
   "Bienvenue dans GlucoCuisine":"Welcome to GlucoCuisine",
-  "Non renseigné":"Not specified","Moment non renseigné":"Moment not specified",
-  "RÉSUMÉ DES MESURES AU DOIGT (saisie manuelle)":"FINGERSTICK READINGS SUMMARY (manual entry)",
-  "Nombre de mesures :":"Number of readings:","Moyenne :":"Average:",
-  "Minimum :":"Minimum:","Maximum :":"Maximum:",
-  "Temps dans la plage cible :":"Time in target range:",
-  "Mesures sous 70 mg/dL :":"Readings below 70 mg/dL:",
-  "Mesures au-dessus de 180 mg/dL :":"Readings above 180 mg/dL:",
-  "Mesures au-dessus de 250 mg/dL :":"Readings above 250 mg/dL:",
-  "MOYENNES PAR MOMENT":"AVERAGES BY MOMENT",
+  
+  
+  
+  
+  
+  
+  
+  
+  
 
 
-  "Temps dans la plage 70–180 mg/dL :":"Time in the 70–180 mg/dL range:",
-  "Temps sous 70 mg/dL :":"Time below 70 mg/dL:",
-  "Temps au-dessus de 180 mg/dL :":"Time above 180 mg/dL:",
-  "Temps au-dessus de 250 mg/dL :":"Time above 250 mg/dL:",
+  
+  
+  
+  
 
-  "MESURES AU DOIGT (ordre chronologique)":"FINGERSTICK READINGS (chronological order)",
-  "Aucune mesure sur la période.":"No readings in this period.",
+  
+  
   "Aucune séance enregistrée sur la période.":"No workouts recorded in this period.",
-  "Résumé — mesures au doigt":"Summary — fingerstick readings",
-  "Minimum / maximum":"Minimum / maximum","Dans la plage cible":"In target range",
-  "Sous 70 mg/dL":"Below 70 mg/dL","Au-dessus de 180 mg/dL":"Above 180 mg/dL",
-  "Au-dessus de 250 mg/dL":"Above 250 mg/dL","Séances de sport":"Workouts",
-  "Moyennes par moment (mesures au doigt)":"Averages by moment (fingerstick readings)",
-  "Mesures":"Readings",
+  
+  
+  
+  "Séances de sport":"Workouts",
+  
+  
 
-  "Temps dans la plage 70–180 mg/dL":"Time in the 70–180 mg/dL range",
+  
 
 
 
-  "Heure":"Time","Détails saisis":"Details entered","Durée":"Duration","Séance":"Workout",
-  "Notes :":"Notes:",
-  "les valeurs nutritionnelles éventuellement associées aux recettes dans GlucoCuisine sont des estimations. Ce rapport présente uniquement les données saisies dans l’application ; il ne remplace pas un avis médical.":
-    "any nutrition values associated with recipes in GlucoCuisine are estimates. This report only presents data entered in the app; it does not replace medical advice.",
+  "Heure":"Time","Durée":"Duration","Séance":"Workout",
+  
+  
 
   "Les jours choisis, à l’heure choisie.":"On the chosen days, at the chosen time.",
-  "Pense à ta mesure du matin.":"Remember your morning reading.",
-  "Pense à ta mesure du soir.":"Remember your evening reading.",
+  
+  
   "C’est le moment prévu pour ta séance de sport.":"It's time for your scheduled workout.",
-  "Saisir la mesure":"Enter reading","Voir les séances":"See workouts",
+  "Voir les séances":"See workouts",
 
   "Plus tard":"Later",
 
@@ -5687,15 +5022,15 @@ Object.assign(I18N_EN,{
 
 
   "Profil enregistré":"Profile saved","Export JSON téléchargé":"JSON export downloaded",
-  "Export CSV téléchargé":"CSV export downloaded","Données supprimées":"Data deleted",
+  "Données supprimées":"Data deleted",
 
   "Compte":"Account","Connecté avec":"Signed in as","Se déconnecter":"Sign out",
   "Ton compte GlucoCuisine":"Your GlucoCuisine account",
-  "Connecte-toi pour retrouver tes recettes, ton planning et tes mesures sur tous tes téléphones.":
-    "Sign in to find your recipes, meal plan and readings on all your phones.",
+  "Connecte-toi pour retrouver tes recettes, ton planning et tes séances sur tous tes téléphones.":
+    "Sign in to find your recipes, meal plan and workouts on all your phones.",
   "Continuer sans compte":"Continue without an account","Chargement…":"Loading…","Connexion":"Sign in",
-  "Tes recettes, ton planning et tes mesures sont sauvegardés dans le cloud et retrouvés sur tes autres appareils.":
-    "Your recipes, meal plan and readings are saved in the cloud and available on your other devices.",
+  "Tes recettes, ton planning et tes séances sont sauvegardés dans le cloud et retrouvés sur tes autres appareils.":
+    "Your recipes, meal plan and workouts are saved in the cloud and available on your other devices.",
   "Déconnecté — tes données restent sur cet appareil":"Signed out — your data stays on this device",
   "La connexion au compte n'a pas pu se charger (réseau ?). Aucun souci : l'application marche entièrement sans compte, et tes données sont gardées sur cet appareil. Recharge la page quand tu seras en ligne pour te connecter et synchroniser.":
     "The account sign-in could not load (network?). No problem: the app works fully without an account, and your data is kept on this device. Reload the page when you are online to sign in and sync.",
@@ -5767,14 +5102,13 @@ Object.assign(I18N_EN,{
   "L’installation directe n’a pas abouti. Utilise le menu du navigateur pour ajouter l’app à l’écran d’accueil.":
     "Direct installation did not go through. Use the browser menu to add the app to your home screen.",
   "GlucoCuisine est installée.":"GlucoCuisine is installed.",
-  "Mesure ta glycémie avant et après la séance si tu peux : l'activité peut la faire baisser, parfois plusieurs heures après.":
-    "Check your glucose before and after the workout if you can: activity can lower it, sometimes several hours later.",
+  
   "Arrête la séance en cas de malaise, douleur thoracique, essoufflement inhabituel, vertiges ou confusion, et suis les consignes de ton médecin.":
     "Stop the workout if you feel unwell, have chest pain, unusual shortness of breath, dizziness or confusion, and follow your doctor's instructions.",
   "Protège ton dos : dos neutre, pas de charges lourdes, pas de torsions forcées, pas de sauts. Arrête si une douleur descend dans la jambe, ou en cas d'engourdissement ou de faiblesse.":
     "Protect your back: neutral spine, no heavy loads, no forced twisting, no jumping. Stop if pain travels down your leg, or if you have numbness or weakness.",
-  "Reprends progressivement, surtout après un épisode de glycémie très élevée. En cas de doute, demande l'avis de l'équipe qui te suit avant d'intensifier.":
-    "Resume gradually, especially after an episode of very high glucose. If in doubt, ask the team caring for you before increasing intensity."
+  "Reprends progressivement après une pause ou une maladie. En cas de doute, demande l'avis d'un professionnel de santé avant d'intensifier.":
+    "Resume gradually after a break or an illness. If in doubt, ask a healthcare professional before increasing intensity."
 });
 
 const I18N_PHRASES = [
@@ -5790,7 +5124,7 @@ const I18N_PHRASES = [
 
 
 
-  ["14 derniers jours · bande verte = ta plage cible","Last 14 days · green band = your target range"],
+  
 
 
 
@@ -5807,46 +5141,38 @@ const I18N_PHRASES = [
 
 
 
-  ["stable","steady"],
+  
   ["il y a ",""],
-  ["GlucoCuisine — Rapport pour le médecin","GlucoCuisine — Doctor report"],
-  ["Période : ","Period: "],["Profil : ","Profile: "],
-  ["Plage cible renseignée dans l’application : ","Target range entered in the app: "],
+  
+  
+  
 
 
 
   ["SÉANCES DE SPORT (","WORKOUTS ("],
   [" séances, "," workouts, "],[" séance, "," workout, "],
   [" min au total)"," min total)"],
-  ["ressenti : ","felt: "],["glycémie avant : ","glucose before: "],
-  ["glycémie après : ","glucose after: "],
+  ["ressenti : ","felt: "],
+  
   ["Ressenti : ","Felt: "],["Avant : ","Before: "],["Après : ","After: "],
-  ["Notes : les valeurs nutritionnelles éventuellement associées aux recettes dans GlucoCuisine sont des estimations. Ce rapport présente uniquement les données saisies dans l’application ; il ne remplace pas un avis médical.",
-   "Notes: any nutrition values associated with recipes in GlucoCuisine are estimates. This report only presents data entered in the app; it does not replace medical advice."],
-  ["Rapport texte de ","Text report for "],
-  [" jours téléchargé."," days downloaded."],
-  ["Rapport de ","Report for "],[" jours partagé."," days shared."],
-  ["Partage annulé. Tu peux aussi télécharger le rapport en texte.",
-   "Sharing cancelled. You can also download the report as text."],
-  ["Période choisie : ","Period chosen: "],[" jours."," days."],
-  ["Dans la fenêtre d’impression, choisis « Enregistrer au format PDF » pour obtenir le fichier.",
-   "In the print window, choose “Save as PDF” to get the file."],
+  [" jours."," days."],
+  
   ["E-mail de réinitialisation envoyé à ","Password reset email sent to "],
   ["Synchronisé à ","Synced at "],
 
-  ["mesure du matin","morning reading"],["mesure du soir","evening reading"],
+  
   ["séance de sport","workout"],
   ["Ajouté au planning : ","Added to meal plan: "],
-  ["Mesure enregistrée : ","Reading saved: "],
+  
   ["Séance planifiée le ","Workout scheduled for "],
   ["Avant séance : ","Before workout: "],["Après séance : ","After workout: "],
   ["Cocher ","Tick "],
-  ["Nombre de mesures : ","Number of readings: "],
-  ["Moyenne : ","Average: "],["Minimum : ","Minimum: "],["Maximum : ","Maximum: "],
-  ["Temps dans la plage cible : ","Time in target range: "],
-  ["Mesures sous 70 mg/dL : ","Readings below 70 mg/dL: "],
-  ["Mesures au-dessus de 180 mg/dL : ","Readings above 180 mg/dL: "],
-  ["Mesures au-dessus de 250 mg/dL : ","Readings above 250 mg/dL: "],
+  
+  
+  
+  
+  
+  
 
 
 
@@ -5858,19 +5184,13 @@ const I18N_PATTERNS = [
   [/^(\d+(?:[.,]\d+)?) g glucides \/ portion$/,"$1 g carbs / serving"],
   [/^(\d+) portions?$/,"$1 serving"],
   [/^Total \((\d+) portions?\)$/,"Total ($1 servings)"],
-  [/^Au doigt, dans la plage (\d+)-(\d+) \(7 jours\)$/,"Fingerstick, in range $1–$2 (7 days)"],
   [/^Cette semaine : (\d+) séances? · (\d+) min$/,"This week: $1 workouts · $2 min"],
   [/^Étape (\d+) \/ (\d+)( · repos)?$/,(m,a,b,c)=>"Step "+a+" / "+b+(c?" · rest":"")],
   [/^Repas du (lun|mar|mer|jeu|ven|sam|dim) (\d+)$/,(m,d,n)=>"Meals for "+({lun:"Mon",mar:"Tue",mer:"Wed",jeu:"Thu",ven:"Fri",sam:"Sat",dim:"Sun"}[d])+" "+n],
   [/^Total du jour : ([\d.,]+) g de glucides$/,"Daily total: $1 g carbs"],
   [/^([\d.,]+) g · ([\d.,]+) g de glucides$/,"$1 g · $2 g carbs"],
   [/^([\d.,]+) g de glucides$/,"$1 g carbs"],
-  [/^Valeur basse \((\d+) mg\/dL\)\. Si tu as des signes d'hypoglycémie \(tremblements, sueurs, faim brutale\), suis le protocole convenu avec ton médecin\. En cas de malaise, demande de l'aide\.$/,
-   "Low value ($1 mg/dL). If you have signs of hypoglycemia (shaking, sweating, sudden hunger), follow the plan agreed with your doctor. If you feel unwell, get help."],
-  [/^Valeur élevée \((\d+) mg\/dL\)\. Suis les consignes de ton médecin\. Si tu vomis, si tu as mal au ventre, si tu respires vite ou si tu te sens confus, contacte ton équipe soignante ou les urgences\.$/,
-   "High value ($1 mg/dL). Follow your doctor's instructions. If you vomit, have stomach pain, breathe fast or feel confused, contact your care team or emergency services."],
   [/^(.+) · environ (\d+) min\. Bien joué\.$/,"$1 · about $2 min. Well done."],
-  [/^(\d+) mesures?$/,"$1 readings"],
   [/^(\d+) valeurs?$/,"$1 values"],
   [/^(\d+) jours?$/,"$1 days"],
   [/^(\d+) min$/,"$1 min"],
@@ -5881,24 +5201,19 @@ const I18N_PATTERNS = [
 
 const I18N_LABELS = {
   fr:{
-    tabs:{recettes:'Recettes',planning:'Planning',sport:'Sport',glycemie:'Glycémie',profil:'Profil'},
+    tabs:{recettes:'Recettes',planning:'Planning',sport:'Sport',profil:'Profil'},
     meals:{tout:'Toutes','petit-dejeuner':'Petit-déj',dejeuner:'Déjeuner',diner:'Dîner',collation:'Collation / dessert',favoris:'Favoris'},
-    moments:{jeun:'À jeun',avant:'Avant repas',apres:'Après repas',coucher:'Avant coucher',autre:'Autre'},
     days:['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'],
-    diabetes:{type1:'Type 1',type2:'Type 2',prediabete:'Prédiabète',gestationnel:'Gestationnel'},
     safety:null
   },
   en:{
-    tabs:{recettes:'Recipes',planning:'Meal plan',sport:'Exercise',glycemie:'Glucose',profil:'Profile'},
+    tabs:{recettes:'Recipes',planning:'Meal plan',sport:'Exercise',profil:'Profile'},
     meals:{tout:'All','petit-dejeuner':'Breakfast',dejeuner:'Lunch',diner:'Dinner',collation:'Snack / dessert',favoris:'Favorites'},
-    moments:{jeun:'Fasting',avant:'Before meal',apres:'After meal',coucher:'Bedtime',autre:'Other'},
     days:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
-    diabetes:{type1:'Type 1',type2:'Type 2',prediabete:'Prediabetes',gestationnel:'Gestational'},
     safety:[
-      "Check your glucose before and after the workout if you can: activity can lower it, sometimes several hours later.",
       "Stop the workout if you feel unwell, have chest pain, unusual shortness of breath, dizziness or confusion, and follow your doctor's instructions.",
       "Protect your back: neutral spine, no heavy loads, no forced twisting, no jumping. Stop if pain travels down your leg, or if you have numbness or weakness.",
-      "Resume gradually, especially after an episode of very high glucose. If in doubt, ask the team caring for you before increasing intensity."
+      "Resume gradually after a break or an illness. If in doubt, ask a healthcare professional before increasing intensity."
     ],
   }
 };
@@ -5971,10 +5286,7 @@ function applyContentLanguage(){
   const labels = I18N_LABELS[currentLang()];
   if(typeof TABS !== 'undefined') TABS.forEach(t=>{ if(labels.tabs[t.id]) t.label = labels.tabs[t.id]; });
   if(typeof MEALS !== 'undefined') Object.keys(labels.meals).forEach(k=>{ MEALS[k] = labels.meals[k]; });
-  if(typeof MOMENTS !== 'undefined') Object.keys(labels.moments).forEach(k=>{ MOMENTS[k] = labels.moments[k]; });
   if(typeof JOURS !== 'undefined') labels.days.forEach((d,i)=>{ JOURS[i] = d; });
-  if(typeof DIABETES_TYPE_LABELS !== 'undefined')
-    Object.keys(labels.diabetes).forEach(k=>{ DIABETES_TYPE_LABELS[k] = labels.diabetes[k]; });
   const safety = en ? labels.safety : I18N_FR_SNAPSHOT.safety;
   SAFETY.splice(0,SAFETY.length,...safety);
 }
@@ -5993,14 +5305,6 @@ function trText(text){
     if(!matched){
       const phrases = I18N_PHRASES.slice().sort((a,b)=>b[0].length-a[0].length);
       phrases.forEach(([fr,en])=>{ if(out.includes(fr)) out = out.split(fr).join(en); });
-      /* Rapport : connecteurs et unités composées */
-      out = out.replace(/(\d{1,2} [A-Za-zÀ-ÿ]+ \d{4}) au (\d{1,2} [A-Za-zÀ-ÿ]+ \d{4})/g,'$1 to $2');
-      out = out.replace(/(\d{4} at \d{1,2}:\d{2} [AP]M) au /g,'$1 to ');
-      out = out.replace(/ le (\d{1,2}\/\d{1,2}\/\d{4})/g,' on $1');
-      out = out.replace(/(\d+) mesures? sur (\d+)/g,(m,a,b)=>a+(Number(a)===1?' reading out of ':' readings out of ')+b);
-      out = out.replace(/\((\d+) mesures?\)/g,(m,n)=>'('+n+' reading'+(Number(n)===1?'':'s')+')');
-      out = out.replace(/(\d+) valeurs?\)/g,(m,a)=>a+(Number(a)===1?' value)':' values)'));
-      out = out.replace(/(\d+) jours?\)/g,'$1 days)');
     }
   }
   const lead = raw.match(/^\s*/)[0], tail = raw.match(/\s*$/)[0];
@@ -6076,8 +5380,8 @@ function refreshLanguageUi(){
   const lang = currentLang();
   document.documentElement.lang = lang;
   document.title = lang === 'en'
-    ? (GC_WIDGET ? 'GlucoCuisine — test' : 'GlucoCuisine — recipes, glucose, exercise')
-    : (GC_WIDGET ? 'GlucoCuisine — test' : 'GlucoCuisine — recettes, glycémie, sport');
+    ? (GC_WIDGET ? 'GlucoCuisine — test' : 'GlucoCuisine — recipes, meal plan, exercise')
+    : (GC_WIDGET ? 'GlucoCuisine — test' : 'GlucoCuisine — recettes, planning, sport');
   if(typeof renderNav === 'function') renderNav();
   resetRecipeFilterState();
   if(typeof renderRecipes === 'function') renderRecipes();
@@ -6086,9 +5390,6 @@ function refreshLanguageUi(){
   if(typeof renderSessions === 'function') renderSessions();
   if(typeof renderWeek === 'function') renderWeek();
   if(typeof renderSessionHistory === 'function') renderSessionHistory();
-  if(typeof renderMomentChips === 'function') renderMomentChips();
-  if(typeof renderGlucose === 'function') renderGlucose();
-  if(typeof drawChart === 'function') drawChart();
   if(typeof renderProfile === 'function') renderProfile();
   if(typeof openRecipeId !== 'undefined' && openRecipeId){
     const r = RECIPES.find(x=>x.id===openRecipeId);
@@ -6146,7 +5447,6 @@ window.GlucoCuisineI18n = {
 
 
 /* ============ Démarrage ============ */
-selectedMoment = defaultMoment();
 applyLanguage(false);
 applyTheme();
 applyTextSize();
@@ -6158,11 +5458,8 @@ renderPlanning();
 renderSessions();
 renderWeek();
 renderSessionHistory();
-renderMomentChips();
-renderGlucose();
 renderProfile();
 bindProfile();
-initDoctorReport();
 refreshLanguageUi();
 initPwa();
 initBiometric();
