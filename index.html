@@ -21,7 +21,7 @@
   --ok:#34d399;--warn:#fbbf24;--warn-bg:rgba(251,191,36,.14);--danger:#fb7185;--danger-bg:rgba(251,113,133,.14);
   --chip:rgba(255,255,255,.06);--shadow:0 18px 44px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.08);
   --shadow-soft:0 10px 28px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.07);--radius:24px;--radius-sm:17px;
-  --glass:rgba(16,34,27,.72);--glass-strong:rgba(22,45,36,.86);--lamp-text:#03251c;--trend:#a78bfa;color-scheme:dark;
+  --glass:rgba(16,34,27,.72);--glass-strong:rgba(22,45,36,.86);--lamp-text:#03251c;color-scheme:dark;
 }
 html[data-theme="light"]{
   --bg:#eaf5ee;--bg2:#dff2e7;--surface:rgba(255,255,255,.76);--surface-solid:#ffffff;--surface2:rgba(4,120,87,.09);
@@ -30,7 +30,7 @@ html[data-theme="light"]{
   --ok:#047857;--warn:#92400e;--warn-bg:rgba(254,243,199,.86);--danger:#be123c;--danger-bg:rgba(255,228,230,.9);
   --chip:rgba(255,255,255,.62);--shadow:0 18px 40px rgba(6,78,59,.14),inset 0 1px 0 rgba(255,255,255,.9);
   --shadow-soft:0 10px 26px rgba(6,78,59,.11),inset 0 1px 0 rgba(255,255,255,.9);
-  --glass:rgba(255,255,255,.72);--glass-strong:rgba(255,255,255,.88);--lamp-text:#03251c;--trend:#6d28d9;color-scheme:light;
+  --glass:rgba(255,255,255,.72);--glass-strong:rgba(255,255,255,.88);--lamp-text:#03251c;color-scheme:light;
 }
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-size:17px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45;color:var(--text);
@@ -294,66 +294,11 @@ body{min-height:100vh;min-height:100dvh}
 #lock-screen .lock-error{background:var(--danger-bg);color:var(--danger);border:1px solid var(--danger);border-radius:14px;padding:10px 12px;font-size:.92rem;margin:0 0 12px}
 #account-card .acc-bio{border-top:1px solid var(--border);margin-top:14px;padding-top:14px}
 
-/* Rapport médecin, rappels, installation */
-.reminder-banner{margin-bottom:15px}
-.reminder-banner[hidden]{display:none!important}
-.reminder-item{display:flex;align-items:center;gap:12px;background:linear-gradient(145deg,rgba(52,211,153,.20),rgba(45,212,191,.10));border:1px solid var(--border-strong);border-radius:22px;padding:14px 15px;margin-bottom:10px;box-shadow:var(--shadow-soft)}
-.reminder-item p{flex:1;margin:0;font-weight:750}
-.reminder-item .btn{width:auto;min-height:48px;padding:.65rem 1rem;flex:none}
-.reminder-dismiss{background:none;border:0;color:var(--muted);font-weight:750;min-height:44px;padding:6px;flex:none}
+/* Rapport médecin, installation */
 .report-periods{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:13px 0}
 .report-periods .chip{border-radius:17px;min-height:52px}
-.reminder-row{display:grid;grid-template-columns:1fr auto;gap:8px 14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--border)}
-.reminder-row:last-of-type{border-bottom:0}
-.reminder-row label{font-weight:850}
-.reminder-row .reminder-desc{grid-column:1;color:var(--muted);font-size:.9rem;margin-top:-5px}
-.reminder-controls{display:flex;align-items:center;gap:10px}
-.reminder-controls input[type="time"]{width:122px;min-height:48px}
-.reminder-controls input[type="checkbox"],.reminder-days input[type="checkbox"]{width:26px;height:26px;flex:none;accent-color:var(--accent);padding:0}
-.reminder-days{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:7px}
-.reminder-days label{display:inline-flex;align-items:center;gap:6px;background:var(--chip);border:1px solid var(--border);border-radius:99px;padding:7px 10px;min-height:44px;font-size:.9rem}
 .install-steps{margin:.5rem 0 0;padding-left:1.25rem}
 .install-steps li{margin:.35rem 0}
-@media (max-width:480px){.reminder-item{align-items:stretch;flex-wrap:wrap}.reminder-item p{flex-basis:calc(100% - 74px)}.reminder-item .btn{flex:1}}
-
-/* Capteur Dexcom (import Clarity) */
-.sensor-last{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:4px 0 2px}
-.sensor-last-num{font:700 2.6rem Georgia,serif;line-height:1;color:var(--text)}
-.sensor-trend{font-size:1.7rem;font-weight:850;color:var(--trend,#a78bfa)}
-.sensor-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
-.sensor-grid>div{background:linear-gradient(160deg,rgba(167,139,250,.16),rgba(45,212,191,.05));border:1px solid var(--border);border-radius:17px;padding:11px 12px}
-.sensor-grid .num{font:700 1.35rem Georgia,serif;display:block;line-height:1.1}
-.sensor-grid .lab{font-size:.78rem;color:var(--muted);font-weight:700}
-.sensor-periods{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:13px 0 4px}
-.sensor-periods .chip{border-radius:17px;min-height:48px}
-.sensor-steps{margin:.5rem 0 .9rem;padding-left:1.25rem}
-.sensor-steps li{margin:.3rem 0}
-.sensor-file{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
-.sensor-paste{margin-top:12px}
-.sensor-paste summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
-.sensor-paste textarea{min-height:96px;margin:8px 0 10px;font-size:.85rem}
-
-
-/* Scan code-barres / produits */
-.scan-entry{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:0 0 14px}
-.scan-entry .scan-ico{width:48px;height:48px;flex:none;display:grid;place-items:center;border-radius:16px;background:linear-gradient(145deg,var(--accent),var(--accent2));color:var(--accent-text)}
-.scan-entry .scan-ico svg{width:27px;height:27px}
-.scan-entry strong{display:block;font-size:1.05rem}
-.scan-entry span.small{color:var(--muted)}
-.product-row{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--border)}
-.product-row:last-child{border-bottom:none}
-.product-thumb{width:52px;height:52px;flex:none;border-radius:14px;object-fit:contain;background:var(--chip);border:1px solid var(--border)}
-.product-thumb-empty{display:grid;place-items:center;font-size:25px}
-.product-main{flex:1;min-width:0;text-align:left;background:none;border:0;padding:4px 0;color:inherit}
-.product-main strong{display:block;overflow-wrap:anywhere}
-.scan-video-wrap{position:relative;overflow:hidden;border-radius:20px;background:#000;margin:12px 0;aspect-ratio:4/3}
-.scan-video-wrap video{width:100%;height:100%;object-fit:cover;display:block}
-.scan-frame{position:absolute;inset:18% 8%;border:3px solid var(--accent);border-radius:18px;box-shadow:0 0 0 999px rgba(0,0,0,.28);pointer-events:none}
-.product-head{display:flex;gap:14px;align-items:center;margin-bottom:12px}
-.product-head img{width:86px;height:86px;object-fit:contain;border-radius:18px;background:var(--chip);border:1px solid var(--border)}
-.product-head h3{margin:0 0 4px;font-family:Georgia,serif;font-size:1.35rem}
-.scan-actions{display:grid;gap:10px;margin-top:14px}
-.scan-status{margin:10px 0 0}
 
 /* Rapport médecin imprimable */
 #print-report{display:none}
@@ -413,7 +358,7 @@ body{font-size:1.0625rem}
 .cook-progress{height:10px;border-radius:99px;background:var(--surface2);overflow:hidden;margin:14px 0}
 .cook-progress i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;transition:width .25s}
 .player .rest-badge{display:inline-block;margin-left:8px;background:var(--warn-bg);color:var(--warn);border:1px solid var(--border);border-radius:99px;padding:.18rem .65rem;font-weight:900;font-size:.85rem}
-.measure-reminder{display:flex;gap:10px;align-items:flex-start;background:var(--surface2);border:1px solid var(--border);border-radius:var(--r-md);padding:12px 14px;margin:12px 0;font-weight:700}
+.measure-note{display:flex;gap:10px;align-items:flex-start;background:var(--surface2);border:1px solid var(--border);border-radius:var(--r-md);padding:12px 14px;margin:12px 0;font-weight:700}
 .toggle-row{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 0}
 .toggle-row .toggle-copy{flex:1}
 .toggle-row .toggle-copy strong{display:block}
@@ -443,12 +388,9 @@ body{font-size:1.0625rem}
 </header>
 
 <main class="wrap">
-  <div class="reminder-banner" id="reminder-banner" hidden aria-live="polite"></div>
   <!-- RECETTES -->
   <section id="view-recettes" class="view active" aria-label="Recettes">
     <div class="summary" id="home-summary"></div>
-    <button class="card scan-entry" id="scan-open-recipes" type="button"><span class="scan-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M7 8v8M11 8v8M14 8v8M17 8v8"/></svg></span><span><strong>Scanner un produit</strong><span class="small">Code-barres ou saisie manuelle · glucides par portion</span></span></button>
-    <div class="card" id="saved-products" hidden></div>
     <div class="recipes-tools">
     <div class="search-row">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -473,7 +415,6 @@ body{font-size:1.0625rem}
   <!-- PLANNING -->
   <section id="view-planning" class="view" aria-label="Planning de la semaine">
     <h2>Planning de la semaine</h2>
-    <button class="card scan-entry" id="scan-open-planning" type="button"><span class="scan-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M7 8v8M11 8v8M14 8v8M17 8v8"/></svg></span><span><strong>Scanner un produit</strong><span class="small">Ajoute un aliment au planning ou aux courses</span></span></button>
     <div class="day-row" id="plan-days"></div>
     <div class="card" id="plan-meals"></div>
     <div class="card" id="plan-sport"></div>
@@ -517,7 +458,7 @@ body{font-size:1.0625rem}
     </div>
     <div class="card">
       <h3 style="margin-top:0">Mesures au doigt</h3>
-      <p class="small muted" style="margin:0 0 10px">Saisie manuelle uniquement — le capteur Dexcom est affiché séparément ci-dessous.</p>
+      <p class="small muted" style="margin:0 0 10px">Saisie manuelle de tes mesures au doigt.</p>
       <div class="stats">
         <div><span class="num" id="stat-avg">—</span><span class="lab">Moyenne au doigt, 7 jours (mg/dL)</span></div>
         <div><span class="num" id="stat-tir">—</span><span class="lab" id="stat-tir-lab">Dans la plage cible</span></div>
@@ -525,34 +466,6 @@ body{font-size:1.0625rem}
       </div>
       <canvas id="chart" role="img" aria-label="Graphique des mesures des 14 derniers jours, avec la bande de la plage cible"></canvas>
       <p class="small muted" style="text-align:center;margin:4px 0 0" id="chart-caption">14 derniers jours · bande verte = ta plage cible</p>
-    </div>
-    <div class="card" id="sensor-card">
-      <h3 style="margin-top:0">Capteur Dexcom</h3>
-      <p class="small muted" style="margin:0">Valeurs du capteur importées depuis Dexcom Clarity, affichées séparément de tes mesures au doigt.</p>
-      <div id="sensor-summary"></div>
-      <div class="sensor-periods" role="group" aria-label="Période des statistiques capteur">
-        <button class="chip" type="button" data-sensor-days="7" aria-pressed="false">7 jours</button>
-        <button class="chip on" type="button" data-sensor-days="14" aria-pressed="true">14 jours</button>
-        <button class="chip" type="button" data-sensor-days="30" aria-pressed="false">30 jours</button>
-      </div>
-      <div id="sensor-stats"></div>
-      <p class="small" style="margin:12px 0 0"><strong>Pour exporter depuis Clarity :</strong></p>
-      <ol class="sensor-steps small">
-        <li>Ouvre <strong>clarity.dexcom.com</strong> et connecte-toi avec ton compte Dexcom.</li>
-        <li>Ouvre <strong>Rapport</strong> (ou <strong>Exporter</strong>), puis choisis la période à exporter.</li>
-        <li>Télécharge le fichier <strong>CSV</strong>, puis importe-le ici avec le bouton ci-dessous.</li>
-      </ol>
-      <button class="btn" id="sensor-import-btn" type="button">Importer un fichier Clarity (CSV)</button>
-      <input class="sensor-file" id="sensor-file" type="file" accept=".csv,text/csv" aria-label="Choisir le fichier CSV exporté depuis Dexcom Clarity">
-      <details class="sensor-paste">
-        <summary>Ou coller le contenu du CSV</summary>
-        <label class="small muted" for="sensor-paste-text">Colle ici le contenu du fichier CSV exporté depuis Clarity.</label>
-        <textarea id="sensor-paste-text" placeholder="Timestamp (YYYY-MM-DDThh:mm:ss),Event Type,…"></textarea>
-        <button class="btn secondary" id="sensor-paste-btn" type="button">Importer le texte collé</button>
-      </details>
-      <p class="small muted" id="sensor-status" role="status" style="margin:10px 0 0"></p>
-      <button class="btn danger" id="sensor-erase" type="button" style="margin-top:10px;display:none">Effacer les données capteur</button>
-      <p class="small muted" style="margin:10px 0 0">Les valeurs « High » du capteur sont affichées 400+ et les « Low » 40− (valeurs bornées par le capteur). Les points bruts sont gardés 90 jours ; au-delà, seuls des résumés quotidiens sont conservés. Aucune alerte rétroactive : les anciennes valeurs importées ne déclenchent pas d’alerte, elles servent aux statistiques.</p>
     </div>
     <div class="card" id="doctor-report-card">
       <h3 style="margin-top:0">Rapport pour le médecin</h3>
@@ -622,7 +535,6 @@ body{font-size:1.0625rem}
         <input type="checkbox" id="p-voice-cues" aria-label="Annonces vocales du sport">
       </div>
     </div>
-    <div class="card" id="reminders-card"></div>
     <div class="card" id="install-card"></div>
     <div class="card">
       <h3 style="margin-top:0">Mes données</h3>
@@ -632,7 +544,6 @@ body{font-size:1.0625rem}
         <button class="btn secondary" id="export-csv">Glycémie au doigt (CSV)</button>
       </div>
       <button class="btn secondary" id="doctor-report-profile" type="button" style="margin-bottom:10px">Rapport pour le médecin</button>
-      <button class="btn secondary" id="dexcom-profile" type="button" style="margin-bottom:10px">Capteur Dexcom (import Clarity)</button>
       <button class="btn danger" id="delete-data">Supprimer mes données</button>
     </div>
     <div class="disclaimer">
@@ -649,15 +560,6 @@ body{font-size:1.0625rem}
     <button class="fav-btn" id="recipe-fav" aria-label="Favori"></button>
   </div></div>
   <div class="sheet-body wrap" id="recipe-body"></div>
-</div>
-
-<!-- Produit scanné -->
-<div class="sheet hidden" id="product-sheet" role="dialog" aria-modal="true" aria-label="Scanner un produit">
-  <div class="sheet-head"><div class="wrap">
-    <button class="icon-btn" id="product-close" aria-label="Fermer" style="color:var(--text)"></button>
-    <h2 id="product-title">Scanner un produit</h2>
-  </div></div>
-  <div class="sheet-body wrap" id="product-body"></div>
 </div>
 
 <!-- Séance : sécurité + lecteur -->
@@ -1298,287 +1200,13 @@ const SAFETY = [
 /* ============ État et persistance locale ============ */
 const STORE_KEY = 'recettesGlycemie.v1';
 const clone = o => window.structuredClone ? structuredClone(o) : JSON.parse(JSON.stringify(o));
-/* ============ Capteur Dexcom : encodage compact ============
-   state.sensor = {b, d, v, daily, updatedAt, clearedAt}
-   b = minute epoch du premier point ; d = écarts en minutes entre points
-   (d[0] = 0, le plus souvent 5) ; v = valeurs entières mg/dL, avec
-   1001 = « High » (borné, compté 400) et 1002 = « Low » (borné, compté 40).
-   90 jours à 5 min ≈ 25 920 points ≈ 150 Ko en JSON.
-   daily = résumés quotidiens des points de plus de 90 jours, par date
-   locale "AAAA-MM-JJ" : [nombre, somme, min, max, dans 70-180, <70,
-   >180, >250, bornées High, bornées Low]. */
-function emptySensor(){ return {b:0, d:[], v:[], daily:{}, updatedAt:0, clearedAt:0}; }
-function sensorCodeValue(code){
-  if(code === 1001) return {value:400, bounded:'high'};
-  if(code === 1002) return {value:40, bounded:'low'};
-  return {value:code, bounded:null};
-}
-function decodeSensor(sensor){
-  const points = [];
-  if(!sensor || typeof sensor !== 'object') return points;
-  const b = Number(sensor.b), d = sensor.d, v = sensor.v;
-  if(!isFinite(b) || b <= 0 || !Array.isArray(d) || !Array.isArray(v)) return points;
-  let minute = Math.round(b);
-  const n = Math.min(d.length, v.length);
-  for(let i = 0; i < n; i++){
-    if(i > 0){
-      const delta = Number(d[i]);
-      if(!isFinite(delta) || delta < 0) continue;
-      minute += Math.round(delta);
-    }
-    const code = Math.round(Number(v[i]));
-    if(!(code === 1001 || code === 1002 || (code >= 20 && code <= 600))) continue;
-    const cv = sensorCodeValue(code);
-    points.push({minute, t:minute * 60000, value:cv.value, code, bounded:cv.bounded});
-  }
-  return points;
-}
-function sensorDayKey(t){
-  const d = new Date(t);
-  const pad = x => String(x).padStart(2, '0');
-  return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
-}
-function summarizeSensorDay(list){
-  const s = [0, 0, null, null, 0, 0, 0, 0, 0, 0];
-  list.forEach(p => {
-    s[0]++; s[1] += p.value;
-    s[2] = s[2] === null ? p.value : Math.min(s[2], p.value);
-    s[3] = s[3] === null ? p.value : Math.max(s[3], p.value);
-    if(p.value >= 70 && p.value <= 180) s[4]++;
-    if(p.value < 70) s[5]++;
-    if(p.value > 180) s[6]++;
-    if(p.value > 250) s[7]++;
-    if(p.bounded === 'high') s[8]++;
-    if(p.bounded === 'low') s[9]++;
-  });
-  return s;
-}
-function mergeSensorDaily(a, b){
-  const out = {};
-  [a, b].forEach(src => {
-    if(!src || typeof src !== 'object') return;
-    Object.keys(src).forEach(key => {
-      if(!/^\d{4}-\d{2}-\d{2}$/.test(key)) return;
-      const raw = src[key];
-      if(!Array.isArray(raw) || raw.length < 10) return;
-      const s = raw.slice(0, 10).map(x => (x === null ? null : Number(x)));
-      if(!isFinite(s[0]) || s[0] <= 0 || !isFinite(s[1])) return;
-      const cur = out[key];
-      /* Union par date : en cas de chevauchement partiel on garde le résumé
-         le plus complet plutôt que d'additionner (pas de double compte). */
-      if(!cur || s[0] > cur[0] || (s[0] === cur[0] && s[1] > cur[1])) out[key] = s;
-    });
-  });
-  return out;
-}
-function encodeSensor(points, daily, updatedAt, clearedAt){
-  const byMinute = new Map();
-  (points || []).forEach(p => {
-    if(!p || !isFinite(p.minute)) return;
-    const code = Math.round(Number(p.code));
-    if(!(code === 1001 || code === 1002 || (code >= 20 && code <= 600))) return;
-    byMinute.set(Math.round(p.minute), {minute:Math.round(p.minute), t:Math.round(p.minute) * 60000,
-      value:sensorCodeValue(code).value, code, bounded:sensorCodeValue(code).bounded});
-  });
-  const sorted = [...byMinute.values()].sort((x, y) => x.minute - y.minute);
-  let dailyOut = mergeSensorDaily(daily, null);
-  let raw = sorted;
-  if(sorted.length){
-    /* Rétention : 90 jours de points bruts en arrière depuis le point le
-       plus récent ; au-delà, résumés quotidiens. */
-    const cutoff = sorted[sorted.length - 1].minute - 90 * 1440;
-    const old = sorted.filter(p => p.minute <= cutoff);
-    raw = sorted.filter(p => p.minute > cutoff);
-    if(old.length){
-      const byDay = {};
-      old.forEach(p => { const k = sensorDayKey(p.t); (byDay[k] = byDay[k] || []).push(p); });
-      const summaries = {};
-      Object.keys(byDay).forEach(k => { summaries[k] = summarizeSensorDay(byDay[k]); });
-      dailyOut = mergeSensorDaily(dailyOut, summaries);
-    }
-    /* Un jour presque entièrement présent en brut n'a plus besoin de résumé. */
-    const rawPerDay = {};
-    raw.forEach(p => { const k = sensorDayKey(p.t); rawPerDay[k] = (rawPerDay[k] || 0) + 1; });
-    Object.keys(dailyOut).forEach(k => { if((rawPerDay[k] || 0) >= 280) delete dailyOut[k]; });
-  }
-  const out = emptySensor();
-  out.daily = dailyOut;
-  out.updatedAt = Number(updatedAt) || 0;
-  out.clearedAt = Number(clearedAt) || 0;
-  if(raw.length){
-    out.b = raw[0].minute;
-    out.d = raw.map((p, i) => i === 0 ? 0 : p.minute - raw[i - 1].minute);
-    out.v = raw.map(p => p.code);
-  }
-  return out;
-}
-function normalizeSensor(data){
-  if(!data || typeof data !== 'object') return emptySensor();
-  return encodeSensor(decodeSensor(data), data.daily, data.updatedAt, data.clearedAt);
-}
-function mergeSensor(a, b){
-  const sa = normalizeSensor(a), sb = normalizeSensor(b);
-  const aEmpty = !sa.v.length && !Object.keys(sa.daily).length;
-  const bEmpty = !sb.v.length && !Object.keys(sb.daily).length;
-  /* Effacement explicite : il gagne sur des données plus anciennes, mais un
-     import postérieur à l'effacement réintroduit des données. */
-  if(aEmpty && sa.clearedAt && sa.clearedAt >= sb.updatedAt) return sa;
-  if(bEmpty && sb.clearedAt && sb.clearedAt >= sa.updatedAt) return sb;
-  /* Union par horodatage ; en cas de conflit sur le même horodatage, le
-     côté importé le plus récemment gagne. Effacement (clearedAt) : un
-     côté dont le dernier import précède l'effacement est périmé, ses
-     points/résumés d'avant l'effacement ne ressuscitent pas. Un import
-     postérieur à l'effacement (ré-import volontaire) est conservé. */
-  const clearTs = Math.max(sa.clearedAt, sb.clearedAt);
-  const sidePoints = s => {
-    const pts = decodeSensor(s);
-    return (clearTs && s.updatedAt <= clearTs) ? pts.filter(p => p.t > clearTs) : pts;
-  };
-  const sideDaily = s => {
-    if(!clearTs || s.updatedAt > clearTs) return s.daily;
-    const out = {};
-    const clearDay = sensorDayKey(clearTs);
-    Object.keys(s.daily || {}).forEach(k => { if(k > clearDay) out[k] = s.daily[k]; });
-    return out;
-  };
-  const older = sa.updatedAt <= sb.updatedAt ? sa : sb;
-  const newer = older === sa ? sb : sa;
-  const points = [...sidePoints(older), ...sidePoints(newer)];
-  return encodeSensor(points, mergeSensorDaily(sideDaily(sa), sideDaily(sb)),
-    Math.max(sa.updatedAt, sb.updatedAt), clearTs);
-}
-function sensorStats(points, startMs, endMs){
-  const list = (points || []).filter(p => p.t >= startMs && p.t <= endMs);
-  const expected = Math.max(1, Math.round((endMs - startMs) / 300000));
-  if(!list.length) return {count:0, average:null, min:null, max:null, inRange:0, inRangePct:null,
-    below70:0, below70Pct:null, above180:0, above180Pct:null, above250:0, above250Pct:null,
-    boundedHigh:0, boundedLow:0, gmi:null, coveragePct:0, expected, first:null, last:null};
-  let sum = 0, min = Infinity, max = -Infinity, inRange = 0, below70 = 0, above180 = 0,
-      above250 = 0, boundedHigh = 0, boundedLow = 0;
-  list.forEach(p => {
-    sum += p.value; min = Math.min(min, p.value); max = Math.max(max, p.value);
-    if(p.value >= 70 && p.value <= 180) inRange++;
-    if(p.value < 70) below70++;
-    if(p.value > 180) above180++;
-    if(p.value > 250) above250++;
-    if(p.bounded === 'high') boundedHigh++;
-    if(p.bounded === 'low') boundedLow++;
-  });
-  const average = sum / list.length;
-  const pct = n => 100 * n / list.length;
-  return {count:list.length, average, min, max, inRange, inRangePct:pct(inRange),
-    below70, below70Pct:pct(below70), above180, above180Pct:pct(above180),
-    above250, above250Pct:pct(above250), boundedHigh, boundedLow,
-    gmi:3.31 + 0.02392 * average,
-    coveragePct:Math.min(100, 100 * list.length / expected), expected,
-    first:list[0], last:list[list.length - 1]};
-}
-function sensorTrend(points, nowMs){
-  if(!points || !points.length) return null;
-  const last = points[points.length - 1];
-  const now = typeof nowMs === 'number' ? nowMs : Date.now();
-  if(now - last.t > 30 * 60000 || last.t - now > 5 * 60000) return null;
-  const win = points.filter(p => p.t >= last.t - 30 * 60000 && p.t <= last.t);
-  if(win.length < 3) return null;
-  const spanMin = (win[win.length - 1].t - win[0].t) / 60000;
-  if(spanMin < 10) return null;
-  for(let i = 1; i < win.length; i++){
-    if(win[i].t - win[i - 1].t > 20 * 60000) return null;
-  }
-  const n = win.length;
-  const xs = win.map(p => (p.t - win[0].t) / 60000), ys = win.map(p => p.value);
-  const mx = xs.reduce((a, b) => a + b, 0) / n, my = ys.reduce((a, b) => a + b, 0) / n;
-  let num = 0, den = 0;
-  for(let i = 0; i < n; i++){ num += (xs[i] - mx) * (ys[i] - my); den += (xs[i] - mx) * (xs[i] - mx); }
-  if(!den) return null;
-  const slope = num / den; /* mg/dL par minute, régression sur ~30 min */
-  let arrow, label;
-  if(slope >= 3){ arrow = '↑↑'; label = L('monte vite','rising quickly'); }
-  else if(slope >= 2){ arrow = '↑'; label = L('monte','rising'); }
-  else if(slope >= 1){ arrow = '↗'; label = L('monte doucement','rising slowly'); }
-  else if(slope > -1){ arrow = '→'; label = L('stable','steady'); }
-  else if(slope > -2){ arrow = '↘'; label = L('baisse doucement','falling slowly'); }
-  else if(slope > -3){ arrow = '↓'; label = L('baisse','falling'); }
-  else { arrow = '↓↓'; label = L('baisse vite','falling quickly'); }
-  return {arrow, label, slope};
-}
-function formatSensorValue(p){
-  if(!p) return '—';
-  if(p.bounded === 'high') return '400+';
-  if(p.bounded === 'low') return '40−';
-  return String(p.value);
-}
 const DEFAULT_STATE = {
   profile:{type:'type2',targetMin:70,targetMax:180,level:'debutant',limits:'Dos fragile (hernies lombaires)',theme:'',lang:'fr',bigText:false,voiceCues:false},
-  reminders:{morning:{enabled:false,time:'07:30'},evening:{enabled:false,time:'21:00'},sport:{enabled:false,time:'18:00',days:[1,3,5]}},
   favorites:[], measures:[], sessions:[],
-  plan:{}, sportPlan:{}, shopping:{checked:[],manual:[],products:[],stock:[]}, products:[], onboarded:false, updatedAt:0, sensor:emptySensor(),
+  plan:{}, sportPlan:{}, shopping:{checked:[],manual:[],stock:[]}, onboarded:false, updatedAt:0,
   deleted:emptyDeleted(), favAt:{}, dataDeletedAt:0, ownerUid:null
 };
 
-function normalizeReminderTime(value, fallback){
-  return /^\d{2}:\d{2}$/.test(String(value || '')) ? String(value) : fallback;
-}
-function normalizeReminders(data){
-  const src = (data && typeof data === 'object') ? data : {};
-  const one = (key) => {
-    const item = (src[key] && typeof src[key] === 'object') ? src[key] : {};
-    const base = DEFAULT_STATE.reminders[key];
-    const out = {enabled:!!item.enabled, time:normalizeReminderTime(item.time, base.time)};
-    if(key === 'sport'){
-      const days = Array.isArray(item.days) ? item.days.filter(d => Number.isInteger(d) && d >= 0 && d <= 6) : base.days;
-      out.days = [1,2,3,4,5,6,0].filter(d => days.includes(d));
-    }
-    return out;
-  };
-  return {morning:one('morning'), evening:one('evening'), sport:one('sport')};
-}
-
-function finiteOrNull(v){
-  if(v === null || v === undefined || v === '') return null;
-  const n = Number(v);
-  return isFinite(n) && n >= 0 ? n : null;
-}
-function normalizeProduct(p){
-  if(!p || typeof p !== 'object') return null;
-  const barcode = String(p.barcode || p.code || '').replace(/\D/g,'');
-  if(barcode.length < 6 || barcode.length > 14) return null;
-  const n = (p.nutriments && typeof p.nutriments === 'object') ? p.nutriments : {};
-  /* Valeurs impossibles pour 100 g (lot 4) : un macro ne peut pas dépasser
-     100 g/100 g, l'énergie ~900 kcal/100 g (graisse pure). Rejetées (null)
-     plutôt qu'affichées, y compris pour d'anciens produits déjà stockés. */
-  const macro = v => { const x = finiteOrNull(v); return (x !== null && x > 100) ? null : x; };
-  const energy = finiteOrNull(n.energyKcal);
-  const invalidNutrition = !!p.invalidNutrition ||
-    [n.carbs, n.sugars, n.fiber, n.protein, n.fat].some(v => { const x = finiteOrNull(v); return x !== null && x > 100; }) ||
-    (energy !== null && energy > 900);
-  return {
-    barcode,
-    name:String(p.name || '').trim().slice(0,180),
-    brand:String(p.brand || '').trim().slice(0,120),
-    quantity:String(p.quantity || '').trim().slice(0,80),
-    servingGrams:finiteOrNull(p.servingGrams),
-    servingText:String(p.servingText || '').trim().slice(0,80),
-    image:String(p.image || '').trim().slice(0,500),
-    nutriments:{
-      carbs:macro(n.carbs), sugars:macro(n.sugars), fiber:macro(n.fiber),
-      protein:macro(n.protein), fat:macro(n.fat),
-      energyKcal:(energy !== null && energy > 900) ? null : energy
-    },
-    invalidNutrition,
-    updatedAt:Number(p.updatedAt) || 0
-  };
-}
-function normalizeProducts(list){
-  const byCode = new Map();
-  (Array.isArray(list) ? list : []).forEach(raw => {
-    const p = normalizeProduct(raw);
-    if(!p) return;
-    const old = byCode.get(p.barcode);
-    if(!old || p.updatedAt >= old.updatedAt) byCode.set(p.barcode,p);
-  });
-  return [...byCode.values()].sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
-}
 function normalizePlan(data){
   const out = {};
   if(!data || typeof data !== 'object') return out;
@@ -1588,44 +1216,23 @@ function normalizePlan(data){
     Object.keys(data[day]).forEach(meal => {
       const v = data[day][meal];
       if(typeof v === 'string' && v) out[day][meal] = v;
-      else if(v && typeof v === 'object' && v.kind === 'product'){
-        const barcode = String(v.barcode || '').replace(/\D/g,'');
-        const grams = finiteOrNull(v.grams), carbs = finiteOrNull(v.carbs);
-        if(barcode && grams && carbs !== null){
-          out[day][meal] = {kind:'product',barcode,name:String(v.name||'').slice(0,180),
-            brand:String(v.brand||'').slice(0,120),grams,carbs};
-        }
-      }
     });
     if(!Object.keys(out[day]).length) delete out[day];
   });
   return out;
 }
-function normalizeShoppingProducts(list){
-  const byCode = new Map();
-  (Array.isArray(list) ? list : []).forEach(raw => {
-    const item = typeof raw === 'string' ? {barcode:raw,grams:100} : raw;
-    if(!item || typeof item !== 'object') return;
-    const barcode = String(item.barcode || '').replace(/\D/g,'');
-    const grams = finiteOrNull(item.grams);
-    if(barcode.length < 6 || barcode.length > 14 || !grams) return;
-    byCode.set(barcode,{barcode,grams});
-  });
-  return [...byCode.values()];
-}
 /* ============ Suppressions : tombstones horodatés ============
-   state.deleted = {measures:{id:ts}, sessions:{id:ts},
-                    favorites:{id:ts}, products:{barcode:ts}}
+   state.deleted = {measures:{id:ts}, sessions:{id:ts}, favorites:{id:ts}}
    Une suppression laisse un marqueur daté qui se synchronise comme le
    reste de l'état : un autre appareil (ou un ancien état cloud) qui
    contient encore l'élément ne le fait pas ressusciter, car l'élément
    n'est conservé que s'il a été (ré)ajouté APRÈS le marqueur
-   (measures/sessions : updatedAt, sinon date ; favoris : favAt ;
-   produits : updatedAt). Les anciens états sans deleted/favAt sont
+   (measures/sessions : updatedAt, sinon date ; favoris : favAt).
+   Les anciens états sans deleted/favAt sont
    acceptés tels quels. Marqueurs purgés après 180 jours. */
-const TOMBSTONE_KINDS = ['measures','sessions','favorites','products'];
+const TOMBSTONE_KINDS = ['measures','sessions','favorites'];
 const TOMBSTONE_MAX_AGE_MS = 180 * 24 * 3600 * 1000;
-function emptyDeleted(){ return {measures:{}, sessions:{}, favorites:{}, products:{}}; }
+function emptyDeleted(){ return {measures:{}, sessions:{}, favorites:{}}; }
 function normalizeDeleted(data, nowMs){
   const out = emptyDeleted();
   if(!data || typeof data !== 'object' || Array.isArray(data)) return out;
@@ -1698,12 +1305,6 @@ function applyDeleted(st){
     const tomb = del.favorites[id];
     if(!tomb) return true;
     if(((st.favAt || {})[id] || 0) > tomb){ delete del.favorites[id]; return true; }
-    return false;
-  });
-  st.products = (st.products || []).filter(p => {
-    const tomb = del.products[p.barcode];
-    if(!tomb) return true;
-    if((Number(p.updatedAt) || 0) > tomb){ delete del.products[p.barcode]; return true; }
     return false;
   });
   st.deleted = del;
@@ -1804,7 +1405,6 @@ function normalizeState(data){
   data = (data && typeof data==='object' && !Array.isArray(data)) ? data : {};
   const st = {
     profile:normalizeProfile(data.profile),
-    reminders:normalizeReminders(data.reminders),
     favorites:[...new Set((Array.isArray(data.favorites)?data.favorites:[])
       .filter(id => typeof id === 'string' && id).map(id => id.slice(0,200)))],
     favAt:normalizeFavAt(data.favAt),
@@ -1817,11 +1417,8 @@ function normalizeState(data){
         .filter(k=>typeof k==='string'),
       manual:(Array.isArray(data.shopping&&data.shopping.manual)?data.shopping.manual:[])
         .filter(k=>typeof k==='string'),
-      products:normalizeShoppingProducts(data.shopping&&data.shopping.products),
       stock:Array.isArray(data.shopping&&data.shopping.stock)?data.shopping.stock.filter(k=>typeof k==='string'):[]
     },
-    products:normalizeProducts(data.products),
-    sensor:normalizeSensor(data.sensor),
     deleted:normalizeDeleted(data.deleted),
     dataDeletedAt:(isFinite(Number(data.dataDeletedAt)) && Number(data.dataDeletedAt) > 0)
       ? Number(data.dataDeletedAt) : 0,
@@ -1831,14 +1428,49 @@ function normalizeState(data){
   };
   return applyDeleted(st);
 }
+/* Migration (16 déc. 2026) : les fonctions capteur, scan et rappels ont
+   été retirées. normalizeState ignore déjà leurs anciens champs ; ce
+   contrôle sert à purger les copies locales (état + archives par compte)
+   et à forcer la réécriture du document cloud sans ces données, pour
+   qu'elles ne reviennent pas par la synchro. */
+function hasLegacyRemovedData(raw){
+  if(!raw || typeof raw !== 'object') return false;
+  if(raw.sensor || raw.reminders || raw.products) return true;
+  if(raw.shopping && raw.shopping.products) return true;
+  if(raw.deleted && raw.deleted.products) return true;
+  if(raw.plan && typeof raw.plan === 'object'){
+    for(const day of Object.values(raw.plan)){
+      if(day && typeof day === 'object' &&
+         Object.values(day).some(v => v && typeof v === 'object')) return true;
+    }
+  }
+  return false;
+}
 function loadState(){
   try{
     const raw = localStorage.getItem(STORE_KEY);
     if(!raw) return clone(DEFAULT_STATE);
-    return normalizeState(JSON.parse(raw));
+    const parsed = JSON.parse(raw);
+    if(hasLegacyRemovedData(parsed)) legacyDataPurged = true;
+    return normalizeState(parsed);
   }catch(e){ return clone(DEFAULT_STATE); }
 }
+let legacyDataPurged = false;
 let state = loadState();
+if(legacyDataPurged){
+  try{ localStorage.removeItem('glucocuisine.reminderNotifications'); }catch(e){}
+  try{
+    for(let i = localStorage.length - 1; i >= 0; i--){
+      const key = localStorage.key(i);
+      if(key && key.startsWith(STORE_KEY + '.uid.')){
+        const parsed = JSON.parse(localStorage.getItem(key) || 'null');
+        if(hasLegacyRemovedData(parsed))
+          localStorage.setItem(key, JSON.stringify(normalizeState(parsed)));
+      }
+    }
+  }catch(e){}
+  persistLocal();
+}
 let applyingCloud = false;
 let saveErrorShown = false;
 function persistLocal(){
@@ -2153,7 +1785,6 @@ function bindRecipeCards(root){
   root.querySelectorAll('[data-fav]').forEach(el => el.addEventListener('click', ()=>toggleFav(el.dataset.fav)));
 }
 function renderRecipes(){
-  if(typeof renderSavedProducts === 'function') renderSavedProducts();
   const list = sortedRecipes(filteredRecipes());
   const box = $('#recipe-list');
   if(recipeObserver){ recipeObserver.disconnect(); recipeObserver = null; }
@@ -2264,7 +1895,6 @@ document.addEventListener('keydown', e => {
       cookModeActive = false; releaseWakeLock(); renderRecipeBody(); ensureDialogFocus(top.el);
     }
     else if(top.el.id === 'recipe-sheet') closeRecipe();
-    else if(top.el.id === 'product-sheet') closeProductSheet();
     else if(top.el.id === 'session-sheet'){
       if(sessionView === 'demo' && typeof openStepsList === 'function' && lastDemoSessionId){
         openStepsList(lastDemoSessionId); ensureDialogFocus(top.el);
@@ -2466,8 +2096,6 @@ function valClass(v){
   return 'val-ok';
 }
 function renderGlucose(){
-  if(typeof renderReminderBanner === 'function') renderReminderBanner();
-  if(typeof renderSensor === 'function') renderSensor();
   const ms = state.measures;
   const weekAgo = Date.now() - 7*24*3600*1000;
   const recent = ms.filter(m => new Date(m.date).getTime() >= weekAgo);
@@ -2527,12 +2155,10 @@ function drawChart(){
   const since = Date.now() - 14*24*3600*1000;
   const pts = state.measures.filter(m => new Date(m.date).getTime() >= since)
     .sort((a,b)=> new Date(a.date)-new Date(b.date));
-  const sensorPts = decodeSensor(state.sensor).filter(p => p.t >= since);
   const padL = 38, padR = 10, padT = 12, padB = 22;
   const iw = W-padL-padR, ih = H-padT-padB;
   let yMax = 220, yMin = 40;
   pts.forEach(m => { yMax = Math.max(yMax, m.valeur+20); yMin = Math.min(yMin, m.valeur-10); });
-  sensorPts.forEach(p => { yMax = Math.max(yMax, p.value+20); yMin = Math.min(yMin, p.value-10); });
   yMin = Math.max(0, Math.floor(yMin/10)*10); yMax = Math.ceil(yMax/10)*10;
   const x = t => padL + iw * (t - since) / (14*24*3600*1000);
   const y = v => padT + ih * (1 - (v-yMin)/(yMax-yMin));
@@ -2552,42 +2178,10 @@ function drawChart(){
   ctx.fillText(L('Il y a 14 j','14 days ago'), padL, H-6);
   ctx.textAlign = 'right';
   ctx.fillText(L("Aujourd'hui",'Today'), padL+iw, H-6);
-  if(!pts.length && !sensorPts.length){
+  if(!pts.length){
     ctx.textAlign = 'center'; ctx.fillStyle = colMuted; ctx.font = '13px system-ui';
     ctx.fillText('Tes mesures apparaîtront ici.', padL+iw/2, padT+ih/2);
     return;
-  }
-  /* courbe capteur Dexcom (violette, décimée min/max par tranche) */
-  if(sensorPts.length){
-    let drawPts = sensorPts;
-    let gapLimit = 30 * 60000;
-    if(sensorPts.length > 800){
-      const bucket = Math.ceil(sensorPts.length / 400);
-      gapLimit = Math.max(gapLimit, bucket * 5 * 60000 * 1.6);
-      drawPts = [];
-      for(let i = 0; i < sensorPts.length; i += bucket){
-        const slice = sensorPts.slice(i, i + bucket);
-        let lo = slice[0], hi = slice[0];
-        slice.forEach(p => { if(p.value < lo.value) lo = p; if(p.value > hi.value) hi = p; });
-        const pair = lo.minute <= hi.minute ? [lo, hi] : [hi, lo];
-        pair.forEach(p => { if(drawPts[drawPts.length - 1] !== p) drawPts.push(p); });
-      }
-    }
-    ctx.strokeStyle = '#a78bfa'; ctx.lineWidth = 2.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    ctx.shadowBlur = 0;
-    ctx.beginPath();
-    drawPts.forEach((p, i) => {
-      const px = x(p.t), py = y(p.value);
-      if(i === 0 || p.t - drawPts[i - 1].t > gapLimit) ctx.moveTo(px, py);
-      else ctx.lineTo(px, py);
-    });
-    ctx.stroke();
-    drawPts.forEach(p => {
-      if(!p.bounded) return;
-      ctx.beginPath(); ctx.arc(x(p.t), y(p.value), 3.5, 0, Math.PI * 2);
-      ctx.fillStyle = '#a78bfa'; ctx.fill();
-      ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.stroke();
-    });
   }
   /* courbe lissée, remplissage dégradé et points */
   const coords = pts.map(m=>({x:x(new Date(m.date).getTime()), y:y(m.valeur), m}));
@@ -2625,300 +2219,6 @@ function drawChart(){
   });
 }
 window.addEventListener('resize', drawChart);
-
-/* ============ Capteur Dexcom : import Clarity, affichage ============ */
-let sensorDays = 14;
-function parseCsvRows(text, delim){
-  const rows = [];
-  let row = [], field = '', inQuotes = false;
-  const src = String(text || '').replace(/^\uFEFF/, '');
-  for(let i = 0; i < src.length; i++){
-    const c = src[i];
-    if(inQuotes){
-      if(c === '"'){
-        if(src[i + 1] === '"'){ field += '"'; i++; }
-        else inQuotes = false;
-      }else field += c;
-    }else if(c === '"'){ inQuotes = true; }
-    else if(c === delim){ row.push(field); field = ''; }
-    else if(c === '\n' || c === '\r'){
-      if(c === '\r' && src[i + 1] === '\n') i++;
-      row.push(field); field = '';
-      if(row.length > 1 || row[0].trim() !== '') rows.push(row);
-      row = [];
-    }else field += c;
-  }
-  row.push(field);
-  if(row.length > 1 || row[0].trim() !== '') rows.push(row);
-  return rows;
-}
-function parseClarityTimestamp(raw){
-  const s = String(raw || '').trim();
-  let m = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::(\d{2}))?(.*)$/.exec(s);
-  if(m){
-    const rest = (m[7] || '').trim();
-    if(rest){
-      const t = Date.parse(s.replace(' ', 'T'));
-      return isFinite(t) ? Math.round(t / 60000) : null;
-    }
-    const d = new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0));
-    if(d.getFullYear() !== +m[1] || d.getMonth() !== +m[2] - 1 || d.getDate() !== +m[3] ||
-       d.getHours() !== +m[4] || d.getMinutes() !== +m[5]) return null;
-    return Math.round(d.getTime() / 60000);
-  }
-  m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})[ ](\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)?$/i.exec(s);
-  if(m){
-    let hour = +m[4];
-    if(m[7]){ const pm = m[7].toUpperCase() === 'PM'; if(pm && hour < 12) hour += 12; if(!pm && hour === 12) hour = 0; }
-    const d = new Date(+m[3], +m[1] - 1, +m[2], hour, +m[5], +(m[6] || 0));
-    if(d.getFullYear() !== +m[3] || d.getMonth() !== +m[1] - 1 || d.getDate() !== +m[2]) return null;
-    return Math.round(d.getTime() / 60000);
-  }
-  return null;
-}
-function parseClarityCsv(text, nowMs){
-  const src = String(text || '');
-  if(!src.trim()) throw new Error('Le fichier est vide.');
-  const firstLines = src.split(/\r?\n/).slice(0, 50).join('\n');
-  const delim = (firstLines.split(';').length > firstLines.split(',').length) ? ';' : ',';
-  const rows = parseCsvRows(src, delim);
-  let headerIdx = -1, tsCol = -1, typeCol = -1, gluCol = -1;
-  for(let i = 0; i < Math.min(rows.length, 50); i++){
-    const cells = rows[i].map(c => String(c).trim().toLowerCase());
-    const ts = cells.findIndex(c => c.indexOf('timestamp') === 0);
-    const ty = cells.findIndex(c => c === 'event type');
-    const gl = cells.findIndex(c => c.indexOf('glucose value') === 0);
-    if(ts >= 0 && ty >= 0 && gl >= 0){ headerIdx = i; tsCol = ts; typeCol = ty; gluCol = gl; break; }
-  }
-  if(headerIdx < 0) throw new Error('Ce fichier ne ressemble pas à un export Dexcom Clarity : colonnes « Timestamp », « Event Type » et « Glucose Value » introuvables.');
-  /* Unité annoncée dans l'en-tête : mmol/L converti en mg/dL (×18,016). */
-  const headerCells = rows[headerIdx].map(c => String(c).trim().toLowerCase());
-  const inMmol = /mmol/.test(headerCells[gluCol] || '') ||
-    headerCells.some(c => c.indexOf('mmol') >= 0);
-  const nowLimit = ((typeof nowMs === 'number' && isFinite(nowMs)) ? nowMs : Date.now()) + 24 * 3600 * 1000;
-  const byMinute = new Map();
-  let egv = 0, ignored = 0, invalid = 0, duplicates = 0, futureRejected = 0;
-  for(let i = headerIdx + 1; i < rows.length; i++){
-    const row = rows[i];
-    const type = String(row[typeCol] || '').trim();
-    if(type.toUpperCase() !== 'EGV'){ ignored++; continue; }
-    egv++;
-    const minute = parseClarityTimestamp(row[tsCol]);
-    const rawVal = String(row[gluCol] || '').trim();
-    let code = null;
-    if(/^high$/i.test(rawVal)) code = 1001;
-    else if(/^low$/i.test(rawVal)) code = 1002;
-    else{
-      const num = parseFloat(rawVal.replace(',', '.'));
-      const mgdl = inMmol ? num * 18.016 : num;
-      if(isFinite(mgdl) && mgdl >= 20 && mgdl <= 600) code = Math.round(mgdl);
-    }
-    if(minute === null || code === null){ invalid++; continue; }
-    if(minute * 60000 > nowLimit){ futureRejected++; continue; }
-    if(byMinute.has(minute)) duplicates++;
-    const cv = sensorCodeValue(code);
-    byMinute.set(minute, {minute, t:minute * 60000, value:cv.value, code, bounded:cv.bounded});
-  }
-  const points = [...byMinute.values()].sort((a, b) => a.minute - b.minute);
-  return {points, egvRows:egv, ignored, invalid, duplicates, futureRejected,
-    unit:inMmol ? 'mmol/L' : 'mg/dL', converted:inMmol};
-}
-function sensorDateTimeFr(t){
-  const d = new Date(t);
-  return d.toLocaleDateString(locale(), {day:'numeric', month:'short', year:'numeric'}) + L(' à ',' at ') +
-    d.toLocaleTimeString(locale(), {hour:'2-digit', minute:'2-digit'});
-}
-function sensorAgeFr(t, now){
-  const diffMin = Math.round(((now || Date.now()) - t) / 60000);
-  if(diffMin < 1) return L('à l’instant','just now');
-  if(diffMin < 60) return L('il y a ' + diffMin + ' min', diffMin + ' min ago');
-  if(diffMin < 1440){
-    const h = Math.floor(diffMin / 60), m = diffMin % 60;
-    return L('il y a ' + h + ' h' + (m ? ' ' + String(m).padStart(2, '0') : ''),
-             h + ' h' + (m ? ' ' + String(m).padStart(2, '0') : '') + ' ago');
-  }
-  const days = Math.floor(diffMin / 1440);
-  return L('il y a ' + days + ' jour' + (days > 1 ? 's' : ''), days + ' day' + (days > 1 ? 's' : '') + ' ago');
-}
-function fmtFr(v, digits){
-  if(v === null || v === undefined || !isFinite(v)) return '—';
-  return new Intl.NumberFormat(locale(),{minimumFractionDigits:0,maximumFractionDigits:digits===undefined?1:digits}).format(Number(v.toFixed(digits===undefined?1:digits)));
-}
-function importSensorText(text){
-  const status = $('#sensor-status');
-  let parsed;
-  try{ parsed = parseClarityCsv(text); }
-  catch(e){
-    if(status) status.textContent = e.message;
-    return {ok:false, error:e.message};
-  }
-  if(!parsed.points.length){
-    const msg = 'Aucune valeur capteur (lignes EGV) trouvée dans ce fichier. Vérifie que c’est bien l’export CSV de Dexcom Clarity.';
-    if(status) status.textContent = msg;
-    return {ok:false, error:msg, parsed};
-  }
-  const before = decodeSensor(state.sensor);
-  const beforeMinutes = new Set(before.map(p => p.minute));
-  const added = parsed.points.filter(p => !beforeMinutes.has(p.minute)).length;
-  const already = parsed.points.length - added;
-  const merged = encodeSensor([...before, ...parsed.points],
-    state.sensor && state.sensor.daily, Date.now(), state.sensor ? state.sensor.clearedAt : 0);
-  state.sensor = merged;
-  save();
-  renderSensor();
-  drawChart();
-  const all = decodeSensor(state.sensor);
-  const rawMinutes = new Set(all.map(p => p.minute));
-  const summarized = parsed.points.filter(p => !rawMinutes.has(p.minute)).length;
-  const first = all[0], last = all[all.length - 1];
-  const msg = 'Import terminé : ' + parsed.points.length + ' valeurs capteur lues (' +
-    added + ' nouvelles, ' + already + ' déjà présentes fusionnées sans doublon' +
-    (parsed.duplicates ? ', ' + parsed.duplicates + ' doublon' + (parsed.duplicates > 1 ? 's' : '') + ' dans le fichier' : '') +
-    (parsed.invalid ? ', ' + parsed.invalid + ' ligne' + (parsed.invalid > 1 ? 's' : '') + ' EGV illisible' + (parsed.invalid > 1 ? 's' : '') + ' ignorée' + (parsed.invalid > 1 ? 's' : '') : '') +
-    (summarized ? ', ' + summarized + ' valeur' + (summarized > 1 ? 's' : '') + ' ancienne' + (summarized > 1 ? 's' : '') + ' conservée' + (summarized > 1 ? 's' : '') + ' en résumé quotidien (plus de 90 jours)' : '') +
-    '). Période couverte : du ' + sensorDateTimeFr(first.t) + ' au ' + sensorDateTimeFr(last.t) +
-    ' · ' + all.length + ' valeurs au total. Dernière valeur capteur : ' +
-    formatSensorValue(last) + ' mg/dL le ' + sensorDateTimeFr(last.t) + '.';
-  let fullMsg = msg;
-  if(parsed.converted) fullMsg += L(' Valeurs du fichier en mmol/L, converties en mg/dL (× 18,016).',
-    ' File values were in mmol/L and have been converted to mg/dL (× 18.016).');
-  if(parsed.futureRejected) fullMsg += L(' ' + parsed.futureRejected + ' valeur(s) datée(s) dans le futur (plus d’un jour) rejetée(s).',
-    ' ' + parsed.futureRejected + ' future-dated value(s) (more than one day ahead) rejected.');
-  if(status) status.textContent = fullMsg;
-  toast('Capteur Dexcom : ' + added + ' nouvelle' + (added > 1 ? 's' : '') + ' valeur' + (added > 1 ? 's' : ''));
-  return {ok:true, parsed, added, already, total:all.length, first, last};
-}
-function clearSensorData(){
-  const now = Date.now();
-  state.sensor = emptySensor();
-  state.sensor.updatedAt = now;
-  state.sensor.clearedAt = now;
-  save();
-  renderSensor();
-  drawChart();
-  const status = $('#sensor-status');
-  if(status) status.textContent = 'Données capteur effacées. Tes mesures au doigt ne sont pas touchées.';
-  toast('Données capteur effacées');
-}
-function renderSensor(){
-  const summary = $('#sensor-summary'), statsBox = $('#sensor-stats');
-  if(!summary || !statsBox) return;
-  $$('#sensor-card [data-sensor-days]').forEach(b => {
-    const on = Number(b.dataset.sensorDays) === sensorDays;
-    b.classList.toggle('on', on);
-    b.setAttribute('aria-pressed', on ? 'true' : 'false');
-  });
-  const points = decodeSensor(state.sensor);
-  const dailyCount = state.sensor && state.sensor.daily ? Object.keys(state.sensor.daily).length : 0;
-  const erase = $('#sensor-erase');
-  if(erase) erase.style.display = (points.length || dailyCount) ? '' : 'none';
-  const caption = $('#chart-caption');
-  if(caption){
-    const since14 = Date.now() - 14 * 24 * 3600 * 1000;
-    const range = state.profile.targetMin + '–' + state.profile.targetMax + ' mg/dL';
-    caption.textContent = points.some(p => p.t >= since14)
-      ? L('14 derniers jours · bande verte = ta plage cible (' + range + ') · ligne violette = capteur Dexcom · points = mesures au doigt',
-          'Last 14 days · green band = your target range (' + range + ') · purple line = Dexcom sensor · dots = fingerstick readings')
-      : L('14 derniers jours · bande verte = ta plage cible (' + range + ')',
-          'Last 14 days · green band = your target range (' + range + ')');
-  }
-  if(!points.length){
-    summary.innerHTML = '<p class="small muted" style="margin:10px 0 0">Aucune donnée capteur importée pour le moment.' +
-      (dailyCount ? ' ' + dailyCount + ' jour' + (dailyCount > 1 ? 's' : '') + ' ancien' + (dailyCount > 1 ? 's' : '') + ' résumé' + (dailyCount > 1 ? 's' : '') + ' conservé' + (dailyCount > 1 ? 's' : '') + '.' : '') + '</p>';
-    statsBox.innerHTML = '';
-    return;
-  }
-  const now = Date.now();
-  const last = points[points.length - 1];
-  const trend = sensorTrend(points, now);
-  const boundedNote = last.bounded
-    ? ' (valeur bornée par le capteur : ' + (last.bounded === 'high' ? 'plafond' : 'plancher') + ')'
-    : '';
-  summary.innerHTML =
-    '<div class="sensor-last"><span class="sensor-last-num">' + esc(formatSensorValue(last)) + '</span>' +
-    (trend ? '<span class="sensor-trend" aria-hidden="true">' + trend.arrow + '</span>' : '') +
-    '<span class="muted" style="font-weight:750">mg/dL · capteur Dexcom</span> ' + glucoseStateHtml(last.value) + '</div>' +
-    '<p class="small" style="margin:2px 0 0">Dernière valeur capteur : <strong>' + esc(formatSensorValue(last)) + ' mg/dL</strong>' + esc(boundedNote) +
-    ' le ' + esc(sensorDateTimeFr(last.t)) + ' (' + esc(sensorAgeFr(last.t, now)) + ')' +
-    (trend ? ' · tendance : ' + esc(trend.arrow + ' ' + trend.label) + ' (pente sur ~30 min)'
-           : ' · pas de flèche de tendance (données trop anciennes ou insuffisantes)') + '.</p>' +
-    '<p class="small muted" style="margin:4px 0 0">Période couverte : du ' + esc(sensorDateTimeFr(points[0].t)) +
-    ' au ' + esc(sensorDateTimeFr(last.t)) + ' · ' + points.length + ' valeurs capteur' +
-    (dailyCount ? ' · ' + dailyCount + ' jour' + (dailyCount > 1 ? 's' : '') + ' plus ancien' + (dailyCount > 1 ? 's' : '') + ' en résumé quotidien' : '') + '.</p>';
-  const end = now, start = end - sensorDays * 24 * 3600 * 1000;
-  const s = sensorStats(points, start, end);
-  if(!s.count){
-    statsBox.innerHTML = '<p class="small muted" style="margin:10px 0 0">Aucune valeur capteur sur les ' + sensorDays +
-      ' derniers jours (dernière valeur le ' + esc(sensorDateTimeFr(last.t)) + '). Choisis une période plus longue ou importe un fichier plus récent.</p>';
-    return;
-  }
-  const tile = (num, lab) => '<div><span class="num">' + esc(num) + '</span><span class="lab">' + esc(lab) + '</span></div>';
-  statsBox.innerHTML =
-    '<p class="small" style="margin:10px 0 0"><strong>Statistiques capteur — ' + sensorDays + ' derniers jours</strong> <span class="muted">(capteur seulement, sans les mesures au doigt)</span></p>' +
-    '<div class="sensor-grid">' +
-    tile(fmtFr(s.average, 0) + ' mg/dL', 'Moyenne capteur') +
-    tile(fmtFr(s.inRangePct) + ' %', 'Temps dans la plage capteur 70–180 (' + s.inRange + '/' + s.count + ')') +
-    tile(fmtFr(s.below70Pct) + ' %', 'Temps sous 70 mg/dL (' + s.below70 + ')') +
-    tile(fmtFr(s.above180Pct) + ' %', 'Temps au-dessus de 180 mg/dL (' + s.above180 + ')') +
-    tile(fmtFr(s.above250Pct) + ' %', 'Temps au-dessus de 250 mg/dL (' + s.above250 + ')') +
-    tile(fmtFr(s.gmi) + ' %', 'GMI estimé (estimation)') +
-    tile(fmtFr(s.coveragePct) + ' %', 'Couverture du temps avec données') +
-    tile(String(s.count), 'Valeurs capteur sur la période') +
-    '</div>' +
-    ((s.boundedHigh || s.boundedLow)
-      ? '<p class="small muted" style="margin:0">Dont ' + (s.boundedHigh + s.boundedLow) + ' valeur' + (s.boundedHigh + s.boundedLow > 1 ? 's' : '') +
-        ' bornée' + (s.boundedHigh + s.boundedLow > 1 ? 's' : '') + ' par le capteur (' + s.boundedHigh + ' « High » comptées 400, ' +
-        s.boundedLow + ' « Low » comptées 40) : la moyenne et le GMI sont donc des estimations.</p>'
-      : '<p class="small muted" style="margin:0">Le GMI est une estimation calculée depuis la moyenne capteur, pas une HbA1c de laboratoire.</p>');
-}
-function initSensor(){
-  const btn = $('#sensor-import-btn'), file = $('#sensor-file');
-  if(btn && file){
-    btn.addEventListener('click', () => file.click());
-    file.addEventListener('change', async () => {
-      const f = file.files && file.files[0];
-      file.value = '';
-      if(!f) return;
-      const status = $('#sensor-status');
-      if(status) status.textContent = 'Lecture du fichier ' + f.name + '…';
-      try{
-        const text = typeof f.text === 'function' ? await f.text() : await new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onload = () => resolve(String(reader.result || ''));
-          reader.onerror = () => reject(reader.error);
-          reader.readAsText(f);
-        });
-        importSensorText(text);
-      }catch(e){
-        if(status) status.textContent = 'Impossible de lire ce fichier. Réessaie, ou colle son contenu dans la zone prévue ci-dessous.';
-      }
-    });
-  }
-  const pasteBtn = $('#sensor-paste-btn');
-  if(pasteBtn) pasteBtn.addEventListener('click', () => {
-    const area = $('#sensor-paste-text');
-    const result = importSensorText(area ? area.value : '');
-    if(result.ok && area) area.value = '';
-  });
-  $$('#sensor-card [data-sensor-days]').forEach(b => b.addEventListener('click', () => {
-    sensorDays = Number(b.dataset.sensorDays) || 14;
-    renderSensor();
-  }));
-  const erase = $('#sensor-erase');
-  if(erase) erase.addEventListener('click', () => {
-    if(confirm('Effacer toutes les données capteur Dexcom importées ? Tes mesures au doigt, ton planning et tes recettes ne sont pas touchés.')) clearSensorData();
-  });
-  const shortcut = $('#dexcom-profile');
-  if(shortcut) shortcut.addEventListener('click', () => {
-    showTab('glycemie');
-    const target = $('#sensor-import-btn');
-    if(target) setTimeout(() => target.focus(), 50);
-  });
-  renderSensor();
-}
-window.GlucoCuisineSensor = {parse:parseClarityCsv, importText:importSensorText, clear:clearSensorData,
-  stats:sensorStats, trend:sensorTrend, decode:() => decodeSensor(state.sensor),
-  merge:mergeSensor, normalize:normalizeSensor, encode:encodeSensor, render:renderSensor};
 
 /* ============ Sport ============ */
 function renderSessions(){
@@ -2962,7 +2262,6 @@ function renderWeek(){
   }).join('');
 }
 function renderSessionHistory(){
-  if(typeof renderReminderBanner === 'function') renderReminderBanner();
   const box = $('#session-history');
   if(!state.sessions.length){
     box.innerHTML = `<div class="empty" style="margin:0"><p style="margin:0">${L('Aucune séance pour le moment. Commence par la marche de 10 minutes après un repas.','No workouts yet. Start with the 10-minute walk after a meal.')}</p><button class="btn secondary" id="session-first" type="button">${L('Voir les séances','See the workouts')}</button></div>`;
@@ -3142,7 +2441,7 @@ function openSafety(sessionId){
         ${SAFETY.map(t=>`<li>${esc(t)}</li>`).join('')}
       </ul>
     </div>
-    <div class="measure-reminder"><span aria-hidden="true">🩸</span><span>${L('Pense à mesurer ta glycémie avant la séance, puis après. Note les valeurs ici pour suivre l\'effet du sport.','Remember to check your glucose before the workout, then after. Log the values here to see how exercise affects you.')}</span></div>
+    <div class="measure-note"><span aria-hidden="true">🩸</span><span>${L('Pense à mesurer ta glycémie avant la séance, puis après. Note les valeurs ici pour suivre l\'effet du sport.','Remember to check your glucose before the workout, then after. Log the values here to see how exercise affects you.')}</span></div>
     <div class="card">
       <label for="glucose-before" style="font-weight:700">Glycémie avant la séance (mg/dL, optionnel)</label>
       <input id="glucose-before" class="big-input" type="number" inputmode="numeric" min="20" max="600" placeholder="—" style="margin-top:8px">
@@ -3304,7 +2603,7 @@ function finishPlayer(){
         <button class="chip" data-feel="modérée">Modérée</button>
         <button class="chip" data-feel="difficile">Difficile</button>
       </div>
-      <div class="measure-reminder"><span aria-hidden="true">🩸</span><span>${L('Pense à mesurer ta glycémie maintenant, après la séance.','Remember to check your glucose now, after the workout.')}</span></div>
+      <div class="measure-note"><span aria-hidden="true">🩸</span><span>${L('Pense à mesurer ta glycémie maintenant, après la séance.','Remember to check your glucose now, after the workout.')}</span></div>
       <label for="glucose-after" style="font-weight:700">Glycémie après la séance (mg/dL, optionnel)</label>
       <input id="glucose-after" class="big-input" type="number" inputmode="numeric" min="20" max="600" placeholder="—" style="margin-top:8px">
       <div id="after-alert"></div>
@@ -3381,7 +2680,6 @@ function plannedEntry(day, meal){
     const r = RECIPES.find(x=>x.id===value);
     return r ? {kind:'recipe',recipe:r,name:r.titre,carbs:r.nutri.glucides} : null;
   }
-  if(value.kind === 'product') return Object.assign({},value,{kind:'product'});
   return null;
 }
 function dayCarbs(day){
@@ -3413,11 +2711,9 @@ function renderPlanMeals(){
   const rows = PLAN_MEALS.map(m=>{
     const e = plannedEntry(planDay, m);
     if(!e) return `<div class="plan-row"><span class="plan-meal">${MEALS[m]}</span><span class="plan-main"><button class="plan-add" data-choose="${m}">+ Choisir une recette</button></span></div>`;
-    const detail = e.kind === 'product'
-      ? `${fmtNum(e.grams)} g · ${fmtNum(e.carbs)} g de glucides${e.brand ? ' · ' + esc(e.brand) : ''}`
-      : `${fmtNum(e.carbs)} g de glucides`;
+    const detail = `${fmtNum(e.carbs)} g de glucides`;
     return `<div class="plan-row"><span class="plan-meal">${MEALS[m]}</span>
-      <span class="plan-main"><strong ${e.kind==='product'?'data-no-i18n':''}>${esc(e.name)}</strong><br><span class="small muted">${detail}</span></span>
+      <span class="plan-main"><strong>${esc(e.name)}</strong><br><span class="small muted">${detail}</span></span>
       <button class="del-btn" data-unplan="${m}" aria-label="Retirer du planning">${ICONS.trash}</button></div>`;
   }).join('');
   $('#plan-meals').innerHTML = `<h3 style="margin-top:0">${L('Repas du ','Meals for ')}${currentLang()==='en'?JOURS[planDay]:JOURS[planDay].toLowerCase()} ${weekDate(planDay).getDate()}</h3>${rows}
@@ -3567,36 +2863,6 @@ function shoppingItems(){
       });
     });
   });
-  /* Produit scanné : planning + courses ne comptent pas double. La quantité à
-     acheter est le maximum des deux (la portion planifiée est déjà dans les
-     courses si on l'y a ajoutée), pas leur somme. Les glucides du jour, eux,
-     ne viennent que du planning (dayCarbs) : jamais doublés non plus. */
-  const planProducts = new Map(), shopProducts = new Map();
-  Object.keys(state.plan).forEach(d=>{
-    PLAN_MEALS.forEach(m=>{
-      const e = plannedEntry(d,m);
-      if(e && e.kind === 'product'){
-        const cur = planProducts.get(e.barcode) || {grams:0, name:e.name, brand:e.brand};
-        cur.grams += Number(e.grams) || 0;
-        planProducts.set(e.barcode, cur);
-      }
-    });
-  });
-  (state.shopping.products || []).forEach(item=>{
-    const cur = shopProducts.get(item.barcode) || {grams:0};
-    cur.grams += Number(item.grams) || 0;
-    shopProducts.set(item.barcode, cur);
-  });
-  new Set([...planProducts.keys(), ...shopProducts.keys()]).forEach(barcode=>{
-    const product = (state.products || []).find(p=>p.barcode===barcode);
-    const planned = planProducts.get(barcode), bought = shopProducts.get(barcode);
-    const name = (product && product.name) || (planned && planned.name) || barcode;
-    const brand = (product && product.brand) || (planned && planned.brand) || '';
-    const grams = Math.max(planned ? planned.grams : 0, bought ? bought.grams : 0);
-    const key = 'prod:' + barcode;
-    map.set(key, {key, canon:norm(name), name, brand, barcode, qty:grams, unit:'g',
-      hasQty:true, manual:false, product:true, altKeys:[]});
-  });
   const items = [...map.values()].sort((a,b)=>a.name.localeCompare(b.name,currentLang()==='en'?'en':'fr'));
   state.shopping.manual.forEach(name => items.push({key:'man:'+norm(name), canon:shopCanon(name),
     name, qty:0, unit:'', hasQty:false, manual:true, altKeys:[]}));
@@ -3639,9 +2905,9 @@ function renderShopping(){
       const inStock = shopKeyIn(stock, it);
       const qty = it.hasQty && it.qty>0 ? ` <span class="qty">· ${fmtQty(it.qty)}${it.unit?' '+esc(it.unit):''}</span>` : '';
       return `<div class="shop-row${inStock?' in-stock':''}"><label class="shop-check"><input type="checkbox" data-shop="${esc(it.key)}" ${done?'checked':''} aria-label="${L('Cocher','Check')} ${esc(it.name)}"></label>
-        <span class="plan-main ${done?'done':''}" ${it.manual||it.product?'data-no-i18n':''}>${esc(it.name)}${it.brand?' <span class="small muted">· '+esc(it.brand)+'</span>':''}${qty}</span>
+        <span class="plan-main ${done?'done':''}" ${it.manual?'data-no-i18n':''}>${esc(it.name)}${qty}</span>
         <button class="stock-btn" type="button" data-stock="${esc(it.key)}" aria-pressed="${inStock}" aria-label="${L('Déjà en stock','Already in stock')} : ${esc(it.name)}">${L('En stock','In stock')}</button>
-        ${it.manual?`<button class="del-btn" data-shop-del="${esc(it.name)}" aria-label="Retirer cet article">${ICONS.trash}</button>`:''}${it.product?`<button class="del-btn" data-shop-product-del="${esc(it.barcode)}" aria-label="Retirer cet article">${ICONS.trash}</button>`:''}</div>`;
+        ${it.manual?`<button class="del-btn" data-shop-del="${esc(it.name)}" aria-label="Retirer cet article">${ICONS.trash}</button>`:''}</div>`;
     };
     html += SHOP_AISLES.map(aisle=>{
       const group = items.filter(it => aisleFor(it).id === aisle.id);
@@ -3680,15 +2946,6 @@ function renderShopping(){
     save(); renderShopping();
     undoToast(L('Article retiré','Item removed'), ()=>{
       if(!state.shopping.manual.includes(removed)){ state.shopping.manual.push(removed); save(); renderShopping(); }
-    });
-  }));
-  $$('#plan-shopping [data-shop-product-del]').forEach(b => b.addEventListener('click', ()=>{
-    const removed = (state.shopping.products || []).filter(item => item.barcode === b.dataset.shopProductDel);
-    state.shopping.products = (state.shopping.products || []).filter(item => item.barcode !== b.dataset.shopProductDel);
-    save(); renderShopping();
-    undoToast(L('Article retiré','Item removed'), ()=>{
-      removed.forEach(item=>{ if(!state.shopping.products.some(x=>x.barcode===item.barcode)) state.shopping.products.push(item); });
-      save(); renderShopping();
     });
   }));
   const addManual = ()=>{
@@ -3735,7 +2992,7 @@ $('#ob-start').addEventListener('click', ()=>{
 });
 
 
-/* ============ Rapport pour le médecin + rappels ============ */
+/* ============ Rapport pour le médecin ============ */
 const GC_WIDGET = !!document.getElementById('rg-app');
 const DIABETES_TYPE_LABELS = {type1:'Type 1',type2:'Type 2',prediabete:'Prédiabète',gestationnel:'Gestationnel'};
 let reportDays = 14;
@@ -3778,11 +3035,8 @@ function buildDoctorReport(days, now){
       average:list.length ? list.reduce((a,m) => a+m.valeur,0) / list.length : null
     };
   });
-  const sensorPoints = decodeSensor(state.sensor);
-  const sensorRaw = sensorStats(sensorPoints, start.getTime(), end.getTime());
-  const sensor = sensorRaw.count ? sensorRaw : null;
   return {
-    days:period, start, end, measures, sessions, sensor,
+    days:period, start, end, measures, sessions,
     profile:Object.assign({}, state.profile),
     count:measures.length,
     average:measures.length ? sum / measures.length : null,
@@ -3821,20 +3075,6 @@ function doctorReportText(report){
     const m = r.moments[key];
     lines.push(MOMENTS[key] + ' : ' + (m.average === null ? '—' : reportNumber(m.average) + ' mg/dL') + ' (' + m.count + ' mesure' + (m.count > 1 ? 's' : '') + ')');
   });
-  if(r.sensor){
-    const s = r.sensor;
-    lines.push('', 'CAPTEUR DEXCOM (valeurs importées de Clarity, distinctes des mesures au doigt)');
-    lines.push('Période couverte par le capteur dans le rapport : ' + sensorDateTimeFr(s.first.t) + ' au ' + sensorDateTimeFr(s.last.t));
-    lines.push('Nombre de valeurs capteur : ' + s.count);
-    lines.push('Moyenne capteur : ' + reportNumber(s.average) + ' mg/dL');
-    lines.push('Temps dans la plage 70–180 mg/dL : ' + reportNumber(s.inRangePct) + ' % (' + s.inRange + '/' + s.count + ')');
-    lines.push('Temps sous 70 mg/dL : ' + reportNumber(s.below70Pct) + ' % (' + s.below70 + ' valeurs)');
-    lines.push('Temps au-dessus de 180 mg/dL : ' + reportNumber(s.above180Pct) + ' % (' + s.above180 + ' valeurs)');
-    lines.push('Temps au-dessus de 250 mg/dL : ' + reportNumber(s.above250Pct) + ' % (' + s.above250 + ' valeurs)');
-    lines.push('GMI estimé (estimation) : ' + reportNumber(s.gmi) + ' %');
-    lines.push('Couverture du temps avec données capteur : ' + reportNumber(s.coveragePct) + ' %');
-    if(s.boundedHigh || s.boundedLow) lines.push('Valeurs bornées par le capteur : ' + s.boundedHigh + ' « High » comptées 400 mg/dL, ' + s.boundedLow + ' « Low » comptées 40 mg/dL.');
-  }
   lines.push('', 'MESURES AU DOIGT (ordre chronologique)');
   if(!r.measures.length) lines.push('Aucune mesure sur la période.');
   r.measures.forEach(m => {
@@ -3897,20 +3137,6 @@ function doctorReportHtml(report){
     summary.map(x => '<div><strong>' + esc(x[1]) + '</strong>' + esc(x[0]) + '</div>').join('') + '</div>' +
     '<p>Temps dans la plage cible : ' + (r.inRangePct === null ? '—' : reportNumber(r.inRangePct) + ' % (' + r.inRange + ' mesure' + (r.inRange > 1 ? 's' : '') + ' sur ' + r.count + ')') + '.</p>' +
     '<h2>Moyennes par moment (mesures au doigt)</h2><table><thead><tr><th>Moment</th><th>Mesures</th><th>Moyenne</th></tr></thead><tbody>' + momentRows + '</tbody></table>' +
-    (r.sensor ? '<h2>Capteur Dexcom</h2><p>Valeurs importées de Dexcom Clarity, distinctes des mesures au doigt. Période couverte dans le rapport : ' +
-      esc(sensorDateTimeFr(r.sensor.first.t)) + ' au ' + esc(sensorDateTimeFr(r.sensor.last.t)) + '.</p>' +
-      '<table><tbody>' +
-      '<tr><td>Nombre de valeurs capteur</td><td><strong>' + r.sensor.count + '</strong></td></tr>' +
-      '<tr><td>Moyenne capteur</td><td><strong>' + reportNumber(r.sensor.average) + ' mg/dL</strong></td></tr>' +
-      '<tr><td>Temps dans la plage 70–180 mg/dL</td><td><strong>' + reportNumber(r.sensor.inRangePct) + ' %</strong> (' + r.sensor.inRange + '/' + r.sensor.count + ')</td></tr>' +
-      '<tr><td>Temps sous 70 mg/dL</td><td><strong>' + reportNumber(r.sensor.below70Pct) + ' %</strong> (' + r.sensor.below70 + ' valeurs)</td></tr>' +
-      '<tr><td>Temps au-dessus de 180 mg/dL</td><td><strong>' + reportNumber(r.sensor.above180Pct) + ' %</strong> (' + r.sensor.above180 + ' valeurs)</td></tr>' +
-      '<tr><td>Temps au-dessus de 250 mg/dL</td><td><strong>' + reportNumber(r.sensor.above250Pct) + ' %</strong> (' + r.sensor.above250 + ' valeurs)</td></tr>' +
-      '<tr><td>GMI estimé (estimation)</td><td><strong>' + reportNumber(r.sensor.gmi) + ' %</strong></td></tr>' +
-      '<tr><td>Couverture du temps avec données capteur</td><td><strong>' + reportNumber(r.sensor.coveragePct) + ' %</strong></td></tr>' +
-      ((r.sensor.boundedHigh || r.sensor.boundedLow)
-        ? '<tr><td>Valeurs bornées par le capteur</td><td>' + r.sensor.boundedHigh + ' « High » comptées 400 mg/dL, ' + r.sensor.boundedLow + ' « Low » comptées 40 mg/dL</td></tr>' : '') +
-      '</tbody></table>' : '') +
     '<h2>Mesures au doigt</h2><table><thead><tr><th>Date</th><th>Heure</th><th>Moment</th><th>Glycémie</th><th>Note</th></tr></thead><tbody>' + measureRows + '</tbody></table>' +
     '<h2>Séances de sport</h2><table><thead><tr><th>Date</th><th>Heure</th><th>Séance</th><th>Durée</th><th>Détails saisis</th></tr></thead><tbody>' + sessionRows + '</tbody></table>' +
     '<div class="report-note"><strong>Notes :</strong> les valeurs nutritionnelles éventuellement associées aux recettes dans GlucoCuisine sont des estimations. Ce rapport présente uniquement les données saisies dans l’application ; il ne remplace pas un avis médical.</div>';
@@ -3981,171 +3207,6 @@ function initDoctorReport(){
 }
 window.GlucoCuisineReport = {build:buildDoctorReport, text:doctorReportText, html:doctorReportHtml};
 
-const REMINDER_DEFS = [
-  {key:'morning', label:'Mesure du matin', desc:'Un rappel doux pour ta mesure du matin.', message:'Pense à ta mesure du matin.', action:'Saisir la mesure'},
-  {key:'evening', label:'Mesure du soir', desc:'Un rappel doux pour ta mesure du soir.', message:'Pense à ta mesure du soir.', action:'Saisir la mesure'},
-  {key:'sport', label:'Séance de sport', desc:'Les jours choisis, à l’heure choisie.', message:'C’est le moment prévu pour ta séance de sport.', action:'Voir les séances'}
-];
-const REMINDER_DAY_LABELS = [[1,'Lun'],[2,'Mar'],[3,'Mer'],[4,'Jeu'],[5,'Ven'],[6,'Sam'],[0,'Dim']];
-const dismissedReminders = new Set();
-const notifiedReminders = new Set();
-let reminderPermissionMsg = '';
-
-function reminderMinutes(time){
-  const m = /^(\d{2}):(\d{2})$/.exec(String(time || ''));
-  return m ? Number(m[1]) * 60 + Number(m[2]) : 0;
-}
-function isTodayLocal(iso, now){
-  const d = new Date(iso);
-  return isFinite(d.getTime()) && d.getFullYear() === now.getFullYear() &&
-    d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
-}
-function reminderSatisfied(key, now){
-  if(key === 'sport') return (state.sessions || []).some(s => isTodayLocal(s.date, now));
-  return (state.measures || []).some(m => {
-    if(!isTodayLocal(m.date, now)) return false;
-    const hour = new Date(m.date).getHours();
-    return key === 'morning' ? (m.moment === 'jeun' || hour < 12) : (m.moment === 'coucher' || hour >= 18);
-  });
-}
-function dueReminders(now){
-  const current = now instanceof Date ? now : new Date();
-  const minutes = current.getHours() * 60 + current.getMinutes();
-  return REMINDER_DEFS.filter(def => {
-    const setting = state.reminders && state.reminders[def.key];
-    if(!setting || !setting.enabled) return false;
-    if(def.key === 'sport' && !(setting.days || []).includes(current.getDay())) return false;
-    return minutes >= reminderMinutes(setting.time) && !reminderSatisfied(def.key, current);
-  });
-}
-async function notifyDueReminders(due, now){
-  if(GC_WIDGET || !due.length || typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
-  const day = now.getFullYear() + '-' + (now.getMonth()+1) + '-' + now.getDate();
-  try{
-    const saved = JSON.parse(localStorage.getItem('glucocuisine.reminderNotifications') || '[]');
-    if(Array.isArray(saved)) saved.forEach(key => notifiedReminders.add(key));
-  }catch(e){}
-  for(const def of due){
-    const key = day + ':' + def.key;
-    if(notifiedReminders.has(key)) continue;
-    notifiedReminders.add(key);
-    try{ localStorage.setItem('glucocuisine.reminderNotifications', JSON.stringify(Array.from(notifiedReminders).slice(-20))); }catch(e){}
-    try{
-      let shown = false;
-      if('serviceWorker' in navigator && navigator.serviceWorker.ready){
-        const reg = await navigator.serviceWorker.ready;
-        if(reg && reg.showNotification){
-          await reg.showNotification('GlucoCuisine', {body:def.message, icon:'icon-192.png', badge:'icon-192.png', tag:'glucocuisine-' + def.key});
-          shown = true;
-        }
-      }
-      if(!shown) new Notification('GlucoCuisine', {body:def.message, icon:'icon-192.png', tag:'glucocuisine-' + def.key});
-    }catch(e){ /* le bandeau dans l’app reste le rappel principal */ }
-  }
-}
-function renderReminderBanner(now){
-  const box = $('#reminder-banner');
-  if(!box || !state.reminders) return;
-  const current = now instanceof Date ? now : new Date();
-  const day = current.getFullYear() + '-' + (current.getMonth()+1) + '-' + current.getDate();
-  const due = dueReminders(current).filter(def => !dismissedReminders.has(day + ':' + def.key));
-  if(!due.length){ box.hidden = true; box.innerHTML = ''; return; }
-  box.hidden = false;
-  box.innerHTML = due.map(def =>
-    '<div class="reminder-item" data-reminder-banner="' + def.key + '"><p>' + esc(def.message) + '</p>' +
-    '<button class="btn" type="button" data-reminder-action="' + def.key + '">' + esc(def.action) + '</button>' +
-    '<button class="reminder-dismiss" type="button" data-reminder-dismiss="' + def.key + '" aria-label="Masquer ce rappel pour cette ouverture">Plus tard</button></div>'
-  ).join('');
-  box.querySelectorAll('[data-reminder-action]').forEach(btn => btn.addEventListener('click', () => {
-    const key = btn.dataset.reminderAction;
-    if(key === 'sport'){ showTab('sport'); return; }
-    selectedMoment = key === 'morning' ? 'jeun' : 'coucher';
-    renderMomentChips();
-    showTab('glycemie');
-    const input = $('#glucose-input');
-    if(input) setTimeout(() => input.focus(), 50);
-  }));
-  box.querySelectorAll('[data-reminder-dismiss]').forEach(btn => btn.addEventListener('click', () => {
-    dismissedReminders.add(day + ':' + btn.dataset.reminderDismiss);
-    renderReminderBanner(current);
-  }));
-  notifyDueReminders(due, current);
-}
-function reminderStatusText(){
-  if(GC_WIDGET) return 'Ici, en test, les rappels s’affichent dans l’application à l’ouverture. Les notifications du téléphone sont disponibles sur la version en ligne installée.';
-  if(typeof Notification === 'undefined') return 'Ce navigateur ne propose pas les notifications web. Les bandeaux de rappel dans l’application restent actifs ; installer l’app sur l’écran d’accueil peut aider selon l’appareil.';
-  if(Notification.permission === 'granted') return 'Notifications autorisées. Sans serveur, elles ne sont jamais garanties si l’application est complètement fermée ; le bandeau à l’ouverture reste ton filet de sécurité.';
-  if(Notification.permission === 'denied') return 'Notifications refusées dans le navigateur. Tes rappels restent actifs en bandeau dans l’application ; tu peux changer l’autorisation dans les réglages du navigateur.';
-  return 'L’autorisation de notification te sera demandée seulement quand tu activeras un rappel. Sans serveur, une notification n’est jamais garantie si l’application est complètement fermée ; installer l’app sur l’écran d’accueil aide.';
-}
-function renderReminders(){
-  const card = $('#reminders-card');
-  if(!card || !state.reminders) return;
-  const rows = REMINDER_DEFS.map(def => {
-    const setting = state.reminders[def.key];
-    const days = def.key === 'sport' ? '<div class="reminder-days" aria-label="Jours du rappel sport">' +
-      REMINDER_DAY_LABELS.map(([value,label]) =>
-        '<label><input type="checkbox" data-reminder-day="' + value + '"' +
-        ((setting.days || []).includes(value) ? ' checked' : '') + '> ' + label + '</label>'
-      ).join('') + '</div>' : '';
-    return '<div class="reminder-row" data-reminder-row="' + def.key + '">' +
-      '<label for="reminder-' + def.key + '-enabled">' + esc(def.label) + '</label>' +
-      '<div class="reminder-controls"><input id="reminder-' + def.key + '-time" type="time" data-reminder-time="' + def.key + '" value="' + esc(setting.time) + '" aria-label="Heure du rappel ' + esc(def.label.toLowerCase()) + '">' +
-      '<input id="reminder-' + def.key + '-enabled" type="checkbox" data-reminder-enabled="' + def.key + '"' + (setting.enabled ? ' checked' : '') + ' aria-label="Activer le rappel ' + esc(def.label.toLowerCase()) + '"></div>' +
-      '<span class="reminder-desc">' + esc(def.desc) + '</span>' + days + '</div>';
-  }).join('');
-  card.innerHTML = '<h3 style="margin-top:0">Rappels</h3>' + rows +
-    '<p class="small muted" id="reminder-status" role="status" style="margin:12px 0 0">' + esc(reminderPermissionMsg || reminderStatusText()) + '</p>';
-  card.querySelectorAll('[data-reminder-enabled]').forEach(input => {
-    input.addEventListener('change', async () => {
-      const key = input.dataset.reminderEnabled;
-      state.reminders[key].enabled = !!input.checked;
-      save();
-      renderReminderBanner();
-      if(input.checked && !GC_WIDGET && typeof Notification !== 'undefined' && Notification.permission === 'default'){
-        try{
-          const permission = await Notification.requestPermission();
-          reminderPermissionMsg = permission === 'granted'
-            ? 'Notifications autorisées. Le bandeau dans l’application reste actif aussi.'
-            : 'Notifications non autorisées. Pas de souci : le bandeau de rappel dans l’application reste actif.';
-        }catch(e){
-          reminderPermissionMsg = 'La demande de notification n’a pas abouti. Le bandeau de rappel dans l’application reste actif.';
-        }
-        renderReminders();
-        renderReminderBanner();
-      }else if(input.checked){
-        reminderPermissionMsg = '';
-        renderReminders();
-        renderReminderBanner();
-      }
-    });
-  });
-  card.querySelectorAll('[data-reminder-time]').forEach(input => {
-    input.addEventListener('change', () => {
-      const key = input.dataset.reminderTime;
-      if(/^\d{2}:\d{2}$/.test(input.value)) state.reminders[key].time = input.value;
-      save();
-      renderReminderBanner();
-    });
-  });
-  card.querySelectorAll('[data-reminder-day]').forEach(input => {
-    input.addEventListener('change', () => {
-      const selected = Array.from(card.querySelectorAll('[data-reminder-day]:checked')).map(x => Number(x.dataset.reminderDay));
-      state.reminders.sport.days = REMINDER_DAY_LABELS.map(x => x[0]).filter(day => selected.includes(day));
-      save();
-      renderReminderBanner();
-    });
-  });
-}
-function initReminders(){
-  renderReminders();
-  renderReminderBanner();
-  setInterval(() => renderReminderBanner(), 30000);
-  document.addEventListener('visibilitychange', () => { if(!document.hidden) renderReminderBanner(); });
-  window.addEventListener('focus', () => renderReminderBanner());
-}
-window.GlucoCuisineReminders = {due:dueReminders, renderBanner:renderReminderBanner};
-
 /* ============ Profil ============ */
 function renderProfile(){
   const p = state.profile;
@@ -4158,7 +3219,6 @@ function renderProfile(){
   const bigText = $('#p-big-text'); if(bigText) bigText.checked = !!p.bigText;
   const voiceCues = $('#p-voice-cues'); if(voiceCues) voiceCues.checked = !!p.voiceCues;
   applyTextSize();
-  if(typeof renderReminders === 'function') renderReminders();
 }
 function bindProfile(){
   const num = (id,key,min,max)=> {
@@ -4429,8 +3489,6 @@ function mergeStates(local, cloud){
   base.sessions = unionById(local.sessions, cloud.sessions);
   base.favorites = [...new Set([...(local.favorites || []), ...(cloud.favorites || [])])];
   base.favAt = mergeFavAt(local.favAt, cloud.favAt);
-  base.products = normalizeProducts([...(local.products || []), ...(cloud.products || [])]);
-  base.sensor = mergeSensor(local.sensor, cloud.sensor);
   base.deleted = mergeDeleted(local.deleted, cloud.deleted);
   base.dataDeletedAt = delAt;
   base.ownerUid = local.ownerUid || cloud.ownerUid || null;
@@ -4527,7 +3585,7 @@ async function syncFromCloud(){
         if(!cloud.ownerUid || cloud.ownerUid === fbUser.uid){
           const merged = mergeStates(state, cloud);
           applyMerged(merged);
-          if(JSON.stringify(merged) !== JSON.stringify(cloud)) save(); /* le local avait du nouveau : on pousse la fusion */
+          if(JSON.stringify(merged) !== JSON.stringify(cloud) || hasLegacyRemovedData(data.state)) save(); /* le local avait du nouveau, ou l'ancien document cloud contenait des données retirées : on pousse la fusion nettoyée */
         }
         lastSyncAt = Date.now(); syncError = false;
       }
@@ -4593,8 +3651,8 @@ function ensureStateForUid(uid){
 /* « Supprimer mes données » : suppression réelle, locale et cloud.
    Le compte Auth (e-mail/mot de passe) est conservé — le supprimer
    exigerait une réauthentification ; seuls les données partent.
-   En ligne : on écrit d'abord l'état effacé (tombstones + capteur
-   clearedAt) pour que les autres appareils connectés effacent aussi,
+   En ligne : on écrit d'abord l'état effacé (tombstones) pour que
+   les autres appareils connectés effacent aussi,
    puis on supprime le document Firestore et on purge la persistance
    locale Firestore. Hors-ligne ou échec : la purge cloud est
    mémorisée et exécutée à la reconnexion, sans promettre qu'elle
@@ -4602,11 +3660,11 @@ function ensureStateForUid(uid){
 async function deleteAllData(){
   const loggedIn = !!(fbUser && fbDb);
   const confirmText = loggedIn
-    ? L('Supprimer toutes tes données (mesures au doigt, données capteur, séances, favoris, profil, produits scannés) sur cet appareil ET dans le cloud ? C’est définitif. Ton compte (e-mail et mot de passe) est conservé, seules les données sont supprimées.',
-        'Delete all your data (fingerstick readings, sensor data, workouts, favorites, profile, scanned products) on this device AND in the cloud? This is permanent. Your account (email and password) is kept; only the data is deleted.')
-    : L('Supprimer toutes tes données (mesures au doigt, données capteur, séances, favoris, profil, produits scannés) sur cet appareil ? C’est définitif.' +
+    ? L('Supprimer toutes tes données (mesures au doigt, séances, favoris, profil) sur cet appareil ET dans le cloud ? C’est définitif. Ton compte (e-mail et mot de passe) est conservé, seules les données sont supprimées.',
+        'Delete all your data (fingerstick readings, workouts, favorites, profile) on this device AND in the cloud? This is permanent. Your account (email and password) is kept; only the data is deleted.')
+    : L('Supprimer toutes tes données (mesures au doigt, séances, favoris, profil) sur cet appareil ? C’est définitif.' +
         (state.ownerUid ? ' Tu n’es pas connecté : la copie cloud de ton compte, si elle existe, ne sera pas supprimée. Connecte-toi d’abord pour la supprimer aussi.' : ''),
-        'Delete all your data (fingerstick readings, sensor data, workouts, favorites, profile, scanned products) on this device? This is permanent.' +
+        'Delete all your data (fingerstick readings, workouts, favorites, profile) on this device? This is permanent.' +
         (state.ownerUid ? ' You are not signed in: your account’s cloud copy, if any, will not be deleted. Sign in first to delete it too.' : ''));
   if(!confirm(confirmText)) return;
   const now = Date.now();
@@ -4614,31 +3672,24 @@ async function deleteAllData(){
   (state.measures || []).forEach(m => { deleted.measures[m.id] = Math.max(now, datedItemTs(m) + 1); });
   (state.sessions || []).forEach(s => { deleted.sessions[s.id] = Math.max(now, datedItemTs(s) + 1); });
   (state.favorites || []).forEach(id => { deleted.favorites[id] = Math.max(now, ((state.favAt || {})[id] || 0) + 1); });
-  (state.products || []).forEach(prod => { deleted.products[prod.barcode] = Math.max(now, (Number(prod.updatedAt) || 0) + 1); });
   const keepProfile = Object.assign({}, DEFAULT_STATE.profile, {
     lang:state.profile.lang, bigText:state.profile.bigText,
     voiceCues:state.profile.voiceCues, theme:state.profile.theme
   });
   const ownerUid = state.ownerUid || (fbUser ? fbUser.uid : null);
-  const clearedSensor = emptySensor();
-  clearedSensor.updatedAt = now;
-  clearedSensor.clearedAt = now;
   state = normalizeState({
     profile:keepProfile, deleted, dataDeletedAt:now, ownerUid,
-    onboarded:false, updatedAt:now, sensor:clearedSensor
+    onboarded:false, updatedAt:now
   });
-  /* Clés locales liées : biométrie, notifications de rappel, archive du compte. */
+  /* Clés locales liées : biométrie, ancienne clé de notifications, archive du compte. */
   try{ localStorage.removeItem(BIO_KEY); }catch(e){}
   try{ localStorage.removeItem('glucocuisine.reminderNotifications'); }catch(e){}
   if(ownerUid){ try{ localStorage.removeItem(archiveKeyFor(ownerUid)); }catch(e){} }
-  try{ notifiedReminders.clear(); }catch(e){}
   sessionUnlocked = false;
   persistLocal();
   if(typeof applyLanguage === 'function') applyLanguage(false);
   applyTheme(); applyTextSize(); resetRecipeFilterState(); renderRecipes(); renderSummary(); renderPlanning(); renderSessions();
   renderWeek(); renderSessionHistory(); renderGlucose(); renderProfile(); drawChart(); maybeOnboarding();
-  if(typeof renderSavedProducts === 'function') renderSavedProducts();
-  const sensorStatus = $('#sensor-status'); if(sensorStatus) sensorStatus.textContent = '';
 
   let cloudMsg = '';
   if(loggedIn){
@@ -4888,7 +3939,7 @@ function renderInstall(){
   const isIos = /iPhone|iPad|iPod/i.test(ua);
   const isAndroid = /Android/i.test(ua);
   let html = '<h3 style="margin-top:0">Installer l’app</h3>' +
-    '<p class="small muted" style="margin:0 0 12px">Installe GlucoCuisine sur ton écran d’accueil pour l’ouvrir comme tes autres applications et aider les rappels.</p>';
+    '<p class="small muted" style="margin:0 0 12px">Installe GlucoCuisine sur ton écran d’accueil pour l’ouvrir comme tes autres applications.</p>';
   if(deferredInstallPrompt){
     html += '<button class="btn" id="install-app" type="button">Installer l’app</button>';
   }else if(isIos){
@@ -6328,6 +5379,9 @@ const SESSION_EN = {
 
 /* ============ Français / English ============ */
 const I18N_EN = {
+  "Saisie manuelle de tes mesures au doigt.":"Manual entry of your fingerstick readings.",
+  "Installe GlucoCuisine sur ton écran d’accueil pour l’ouvrir comme tes autres applications.":
+    "Install GlucoCuisine on your home screen to open it like your other apps.",
   "GlucoCuisine — recettes, glycémie, sport":"GlucoCuisine — recipes, glucose, exercise",
   "GlucoCuisine — test":"GlucoCuisine — test",
   "Des idées simples, des glucides clairs, un suivi tranquille.":"Simple ideas, clear carb counts, calm tracking.",
@@ -6337,11 +5391,9 @@ const I18N_EN = {
   "Rechercher une recette ou un ingrédient…":"Search for a recipe or ingredient…",
   "Toutes":"All","Petit-déj":"Breakfast","Déjeuner":"Lunch","Dîner":"Dinner","Dessert":"Dessert","Collation":"Snack",
   "Favoris":"Favorites","Favori":"Favorite","Ajouter aux favoris":"Add to favorites","Retirer des favoris":"Remove from favorites",
-  "Scanner un produit":"Scan a product",
-  "Code-barres ou saisie manuelle · glucides par portion":"Barcode or manual entry · carbs per portion",
-  "Ajoute un aliment au planning ou aux courses":"Add a food to your meal plan or shopping list",
-  "Aliments scannés":"Scanned foods","IG inconnu":"GI unknown","Glucides inconnus":"Carbs unknown",
-  "Retirer cet aliment scanné":"Remove this scanned food","Produit sans nom":"Unnamed product",
+
+
+
   "L'assiette équilibrée":"The balanced plate","L’assiette équilibrée":"The balanced plate",
   "La moitié de l'assiette en légumes, un quart en protéines, un quart en féculents.":"Half the plate vegetables, one quarter protein, one quarter starchy foods.",
   "La moitié de l’assiette en légumes, un quart en protéines, un quart en féculents.":"Half the plate vegetables, one quarter protein, one quarter starchy foods.",
@@ -6399,8 +5451,8 @@ const I18N_EN = {
   "Limites à respecter (dos, genoux…)":"Limits to respect (back, knees…)",
   "Dos fragile (hernies lombaires)":"Fragile back (lumbar hernias)",
   "Apparence":"Appearance","Sombre":"Dark","Clair":"Light","Auto":"Auto",
-  "Rappels":"Reminders","Mesure du matin":"Morning reading","Mesure du soir":"Evening reading",
-  "Séance de sport":"Workout","Heure":"Time","Activer les notifications":"Enable notifications",
+
+  "Séance de sport":"Workout","Heure":"Time",
   "Données":"Data","Exporter mes données (JSON)":"Export my data (JSON)",
   "Exporter la glycémie (CSV)":"Export glucose (CSV)","Supprimer toutes mes données":"Delete all my data",
   "À propos":"About",
@@ -6433,13 +5485,11 @@ const I18N_EN = {
   "Sur Android : menu du navigateur, puis « Installer l’application » ou « Ajouter à l’écran d’accueil ».":
     "On Android: open the browser menu, then “Install app” or “Add to Home screen.”",
   "Plus tard":"Later","Installer":"Install","Ne plus proposer":"Don’t show again",
-  "Capteur Dexcom":"Dexcom sensor",
-  "Importer un export Dexcom Clarity (CSV) pour voir la courbe du capteur à côté de tes mesures au doigt.":
-    "Import a Dexcom Clarity export (CSV) to see the sensor curve alongside your fingerstick readings.",
-  "Importer le CSV Dexcom":"Import Dexcom CSV","Supprimer les données capteur":"Delete sensor data",
-  "Dernière valeur capteur":"Latest sensor value","Temps dans la plage":"Time in range",
-  "GMI estimé":"Estimated GMI","Couverture":"Coverage","Lectures":"Readings",
-  "En hausse":"Rising","En baisse":"Falling","Stable":"Steady","Hors plage haute":"Above range","Hors plage basse":"Below range",
+
+
+  "Temps dans la plage":"Time in range",
+  "Lectures":"Readings",
+  "Stable":"Steady",
   "Lun":"Mon","Mar":"Tue","Mer":"Wed","Jeu":"Thu","Ven":"Fri","Sam":"Sat","Dim":"Sun",
   "Lundi":"Monday","Mardi":"Tuesday","Mercredi":"Wednesday","Jeudi":"Thursday","Vendredi":"Friday","Samedi":"Saturday","Dimanche":"Sunday",
   "janvier":"January","février":"February","mars":"March","avril":"April","mai":"May","juin":"June",
@@ -6479,26 +5529,19 @@ Object.assign(I18N_EN,{
     "Moderate intensity: you breathe harder but can still speak in short sentences. If you sit for a long time, stand up for 2–3 minutes every 30 minutes.",
   "Historique":"History","Journal de glycémie":"Glucose journal",
   "Nouvelle mesure (mg/dL)":"New reading (mg/dL)","Mesures au doigt":"Fingerstick readings",
-  "Saisie manuelle uniquement — le capteur Dexcom est affiché séparément ci-dessous.":
-    "Manual entry only — the Dexcom sensor is shown separately below.",
+
   "Moyenne au doigt, 7 jours (mg/dL)":"Fingerstick average, 7 days (mg/dL)",
   "Dans la plage cible":"In target range","Mesures au doigt au total":"Total fingerstick readings",
   "14 derniers jours · bande verte = ta plage cible":"Last 14 days · green band = your target range",
-  "Valeurs du capteur importées depuis Dexcom Clarity, affichées séparément de tes mesures au doigt.":
-    "Sensor values imported from Dexcom Clarity, shown separately from your fingerstick readings.",
-  "Pour exporter depuis Clarity :":"To export from Clarity:","Ouvre":"Open",
-  "et connecte-toi avec ton compte Dexcom.":"and sign in with your Dexcom account.",
+
+
   "Rapport":"Report","(ou":"(or","Exporter":"Export",
   "), puis choisis la période à exporter.":"), then choose the period to export.",
   "Télécharge le fichier":"Download the file",", puis importe-le ici avec le bouton ci-dessous.":
     ", then import it here with the button below.",
-  "Importer un fichier Clarity (CSV)":"Import a Clarity file (CSV)",
-  "Ou coller le contenu du CSV":"Or paste the CSV content",
-  "Colle ici le contenu du fichier CSV exporté depuis Clarity.":
-    "Paste the content of the CSV file exported from Clarity here.",
-  "Importer le texte collé":"Import pasted text","Effacer les données capteur":"Delete sensor data",
-  "Les valeurs « High » du capteur sont affichées 400+ et les « Low » 40− (valeurs bornées par le capteur). Les points bruts sont gardés 90 jours ; au-delà, seuls des résumés quotidiens sont conservés. Aucune alerte rétroactive : les anciennes valeurs importées ne déclenchent pas d’alerte, elles servent aux statistiques.":
-    "Sensor “High” values are shown as 400+ and “Low” values as 40− (values capped by the sensor). Raw points are kept for 90 days; after that, only daily summaries are kept. No retroactive alerts: old imported values do not trigger alerts; they are used for statistics.",
+
+
+
   "Choisis la période. Le rapport s’ouvre en version propre à imprimer : dans la fenêtre, choisis « Enregistrer au format PDF ».":
     "Choose the period. The report opens in a clean printable version: in the print window, choose “Save as PDF.”",
   "Rapport pour le médecin (PDF)":"Doctor report (PDF)",
@@ -6510,7 +5553,7 @@ Object.assign(I18N_EN,{
   "Exporte tes données, génère le rapport pour ton médecin ou supprime tout de cet appareil. Si tu es connecté, la suppression est aussi synchronisée.":
     "Export your data, generate the report for your doctor, or delete everything from this device. If you are signed in, the deletion is also synced.",
   "Exporter (JSON)":"Export (JSON)","Glycémie au doigt (CSV)":"Fingerstick glucose (CSV)",
-  "Capteur Dexcom (import Clarity)":"Dexcom sensor (Clarity import)",
+
   "Supprimer mes données":"Delete my data","Important :":"Important:",
   "cette application ne remplace pas l'avis d'un professionnel de santé, ni ton traitement. La plage cible est à fixer avec ton médecin. Après un épisode de glycémie très élevée, reprends le sport progressivement et demande l'avis de l'équipe qui te suit.":
     "this app does not replace the advice of a healthcare professional or your treatment. Your target range should be set with your doctor. After an episode of very high glucose, resume exercise gradually and ask the team caring for you for advice.",
@@ -6531,8 +5574,7 @@ Object.assign(I18N_EN,{
   "Chercher une recette ou un ingrédient…":"Search for a recipe or ingredient…",
   "Type de repas":"Meal type","Note (optionnel) : repas, ressenti…":"Note (optional): meal, how you feel…",
   "Graphique des mesures des 14 derniers jours":"Chart of readings from the last 14 days",
-  "Période des statistiques capteur":"Sensor statistics period",
-  "Choisir le fichier CSV exporté depuis Dexcom Clarity":"Choose the CSV file exported from Dexcom Clarity",
+
   "Période du rapport":"Report period","ex. dos fragile":"e.g. fragile back",
   "Application verrouillée":"App locked","Bienvenue":"Welcome",
   "Période :":"Period:","Profil :":"Profile:",
@@ -6559,19 +5601,13 @@ Object.assign(I18N_EN,{
     "Your first reading will appear here.",
   "Supprimer cette mesure":"Delete this reading","Mesure supprimée":"Reading deleted",
   "Il y a 14 j":"14 days ago","Hier":"Yesterday","Aujourd'hui":"Today","Aujourd’hui":"Today",
-  "Aucune donnée capteur importée pour le moment.":"No sensor data imported yet.",
-  "mg/dL · capteur Dexcom":"mg/dL · Dexcom sensor","Dernière valeur capteur :":"Latest sensor value:",
-  "Période couverte : du":"Period covered: from","Statistiques capteur —":"Sensor statistics —",
-  "derniers jours":"last days","(capteur seulement, sans les mesures au doigt)":
-    "(sensor only, without fingerstick readings)",
-  "Moyenne capteur":"Sensor average","GMI estimé (estimation)":"Estimated GMI (estimate)",
-  "Couverture du temps avec données":"Time coverage with data",
-  "Valeurs capteur sur la période":"Sensor values in the period",
-  "Le GMI est une estimation calculée depuis la moyenne capteur, pas une HbA1c de laboratoire.":
-    "GMI is an estimate calculated from the sensor average, not a laboratory HbA1c.",
-  "Données capteur effacées. Tes mesures au doigt ne sont pas touchées.":
-    "Sensor data deleted. Your fingerstick readings are untouched.",
-  "Données capteur effacées":"Sensor data deleted",
+
+
+
+
+
+
+
   "Aucune séance pour le moment.":"No workouts yet.",
   "Commence par la marche de 10 minutes après un repas.":
     "Start with the 10-minute walk after a meal.",
@@ -6612,16 +5648,13 @@ Object.assign(I18N_EN,{
   "Mesures au-dessus de 180 mg/dL :":"Readings above 180 mg/dL:",
   "Mesures au-dessus de 250 mg/dL :":"Readings above 250 mg/dL:",
   "MOYENNES PAR MOMENT":"AVERAGES BY MOMENT",
-  "CAPTEUR DEXCOM (valeurs importées de Clarity, distinctes des mesures au doigt)":
-    "DEXCOM SENSOR (values imported from Clarity, separate from fingerstick readings)",
-  "Nombre de valeurs capteur :":"Number of sensor values:",
-  "Moyenne capteur :":"Sensor average:",
+
+
   "Temps dans la plage 70–180 mg/dL :":"Time in the 70–180 mg/dL range:",
   "Temps sous 70 mg/dL :":"Time below 70 mg/dL:",
   "Temps au-dessus de 180 mg/dL :":"Time above 180 mg/dL:",
   "Temps au-dessus de 250 mg/dL :":"Time above 250 mg/dL:",
-  "GMI estimé (estimation) :":"Estimated GMI (estimate):",
-  "Couverture du temps avec données capteur :":"Time coverage with sensor data:",
+
   "MESURES AU DOIGT (ordre chronologique)":"FINGERSTICK READINGS (chronological order)",
   "Aucune mesure sur la période.":"No readings in this period.",
   "Aucune séance enregistrée sur la période.":"No workouts recorded in this period.",
@@ -6630,48 +5663,32 @@ Object.assign(I18N_EN,{
   "Sous 70 mg/dL":"Below 70 mg/dL","Au-dessus de 180 mg/dL":"Above 180 mg/dL",
   "Au-dessus de 250 mg/dL":"Above 250 mg/dL","Séances de sport":"Workouts",
   "Moyennes par moment (mesures au doigt)":"Averages by moment (fingerstick readings)",
-  "Mesures":"Readings","Valeurs importées de Dexcom Clarity, distinctes des mesures au doigt. Période couverte dans le rapport :":
-    "Values imported from Dexcom Clarity, separate from fingerstick readings. Period covered in the report:",
-  "Nombre de valeurs capteur":"Number of sensor values",
+  "Mesures":"Readings",
+
   "Temps dans la plage 70–180 mg/dL":"Time in the 70–180 mg/dL range",
-  "Temps sous 70 mg/dL":"Time below 70 mg/dL",
-  "Temps au-dessus de 180 mg/dL":"Time above 180 mg/dL",
-  "Temps au-dessus de 250 mg/dL":"Time above 250 mg/dL",
-  "Couverture du temps avec données capteur":"Time coverage with sensor data",
-  "Valeurs bornées par le capteur":"Sensor-capped values",
+
+
+
   "Heure":"Time","Détails saisis":"Details entered","Durée":"Duration","Séance":"Workout",
   "Notes :":"Notes:",
   "les valeurs nutritionnelles éventuellement associées aux recettes dans GlucoCuisine sont des estimations. Ce rapport présente uniquement les données saisies dans l’application ; il ne remplace pas un avis médical.":
     "any nutrition values associated with recipes in GlucoCuisine are estimates. This report only presents data entered in the app; it does not replace medical advice.",
-  "Un rappel doux pour ta mesure du matin.":"A gentle reminder for your morning reading.",
-  "Un rappel doux pour ta mesure du soir.":"A gentle reminder for your evening reading.",
+
   "Les jours choisis, à l’heure choisie.":"On the chosen days, at the chosen time.",
   "Pense à ta mesure du matin.":"Remember your morning reading.",
   "Pense à ta mesure du soir.":"Remember your evening reading.",
   "C’est le moment prévu pour ta séance de sport.":"It's time for your scheduled workout.",
   "Saisir la mesure":"Enter reading","Voir les séances":"See workouts",
-  "Masquer ce rappel pour cette ouverture":"Hide this reminder for this session",
-  "Plus tard":"Later","Jours du rappel sport":"Workout reminder days",
-  "Ici, en test, les rappels s’affichent dans l’application à l’ouverture. Les notifications du téléphone sont disponibles sur la version en ligne installée.":
-    "Here in the test view, reminders appear in the app when it opens. Phone notifications are available in the installed online version.",
-  "Ce navigateur ne propose pas les notifications web. Les bandeaux de rappel dans l’application restent actifs ; installer l’app sur l’écran d’accueil peut aider selon l’appareil.":
-    "This browser does not offer web notifications. In-app reminder banners remain active; installing the app on your home screen may help depending on the device.",
-  "Notifications autorisées. Sans serveur, elles ne sont jamais garanties si l’application est complètement fermée ; le bandeau à l’ouverture reste ton filet de sécurité.":
-    "Notifications allowed. Without a server, they are never guaranteed if the app is fully closed; the banner when you open it remains your safety net.",
-  "Notifications refusées dans le navigateur. Tes rappels restent actifs en bandeau dans l’application ; tu peux changer l’autorisation dans les réglages du navigateur.":
-    "Notifications denied in the browser. Your reminders remain active as banners in the app; you can change the permission in your browser settings.",
-  "L’autorisation de notification te sera demandée seulement quand tu activeras un rappel. Sans serveur, une notification n’est jamais garantie si l’application est complètement fermée ; installer l’app sur l’écran d’accueil aide.":
-    "Notification permission will only be requested when you enable a reminder. Without a server, a notification is never guaranteed if the app is fully closed; installing the app on your home screen helps.",
-  "Notifications autorisées. Le bandeau dans l’application reste actif aussi.":
-    "Notifications allowed. The in-app banner remains active too.",
-  "Notifications non autorisées. Pas de souci : le bandeau de rappel dans l’application reste actif.":
-    "Notifications not allowed. No problem: the in-app reminder banner remains active.",
-  "La demande de notification n’a pas abouti. Le bandeau de rappel dans l’application reste actif.":
-    "The notification request did not go through. The in-app reminder banner remains active.",
+
+  "Plus tard":"Later",
+
+
+
+
+
   "Profil enregistré":"Profile saved","Export JSON téléchargé":"JSON export downloaded",
   "Export CSV téléchargé":"CSV export downloaded","Données supprimées":"Data deleted",
-  "Supprimer toutes tes données (mesures au doigt, données capteur, séances, favoris, profil) ? C'est définitif.":
-    "Delete all your data (fingerstick readings, sensor data, workouts, favorites, profile)? This is permanent.",
+
   "Compte":"Account","Connecté avec":"Signed in as","Se déconnecter":"Sign out",
   "Ton compte GlucoCuisine":"Your GlucoCuisine account",
   "Connecte-toi pour retrouver tes recettes, ton planning et tes mesures sur tous tes téléphones.":
@@ -6736,8 +5753,7 @@ Object.assign(I18N_EN,{
   "GlucoCuisine est ouverte depuis ton écran d’accueil. Les mises à jour arrivent quand tu es en ligne, et l’app garde un secours hors-ligne.":
     "GlucoCuisine is open from your home screen. Updates arrive when you are online, and the app keeps an offline fallback.",
   "Installer l’app":"Install the app",
-  "Installe GlucoCuisine sur ton écran d’accueil pour l’ouvrir comme tes autres applications et aider les rappels.":
-    "Install GlucoCuisine on your home screen to open it like your other apps and help reminders.",
+
   "Touche":"Tap","Partager":"Share","dans Safari.":"in Safari.","Choisis":"Choose",
   "Sur l’écran d’accueil":"Add to Home Screen","Ajouter":"Add",
   "Ouvre le menu du navigateur.":"Open the browser menu.",
@@ -6762,66 +5778,43 @@ Object.assign(I18N_EN,{
 });
 
 const I18N_PHRASES = [
-  ["Ce fichier ne ressemble pas à un export Dexcom Clarity : colonnes « Timestamp », « Event Type » et « Glucose Value » introuvables.",
-   "This file does not look like a Dexcom Clarity export: the “Timestamp”, “Event Type” and “Glucose Value” columns were not found."],
-  ["Aucune valeur capteur (lignes EGV) trouvée dans ce fichier. Vérifie que c’est bien l’export CSV de Dexcom Clarity.",
-   "No sensor values (EGV rows) found in this file. Check that it is the Dexcom Clarity CSV export."],
-  ["Import terminé : ","Import complete: "],
-  [" valeurs capteur lues ("," sensor values read ("],
-  [" nouvelles, "," new, "],
-  [" déjà présentes fusionnées sans doublon"," already present, merged without duplicates"],
-  [" doublons dans le fichier"," duplicates in the file"],
-  [" doublon dans le fichier"," duplicate in the file"],
-  [" lignes EGV illisibles ignorées"," unreadable EGV rows ignored"],
-  [" ligne EGV illisible ignorée"," unreadable EGV row ignored"],
-  [" valeurs anciennes conservées en résumé quotidien (plus de 90 jours)",
-   " older values kept as daily summaries (over 90 days)"],
-  [" valeur ancienne conservée en résumé quotidien (plus de 90 jours)",
-   " older value kept as a daily summary (over 90 days)"],
-  ["Période couverte : du ","Period covered: from "],
-  [" valeurs au total. Dernière valeur capteur : "," values in total. Latest sensor value: "],
-  ["Lecture du fichier ","Reading file "],
-  ["Capteur Dexcom : ","Dexcom sensor: "],
-  [" nouvelles valeurs"," new values"],[" nouvelle valeur"," new value"],
-  ["14 derniers jours · bande verte = ta plage cible · ligne violette = capteur Dexcom · points = mesures au doigt",
-   "Last 14 days · green band = your target range · purple line = Dexcom sensor · dots = fingerstick readings"],
+
+
+
+
+
+
+
+
+
+
+
+
   ["14 derniers jours · bande verte = ta plage cible","Last 14 days · green band = your target range"],
-  [" jours anciens résumés conservés."," older summarized days kept."],
-  [" jour ancien résumé conservé."," older summarized day kept."],
-  ["(valeur bornée par le capteur : plafond)","(sensor-capped value: ceiling)"],
-  ["(valeur bornée par le capteur : plancher)","(sensor-capped value: floor)"],
-  ["Dernière valeur capteur : ","Latest sensor value: "],
-  [" · tendance : "," · trend: "],
-  [" (pente sur ~30 min)"," (slope over ~30 min)"],
-  [" · pas de flèche de tendance (données trop anciennes ou insuffisantes)",
-   " · no trend arrow (data too old or insufficient)"],
-  [" valeurs capteur"," sensor values"],
-  [" jours plus anciens en résumé quotidien"," older days in daily summaries"],
-  [" jour plus ancien en résumé quotidien"," older day in daily summary"],
-  ["Aucune valeur capteur sur les ","No sensor values in the last "],
-  [" derniers jours (dernière valeur le "," days (latest value on "],
-  ["). Choisis une période plus longue ou importe un fichier plus récent.",
-   "). Choose a longer period or import a more recent file."],
-  ["Statistiques capteur — ","Sensor statistics — "],
-  ["Temps dans la plage capteur 70–180","Time in the sensor range 70–180"],
-  ["Temps sous 70 mg/dL","Time below 70 mg/dL"],
-  ["Temps au-dessus de 180 mg/dL","Time above 180 mg/dL"],
-  ["Temps au-dessus de 250 mg/dL","Time above 250 mg/dL"],
-  [" valeurs bornées par le capteur ("," sensor-capped values ("],
-  [" valeur bornée par le capteur ("," sensor-capped value ("],
-  ["« High » comptées 400, ","“High” counted as 400, "],
-  ["« Low » comptées 40) : la moyenne et le GMI sont donc des estimations.",
-   "“Low” counted as 40): the average and GMI are therefore estimates."],
-  ["en forte hausse","rising quickly"],["en forte baisse","falling quickly"],
-  ["en hausse","rising"],["en baisse","falling"],["stable","steady"],
-  ["à l’instant","just now"],["il y a ",""],
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  ["stable","steady"],
+  ["il y a ",""],
   ["GlucoCuisine — Rapport pour le médecin","GlucoCuisine — Doctor report"],
   ["Période : ","Period: "],["Profil : ","Profile: "],
   ["Plage cible renseignée dans l’application : ","Target range entered in the app: "],
-  ["Période couverte par le capteur dans le rapport : ","Sensor period covered in the report: "],
-  ["Valeurs bornées par le capteur : ","Sensor-capped values: "],
-  ["« High » comptées 400 mg/dL, ","“High” counted as 400 mg/dL, "],
-  ["« Low » comptées 40 mg/dL","“Low” counted as 40 mg/dL"],
+
+
+
   ["SÉANCES DE SPORT (","WORKOUTS ("],
   [" séances, "," workouts, "],[" séance, "," workout, "],
   [" min au total)"," min total)"],
@@ -6840,8 +5833,7 @@ const I18N_PHRASES = [
    "In the print window, choose “Save as PDF” to get the file."],
   ["E-mail de réinitialisation envoyé à ","Password reset email sent to "],
   ["Synchronisé à ","Synced at "],
-  ["Heure du rappel ","Reminder time for "],
-  ["Activer le rappel ","Enable the reminder for "],
+
   ["mesure du matin","morning reading"],["mesure du soir","evening reading"],
   ["séance de sport","workout"],
   ["Ajouté au planning : ","Added to meal plan: "],
@@ -6855,18 +5847,13 @@ const I18N_PHRASES = [
   ["Mesures sous 70 mg/dL : ","Readings below 70 mg/dL: "],
   ["Mesures au-dessus de 180 mg/dL : ","Readings above 180 mg/dL: "],
   ["Mesures au-dessus de 250 mg/dL : ","Readings above 250 mg/dL: "],
-  ["Nombre de valeurs capteur : ","Number of sensor values: "],
-  ["Moyenne capteur : ","Sensor average: "],
-  ["Temps dans la plage 70–180 mg/dL : ","Time in the 70–180 mg/dL range: "],
-  ["Temps sous 70 mg/dL : ","Time below 70 mg/dL: "],
-  ["Temps au-dessus de 180 mg/dL : ","Time above 180 mg/dL: "],
-  ["Temps au-dessus de 250 mg/dL : ","Time above 250 mg/dL: "],
-  ["GMI estimé (estimation) : ","Estimated GMI (estimate): "],
-  ["Couverture du temps avec données capteur : ","Time coverage with sensor data: "],
+
+
+
+
+
   [" | Note : "," | Note: "],
-  ["Valeurs importées de Dexcom Clarity, distinctes des mesures au doigt. Période couverte dans le rapport : ",
-   "Values imported from Dexcom Clarity, separate from fingerstick readings. Period covered in the report: "]
-];
+  ];
 const I18N_PATTERNS = [
   [/^(\d+(?:[.,]\d+)?) g glucides \/ portion$/,"$1 g carbs / serving"],
   [/^(\d+) portions?$/,"$1 serving"],
@@ -6899,7 +5886,7 @@ const I18N_LABELS = {
     moments:{jeun:'À jeun',avant:'Avant repas',apres:'Après repas',coucher:'Avant coucher',autre:'Autre'},
     days:['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'],
     diabetes:{type1:'Type 1',type2:'Type 2',prediabete:'Prédiabète',gestationnel:'Gestationnel'},
-    safety:null, reminders:null, reminderDays:null
+    safety:null
   },
   en:{
     tabs:{recettes:'Recipes',planning:'Meal plan',sport:'Exercise',glycemie:'Glucose',profil:'Profile'},
@@ -6913,12 +5900,6 @@ const I18N_LABELS = {
       "Protect your back: neutral spine, no heavy loads, no forced twisting, no jumping. Stop if pain travels down your leg, or if you have numbness or weakness.",
       "Resume gradually, especially after an episode of very high glucose. If in doubt, ask the team caring for you before increasing intensity."
     ],
-    reminders:[
-      {key:'morning',label:'Morning reading',desc:'A gentle reminder for your morning reading.',message:'Remember your morning reading.',action:'Enter reading'},
-      {key:'evening',label:'Evening reading',desc:'A gentle reminder for your evening reading.',message:'Remember your evening reading.',action:'Enter reading'},
-      {key:'sport',label:'Workout',desc:'On the chosen days, at the chosen time.',message:"It's time for your scheduled workout.",action:'See workouts'}
-    ],
-    reminderDays:[[1,'Mon'],[2,'Tue'],[3,'Wed'],[4,'Thu'],[5,'Fri'],[6,'Sat'],[0,'Sun']]
   }
 };
 let I18N_FR_SNAPSHOT = null;
@@ -6949,9 +5930,7 @@ function snapshotFrenchContent(){
   I18N_FR_SNAPSHOT = {
     recipes:JSON.parse(JSON.stringify(RECIPES)),
     sessions:JSON.parse(JSON.stringify(SESSIONS)),
-    safety:SAFETY.slice(),
-    reminders:(typeof REMINDER_DEFS !== 'undefined' ? JSON.parse(JSON.stringify(REMINDER_DEFS)) : null),
-    reminderDays:(typeof REMINDER_DAY_LABELS !== 'undefined' ? JSON.parse(JSON.stringify(REMINDER_DAY_LABELS)) : null)
+    safety:SAFETY.slice()
   };
   RECIPES.forEach(r=>r.ingredients.forEach(ing=>{ ing._key = norm(ing.n); }));
 }
@@ -6998,14 +5977,6 @@ function applyContentLanguage(){
     Object.keys(labels.diabetes).forEach(k=>{ DIABETES_TYPE_LABELS[k] = labels.diabetes[k]; });
   const safety = en ? labels.safety : I18N_FR_SNAPSHOT.safety;
   SAFETY.splice(0,SAFETY.length,...safety);
-  if(typeof REMINDER_DEFS !== 'undefined' && I18N_FR_SNAPSHOT.reminders){
-    const reminders = en ? labels.reminders : I18N_FR_SNAPSHOT.reminders;
-    REMINDER_DEFS.splice(0,REMINDER_DEFS.length,...JSON.parse(JSON.stringify(reminders)));
-  }
-  if(typeof REMINDER_DAY_LABELS !== 'undefined' && I18N_FR_SNAPSHOT.reminderDays){
-    const days = en ? labels.reminderDays : I18N_FR_SNAPSHOT.reminderDays;
-    REMINDER_DAY_LABELS.splice(0,REMINDER_DAY_LABELS.length,...JSON.parse(JSON.stringify(days)));
-  }
 }
 function trText(text){
   if(currentLang() !== 'en' || text === null || text === undefined) return text;
@@ -7022,7 +5993,7 @@ function trText(text){
     if(!matched){
       const phrases = I18N_PHRASES.slice().sort((a,b)=>b[0].length-a[0].length);
       phrases.forEach(([fr,en])=>{ if(out.includes(fr)) out = out.split(fr).join(en); });
-      /* Rapport / capteur : connecteurs et unités composées */
+      /* Rapport : connecteurs et unités composées */
       out = out.replace(/(\d{1,2} [A-Za-zÀ-ÿ]+ \d{4}) au (\d{1,2} [A-Za-zÀ-ÿ]+ \d{4})/g,'$1 to $2');
       out = out.replace(/(\d{4} at \d{1,2}:\d{2} [AP]M) au /g,'$1 to ');
       out = out.replace(/ le (\d{1,2}\/\d{1,2}\/\d{4})/g,' on $1');
@@ -7119,8 +6090,6 @@ function refreshLanguageUi(){
   if(typeof renderGlucose === 'function') renderGlucose();
   if(typeof drawChart === 'function') drawChart();
   if(typeof renderProfile === 'function') renderProfile();
-  if(typeof renderSavedProducts === 'function') renderSavedProducts();
-  if(typeof renderProductSheet === 'function') renderProductSheet();
   if(typeof openRecipeId !== 'undefined' && openRecipeId){
     const r = RECIPES.find(x=>x.id===openRecipeId);
     if(r) $('#recipe-title').textContent = r.titre;
@@ -7176,439 +6145,6 @@ window.GlucoCuisineI18n = {
 
 
 
-/* ============ Scan code-barres / Open Food Facts ============ */
-let currentProduct = null;
-let currentProductGrams = 100;
-let productStatus = '';
-let cameraStream = null;
-let cameraDetector = null;
-let cameraTimer = null;
-let cameraBusy = false;
-
-function cleanBarcode(value){
-  return String(value || '').replace(/\D/g,'');
-}
-function productPortion(product, grams){
-  const factor = (Number(grams) || 0) / 100;
-  const n = (product && product.nutriments) || {};
-  const scale = v => v === null || v === undefined ? null : Math.round(v * factor * 10) / 10;
-  return {
-    grams:Number(grams) || 0,
-    carbs:scale(n.carbs), sugars:scale(n.sugars), fiber:scale(n.fiber),
-    protein:scale(n.protein), fat:scale(n.fat), energyKcal:scale(n.energyKcal)
-  };
-}
-function parseServingGrams(product){
-  const direct = finiteOrNull(product && product.serving_quantity);
-  if(direct) return direct;
-  const text = String((product && product.serving_size) || '').replace(',', '.');
-  const m = /([0-9]+(?:\.[0-9]+)?)\s*(kg|g|ml|l)\b/i.exec(text);
-  if(!m) return null;
-  let value = parseFloat(m[1]);
-  const unit = m[2].toLowerCase();
-  if(unit === 'kg' || unit === 'l') value *= 1000;
-  return isFinite(value) && value > 0 ? value : null;
-}
-function parseOpenFoodFacts(code, payload){
-  const barcode = cleanBarcode(code);
-  if(!payload || payload.status === 0 || !payload.product) return null;
-  const p = payload.product;
-  const n = p.nutriments || {};
-  let energyKcal = finiteOrNull(n['energy-kcal_100g']);
-  if(energyKcal === null && finiteOrNull(n.energy_100g) !== null){
-    energyKcal = Math.round((Number(n.energy_100g) / 4.184) * 10) / 10;
-  }
-  let carbs = finiteOrNull(n.carbohydrates_100g);
-  let sugars = finiteOrNull(n.sugars_100g);
-  const fiber = finiteOrNull(n.fiber_100g);
-  const protein = finiteOrNull(n.proteins_100g);
-  const fat = finiteOrNull(n.fat_100g);
-  let invalidNutrition = [carbs, sugars, fiber, protein, fat].some(v => v !== null && v > 100) ||
-    (energyKcal !== null && energyKcal > 900);
-  if(sugars !== null && carbs !== null && sugars > carbs + 1){ sugars = null; invalidNutrition = true; }
-  if(carbs !== null && protein !== null && fat !== null && carbs + protein + fat > 110){
-    carbs = null; invalidNutrition = true;
-  }
-  return normalizeProduct({
-    barcode,
-    name:p.product_name || p.product_name_fr || p.generic_name || '',
-    brand:p.brands || '',
-    quantity:p.quantity || '',
-    servingGrams:parseServingGrams(p),
-    servingText:p.serving_size || '',
-    image:p.image_small_url || p.image_url || '',
-    nutriments:{carbs, sugars, fiber, protein, fat, energyKcal},
-    invalidNutrition,
-    updatedAt:Date.now()
-  });
-}
-function upsertProduct(product){
-  const normalized = normalizeProduct(product);
-  if(!normalized) return null;
-  state.products = normalizeProducts([...(state.products || []), normalized]);
-  clearDeleted('products', normalized.barcode);
-  save();
-  renderSavedProducts();
-  return state.products.find(p=>p.barcode===normalized.barcode) || normalized;
-}
-function productHasNutrition(product){
-  return !!product && Object.values(product.nutriments || {}).some(v=>v !== null && v !== undefined);
-}
-let lookupInFlight = false;
-async function lookupProduct(rawCode){
-  if(lookupInFlight) return {ok:false,error:'busy'};
-  const code = cleanBarcode(rawCode);
-  if(code.length < 8 || code.length > 14){
-    productStatus = L('Entre un code-barres valide (8 à 14 chiffres).','Enter a valid barcode (8 to 14 digits).');
-    currentProduct = null;
-    renderProductSheet();
-    return {ok:false,error:'invalid-code'};
-  }
-  productStatus = L('Recherche du produit…','Looking up the product…');
-  renderProductSheet();
-  const fields = 'code,product_name,product_name_fr,generic_name,brands,quantity,serving_size,serving_quantity,image_small_url,image_url,nutriments';
-  const url = 'https://world.openfoodfacts.org/api/v2/product/' + encodeURIComponent(code) +
-    '.json?fields=' + encodeURIComponent(fields);
-  let response;
-  lookupInFlight = true;
-  try{
-    /* Timeout (lot 4) : pas de « Recherche… » éternel si le réseau pend. */
-    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    const timer = controller ? setTimeout(() => controller.abort(), 12000) : null;
-    try{
-      response = await fetch(url,{headers:{'Accept':'application/json'},
-        signal:controller ? controller.signal : undefined});
-    }finally{ if(timer) clearTimeout(timer); }
-  }catch(e){
-    lookupInFlight = false;
-    const timedOut = e && (e.name === 'AbortError' || e.name === 'TimeoutError');
-    productStatus = timedOut
-      ? L('La recherche a pris trop de temps (réseau lent ou Open Food Facts injoignable). Réessaie dans un instant.',
-          'The lookup took too long (slow network or Open Food Facts unreachable). Try again in a moment.')
-      : L('Pas de connexion pour interroger Open Food Facts. Vérifie ton réseau puis réessaie.',
-          'No connection to reach Open Food Facts. Check your network and try again.');
-    currentProduct = null;
-    renderProductSheet();
-    return {ok:false,error:timedOut ? 'timeout' : 'offline'};
-  }
-  lookupInFlight = false;
-  if(response.status === 404){
-    productStatus = L('Produit introuvable dans Open Food Facts pour ce code. Vérifie les chiffres ou essaie un autre produit.',
-      'Product not found in Open Food Facts for this code. Check the digits or try another product.');
-    currentProduct = null;
-    renderProductSheet();
-    return {ok:false,error:'not-found'};
-  }
-  if(!response.ok){
-    productStatus = L('Open Food Facts n’a pas répondu correctement. Réessaie dans un instant.',
-      'Open Food Facts did not respond correctly. Try again in a moment.');
-    currentProduct = null;
-    renderProductSheet();
-    return {ok:false,error:'http-' + response.status};
-  }
-  let payload;
-  try{ payload = await response.json(); }
-  catch(e){
-    productStatus = L('La réponse d’Open Food Facts est illisible. Réessaie dans un instant.',
-      'The Open Food Facts response could not be read. Try again in a moment.');
-    currentProduct = null;
-    renderProductSheet();
-    return {ok:false,error:'bad-json'};
-  }
-  const product = parseOpenFoodFacts(code,payload);
-  if(!product){
-    productStatus = L('Produit introuvable dans Open Food Facts pour ce code. Vérifie les chiffres ou essaie un autre produit.',
-      'Product not found in Open Food Facts for this code. Check the digits or try another product.');
-    currentProduct = null;
-    renderProductSheet();
-    return {ok:false,error:'not-found'};
-  }
-  currentProduct = upsertProduct(product);
-  currentProductGrams = currentProduct.servingGrams || 100;
-  productStatus = currentProduct.invalidNutrition
-    ? L('Produit trouvé, mais certaines valeurs d’Open Food Facts sont impossibles pour 100 g (par exemple des glucides au-dessus de 100 g) : elles ont été rejetées, vérifie l’emballage.',
-        'Product found, but some Open Food Facts values are impossible per 100 g (for example carbs above 100 g): they were rejected, check the packaging.')
-    : productHasNutrition(currentProduct)
-    ? L('Produit trouvé et gardé dans tes aliments scannés.','Product found and saved to your scanned foods.')
-    : L('Produit trouvé, mais Open Food Facts ne donne pas ses valeurs nutritionnelles. Aucun chiffre n’est inventé.',
-        'Product found, but Open Food Facts does not provide its nutrition values. No figures are made up.');
-  renderProductSheet();
-  return {ok:true,product:currentProduct};
-}
-function openProductSheet(product){
-  if(product){
-    currentProduct = product;
-    currentProductGrams = product.servingGrams || 100;
-    productStatus = '';
-  }
-  renderProductSheet();
-  openDialog($('#product-sheet'));
-  $('#product-sheet').scrollTop = 0;
-  if(!GC_WIDGET) document.body.style.overflow = 'hidden';
-}
-function closeProductSheet(){
-  stopBarcodeCamera();
-  closeDialog($('#product-sheet'));
-  if(!GC_WIDGET) document.body.style.overflow = '';
-}
-function nutritionRows(product, grams){
-  const portion = productPortion(product,grams);
-  const rows = [
-    [L('Glucides','Carbs'),product.nutriments.carbs,portion.carbs,'g'],
-    [L('dont sucres','of which sugars'),product.nutriments.sugars,portion.sugars,'g'],
-    [L('Fibres','Fiber'),product.nutriments.fiber,portion.fiber,'g'],
-    [L('Protéines','Protein'),product.nutriments.protein,portion.protein,'g'],
-    [L('Lipides','Fat'),product.nutriments.fat,portion.fat,'g'],
-    [L('Énergie','Energy'),product.nutriments.energyKcal,portion.energyKcal,'kcal']
-  ];
-  return rows.map(([label,per100,perPortion,unit]) =>
-    '<tr><td>' + esc(label) + '</td><td><strong>' +
-    (per100 === null ? '—' : fmtNum(per100) + ' ' + unit) + '</strong></td><td>' +
-    (perPortion === null ? '—' : fmtNum(perPortion) + ' ' + unit) + '</td></tr>'
-  ).join('');
-}
-function renderProductSheet(){
-  const body = $('#product-body');
-  if(!body) return;
-  $('#product-title').textContent = L('Scanner un produit','Scan a product');
-  const cameraSupported = !GC_WIDGET && typeof window.BarcodeDetector !== 'undefined' &&
-    !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
-  let html = '<div class="card" style="margin-top:0">' +
-    '<label for="barcode-input" style="font-weight:800">' + esc(L('Code-barres','Barcode')) + '</label>' +
-    '<div class="btn-row" style="margin-top:8px"><input id="barcode-input" type="text" inputmode="numeric" autocomplete="off" ' +
-    'placeholder="' + esc(L('Ex. 3017620422003','E.g. 3017620422003')) + '" value="' + esc(currentProduct ? currentProduct.barcode : '') + '" style="flex:1">' +
-    '<button class="btn secondary" id="barcode-search" type="button" style="flex:0 0 118px">' + esc(L('Chercher','Search')) + '</button></div>';
-  if(GC_WIDGET){
-    html += '<p class="small muted" style="margin:10px 0 0">' +
-      esc(L('Ici, en test, la caméra n’est pas disponible : saisis le code à la main. Le scan caméra est disponible sur la version en ligne quand le navigateur le permet.',
-            'Here in the test view, the camera is not available: enter the code manually. Camera scanning is available in the online version when the browser supports it.')) + '</p>';
-  }else if(cameraSupported){
-    html += '<button class="btn" id="barcode-camera" type="button" style="margin-top:12px">' +
-      esc(cameraStream ? L('Arrêter la caméra','Stop camera') : L('Scanner avec la caméra','Scan with camera')) + '</button>' +
-      '<div class="scan-video-wrap" id="scan-video-wrap" ' + (cameraStream ? '' : 'hidden') + '>' +
-      '<video id="scan-video" playsinline muted></video><div class="scan-frame" aria-hidden="true"></div></div>' +
-      '<p class="small muted" style="margin:8px 0 0">' +
-      esc(L('La caméra ne démarre que lorsque tu touches ce bouton. Vise le code-barres du produit.',
-            'The camera only starts when you tap this button. Point it at the product barcode.')) + '</p>';
-  }else{
-    html += '<p class="small muted" style="margin:10px 0 0">' +
-      esc(L('Le scan caméra n’est pas disponible dans ce navigateur (souvent le cas sur iPhone/Safari). Saisis le code à la main ci-dessus.',
-            'Camera scanning is not available in this browser (often the case on iPhone/Safari). Enter the code manually above.')) + '</p>';
-  }
-  if(productStatus) html += '<p class="small scan-status" role="status">' + esc(productStatus) + '</p>';
-  html += '</div>';
-
-  if(currentProduct){
-    const p = currentProduct;
-    const portion = productPortion(p,currentProductGrams);
-    const hasCarbs = p.nutriments.carbs !== null;
-    html += '<div class="card"><div class="product-head">' +
-      (p.image ? '<img src="' + esc(p.image) + '" alt="" data-no-i18n>' : '<span class="product-thumb product-thumb-empty" aria-hidden="true">🛒</span>') +
-      '<div><h3 data-no-i18n>' + esc(p.name || L('Produit sans nom','Unnamed product')) + '</h3>' +
-      '<p class="small muted" style="margin:0" data-no-i18n>' + esc([p.brand,p.quantity].filter(Boolean).join(' · ')) + '</p>' +
-      '<p class="small muted" style="margin:2px 0 0">' + esc(L('Code','Code')) + ' ' + esc(p.barcode) + ' · ' +
-      esc(L('IG inconnu','GI unknown')) + '</p></div></div>';
-    if(p.invalidNutrition){
-      html += '<p class="small muted">' + esc(L('Certaines valeurs d’Open Food Facts étaient impossibles pour 100 g et ont été rejetées. Vérifie l’emballage.',
-        'Some Open Food Facts values were impossible per 100 g and were rejected. Check the packaging.')) + '</p>';
-    }
-    if(productHasNutrition(p)){
-      html += '<div class="field"><label for="product-grams">' + esc(L('Portion (grammes)','Portion (grams)')) + '</label>' +
-        '<input id="product-grams" type="number" inputmode="decimal" min="1" max="5000" step="1" value="' + esc(currentProductGrams) + '">' +
-        (p.servingText ? '<p class="small muted" style="margin:6px 0 0" data-no-i18n>' +
-          esc(L('Portion indiquée par le produit : ','Serving shown on the product: ') + p.servingText) + '</p>' : '') + '</div>' +
-        '<p style="margin:8px 0"><strong>' + esc(L('Glucides de la portion : ','Carbs in this portion: ')) +
-        (portion.carbs === null ? '—' : fmtNum(portion.carbs) + ' g') + '</strong></p>' +
-        '<table class="nutri"><tr><th></th><th>' + esc(L('Pour 100 g','Per 100 g')) + '</th><th>' +
-        esc(L('Portion','Portion')) + ' (' + fmtNum(currentProductGrams) + ' g)</th></tr>' +
-        nutritionRows(p,currentProductGrams) + '</table>' +
-        '<p class="small muted">' + esc(L('Valeurs Open Food Facts, à vérifier sur l’emballage : elles peuvent varier. L’index glycémique n’est pas fourni, il reste inconnu.',
-          'Open Food Facts values — check the packaging, as they can vary. The glycemic index is not provided, so it remains unknown.')) + '</p>';
-    }else{
-      html += '<p class="small muted">' + esc(L('Aucune valeur nutritionnelle disponible pour ce produit dans Open Food Facts. Tu peux quand même l’ajouter aux courses.',
-        'No nutrition values are available for this product in Open Food Facts. You can still add it to your shopping list.')) + '</p>';
-    }
-    html += '<div class="field-row"><div class="field"><label for="product-plan-day">' + esc(L('Jour','Day')) + '</label>' +
-      '<select id="product-plan-day">' + JOURS.map((d,i)=>'<option value="' + i + '"' + (i===planDay?' selected':'') + '>' + esc(d) + ' ' + weekDate(i).getDate() + '</option>').join('') + '</select></div>' +
-      '<div class="field"><label for="product-plan-meal">' + esc(L('Moment','Meal')) + '</label>' +
-      '<select id="product-plan-meal">' + PLAN_MEALS.map(m=>'<option value="' + m + '">' + esc(MEALS[m]) + '</option>').join('') + '</select></div></div>' +
-      '<div class="scan-actions">' +
-      '<button class="btn" id="product-add-plan" type="button"' + (hasCarbs ? '' : ' disabled') + '>' + esc(L('Ajouter au planning','Add to meal plan')) + '</button>' +
-      '<button class="btn secondary" id="product-add-shopping" type="button">' + esc(L('Ajouter aux courses','Add to shopping list')) + '</button>' +
-      '<button class="btn danger" id="product-delete" type="button">' + esc(L('Retirer des aliments scannés','Remove from scanned foods')) + '</button></div></div>';
-  }
-  body.innerHTML = html;
-
-  const search = () => lookupProduct($('#barcode-input').value);
-  $('#barcode-search').addEventListener('click',search);
-  $('#barcode-input').addEventListener('keydown',e=>{ if(e.key === 'Enter') search(); });
-  const camBtn = $('#barcode-camera');
-  if(camBtn) camBtn.addEventListener('click',()=> cameraStream ? stopBarcodeCamera(true) : startBarcodeCamera());
-  if(cameraStream){
-    const video = $('#scan-video');
-    if(video && video.srcObject !== cameraStream){ video.srcObject = cameraStream; video.play().catch(()=>{}); }
-  }
-  ensureDialogFocus($('#product-sheet'));
-  if(!currentProduct) return;
-  const gramsInput = $('#product-grams');
-  if(gramsInput) gramsInput.addEventListener('change',()=>{
-    const value = parseFloat(String(gramsInput.value).replace(',','.'));
-    currentProductGrams = isFinite(value) && value > 0 ? Math.min(5000,value) : 100;
-    renderProductSheet();
-  });
-  const addPlan = $('#product-add-plan');
-  if(addPlan) addPlan.addEventListener('click',()=>{
-    const portion = productPortion(currentProduct,currentProductGrams);
-    if(portion.carbs === null) return;
-    const day = parseInt($('#product-plan-day').value,10);
-    const meal = $('#product-plan-meal').value;
-    state.plan[day] = state.plan[day] || {};
-    state.plan[day][meal] = {kind:'product',barcode:currentProduct.barcode,name:currentProduct.name,
-      brand:currentProduct.brand,grams:currentProductGrams,carbs:portion.carbs};
-    planDay = day;
-    save();
-    closeProductSheet();
-    renderSummary(); renderPlanning(); showTab('planning');
-    toast(L('Ajouté au planning : ','Added to meal plan: ') + JOURS[day] + ' · ' + MEALS[meal]);
-  });
-  $('#product-add-shopping').addEventListener('click',()=>{
-    const existing = (state.shopping.products || []).find(item=>item.barcode===currentProduct.barcode);
-    if(existing) existing.grams = currentProductGrams;
-    else state.shopping.products = [...(state.shopping.products || []),{barcode:currentProduct.barcode,grams:currentProductGrams}];
-    save(); renderPlanning();
-    toast(L('Ajouté aux courses','Added to shopping list'));
-  });
-  $('#product-delete').addEventListener('click',()=>{
-    const barcode = currentProduct.barcode;
-    markDeleted('products', barcode, Math.max(Date.now(), (Number(currentProduct.updatedAt) || 0) + 1));
-    state.products = (state.products || []).filter(p=>p.barcode!==barcode);
-    state.shopping.products = (state.shopping.products || []).filter(item=>item.barcode!==barcode);
-    save(); renderSavedProducts(); renderPlanning();
-    currentProduct = null;
-    productStatus = L('Aliment retiré des aliments scannés. Les repas déjà planifiés gardent leurs glucides.',
-      'Food removed from scanned foods. Meals already planned keep their carbs.');
-    renderProductSheet();
-  });
-}
-function renderSavedProducts(){
-  const box = $('#saved-products');
-  if(!box) return;
-  const products = state.products || [];
-  if(!products.length){ box.hidden = true; box.innerHTML = ''; return; }
-  box.hidden = false;
-  box.innerHTML = '<h3 style="margin-top:0">' + esc(L('Aliments scannés','Scanned foods')) + '</h3>' +
-    products.map(p=>{
-      const grams = p.servingGrams || 100;
-      const portion = productPortion(p,grams);
-      return '<div class="product-row">' +
-        (p.image ? '<img class="product-thumb" src="' + esc(p.image) + '" alt="" data-no-i18n>' : '<span class="product-thumb product-thumb-empty" aria-hidden="true">🛒</span>') +
-        '<button class="product-main" type="button" data-product-open="' + esc(p.barcode) + '">' +
-        '<strong data-no-i18n>' + esc(p.name || L('Produit sans nom','Unnamed product')) + '</strong>' +
-        '<span class="small muted" data-no-i18n>' + esc(p.brand || '') + '</span>' +
-        '<span class="small muted" style="display:block">' +
-        (portion.carbs === null ? esc(L('Glucides inconnus','Carbs unknown'))
-          : fmtNum(portion.carbs) + ' g ' + esc(L('de glucides','carbs')) + ' · ' + fmtNum(grams) + ' g') +
-        ' · ' + esc(L('IG inconnu','GI unknown')) + '</span></button>' +
-        '<button class="del-btn" type="button" data-product-del="' + esc(p.barcode) + '" aria-label="' +
-        esc(L('Retirer cet aliment scanné','Remove this scanned food')) + '">' + ICONS.trash + '</button></div>';
-    }).join('');
-  box.querySelectorAll('[data-product-open]').forEach(btn=>btn.addEventListener('click',()=>{
-    const product = (state.products || []).find(p=>p.barcode===btn.dataset.productOpen);
-    if(product) openProductSheet(product);
-  }));
-  box.querySelectorAll('[data-product-del]').forEach(btn=>btn.addEventListener('click',()=>{
-    const barcode = btn.dataset.productDel;
-    const removedProduct = (state.products || []).find(p=>p.barcode===barcode);
-    markDeleted('products', barcode, Math.max(Date.now(), (Number(removedProduct && removedProduct.updatedAt) || 0) + 1));
-    state.products = (state.products || []).filter(p=>p.barcode!==barcode);
-    state.shopping.products = (state.shopping.products || []).filter(item=>item.barcode!==barcode);
-    if(currentProduct && currentProduct.barcode === barcode) currentProduct = null;
-    save(); renderSavedProducts(); renderPlanning();
-    toast(L('Aliment scanné retiré','Scanned food removed'));
-  }));
-}
-async function startBarcodeCamera(){
-  if(GC_WIDGET || typeof window.BarcodeDetector === 'undefined' ||
-     !(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)){
-    productStatus = L('Le scan caméra n’est pas disponible dans ce navigateur. Saisis le code à la main.',
-      'Camera scanning is not available in this browser. Enter the code manually.');
-    renderProductSheet();
-    return false;
-  }
-  try{
-    let formats = ['ean_13','ean_8','upc_a','upc_e','code_128'];
-    if(BarcodeDetector.getSupportedFormats){
-      const supported = await BarcodeDetector.getSupportedFormats();
-      const filtered = formats.filter(f=>supported.includes(f));
-      if(filtered.length) formats = filtered;
-    }
-    cameraDetector = new BarcodeDetector({formats});
-    cameraStream = await navigator.mediaDevices.getUserMedia({
-      video:{facingMode:{ideal:'environment'}}, audio:false
-    });
-    productStatus = L('Caméra active : vise le code-barres.','Camera on: point it at the barcode.');
-    renderProductSheet();
-    const detect = async () => {
-      if(!cameraStream || cameraBusy) return;
-      const video = $('#scan-video');
-      if(video && video.readyState >= 2){
-        cameraBusy = true;
-        try{
-          const codes = await cameraDetector.detect(video);
-          const found = codes && codes.find(c=>cleanBarcode(c.rawValue).length >= 8);
-          if(found){
-            const code = cleanBarcode(found.rawValue);
-            stopBarcodeCamera();
-            vibrate(40);
-            await lookupProduct(code);
-            return;
-          }
-        }catch(e){ /* image pas encore lisible : on réessaie */ }
-        cameraBusy = false;
-      }
-      if(cameraStream) cameraTimer = setTimeout(detect,250);
-    };
-    detect();
-    return true;
-  }catch(e){
-    stopBarcodeCamera();
-    productStatus = L('Caméra refusée ou indisponible. Tu peux saisir le code à la main.',
-      'Camera permission denied or unavailable. You can enter the code manually.');
-    renderProductSheet();
-    return false;
-  }
-}
-function stopBarcodeCamera(rerender){
-  if(cameraTimer){ clearTimeout(cameraTimer); cameraTimer = null; }
-  if(cameraStream){
-    cameraStream.getTracks().forEach(track=>{ try{ track.stop(); }catch(e){} });
-    cameraStream = null;
-  }
-  cameraDetector = null;
-  cameraBusy = false;
-  if(rerender) renderProductSheet();
-}
-function initBarcode(){
-  const close = $('#product-close');
-  if(close){
-    close.innerHTML = ICONS.close;
-    close.addEventListener('click',closeProductSheet);
-  }
-  ['#scan-open-recipes','#scan-open-planning'].forEach(selector=>{
-    const btn = $(selector);
-    if(btn) btn.addEventListener('click',()=>openProductSheet());
-  });
-  document.addEventListener('visibilitychange',()=>{ if(document.hidden) stopBarcodeCamera(); });
-  renderSavedProducts();
-}
-window.GlucoCuisineBarcode = {
-  lookup:lookupProduct, parse:parseOpenFoodFacts, portion:productPortion,
-  open:openProductSheet, close:closeProductSheet,
-  startCamera:startBarcodeCamera, stopCamera:stopBarcodeCamera,
-  current:()=>currentProduct, cameraActive:()=>!!cameraStream
-};
-
-
 /* ============ Démarrage ============ */
 selectedMoment = defaultMoment();
 applyLanguage(false);
@@ -7627,9 +6163,6 @@ renderGlucose();
 renderProfile();
 bindProfile();
 initDoctorReport();
-initSensor();
-initReminders();
-initBarcode();
 refreshLanguageUi();
 initPwa();
 initBiometric();
