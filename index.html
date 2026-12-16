@@ -1845,10 +1845,15 @@ function showTab(id){
 /* Barre de navigation rétractable (demande de Barry, 16 déc. 2026) :
    elle disparaît en défilant vers le bas pour voir le bas de page,
    réapparaît en remontant, toujours visible en haut de page.
-   Seuil anti-tremblement : il faut cumuler 10 px dans un sens.
+   Accueil inclus : la page y est courte (plus de recettes par défaut),
+   donc seuil de scroll abaissé (y > 40) ET geste détecté même quand
+   la page ne peut plus défiler (swipe vers le haut sur page courte ou
+   en bas de page = rétracter ; swipe inverse ou tap en bas de l'écran
+   = réafficher). Seuil anti-tremblement : cumuler 10 px dans un sens.
    Le padding bas de main (132 px) garantit que le dernier contenu
    n'est jamais masqué, nav visible ou non. */
 let navLastScrollY = 0, navScrollAccum = 0, navScrollTicking = false;
+let navManualHide = false, navTouch = null;
 function bottomNavBar(){
   const nav = $('#bottom-nav');
   return nav ? (nav.closest('nav.bottom') || nav) : null;
@@ -1857,22 +1862,107 @@ function showBottomNav(){
   const bar = bottomNavBar();
   if(bar) bar.classList.remove('nav-hidden');
   navScrollAccum = 0;
+  navManualHide = false;
 }
-function hideBottomNav(){
+function hideBottomNav(manual){
   const bar = bottomNavBar();
-  if(bar && !navDrag) bar.classList.add('nav-hidden');
+  if(bar && !navDrag){
+    bar.classList.add('nav-hidden');
+    navManualHide = !!manual;
+  }
   navScrollAccum = 0;
 }
 function onNavScroll(){
   const y = Math.max(0, window.scrollY || window.pageYOffset || 0);
   const delta = y - navLastScrollY;
   navLastScrollY = y;
-  if(y <= 10){ showBottomNav(); return; }
+  if(y <= 10){
+    /* En haut de page la nav est visible, sauf rétraction par geste
+       sur une page courte (accueil) où y reste à 0. */
+    if(!navManualHide) showBottomNav();
+    return;
+  }
   if((delta > 0 && navScrollAccum < 0) || (delta < 0 && navScrollAccum > 0))
     navScrollAccum = 0;
   navScrollAccum += delta;
-  if(navScrollAccum > 10 && y > 120) hideBottomNav();
+  if(navScrollAccum > 10 && y > 40) hideBottomNav(false);
   else if(navScrollAccum < -10) showBottomNav();
+}
+function navPageMetrics(){
+  const doc = document.documentElement;
+  const height = Math.max(doc ? doc.scrollHeight : 0,
+    document.body ? document.body.scrollHeight : 0);
+  const viewport = window.innerHeight || (doc ? doc.clientHeight : 0) || 0;
+  const y = Math.max(0, window.scrollY || window.pageYOffset || 0);
+  const maxScroll = Math.max(0, height - viewport);
+  return {
+    y, maxScroll,
+    nonScrollable: maxScroll <= 2,
+    atTop: y <= 64,
+    atBottom: y >= maxScroll - 64
+  };
+}
+/* Zones où un geste ne doit jamais piloter la nav : la nav elle-même
+   (drag de la lampe), les fiches plein écran et les champs. Un swipe
+   franc parti d'un bouton ou d'une carte reste un geste de scroll,
+   un simple tap (< 56 px) ne déclenche rien. */
+function navGestureBlocked(target){
+  if(!target || !target.closest) return false;
+  return !!target.closest('nav.bottom, .sheet:not(.hidden), ' +
+    '#auth-screen:not(.hidden), #lock-screen:not(.hidden), ' +
+    '#onboarding:not(.hidden), input, select, textarea');
+}
+function navTapBlocked(target){
+  if(!target || !target.closest) return false;
+  return navGestureBlocked(target) ||
+    !!target.closest('button, a, label, summary, [role="button"]');
+}
+function onNavTouchStart(e){
+  if(!e.touches || e.touches.length !== 1){ navTouch = null; return; }
+  const t = e.touches[0];
+  navTouch = {
+    x: t.clientX, y: t.clientY, time: Date.now(),
+    blocked: !!navDrag || navGestureBlocked(e.target),
+    tapBlocked: navTapBlocked(e.target),
+    acted: false
+  };
+}
+function onNavTouchMove(e){
+  if(!navTouch || navTouch.blocked || navTouch.acted || navDrag) return;
+  if(!e.touches || e.touches.length !== 1) return;
+  const t = e.touches[0];
+  const dx = t.clientX - navTouch.x;
+  const dyUp = navTouch.y - t.clientY; /* doigt vers le haut = scroll bas */
+  if(Math.abs(dyUp) < 56 || Math.abs(dyUp) < Math.abs(dx) * 1.2) return;
+  const m = navPageMetrics();
+  if(dyUp > 0 && (m.nonScrollable || m.atBottom)){
+    hideBottomNav(true);
+    navTouch.acted = true;
+  }else if(dyUp < 0 && (m.nonScrollable || m.atTop || navManualHide)){
+    showBottomNav();
+    navTouch.acted = true;
+  }
+}
+function onNavTouchEnd(e){
+  const start = navTouch;
+  navTouch = null;
+  if(!start || start.blocked || start.acted || start.tapBlocked) return;
+  const t = e.changedTouches && e.changedTouches[0];
+  if(!t) return;
+  const moved = Math.hypot(t.clientX - start.x, t.clientY - start.y);
+  const bar = bottomNavBar();
+  /* Tap en bas de l'écran (zone libre) : la nav revient. */
+  if(moved < 12 && Date.now() - start.time < 400 &&
+     t.clientY > (window.innerHeight || 0) - 96 &&
+     bar && bar.classList.contains('nav-hidden'))
+    showBottomNav();
+}
+function onNavWheel(e){
+  if(navDrag || navGestureBlocked(e.target)) return;
+  const m = navPageMetrics();
+  if(e.deltaY > 24 && (m.nonScrollable || m.atBottom)) hideBottomNav(true);
+  else if(e.deltaY < -24 && (m.nonScrollable || m.atTop || navManualHide))
+    showBottomNav();
 }
 let navAutoHideReady = false;
 function initNavAutoHide(){
@@ -1885,6 +1975,11 @@ function initNavAutoHide(){
     const run = () => { navScrollTicking = false; onNavScroll(); };
     if(window.requestAnimationFrame) requestAnimationFrame(run); else run();
   }, {passive:true});
+  window.addEventListener('touchstart', onNavTouchStart, {passive:true});
+  window.addEventListener('touchmove', onNavTouchMove, {passive:true});
+  window.addEventListener('touchend', onNavTouchEnd, {passive:true});
+  window.addEventListener('touchcancel', () => { navTouch = null; }, {passive:true});
+  window.addEventListener('wheel', onNavWheel, {passive:true});
   const bar = bottomNavBar();
   if(bar) bar.addEventListener('focusin', showBottomNav);
 }
