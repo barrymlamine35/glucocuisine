@@ -207,6 +207,11 @@ nav.bottom button.on svg{transform:translateY(-1px) scale(1.12)}
 .plan-meal{flex:none;width:92px;font-weight:800;color:var(--muted);font-size:.9rem}
 .plan-main{flex:1;min-width:0}
 .plan-add{background:none;border:none;color:var(--accent);font-weight:850;padding:8px 0;text-align:left;min-height:44px}
+.plan-stepper{display:inline-flex;align-items:center;gap:8px;margin-top:6px}
+.plan-stepper button{width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--chip);font-size:1.25rem;font-weight:800;display:grid;place-items:center;box-shadow:var(--shadow-soft)}
+.plan-stepper .n{font-weight:850;min-width:2ch;text-align:center}
+.new-week{margin-top:14px;border-top:1px solid var(--border);padding-top:12px}
+.new-week .btn{margin-top:8px}
 .shop-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--border)}
 .shop-row:last-child{border-bottom:none}
 .shop-row input[type=checkbox]{width:25px;height:25px;flex:none;accent-color:var(--accent);padding:0}
@@ -1081,12 +1086,20 @@ const SAFETY = [
 const STORE_KEY = 'recettesGlycemie.v1';
 const clone = o => window.structuredClone ? structuredClone(o) : JSON.parse(JSON.stringify(o));
 const DEFAULT_STATE = {
-  profile:{level:'debutant',limits:'Dos fragile (hernies lombaires)',theme:'',lang:'fr',bigText:false,voiceCues:false},
+  profile:{level:'debutant',limits:'',theme:'',lang:'fr',bigText:false,voiceCues:false},
   favorites:[], sessions:[],
   plan:{}, sportPlan:{}, shopping:{checked:[],manual:[],stock:[]}, onboarded:false, updatedAt:0,
   deleted:emptyDeleted(), favAt:{}, dataDeletedAt:0, ownerUid:null
 };
 
+/* Plan (phase 1 famille, 16 déc. 2026) : chaque repas planifié vaut
+   {id, portions}. Ancien format (chaîne = id de recette) migré avec
+   les portions par défaut de la recette, sans perte. Les anciens
+   produits scannés ({kind:'product'}) restent rejetés. */
+function clampPortions(v, fallback){
+  const n = Math.round(Number(v));
+  return isFinite(n) ? Math.min(12, Math.max(1, n)) : fallback;
+}
 function normalizePlan(data){
   const out = {};
   if(!data || typeof data !== 'object') return out;
@@ -1095,7 +1108,15 @@ function normalizePlan(data){
     out[day] = {};
     Object.keys(data[day]).forEach(meal => {
       const v = data[day][meal];
-      if(typeof v === 'string' && v) out[day][meal] = v;
+      if(typeof v === 'string' && v){
+        const r = RECIPES.find(x => x.id === v);
+        out[day][meal] = {id:v.slice(0,200), portions:clampPortions(r ? r.portions : 1, 1)};
+      }else if(v && typeof v === 'object' && v.kind !== 'product' &&
+               typeof v.id === 'string' && v.id){
+        const r = RECIPES.find(x => x.id === v.id);
+        out[day][meal] = {id:v.id.slice(0,200),
+          portions:clampPortions(v.portions, r ? r.portions : 1)};
+      }
     });
     if(!Object.keys(out[day]).length) delete out[day];
   });
@@ -1225,6 +1246,11 @@ function normalizeProfile(data){
   ['level','theme','limits'].forEach(k => {
     p[k] = (typeof p[k] === 'string') ? p[k].slice(0,300) : DEFAULT_STATE.profile[k];
   });
+  /* App familiale (16 déc. 2026) : l'ancien défaut « Dos fragile
+     (hernies lombaires) » ne doit pas être hérité par la famille.
+     Purge uniquement si la valeur est exactement l'ancien défaut ;
+     une limitation personnalisée par Barry est conservée. */
+  if(p.limits === 'Dos fragile (hernies lombaires)') p.limits = '';
   p.lang = p.lang === 'en' ? 'en' : 'fr';
   p.bigText = !!p.bigText;
   p.voiceCues = !!p.voiceCues;
@@ -1281,10 +1307,12 @@ function hasLegacyRemovedData(raw){
      (x.glycemieAvant != null || x.glycemieApres != null))) return true;
   if(raw.shopping && raw.shopping.products) return true;
   if(raw.deleted && raw.deleted.products) return true;
+  if(raw.profile && raw.profile.limits === 'Dos fragile (hernies lombaires)') return true;
   if(raw.plan && typeof raw.plan === 'object'){
     for(const day of Object.values(raw.plan)){
       if(day && typeof day === 'object' &&
-         Object.values(day).some(v => v && typeof v === 'object')) return true;
+         Object.values(day).some(v => v && typeof v === 'object' &&
+           (v.kind === 'product' || typeof v.id !== 'string'))) return true;
     }
   }
   return false;
@@ -1566,15 +1594,71 @@ function resetRecipeFilters(){
   resetRecipeFilterState();
   renderRecipes();
 }
+/* Recherche enrichie invisible (phase 1 famille) : l'écran reste la
+   barre de recherche seule, mais l'index couvre aussi origine,
+   catégorie, repas, badge, base, « rapide » (<= 20 min) et
+   « végétarien » (sans viande ni poisson dans les ingrédients ;
+   œuf et lait restent acceptés). Accents et tirets normalisés des
+   deux côtés (guinee = Guinée, petit dejeuner = petit-déjeuner).
+   « favoris » / « favorites » affiche les recettes favorites. */
+const SEARCH_CAT = {'plat':'plat dish main','sauce':'sauce','dessert':'dessert',
+  'soupe':'soupe soup','salade':'salade salad','petit-dejeuner':'petit dejeuner breakfast',
+  'snack':'snack collation','accompagnement':'accompagnement side'};
+const SEARCH_MEAL = {'petit-dejeuner':'petit dejeuner breakfast','dejeuner':'dejeuner lunch',
+  'diner':'diner dinner','collation':'collation snack','dessert':'dessert'};
+const SEARCH_ORIGIN = {'Guinée':'guinee guinea afrique ouest west africa',
+  "Afrique de l'Ouest":'afrique ouest west africa guinee guinea',
+  'Maghreb':'maghreb maroc morocco','Méditerranée':'mediterranee mediterranean',
+  'Inde':'inde india','Asie':'asie asia','France':'france','USA':'usa etats unis america',
+  'Royaume-Uni':'royaume uni united kingdom england'};
+const SEARCH_MEAT = /\b(poulet|boeuf|dinde|jambon|lardon|porc|agneau|veau|viande|poisson|thon|saumon|sardine|maquereau|cabillaud|merlu|sole|dorade|tilapia|capitaine|machoiron|crevette|chicken|beef|turkey|ham|pork|lamb|meat|fish|tuna|salmon|shrimp)\b/;
+function recipeSearchHay(r){
+  const alt = (typeof RECIPE_EN !== 'undefined' && RECIPE_EN[r.id]) ? RECIPE_EN[r.id] : null;
+  const ingFr = r.ingredients.map(i=>i.n).join(' ');
+  const ingEn = alt ? alt.ingredients.map(i=>i.n).join(' ') : '';
+  const extra = [
+    r.origine || '', SEARCH_ORIGIN[r.origine] || '',
+    SEARCH_CAT[r.cat] || r.cat || '',
+    (r.repas || []).map(m => SEARCH_MEAL[m] || m).join(' '),
+    profilOf(r) === 'standard' ? 'plaisir treat' : 'adaptee equilibree adapted balanced',
+    r.base === 'aucun' ? 'sans feculent no starch' : (r.base === 'mil' ? 'mil millet' : (r.base || '')),
+    r.temps <= 20 ? 'rapide quick' : '',
+    SEARCH_MEAT.test(norm(ingFr + ' ' + ingEn)) ? '' : 'vegetarien vegetarian veggie',
+    r.temps + ' min'
+  ].join(' ');
+  return norm(r.titre + ' ' + ingFr + (alt ? ' ' + alt.titre + ' ' + ingEn : '') + ' ' + extra)
+    .replace(/-/g,' ');
+}
+/* Mélange par défaut : les recettes guinéennes (en fin de base) sont
+   entrelacées dans la liste, une après trois autres recettes, de
+   façon déterministe, pour être visibles sans recherche. L'ordre
+   relatif de chaque groupe est conservé. */
+function defaultRecipeOrder(){
+  const guinee = RECIPES.filter(r => r.origine === 'Guinée');
+  const others = RECIPES.filter(r => r.origine !== 'Guinée');
+  if(!guinee.length) return [...RECIPES];
+  const out = [];
+  let gi = 0;
+  others.forEach((r, i) => {
+    out.push(r);
+    if((i + 1) % 3 === 0 && gi < guinee.length) out.push(guinee[gi++]);
+  });
+  while(gi < guinee.length) out.push(guinee[gi++]);
+  return out;
+}
+const FAV_WORDS = ['favori','favoris','favorite','favorites','favourite','favourites'];
 function filteredRecipes(){
   resetRecipeFilterState();
-  const q = norm($('#search').value.trim());
-  if(!q) return [...RECIPES];
-  const words = q.split(/\s+/);
+  const q = norm($('#search').value.trim()).replace(/-/g,' ');
+  if(!q) return defaultRecipeOrder();
+  const words = q.split(/\s+/).filter(Boolean);
+  const favOnly = words.some(w => FAV_WORDS.includes(w));
+  const rest = words.filter(w => !FAV_WORDS.includes(w));
   return RECIPES.filter(r=>{
-    const alt = (typeof RECIPE_EN !== 'undefined' && RECIPE_EN[r.id]) ? RECIPE_EN[r.id] : null;
-    const hay = norm(r.titre + ' ' + r.ingredients.map(i=>i.n).join(' ') + (alt ? ' ' + alt.titre + ' ' + alt.ingredients.map(i=>i.n).join(' ') : ''));
-    return words.every(w => hay.includes(w));
+    if(favOnly && !isFav(r.id)) return false;
+    if(!rest.length) return true;
+    const hay = recipeSearchHay(r);
+    return rest.every(w => hay.includes(w));
   });
 }
 function sortedRecipes(list){
@@ -1620,7 +1704,12 @@ function renderRecipes(){
   if(recipeObserver){ recipeObserver.disconnect(); recipeObserver = null; }
   if(!list.length){
     recipeRenderSig = ''; recipeRenderShown = 0;
-    box.innerHTML = `<div class="card empty"><p style="margin:0">${L('Aucune recette ne correspond à cette recherche. Essaie un autre mot.','No recipe matches this search. Try another word.')}</p><button class="btn secondary" id="recipes-clear-search" type="button">${L('Effacer la recherche','Clear search')}</button></div>`;
+    const favQuery = norm($('#search').value.trim()).split(/[\s-]+/)
+      .some(w => FAV_WORDS.includes(w));
+    const msg = favQuery
+      ? L('Aucun favori pour le moment. Touche le cœur d’une recette pour l’ajouter ici.','No favorites yet. Tap the heart on a recipe to add it here.')
+      : L('Aucune recette ne correspond à cette recherche. Essaie un autre mot.','No recipe matches this search. Try another word.');
+    box.innerHTML = `<div class="card empty"><p style="margin:0">${msg}</p><button class="btn secondary" id="recipes-clear-search" type="button">${L('Effacer la recherche','Clear search')}</button></div>`;
     $('#recipes-clear-search').addEventListener('click', resetRecipeFilters);
     return;
   }
@@ -1860,13 +1949,14 @@ function renderRecipeBody(){
     const day = parseInt($('#plan-day').value,10);
     const meal = $('#plan-meal').value;
     state.plan[day] = state.plan[day] || {};
-    state.plan[day][meal] = r.id;
+    state.plan[day][meal] = {id:r.id, portions:clampPortions(openPortions, r.portions)};
     save();
     planDay = day;
     closeRecipe();
     renderSummary();
     showTab('planning');
-    toast('Ajouté au planning : ' + JOURS[day] + ' · ' + MEALS[meal]);
+    toast(L('Ajouté au planning : ','Added to the plan: ') + JOURS[day] + ' · ' + MEALS[meal] +
+      ' · ' + openPortions + ' portion' + (openPortions > 1 ? 's' : ''));
   });
 }
 $('#recipe-close').innerHTML = ICONS.close;
@@ -2271,17 +2361,18 @@ const PLAN_MEALS = ['petit-dejeuner','dejeuner','diner','collation'];
 let planDay = (new Date().getDay()+6)%7;
 function weekDate(i){ const d = weekStart(new Date()); d.setDate(d.getDate()+i); return d; }
 function plannedRecipe(day, meal){
-  const id = state.plan[day] && state.plan[day][meal];
-  return typeof id === 'string' ? RECIPES.find(r=>r.id===id) : null;
+  const e = plannedEntry(day, meal);
+  return e ? e.recipe : null;
 }
 function plannedEntry(day, meal){
   const value = state.plan[day] && state.plan[day][meal];
   if(!value) return null;
-  if(typeof value === 'string'){
-    const r = RECIPES.find(x=>x.id===value);
-    return r ? {kind:'recipe',recipe:r,name:r.titre,carbs:r.nutri.glucides} : null;
-  }
-  return null;
+  const id = typeof value === 'string' ? value : value.id;
+  const r = RECIPES.find(x=>x.id===id);
+  if(!r) return null;
+  const portions = clampPortions(typeof value === 'string' ? r.portions : value.portions, r.portions);
+  return {kind:'recipe', recipe:r, name:r.titre, portions,
+          carbs:r.nutri.glucides * portions};
 }
 function dayCarbs(day){
   const total = PLAN_MEALS.reduce((s,m)=>{ const e = plannedEntry(day,m); return s + (e ? Number(e.carbs)||0 : 0); }, 0);
@@ -2304,18 +2395,71 @@ function renderPlanDays(){
     planDay = parseInt(b.dataset.day,10); renderPlanning();
   }));
 }
+let newWeekOpen = false;
 function renderPlanMeals(){
   const total = dayCarbs(planDay);
   const rows = PLAN_MEALS.map(m=>{
     const e = plannedEntry(planDay, m);
     if(!e) return `<div class="plan-row"><span class="plan-meal">${MEALS[m]}</span><span class="plan-main"><button class="plan-add" data-choose="${m}">+ Choisir une recette</button></span></div>`;
-    const detail = `${fmtNum(e.carbs)} g de glucides`;
+    const detail = `${e.portions} portion${e.portions>1?'s':''} · ${fmtNum(e.carbs)} g ${L('de glucides','carbs')}`;
     return `<div class="plan-row"><span class="plan-meal">${MEALS[m]}</span>
-      <span class="plan-main"><strong>${esc(e.name)}</strong><br><span class="small muted">${detail}</span></span>
+      <span class="plan-main"><strong>${esc(e.name)}</strong><br><span class="small muted">${detail}</span><br>
+      <span class="plan-stepper">
+        <button type="button" data-portions="-1" data-meal="${m}" aria-label="${L('Moins de portions','Fewer portions')}">−</button>
+        <span class="n" aria-label="${L('Portions','Portions')}">${e.portions}</span>
+        <button type="button" data-portions="1" data-meal="${m}" aria-label="${L('Plus de portions','More portions')}">+</button>
+      </span></span>
       <button class="del-btn" data-unplan="${m}" aria-label="Retirer du planning">${ICONS.trash}</button></div>`;
   }).join('');
+  const newWeek = `<div class="new-week">
+    <button class="btn secondary" id="new-week-btn" type="button" aria-expanded="${newWeekOpen}">${L('Nouvelle semaine','New week')}</button>
+    ${newWeekOpen ? `
+    <button class="btn secondary" id="nw-uncheck" type="button">${L('Décocher les courses seulement','Uncheck shopping only')}</button>
+    <button class="btn secondary" id="nw-copy" type="button">${L('Garder le planning, courses à zéro','Keep the plan, reset shopping')}</button>
+    <button class="btn danger" id="nw-clear" type="button">${L('Tout vider : planning et courses','Clear everything: plan and shopping')}</button>` : ''}
+  </div>`;
   $('#plan-meals').innerHTML = `<h3 style="margin-top:0">${L('Repas du ','Meals for ')}${currentLang()==='en'?JOURS[planDay]:JOURS[planDay].toLowerCase()} ${weekDate(planDay).getDate()}</h3>${rows}
-    <p style="margin:12px 0 4px"><strong>Total du jour : ${fmtNum(total)} g de glucides</strong></p>`;
+    <p style="margin:12px 0 4px"><strong>${L('Total du jour : ','Day total: ')}${fmtNum(total)} g ${L('de glucides','carbs')}</strong></p>${newWeek}`;
+  $$('#plan-meals [data-portions]').forEach(b => b.addEventListener('click', ()=>{
+    const meal = b.dataset.meal, delta = parseInt(b.dataset.portions, 10);
+    const cur = plannedEntry(planDay, meal); if(!cur) return;
+    const next = clampPortions(cur.portions + delta, cur.portions);
+    if(next === cur.portions) return;
+    state.plan[planDay] = state.plan[planDay] || {};
+    state.plan[planDay][meal] = {id:cur.recipe.id, portions:next};
+    save(); renderPlanning(); renderSummary();
+  }));
+  const nwBtn = $('#new-week-btn');
+  if(nwBtn) nwBtn.addEventListener('click', ()=>{ newWeekOpen = !newWeekOpen; renderPlanMeals(); });
+  const nwSnapshot = () => clone({plan:state.plan, sportPlan:state.sportPlan, shopping:state.shopping});
+  const nwUndo = snap => undoToast(L('Nouvelle semaine appliquée','New week applied'), ()=>{
+    state.plan = snap.plan; state.sportPlan = snap.sportPlan; state.shopping = snap.shopping;
+    save(); renderPlanning(); renderSummary();
+  });
+  const nwUncheck = $('#nw-uncheck');
+  if(nwUncheck) nwUncheck.addEventListener('click', ()=>{
+    const snap = nwSnapshot();
+    state.shopping.checked = [];
+    newWeekOpen = false;
+    save(); renderPlanning(); nwUndo(snap);
+  });
+  const nwCopy = $('#nw-copy');
+  if(nwCopy) nwCopy.addEventListener('click', ()=>{
+    const snap = nwSnapshot();
+    state.shopping = {checked:[], manual:[], stock:[]};
+    newWeekOpen = false;
+    save(); renderPlanning(); nwUndo(snap);
+  });
+  const nwClear = $('#nw-clear');
+  if(nwClear) nwClear.addEventListener('click', ()=>{
+    if(!confirm(L('Tout vider ? Le planning des repas, le sport planifié et la liste de courses seront effacés. Tu pourras annuler juste après.',
+                   'Clear everything? Meal plan, planned workouts and the shopping list will be erased. You can undo right after.'))) return;
+    const snap = nwSnapshot();
+    state.plan = {}; state.sportPlan = {};
+    state.shopping = {checked:[], manual:[], stock:[]};
+    newWeekOpen = false;
+    save(); renderPlanning(); renderSummary(); nwUndo(snap);
+  });
   $$('#plan-meals [data-choose]').forEach(b => b.addEventListener('click', ()=>{
     $('#search').value = '';
     resetRecipeFilterState(); renderRecipes(); showTab('recettes');
@@ -2444,8 +2588,9 @@ function shoppingItems(){
   };
   Object.keys(state.plan).forEach(d=>{
     PLAN_MEALS.forEach(m=>{
-      const r = plannedRecipe(d, m); if(!r) return;
-      const ratio = 1 / r.portions;
+      const entry = plannedEntry(d, m); if(!entry) return;
+      const r = entry.recipe;
+      const ratio = entry.portions / r.portions;
       r.ingredients.forEach(ing=>{
         const legacyKey = ing._key || norm(ing.n);
         const parts = shopParts(ing);
@@ -2518,7 +2663,7 @@ function renderShopping(){
       <button class="btn secondary" id="shop-add" style="flex:0 0 110px">Ajouter</button>
     </div>
     ${items.length?'<button class="btn secondary" id="shop-share" style="margin-top:10px">Partager la liste</button>':''}
-    <p class="small muted" style="margin:10px 0 0">Quantités pour 1 portion de chaque repas planifié, à ajuster selon tes produits.</p>`;
+    <p class="small muted" style="margin:10px 0 0">${L('Quantités calculées selon les portions planifiées de chaque repas, à ajuster selon tes produits.','Quantities based on the planned portions for each meal, adjust to your products.')}</p>`;
   $('#plan-shopping').innerHTML = html;
   const planFirst = $('#shop-plan-first');
   if(planFirst) planFirst.addEventListener('click', ()=>showTab('recettes'));
@@ -2595,14 +2740,14 @@ function renderProfile(){
   const p = state.profile;
   const langSelect = $('#p-lang'); if(langSelect) langSelect.value = p.lang === 'en' ? 'en' : 'fr';
   $('#p-level').value = p.level;
-  $('#p-limits').value = (p.lang==='en' && p.limits==='Dos fragile (hernies lombaires)') ? 'Fragile back (lumbar hernias)' : p.limits;
+  $('#p-limits').value = p.limits;
   const bigText = $('#p-big-text'); if(bigText) bigText.checked = !!p.bigText;
   const voiceCues = $('#p-voice-cues'); if(voiceCues) voiceCues.checked = !!p.voiceCues;
   applyTextSize();
 }
 function bindProfile(){
   $('#p-level').addEventListener('change', e=>{ state.profile.level = e.target.value; save(); toast('Profil enregistré'); });
-  $('#p-limits').addEventListener('change', e=>{ const v=e.target.value.trim(); state.profile.limits = v==='Fragile back (lumbar hernias)' ? 'Dos fragile (hernies lombaires)' : v; save(); toast('Profil enregistré'); });
+  $('#p-limits').addEventListener('change', e=>{ state.profile.limits = e.target.value.trim(); save(); toast('Profil enregistré'); });
   const langSelect = $('#p-lang');
   if(langSelect) langSelect.addEventListener('change', e=>setLanguage(e.target.value,true));
   const bigText = $('#p-big-text');
