@@ -332,6 +332,21 @@ body{font-size:1.0625rem}
 .recipes-tools{padding:9px 10px}
 .recipes-tools .search-row{margin-bottom:0}
 .recipes-tools .search-row input{padding-top:10px;padding-bottom:10px;min-height:44px}
+.member-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.member-row:last-child{border-bottom:0}
+.member-avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:22px;flex:none;border:2px solid var(--border)}
+.member-row .grow{flex:1;min-width:0}
+.member-row .small-btn{min-height:44px;padding:.45rem .8rem;border-radius:14px;font-weight:800}
+.pill.allergen-warn{background:rgba(251,113,133,.20);color:var(--danger);border-color:rgba(251,113,133,.5)}
+.pill.custom-badge{background:rgba(56,189,248,.20);color:var(--accent2);border-color:rgba(56,189,248,.45)}
+.allergen-member{background:rgba(251,113,133,.14);border:1px solid rgba(251,113,133,.45);border-radius:16px;padding:11px 14px;margin-top:12px;font-weight:750}
+.check-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.check-grid label{display:flex;align-items:center;gap:8px;font-weight:700;min-height:44px}
+.check-grid input{width:24px;height:24px;flex:none;accent-color:var(--accent);padding:0}
+.family-code{font-size:1.5rem;font-weight:900;letter-spacing:.12em;text-align:center;padding:12px;border:2px dashed var(--border-strong,var(--border));border-radius:18px;margin:10px 0}
+textarea.code-rule{font-family:ui-monospace,monospace;font-size:.78rem;min-height:150px}
+.custom-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.custom-row:last-child{border-bottom:0}
 </style>
 </head>
 <body>
@@ -434,6 +449,9 @@ body{font-size:1.0625rem}
         <input type="checkbox" id="p-voice-cues" aria-label="Annonces vocales du sport">
       </div>
     </div>
+    <div class="card" id="members-card"></div>
+    <div class="card" id="custom-recipes-card"></div>
+    <div class="card" id="family-space-card"></div>
     <div class="card" id="install-card"></div>
     <div class="card">
       <h3 style="margin-top:0">Mes données</h3>
@@ -457,6 +475,15 @@ body{font-size:1.0625rem}
     <button class="fav-btn" id="recipe-fav" aria-label="Favori"></button>
   </div></div>
   <div class="sheet-body wrap" id="recipe-body"></div>
+</div>
+
+<!-- Recette personnelle de la famille -->
+<div class="sheet hidden" id="custom-sheet" role="dialog" aria-modal="true" aria-label="Recette personnelle">
+  <div class="sheet-head"><div class="wrap">
+    <button class="icon-btn" id="custom-close" aria-label="Fermer" style="color:var(--text)"></button>
+    <h2 id="custom-title">Ajouter une recette</h2>
+  </div></div>
+  <div class="sheet-body wrap" id="custom-body"></div>
 </div>
 
 <!-- Séance : sécurité + lecteur -->
@@ -1137,9 +1164,39 @@ const clone = o => window.structuredClone ? structuredClone(o) : JSON.parse(JSON
 const DEFAULT_STATE = {
   profile:{level:'debutant',limits:'',theme:'',lang:'fr',bigText:false,voiceCues:false},
   favorites:[], sessions:[],
+  members:[], activeMemberId:'moi', customRecipes:[], familySpace:{code:''},
   plan:{}, sportPlan:{}, shopping:{checked:[],manual:[],stock:[]}, onboarded:false, updatedAt:0,
   deleted:emptyDeleted(), favAt:{}, dataDeletedAt:0, ownerUid:null
 };
+/* Réglages par appareil (phase 3) : langue, thème, texte plus grand et
+   annonces vocales vivent hors de l'état synchronisé, dans une clé
+   locale séparée. La synchro d'un autre membre/appareil ne peut donc
+   plus les écraser. Migration : au premier lancement phase 3, ils sont
+   repris depuis l'ancien profil synchronisé. */
+const DEVICE_KEY = 'glucocuisine.deviceSettings';
+let deviceSettings = null;
+function loadDeviceSettings(profile){
+  if(deviceSettings) return deviceSettings;
+  let raw = null;
+  try{ raw = JSON.parse(localStorage.getItem(DEVICE_KEY) || 'null'); }catch(e){}
+  const base = (raw && typeof raw === 'object') ? raw : (profile || {});
+  deviceSettings = {
+    lang: base.lang === 'en' ? 'en' : 'fr',
+    theme: (base.theme === 'light' || base.theme === 'dark') ? base.theme : '',
+    bigText: !!base.bigText,
+    voiceCues: !!base.voiceCues
+  };
+  if(!raw) saveDeviceSettings();
+  return deviceSettings;
+}
+function saveDeviceSettings(){
+  try{ localStorage.setItem(DEVICE_KEY, JSON.stringify(deviceSettings)); }catch(e){}
+}
+function setDeviceSetting(key, value){
+  loadDeviceSettings(state && state.profile);
+  deviceSettings[key] = value;
+  saveDeviceSettings();
+}
 
 /* Plan (phase 1 famille, 16 déc. 2026) : chaque repas planifié vaut
    {id, portions}. Ancien format (chaîne = id de recette) migré avec
@@ -1180,9 +1237,9 @@ function normalizePlan(data){
    (sessions : updatedAt, sinon date ; favoris : favAt).
    Les anciens états sans deleted/favAt sont
    acceptés tels quels. Marqueurs purgés après 180 jours. */
-const TOMBSTONE_KINDS = ['sessions','favorites'];
+const TOMBSTONE_KINDS = ['sessions','favorites','members','customRecipes'];
 const TOMBSTONE_MAX_AGE_MS = 180 * 24 * 3600 * 1000;
-function emptyDeleted(){ return {sessions:{}, favorites:{}}; }
+function emptyDeleted(){ return {sessions:{}, favorites:{}, members:{}, customRecipes:{}}; }
 function normalizeDeleted(data, nowMs){
   const out = emptyDeleted();
   if(!data || typeof data !== 'object' || Array.isArray(data)) return out;
@@ -1250,12 +1307,43 @@ function applyDeleted(st){
     return false;
   });
   st.sessions = keepDated(st.sessions, 'sessions');
-  st.favorites = (st.favorites || []).filter(id => {
-    const tomb = del.favorites[id];
-    if(!tomb) return true;
-    if(((st.favAt || {})[id] || 0) > tomb){ delete del.favorites[id]; return true; }
-    return false;
-  });
+  /* Phase 3 : membres et recettes personnelles supprimés (tombstones),
+     favoris par membre (clé « membre:recette », ancienne clé simple =
+     membre par défaut « moi »). Un élément ré-ajouté après le marqueur
+     (updatedAt / favAt plus récent) survit et efface le marqueur. */
+  if(Array.isArray(st.members)){
+    st.members = st.members.filter(m => {
+      const tomb = del.members[m.id];
+      if(!tomb) return true;
+      if((m.updatedAt || 0) > tomb){ delete del.members[m.id]; return true; }
+      return false;
+    });
+    if(!st.members.length) st.members = [defaultMember(st.profile, [], {})];
+    if(!st.members.some(m => m.id === st.activeMemberId)) st.activeMemberId = st.members[0].id;
+    st.members.forEach(m => {
+      m.favorites = (m.favorites || []).filter(id => {
+        const key = m.id + ':' + id;
+        const tomb = del.favorites[key] || (m.id === 'moi' ? del.favorites[id] : 0);
+        if(!tomb) return true;
+        if(((m.favAt || {})[id] || 0) > tomb){
+          delete del.favorites[key]; if(m.id === 'moi') delete del.favorites[id];
+          return true;
+        }
+        return false;
+      });
+    });
+    const active = st.members.find(m => m.id === st.activeMemberId) || st.members[0];
+    st.favorites = active.favorites.slice();
+    st.favAt = Object.assign({}, active.favAt);
+  }
+  if(Array.isArray(st.customRecipes)){
+    st.customRecipes = st.customRecipes.filter(r => {
+      const tomb = del.customRecipes[r.id];
+      if(!tomb) return true;
+      if((r.updatedAt || 0) > tomb){ delete del.customRecipes[r.id]; return true; }
+      return false;
+    });
+  }
   st.deleted = del;
   return st;
 }
@@ -1287,6 +1375,127 @@ function normalizeSessions(list){
   });
   return [...byId.values()].sort((a,b) => new Date(a.date) - new Date(b.date));
 }
+
+/* ============ Phase 3 : membres de la famille + recettes perso ============
+   Membres (même compte/appareil) : prénom, emoji, couleur, niveau,
+   limitations, allergènes personnels, favoris propres. Migration :
+   l'ancien profil + favoris deviennent le membre « Moi » (renommable).
+   Recettes personnelles : même forme que les recettes intégrées,
+   glucides optionnels (jamais inventés), photo compressée <= ~120 Ko. */
+const ALLERGEN_IDS = ['arachide','fruits-a-coque','lait','oeuf','gluten','poisson',
+  'crustaces','soja','sesame','moutarde','celeri'];
+const MEMBER_EMOJIS = ['🙂','👩','👨','👧','👦','👵','👴','🧕','👱‍♀️','🧔','🦸','🐱'];
+const MEMBER_COLORS = ['#34d399','#38bdf8','#f59e0b','#fb7185','#a78bfa','#facc15','#2dd4bf','#f97316'];
+const CUSTOM_RECIPE_MAX = 30;
+const CUSTOM_PHOTO_MAX_CHARS = 170000; /* ~127 Ko de dataURL */
+const CUSTOM_TOTAL_MAX_CHARS = 700000; /* marge sous le 1 Mio Firestore */
+function defaultMember(profile, favorites, favAt){
+  return {id:'moi', name:'Moi', emoji:'🙂', color:MEMBER_COLORS[0],
+    level:(profile && profile.level) || 'debutant',
+    limits:(profile && profile.limits) || '',
+    allergens:[], favorites:(favorites || []).slice(),
+    favAt:Object.assign({}, favAt || {}), updatedAt:0};
+}
+function normalizeMember(raw, idx){
+  if(!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const level = ['debutant','intermediaire','actif'].includes(raw.level) ? raw.level : 'debutant';
+  return {
+    id:(typeof raw.id === 'string' && raw.id) ? raw.id.slice(0,80) : 'membre-' + idx,
+    name:(typeof raw.name === 'string' && raw.name.trim()) ? raw.name.trim().slice(0,40) : 'Membre',
+    emoji:(typeof raw.emoji === 'string' && raw.emoji) ? raw.emoji.slice(0,8) : '🙂',
+    color:(typeof raw.color === 'string' && /^#[0-9a-fA-F]{6}$/.test(raw.color)) ? raw.color : MEMBER_COLORS[idx % MEMBER_COLORS.length],
+    level,
+    limits:(typeof raw.limits === 'string') ? raw.limits.slice(0,300) : '',
+    allergens:[...new Set((Array.isArray(raw.allergens) ? raw.allergens : [])
+      .filter(a => ALLERGEN_IDS.includes(a)))],
+    favorites:[...new Set((Array.isArray(raw.favorites) ? raw.favorites : [])
+      .filter(id => typeof id === 'string' && id).map(id => id.slice(0,200)))],
+    favAt:normalizeFavAt(raw.favAt),
+    updatedAt:(isFinite(Number(raw.updatedAt)) && Number(raw.updatedAt) > 0) ? Number(raw.updatedAt) : 0
+  };
+}
+function normalizeMembers(data, profile, favorites, favAt){
+  const byId = new Map();
+  (Array.isArray(data) ? data : []).forEach((raw, idx) => {
+    const m = normalizeMember(raw, idx);
+    if(!m) return;
+    const old = byId.get(m.id);
+    if(!old || (m.updatedAt || 0) >= (old.updatedAt || 0)) byId.set(m.id, m);
+  });
+  const list = [...byId.values()].slice(0, 12);
+  if(!list.length) list.push(defaultMember(profile, favorites, favAt));
+  return list;
+}
+function normalizeCustomIngredient(raw){
+  if(!raw || typeof raw !== 'object') return null;
+  const n = (typeof raw.n === 'string') ? raw.n.trim().slice(0,160) : '';
+  if(!n) return null;
+  const q = Number(raw.q);
+  return {q:(raw.q === null || raw.q === undefined || raw.q === '' || !isFinite(q)) ? null
+      : Math.min(100000, Math.max(0, q)),
+    u:(typeof raw.u === 'string') ? raw.u.slice(0,30) : '', n};
+}
+function normalizeCustomRecipe(raw, idx){
+  if(!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const titre = (typeof raw.titre === 'string') ? raw.titre.trim().slice(0,120) : '';
+  if(!titre) return null;
+  const ingredients = (Array.isArray(raw.ingredients) ? raw.ingredients : [])
+    .map(normalizeCustomIngredient).filter(Boolean).slice(0, 40);
+  const etapes = (Array.isArray(raw.etapes) ? raw.etapes : [])
+    .filter(x => typeof x === 'string' && x.trim()).map(x => x.trim().slice(0,600)).slice(0, 30);
+  if(!ingredients.length || !etapes.length) return null;
+  const glucides = Number(raw.glucides);
+  const img = (typeof raw.img === 'string' && raw.img.startsWith('data:image/') &&
+    raw.img.length <= CUSTOM_PHOTO_MAX_CHARS) ? raw.img : '';
+  const repas = (Array.isArray(raw.repas) ? raw.repas : [])
+    .filter(m => ['petit-dejeuner','dejeuner','diner','collation','dessert'].includes(m));
+  return {
+    id:(typeof raw.id === 'string' && raw.id) ? raw.id.slice(0,80) : 'perso-' + idx,
+    titre, img,
+    cat:['plat','sauce','dessert','soupe','salade','petit-dejeuner','snack','accompagnement']
+      .includes(raw.cat) ? raw.cat : 'plat',
+    origine:(typeof raw.origine === 'string' && raw.origine.trim()) ? raw.origine.trim().slice(0,60) : 'Famille',
+    base:'autre',
+    temps:Math.min(600, Math.max(1, Math.round(Number(raw.temps)) || 30)),
+    portions:clampPortions(raw.portions, 4),
+    ig:'', igNum:0,
+    repas:repas.length ? repas : ['dejeuner'],
+    profil:raw.profil === 'standard' ? 'standard' : 'adapte',
+    ingredients, etapes,
+    glucides:(raw.glucides === null || raw.glucides === undefined || raw.glucides === '' ||
+      !isFinite(glucides)) ? null : Math.min(500, Math.max(0, Math.round(glucides * 10) / 10)),
+    note:(typeof raw.note === 'string') ? raw.note.slice(0,400) : '',
+    custom:true,
+    updatedAt:(isFinite(Number(raw.updatedAt)) && Number(raw.updatedAt) > 0) ? Number(raw.updatedAt) : 0
+  };
+}
+function normalizeCustomRecipes(data){
+  const byId = new Map();
+  (Array.isArray(data) ? data : []).forEach((raw, idx) => {
+    const r = normalizeCustomRecipe(raw, idx);
+    if(!r) return;
+    const old = byId.get(r.id);
+    if(!old || (r.updatedAt || 0) >= (old.updatedAt || 0)) byId.set(r.id, r);
+  });
+  return [...byId.values()].slice(0, CUSTOM_RECIPE_MAX);
+}
+/* Forme « recette » complète pour l'affichage/planning/courses.
+   Glucides inconnus = 0 dans les totaux, avec mention explicite. */
+function customAsRecipe(r){
+  return Object.assign({}, r, {
+    nutri:{glucides:(r.glucides === null ? 0 : r.glucides), fibres:0,
+      proteines:0, lipides:0, calories:0},
+    glucidesKnown:r.glucides !== null
+  });
+}
+function normalizeFamilyCode(code){
+  const c = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  return /^[A-Z0-9]{6,12}$/.test(c) ? c : '';
+}
+function normalizeFamilySpace(data){
+  return {code:normalizeFamilyCode(data && data.code)};
+}
+
 function normalizeProfile(data){
   const p = Object.assign({}, DEFAULT_STATE.profile,
     (data && typeof data === 'object' && !Array.isArray(data)) ? data : {});
@@ -1315,11 +1524,20 @@ function normalizeSportPlan(data){
 }
 function normalizeState(data){
   data = (data && typeof data==='object' && !Array.isArray(data)) ? data : {};
+  const profile = normalizeProfile(data.profile);
+  const legacyFavorites = [...new Set((Array.isArray(data.favorites)?data.favorites:[])
+    .filter(id => typeof id === 'string' && id).map(id => id.slice(0,200)))];
+  const legacyFavAt = normalizeFavAt(data.favAt);
+  const members = normalizeMembers(data.members, profile, legacyFavorites, legacyFavAt);
   const st = {
-    profile:normalizeProfile(data.profile),
-    favorites:[...new Set((Array.isArray(data.favorites)?data.favorites:[])
-      .filter(id => typeof id === 'string' && id).map(id => id.slice(0,200)))],
-    favAt:normalizeFavAt(data.favAt),
+    profile,
+    favorites:legacyFavorites,
+    favAt:legacyFavAt,
+    members,
+    activeMemberId:(typeof data.activeMemberId === 'string' &&
+      members.some(m => m.id === data.activeMemberId)) ? data.activeMemberId : members[0].id,
+    customRecipes:normalizeCustomRecipes(data.customRecipes),
+    familySpace:normalizeFamilySpace(data.familySpace),
     sessions:normalizeSessions(data.sessions),
     plan:normalizePlan(data.plan),
     sportPlan:normalizeSportPlan(data.sportPlan),
@@ -1372,11 +1590,15 @@ function loadState(){
     if(!raw) return clone(DEFAULT_STATE);
     const parsed = JSON.parse(raw);
     if(hasLegacyRemovedData(parsed)) legacyDataPurged = true;
+    /* Phase 3 : ancien état sans membres/recettes perso -> migration
+       persistée dès le premier chargement. */
+    if(parsed && !Array.isArray(parsed.members)) legacyDataPurged = true;
     return normalizeState(parsed);
   }catch(e){ return clone(DEFAULT_STATE); }
 }
 let legacyDataPurged = false;
 let state = loadState();
+loadDeviceSettings(state.profile);
 if(legacyDataPurged){
   try{ localStorage.removeItem('glucocuisine.reminderNotifications'); }catch(e){}
   try{
@@ -1404,7 +1626,7 @@ function persistLocal(){
     return false;
   }
 }
-function save(){ if(!applyingCloud) state.updatedAt = Date.now(); persistLocal(); if(typeof scheduleCloudPush === 'function') scheduleCloudPush(); }
+function save(){ if(!applyingCloud) state.updatedAt = Date.now(); persistLocal(); if(typeof scheduleCloudPush === 'function') scheduleCloudPush(); if(typeof scheduleFamilyPush === 'function') scheduleFamilyPush(); }
 
 /* ============ Utilitaires ============ */
 const $ = s => document.querySelector(s);
@@ -1466,7 +1688,7 @@ document.addEventListener('visibilitychange', ()=>{
 
 /* Annonce vocale facultative (réglage Profil, désactivée par défaut). */
 function speakCue(text){
-  if(!state.profile.voiceCues || !('speechSynthesis' in window)) return;
+  if(!loadDeviceSettings(state.profile).voiceCues || !('speechSynthesis' in window)) return;
   try{
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
@@ -1480,12 +1702,12 @@ function stopSpeaking(){ if('speechSynthesis' in window){ try{ window.speechSynt
 /* Réglage « texte plus grand » (Profil). */
 function applyTextSize(){
   const root = document.getElementById('rg-app') || document.documentElement;
-  root.classList.toggle('big-text', !!state.profile.bigText);
+  root.classList.toggle('big-text', !!loadDeviceSettings(state.profile).bigText);
 }
 
 /* ============ Thème ============ */
 function applyTheme(){
-  let theme = state.profile.theme;
+  let theme = loadDeviceSettings(state.profile).theme;
   if(theme!=='light' && theme!=='dark'){
     theme = 'dark';
   }
@@ -1494,8 +1716,8 @@ function applyTheme(){
   document.querySelector('meta[name="theme-color"]').setAttribute('content', theme==='dark' ? '#06120d' : '#eaf5ee');
 }
 $('#theme-btn').addEventListener('click', ()=>{
-  state.profile.theme = document.documentElement.dataset.theme==='dark' ? 'light' : 'dark';
-  save(); applyTheme();
+  setDeviceSetting('theme', document.documentElement.dataset.theme==='dark' ? 'light' : 'dark');
+  applyTheme();
 });
 
 /* ============ Navigation ============ */
@@ -1600,19 +1822,48 @@ function showTab(id){
 }
 
 /* ============ Recettes ============ */
-function isFav(id){ return state.favorites.includes(id); }
+/* Membre actif (phase 3) : favoris, niveau, limitations et allergènes
+   personnels sont propres à chaque membre de la famille. */
+function activeMember(){
+  if(!state.members || !state.members.length)
+    state.members = [defaultMember(state.profile, state.favorites, state.favAt)];
+  return state.members.find(m => m.id === state.activeMemberId) || state.members[0];
+}
+function syncActiveFavoritesMirror(){
+  const m = activeMember();
+  state.favorites = m.favorites.slice();
+  state.favAt = Object.assign({}, m.favAt);
+}
+function isFav(id){ return activeMember().favorites.includes(id); }
 function toggleFav(id){
-  const i = state.favorites.indexOf(id);
+  const m = activeMember();
+  const i = m.favorites.indexOf(id);
   if(i>=0){
-    state.favorites.splice(i,1);
-    markDeleted('favorites', id, Math.max(Date.now(), ((state.favAt || {})[id] || 0) + 1));
+    m.favorites.splice(i,1);
+    markDeleted('favorites', m.id + ':' + id,
+      Math.max(Date.now(), ((m.favAt || {})[id] || 0) + 1));
   }else{
-    state.favorites.push(id);
-    if(!state.favAt || typeof state.favAt !== 'object') state.favAt = {};
-    state.favAt[id] = Date.now();
-    clearDeleted('favorites', id);
+    m.favorites.push(id);
+    if(!m.favAt || typeof m.favAt !== 'object') m.favAt = {};
+    m.favAt[id] = Date.now();
+    clearDeleted('favorites', m.id + ':' + id);
+    if(m.id === 'moi') clearDeleted('favorites', id);
   }
+  m.updatedAt = Date.now();
+  syncActiveFavoritesMirror();
   save(); renderRecipes(); syncRecipeFavBtn();
+}
+/* Recettes intégrées + recettes personnelles de la famille. */
+function allRecipes(){
+  return RECIPES.concat((state.customRecipes || []).map(customAsRecipe));
+}
+function findRecipe(id){ return allRecipes().find(x => x.id === id) || null; }
+function memberAllergenHits(r){
+  const allergens = allergensOf(r);
+  return (state.members || []).map(m => ({
+    member:m,
+    hits:(m.allergens || []).filter(a => allergens.includes(a))
+  })).filter(x => x.hits.length);
 }
 const EMOJI = {omelette:'🍳','yaourt-avoine':'🥣',yassa:'🍗','poisson-fonio':'🐟','soupe-lentilles':'🍲','curry-pois-chiches':'🍛','salade-thon':'🥗','wok-boeuf':'🥩','salade-quinoa':'🥗','poulet-patate-douce':'🍠','soupe-legumes':'🍲','collation-pomme':'🍎','collation-yaourt-noix':'🥜','pudding-chia':'🫐','yaourt-cacao':'🍫','pomme-cuite':'🍏','mousse-avocat':'🥑','omelette-epinards':'🍳','porridge-avoine':'🥣','salade-pois-chiches':'🥗','poulet-quinoa-brocoli':'🍗','saumon-haricots-verts':'🐟','curry-tofu':'🍛','shakshuka':'🍳','salade-lentilles-feta':'🥗','ratatouille-oeuf':'🍆','soupe-courgette-menthe':'🍲','poulet-citron-courgettes':'🍋','mafe-leger':'🥜','dal-epinards':'🍛','brochettes-dinde-poivrons':'🍢','galette-sarrasin':'🥞','gratin-chou-fleur':'🧀','tajine-poulet-olives':'🫒','bowl-thon-avocat':'🥑','muffins-oeuf-legumes':'🧁','smoothie-vert':'🥤','houmous-crudites':'🥕','tzatziki':'🥒','creme-ricotta-cannelle':'🍮','fraises-yaourt-menthe':'🍓','biscuits-amande-cannelle':'🍪','poire-pochee':'🍐','salade-fruits':'🍎','tarte-pommes':'🥧','fondant-chocolat':'🍫','crepes':'🥞','riz-au-lait':'🍚','gateau-yaourt':'🍰','panna-cotta':'🍮','pain-perdu':'🍞','banana-bread':'🍌','spaghetti-bolognaise':'🍝','lasagnes':'🍝','poulet-curry-riz':'🍛','pizza-margherita':'🍕','jollof-rice':'🍚','thieboudienne':'🐟','couscous-poulet':'🍗','quiche-lorraine':'🥧','gratin-dauphinois':'🥔','sauce-feuille-quinoa':'🍃','sauce-graine-poulet-quinoa':'🍗','maffe-boeuf-quinoa':'🥜','sauce-gombo-fonio':'🍲','poisson-braise-quinoa':'🐟','poulet-braise-quinoa':'🍗','quinoa-gras':'🍚','haricots-sauce-tomate':'🫘','brochettes-soya':'🍢','soupe-poulet-gingembre':'🍲','sauce-arachide-base':'🥜','sauce-pimentee-maison':'🌶️','salade-fraiche-guinee':'🥗','aubergines-sauce-arachide':'🍆','bouillie-mil-cannelle':'🥣','degue-fonio-yaourt':'🥛'};
 const RECIPE_GRADIENTS = [['#047857','#14b8a6'],['#0f766e','#22c55e'],['#15803d','#84cc16'],['#0369a1','#14b8a6'],['#b45309','#f59e0b'],['#be123c','#fb7185'],['#6d28d9','#06b6d4'],['#0e7490','#34d399']];
@@ -1669,6 +1920,7 @@ function recipeSearchHay(r){
     r.temps <= 20 ? 'rapide quick' : '',
     SEARCH_MEAT.test(norm(ingFr + ' ' + ingEn)) ? '' : 'vegetarien vegetarian veggie',
     r.temps + ' min',
+    r.custom ? 'famille maison perso homemade family recette famille' : '',
     allergensOf(r).map(id => id.replace(/-/g,' ')).join(' ')
   ].join(' ');
   return norm(r.titre + ' ' + ingFr + (alt ? ' ' + alt.titre + ' ' + ingEn : '') + ' ' + extra)
@@ -1679,9 +1931,10 @@ function recipeSearchHay(r){
    façon déterministe, pour être visibles sans recherche. L'ordre
    relatif de chaque groupe est conservé. */
 function defaultRecipeOrder(){
+  const custom = (state.customRecipes || []).map(customAsRecipe);
   const guinee = RECIPES.filter(r => r.origine === 'Guinée');
   const others = RECIPES.filter(r => r.origine !== 'Guinée');
-  if(!guinee.length) return [...RECIPES];
+  if(!guinee.length) return custom.concat([...RECIPES]);
   const out = [];
   let gi = 0;
   others.forEach((r, i) => {
@@ -1689,7 +1942,7 @@ function defaultRecipeOrder(){
     if((i + 1) % 3 === 0 && gi < guinee.length) out.push(guinee[gi++]);
   });
   while(gi < guinee.length) out.push(guinee[gi++]);
-  return out;
+  return custom.concat(out);
 }
 
 /* ============ Allergènes (phase 2 famille, 16 déc. 2026) ============
@@ -1732,7 +1985,11 @@ RECIPES.forEach(r => {
   ALLERGENS_BY_ID[r.id] = ALLERGENS
     .filter(a => names.some(n => a.re.test(n))).map(a => a.id);
 });
-function allergensOf(r){ return ALLERGENS_BY_ID[r.id] || []; }
+function allergensOf(r){
+  if(ALLERGENS_BY_ID[r.id]) return ALLERGENS_BY_ID[r.id];
+  const names = (r.ingredients || []).map(i => norm(i.n));
+  return ALLERGENS.filter(a => names.some(n => a.re.test(n))).map(a => a.id);
+}
 function allergenLabel(id){
   const a = ALLERGENS.find(x => x.id === id);
   return a ? L(a.fr, a.en) : id;
@@ -1796,14 +2053,24 @@ function plaisirNoteText(r){
 
 const FAV_WORDS = ['favori','favoris','favorite','favorites','favourite','favourites'];
 function filteredRecipes(){
-  const q = norm($('#search').value.trim()).replace(/-/g,' ');
+  let q = norm($('#search').value.trim()).replace(/-/g,' ');
   if(!q) return defaultRecipeOrder();
+  /* « sans allergène famille » : exclut les allergènes de TOUS les membres */
+  let noFamilyAllergen = false;
+  ['sans allergenes famille','sans allergene famille','sans allergene de la famille',
+   'no family allergens','no family allergen','without family allergens',
+   'without family allergen'].forEach(phrase => {
+    if(q.includes(phrase)){ noFamilyAllergen = true; q = q.split(phrase).join(' '); }
+  });
+  const familyAllergens = [...new Set((state.members || [])
+    .flatMap(m => m.allergens || []))];
   const words = q.split(/\s+/).filter(Boolean);
   const favOnly = words.some(w => FAV_WORDS.includes(w));
   const sans = parseSansAllergens(words.filter(w => !FAV_WORDS.includes(w)));
   const rest = sans.rest;
-  return RECIPES.filter(r=>{
+  return allRecipes().filter(r=>{
     if(favOnly && !isFav(r.id)) return false;
+    if(noFamilyAllergen && familyAllergens.some(id => allergensOf(r).includes(id))) return false;
     if(sans.excluded.some(id => allergensOf(r).includes(id))) return false;
     if(!rest.length) return true;
     const hay = recipeSearchHay(r);
@@ -1824,16 +2091,21 @@ function recipeCardHtml(r){
         ${r.img?`<img class="photo" src="${r.img}" alt="" width="800" height="600" loading="lazy" decoding="async" onerror="this.parentElement.classList.remove('has-photo');this.remove()">`:''}
         ${r.img?'<span class="shade" aria-hidden="true"></span>':''}
         <span class="tile" aria-hidden="true">${EMOJI[r.id]||'🍽'}</span>
-        <h3>${esc(r.titre)}</h3>
+        <h3${r.custom?' data-no-i18n':''}>${esc(r.titre)}</h3>
       </span>
       <span class="recipe-content">
       <span class="meta">
         ${profilBadge(r)}
-        <span class="pill carbs">${r.nutri.glucides} g glucides / portion</span>
+        ${r.custom ? `<span class="pill custom-badge">${L('Recette famille','Family recipe')}</span>` : ''}
+        ${r.glucidesKnown === false
+          ? `<span class="pill">${L('glucides non renseignés','carbs not provided')}</span>`
+          : `<span class="pill carbs">${r.nutri.glucides} g glucides / portion</span>`}
         ${igPill(r.ig, r.igNum)}
         <span class="pill">${r.temps} min</span>
         <span class="pill">${r.portions} portion${r.portions>1?'s':''}</span>
         <span class="pill">${r.repas.map(m=>MEALS[m]).join(' · ')}</span>
+        ${memberAllergenHits(r).some(x => x.member.id === activeMember().id)
+          ? `<span class="pill allergen-warn">⚠ ${L('Allergène de ','Allergen for ')}${esc(activeMember().name)}</span>` : ''}
       </span>
       </span>
       </button>
@@ -1959,6 +2231,7 @@ document.addEventListener('keydown', e => {
     if(top.el.id === 'recipe-sheet' && cookModeActive){
       cookModeActive = false; releaseWakeLock(); renderRecipeBody(); ensureDialogFocus(top.el);
     }
+    else if(top.el.id === 'custom-sheet') closeCustomRecipeForm();
     else if(top.el.id === 'recipe-sheet') closeRecipe();
     else if(top.el.id === 'session-sheet'){
       if(sessionView === 'demo' && typeof openStepsList === 'function' && lastDemoSessionId){
@@ -1981,7 +2254,7 @@ document.addEventListener('keydown', e => {
 /* Fiche recette */
 let openRecipeId = null, openPortions = 1;
 function openRecipe(id){
-  const r = RECIPES.find(x=>x.id===id); if(!r) return;
+  const r = findRecipe(id); if(!r) return;
   openRecipeId = id; openPortions = r.portions;
   $('#recipe-title').textContent = r.titre;
   renderRecipeBody();
@@ -2001,7 +2274,7 @@ function closeRecipe(){
 let cookIdx = 0;
 function startCookMode(){ cookIdx = 0; cookModeActive = true; acquireWakeLock(); renderCookStep(); }
 function renderCookStep(){
-  const r = RECIPES.find(x=>x.id===openRecipeId); if(!r) return;
+  const r = findRecipe(openRecipeId); if(!r) return;
   const total = r.etapes.length;
   cookIdx = Math.min(Math.max(0, cookIdx), total-1);
   const ratio = openPortions / r.portions;
@@ -2035,7 +2308,7 @@ function syncRecipeFavBtn(){
 }
 function renderRecipeBody(){
   cookModeActive = false;
-  const r = RECIPES.find(x=>x.id===openRecipeId); if(!r) return;
+  const r = findRecipe(openRecipeId); if(!r) return;
   syncRecipeFavBtn();
   const ratio = openPortions / r.portions;
   const ing = r.ingredients.map(i=>{
@@ -2048,7 +2321,10 @@ function renderRecipeBody(){
     ${r.img?`<img class="recipe-photo" src="${r.img}" alt="${esc(r.titre)}" width="800" height="600" loading="lazy" decoding="async" onerror="this.remove()">`:''}
     <div class="meta">
       ${profilBadge(r)}
-      <span class="pill carbs">${n.glucides} g glucides / portion</span>
+      ${r.custom ? `<span class="pill custom-badge">${L('Recette famille','Family recipe')}</span>` : ''}
+      ${r.glucidesKnown === false
+        ? `<span class="pill">${L('glucides non renseignés','carbs not provided')}</span>`
+        : `<span class="pill carbs">${n.glucides} g glucides / portion</span>`}
       ${igPill(r.ig, r.igNum)}
       <span class="pill">${r.temps} min</span>
       <span class="pill">${recipeDifficulty(r)}</span>
@@ -2059,6 +2335,8 @@ function renderRecipeBody(){
       : L('aucun des allergènes suivis détecté dans les ingrédients.','none of the tracked allergens detected in the ingredients.')}
       <p class="small muted" style="margin:8px 0 0">${L('Déduit des ingrédients de la recette : vérifie toujours les étiquettes de tes produits, les recettes du commerce peuvent contenir des traces.','Worked out from the recipe ingredients: always check your product labels, shop-bought items may contain traces.')}</p>
     </div>
+    ${memberAllergenHits(r).map(x =>
+      `<div class="allergen-member">⚠ ${L('Contient un allergène de ','Contains an allergen for ')}<span data-no-i18n>${esc(x.member.emoji)} ${esc(x.member.name)}</span> : ${x.hits.map(id=>esc(allergenLabel(id))).join(', ')}</div>`).join('')}
     <div class="portions-row">
       <strong>Portions</strong>
       <div class="stepper">
@@ -2068,10 +2346,13 @@ function renderRecipeBody(){
       </div>
     </div>
     <h3>Ingrédients</h3>
-    <ul class="ing">${ing}</ul>
+    <ul class="ing"${r.custom?' data-no-i18n':''}>${ing}</ul>
     <h3>Préparation</h3>
-    <ol class="steps">${r.etapes.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+    <ol class="steps"${r.custom?' data-no-i18n':''}>${r.etapes.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
     <button class="btn" id="cook-mode" type="button">${L('Mode cuisine, une étape à la fois','Cook mode, one step at a time')}</button>
+    ${r.glucidesKnown === false ? `
+    <h3>${L('Valeurs','Values')}</h3>
+    <p class="small muted">${L('Glucides non renseignés pour cette recette de famille : ils comptent pour 0 dans le planning et le résumé, sans être inventés. Tu peux les ajouter en modifiant la recette.','Carbs not provided for this family recipe: they count as 0 in the plan and summary, without being invented. You can add them by editing the recipe.')}</p>` : `
     <h3>Valeurs estimées</h3>
     <table class="nutri">
       <tr><th></th><th>Par portion</th><th>Total (${openPortions} portion${openPortions>1?'s':''})</th></tr>
@@ -2082,11 +2363,17 @@ function renderRecipeBody(){
       ${row('Lipides',n.lipides,'g')}
       ${row('Calories',n.calories,'kcal')}
       ${r.igNum?`<tr><td>Charge glycémique</td><td><strong>${Math.round(r.igNum*(n.glucides-n.fibres)/100)}</strong></td><td>${Math.round(r.igNum*(n.glucides-n.fibres)*openPortions/100)}</td></tr>`:''}
-    </table>
-    ${profilOf(r)==='standard'
-      ? `<div class="plaisir-note">${esc(plaisirNoteText(r))}</div>`
-      : `<div class="note-box"><strong>${L('Pourquoi ça marche :','Why it works:')}</strong> ${esc(r.note)}</div>`}
+    </table>`}
+    ${r.custom
+      ? (r.note ? `<div class="note-box" data-no-i18n>${esc(r.note)}</div>` : '')
+      : (profilOf(r)==='standard'
+        ? `<div class="plaisir-note">${esc(plaisirNoteText(r))}</div>`
+        : `<div class="note-box"><strong>${L('Pourquoi ça marche :','Why it works:')}</strong> ${esc(r.note)}</div>`)}
     ${recipeStorage(r) ? `<div class="note-box"><strong>${L('Conservation :','Storage:')}</strong> ${esc(recipeStorage(r))}</div>` : ''}
+    ${r.custom ? `<div class="btn-row" style="margin-top:14px">
+      <button class="btn secondary" id="custom-edit" type="button">${L('Modifier cette recette','Edit this recipe')}</button>
+      <button class="btn danger" id="custom-delete" type="button">${L('Supprimer','Delete')}</button>
+    </div>` : ''}
     <h3>Ajouter au planning</h3>
     <div class="field-row">
       <div class="field"><label for="plan-day">Jour</label>
@@ -2096,6 +2383,10 @@ function renderRecipeBody(){
     </div>
     <button class="btn" id="plan-add">Ajouter au planning</button>`;
   $('#cook-mode').addEventListener('click', ()=>startCookMode());
+  const customEdit = $('#custom-edit');
+  if(customEdit) customEdit.addEventListener('click', ()=>openCustomRecipeForm(r.id));
+  const customDelete = $('#custom-delete');
+  if(customDelete) customDelete.addEventListener('click', ()=>deleteCustomRecipe(r.id));
   $('#portions-minus').addEventListener('click', ()=>{ if(openPortions>1){ openPortions--; renderRecipeBody(); } });
   $('#portions-plus').addEventListener('click', ()=>{ if(openPortions<12){ openPortions++; renderRecipeBody(); } });
   $('#plan-add').addEventListener('click', ()=>{
@@ -2113,6 +2404,8 @@ function renderRecipeBody(){
   });
 }
 $('#recipe-close').innerHTML = ICONS.close;
+$('#custom-close').innerHTML = ICONS.close;
+$('#custom-close').addEventListener('click', closeCustomRecipeForm);
 $('#recipe-close').addEventListener('click', closeRecipe);
 $('#recipe-fav').addEventListener('click', ()=>{ if(openRecipeId) toggleFav(openRecipeId); });
 
@@ -2123,7 +2416,7 @@ const SESSION_LEVEL = {marche:'debutant','chaise-elastique':'debutant',mobilite:
   'marche-mobilite':'debutant','renforcement-corps':'debutant','etirements-yoga':'debutant',
   'circuit-maison':'intermediaire','cardio-sans-saut':'intermediaire','famille-enfants':'famille'};
 function sessionMatchesLevel(s){
-  const level = state.profile.level || 'debutant';
+  const level = activeMember().level || 'debutant';
   const sl = SESSION_LEVEL[s.id] || 'debutant';
   if(sl === 'famille') return true;
   if(level === 'debutant') return sl === 'debutant';
@@ -2537,11 +2830,12 @@ function plannedEntry(day, meal){
   const value = state.plan[day] && state.plan[day][meal];
   if(!value) return null;
   const id = typeof value === 'string' ? value : value.id;
-  const r = RECIPES.find(x=>x.id===id);
+  const r = findRecipe(id);
   if(!r) return null;
   const portions = clampPortions(typeof value === 'string' ? r.portions : value.portions, r.portions);
   return {kind:'recipe', recipe:r, name:r.titre, portions,
-          carbs:r.nutri.glucides * portions};
+          carbs:r.nutri.glucides * portions,
+          glucidesKnown:r.glucidesKnown !== false};
 }
 function dayCarbs(day){
   const total = PLAN_MEALS.reduce((s,m)=>{ const e = plannedEntry(day,m); return s + (e ? Number(e.carbs)||0 : 0); }, 0);
@@ -2557,13 +2851,14 @@ function renderSummary(){
   const remaining = shoppingItems().filter(it =>
     !shopKeyIn(state.shopping.checked, it) &&
     !shopKeyIn(state.shopping.stock || [], it)).length;
+  const unknownCarbs = entries.filter(e => e.glucidesKnown === false).length;
   const mealsSub = entries.length
     ? entries.map(e => esc(e.name)).join(' · ')
     : L('Rien de prévu : touche pour planifier','Nothing planned: tap to plan');
   box.innerHTML = `
     <button class="wide" data-go="planning"><span class="summary-icon" aria-hidden="true">${ICONS.planning}</span><span class="lab">${L("Repas prévus aujourd'hui",'Meals planned today')}</span><span class="num">${entries.length} ${L(entries.length > 1 ? 'repas' : 'repas', entries.length === 1 ? 'meal' : 'meals')}</span><span class="sub">${mealsSub}</span></button>
     <button data-go="planning"><span class="lab">${L('Courses restantes','Shopping left')}</span><span class="num">${remaining}</span><span class="sub">${L(remaining === 1 ? 'article à acheter' : 'articles à acheter', remaining === 1 ? 'item to buy' : 'items to buy')}</span></button>
-    <button data-go="planning"><span class="lab">${L("Glucides prévus aujourd'hui",'Planned carbs today')}</span><span class="num">${fmtNum(carbs)} g</span><span class="sub">${portions ? L('total famille · environ ','family total · about ') + perPortion + L(' g par portion',' g per serving') : L('aucun repas prévu','no meal planned')}</span></button>`;
+    <button data-go="planning"><span class="lab">${L("Glucides prévus aujourd'hui",'Planned carbs today')}</span><span class="num">${fmtNum(carbs)} g</span><span class="sub">${portions ? L('total famille · environ ','family total · about ') + perPortion + L(' g par portion',' g per serving') + (unknownCarbs ? L(' · glucides non renseignés comptés 0',' · unprovided carbs counted as 0') : '') : L('aucun repas prévu','no meal planned')}</span></button>`;
   box.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', ()=>showTab(b.dataset.go)));
 }
 function renderPlanning(){ renderPlanDays(); renderPlanMeals(); renderPlanSport(); renderShopping(); }
@@ -2582,7 +2877,9 @@ function renderPlanMeals(){
   const rows = PLAN_MEALS.map(m=>{
     const e = plannedEntry(planDay, m);
     if(!e) return `<div class="plan-row"><span class="plan-meal">${MEALS[m]}</span><span class="plan-main"><button class="plan-add" data-choose="${m}">+ Choisir une recette</button></span></div>`;
-    const detail = `${e.portions} portion${e.portions>1?'s':''} · ${fmtNum(e.carbs)} g ${L('de glucides','carbs')}`;
+    const detail = e.glucidesKnown === false
+      ? `${e.portions} portion${e.portions>1?'s':''} · ${L('glucides non renseignés (comptés 0)','carbs not provided (counted as 0)')}`
+      : `${e.portions} portion${e.portions>1?'s':''} · ${fmtNum(e.carbs)} g ${L('de glucides','carbs')}`;
     return `<div class="plan-row"><span class="plan-meal">${MEALS[m]}</span>
       <span class="plan-main"><strong>${esc(e.name)}</strong><br><span class="small muted">${detail}</span><br>
       <span class="plan-stepper">
@@ -2916,30 +3213,641 @@ $('#ob-start').addEventListener('click', ()=>{
 
 const GC_WIDGET = !!document.getElementById('rg-app');
 
+/* ============ Phase 3 : espace famille (membres, recettes perso,
+   planning/courses partagés par code famille) ============
+   - Membres : favoris/niveau/limitations/allergènes par membre.
+   - Recettes personnelles : dans l'état synchronisé users/{uid},
+     limites nombre/photo pour rester sous le 1 Mio Firestore.
+   - Espace partagé : document Firestore families/{code} avec
+     planning + courses seulement (aucune donnée santé). Le code est
+     un secret partagé : toute personne qui l'a et qui est connectée
+     peut lire/modifier ce planning et ces courses. Si les règles
+     Firestore refusent (permission-denied), l'app reste utilisable
+     en local/compte et affiche la règle exacte à coller dans la
+     console Firebase. La synchro users/{uid} n'est jamais touchée. */
+const FIRESTORE_RULES_TEXT =
+"rules_version = '2';\n" +
+"service cloud.firestore {\n" +
+"  match /databases/{database}/documents {\n" +
+"    match /users/{uid} {\n" +
+"      allow read, write: if request.auth != null && request.auth.uid == uid;\n" +
+"    }\n" +
+"    match /families/{code} {\n" +
+"      allow read, write: if request.auth != null;\n" +
+"    }\n" +
+"  }\n" +
+"}";
+let editingMemberId = null;
+let editingCustomId = null;
+let customPhotoData = '';
+let familyStatus = '';       /* '', 'ok', 'denied', 'error', 'syncing' */
+let familyStatusMsg = '';
+let familyUnsub = null;
+let familyPushTimer = null;
+let lastFamilyUpdatedAt = 0;
+let applyingFamily = false;
+let lastFamilySig = null; /* signature planning+courses déjà synchronisée */
+function familySig(){ return JSON.stringify({plan:state.plan, shopping:state.shopping}); }
+lastFamilySig = familySig(); /* état au chargement = déjà synchronisé */
+
+function touchMember(m){ m.updatedAt = Date.now(); }
+
+/* ---------- Membres ---------- */
+function renderMembers(){
+  const box = $('#members-card'); if(!box) return;
+  const active = activeMember();
+  const rows = state.members.map(m => `
+    <div class="member-row">
+      <span class="member-avatar" style="background:${esc(m.color)}33;border-color:${esc(m.color)}" aria-hidden="true">${esc(m.emoji)}</span>
+      <span class="grow"><strong data-no-i18n>${esc(m.name)}</strong>${m.id === active.id ? ` <span class="pill profil-adapte">${L('actif','active')}</span>` : ''}
+        <br><span class="small muted">${m.favorites.length} ${L(m.favorites.length > 1 ? 'favoris' : 'favori', m.favorites.length === 1 ? 'favorite' : 'favorites')}${m.allergens.length ? ' · ' + L('allergènes : ','allergens: ') + m.allergens.map(id => esc(allergenLabel(id))).join(', ') : ''}</span></span>
+      ${m.id !== active.id ? `<button class="btn secondary small-btn" type="button" data-member-activate="${esc(m.id)}">${L('Activer','Use')}</button>` : ''}
+      <button class="btn secondary small-btn" type="button" data-member-edit="${esc(m.id)}">${L('Modifier','Edit')}</button>
+      ${state.members.length > 1 ? `<button class="btn danger small-btn" type="button" data-member-delete="${esc(m.id)}" aria-label="${L('Supprimer','Delete')} ${esc(m.name)}">${ICONS.trash}</button>` : ''}
+    </div>`).join('');
+  const editing = editingMemberId
+    ? state.members.find(m => m.id === editingMemberId) : null;
+  const formMember = editing || {name:'', emoji:'🙂', color:MEMBER_COLORS[state.members.length % MEMBER_COLORS.length],
+    level:'debutant', limits:'', allergens:[]};
+  box.innerHTML = `
+    <h3 style="margin-top:0">${L('Membres de la famille','Family members')}</h3>
+    <p class="small muted" style="margin:0 0 6px">${L('Chaque membre a ses favoris, son niveau sportif et ses allergènes. Le membre actif est celui dont les favoris et les alertes allergènes s’affichent.','Each member has their own favorites, activity level and allergens. The active member is whose favorites and allergen warnings are shown.')}</p>
+    ${rows}
+    <h4 style="margin:16px 0 8px">${editing ? L('Modifier le membre','Edit member') : L('Ajouter un membre','Add a member')}</h4>
+    <div class="field-row">
+      <div class="field"><label for="member-name">${L('Prénom','First name')}</label>
+        <input id="member-name" type="text" maxlength="40" value="${esc(formMember.name)}" placeholder="${L('ex. Aïcha','e.g. Aicha')}"></div>
+      <div class="field"><label for="member-emoji">Emoji</label>
+        <select id="member-emoji">${MEMBER_EMOJIS.map(e =>
+          `<option value="${e}" ${e === formMember.emoji ? 'selected' : ''}>${e}</option>`).join('')}</select></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label for="member-color">${L('Couleur','Colour')}</label>
+        <select id="member-color">${MEMBER_COLORS.map(c =>
+          `<option value="${c}" ${c === formMember.color ? 'selected' : ''}>${c}</option>`).join('')}</select></div>
+      <div class="field"><label for="member-level">${L('Niveau sportif','Activity level')}</label>
+        <select id="member-level">
+          <option value="debutant" ${formMember.level === 'debutant' ? 'selected' : ''}>${L('Débutant','Beginner')}</option>
+          <option value="intermediaire" ${formMember.level === 'intermediaire' ? 'selected' : ''}>${L('Intermédiaire','Intermediate')}</option>
+          <option value="actif" ${formMember.level === 'actif' ? 'selected' : ''}>${L('Actif','Active')}</option>
+        </select></div>
+    </div>
+    <div class="field"><label for="member-limits">${L('Limitations physiques','Physical limitations')}</label>
+      <input id="member-limits" type="text" maxlength="300" value="${esc(formMember.limits || '')}" placeholder="${L('ex. dos fragile','e.g. fragile back')}"></div>
+    <div class="field"><label>${L('Allergènes personnels','Personal allergens')}</label>
+      <div class="check-grid">${ALLERGENS.map(a => `
+        <label><input type="checkbox" data-member-allergen="${a.id}" ${formMember.allergens.includes(a.id) ? 'checked' : ''}> ${esc(allergenLabel(a.id))}</label>`).join('')}
+      </div></div>
+    <div class="btn-row">
+      <button class="btn" id="member-save" type="button">${editing ? L('Enregistrer le membre','Save member') : L('Ajouter le membre','Add member')}</button>
+      ${editing ? `<button class="btn secondary" id="member-cancel" type="button">${L('Annuler','Cancel')}</button>` : ''}
+    </div>`;
+  box.querySelectorAll('[data-member-activate]').forEach(b =>
+    b.addEventListener('click', () => setActiveMember(b.dataset.memberActivate)));
+  box.querySelectorAll('[data-member-edit]').forEach(b =>
+    b.addEventListener('click', () => { editingMemberId = b.dataset.memberEdit; renderMembers(); }));
+  box.querySelectorAll('[data-member-delete]').forEach(b =>
+    b.addEventListener('click', () => deleteMember(b.dataset.memberDelete)));
+  const cancel = $('#member-cancel');
+  if(cancel) cancel.addEventListener('click', () => { editingMemberId = null; renderMembers(); });
+  $('#member-save').addEventListener('click', saveMemberFromForm);
+}
+function setActiveMember(id){
+  if(!state.members.some(m => m.id === id)) return;
+  state.activeMemberId = id;
+  syncActiveFavoritesMirror();
+  save();
+  renderMembers(); renderProfile(); renderRecipes(); renderSessions();
+  toast(L('Membre actif : ','Active member: ') + activeMember().name);
+}
+function saveMemberFromForm(){
+  const name = $('#member-name').value.trim();
+  if(!name){ toast(L('Entre un prénom pour ce membre.','Enter a first name for this member.')); return; }
+  const allergens = [...document.querySelectorAll('[data-member-allergen]:checked')]
+    .map(c => c.dataset.memberAllergen);
+  const data = {name:name.slice(0,40), emoji:$('#member-emoji').value,
+    color:$('#member-color').value, level:$('#member-level').value,
+    limits:$('#member-limits').value.trim().slice(0,300), allergens};
+  if(editingMemberId){
+    const m = state.members.find(x => x.id === editingMemberId);
+    if(m){ Object.assign(m, data); touchMember(m); }
+    editingMemberId = null;
+  }else{
+    if(state.members.length >= 12){
+      toast(L('Maximum 12 membres dans la famille.','Maximum 12 family members.')); return;
+    }
+    const m = Object.assign({id:'m-' + uid(), favorites:[], favAt:{}, updatedAt:Date.now()}, data);
+    state.members.push(m);
+    clearDeleted('members', m.id);
+    state.activeMemberId = m.id;
+  }
+  syncActiveFavoritesMirror();
+  save();
+  renderMembers(); renderProfile(); renderRecipes(); renderSessions();
+  toast(L('Membre enregistré','Member saved'));
+}
+function deleteMember(id){
+  const m = state.members.find(x => x.id === id);
+  if(!m || state.members.length <= 1) return;
+  if(!confirm(L('Supprimer le membre « ','Delete member "') + m.name +
+    L(' » ? Ses favoris et ses allergènes personnels seront effacés. Les recettes, le planning et les courses de la famille restent.',
+      '"? Their favorites and personal allergens will be erased. Family recipes, plan and shopping stay.'))) return;
+  state.members = state.members.filter(x => x.id !== id);
+  markDeleted('members', id);
+  if(state.activeMemberId === id) state.activeMemberId = state.members[0].id;
+  if(editingMemberId === id) editingMemberId = null;
+  syncActiveFavoritesMirror();
+  save();
+  renderMembers(); renderProfile(); renderRecipes(); renderSessions();
+  toast(L('Membre supprimé','Member deleted'));
+}
+
+/* ---------- Recettes personnelles ---------- */
+function customRecipesSize(){
+  try{ return JSON.stringify(state.customRecipes || []).length; }catch(e){ return 0; }
+}
+function renderCustomRecipesCard(){
+  const box = $('#custom-recipes-card'); if(!box) return;
+  const list = state.customRecipes || [];
+  box.innerHTML = `
+    <h3 style="margin-top:0">${L('Recettes de la famille','Family recipes')}</h3>
+    <p class="small muted" style="margin:0 0 10px">${L('Ajoute vos propres plats : ils apparaissent dans la recherche, les favoris, le planning et les courses, comme les autres recettes.','Add your own dishes: they show up in search, favorites, the plan and shopping, like the other recipes.')} (${list.length}/${CUSTOM_RECIPE_MAX})</p>
+    ${list.map(r => `
+      <div class="custom-row">
+        <span class="grow" style="flex:1;min-width:0"><strong data-no-i18n>${esc(r.titre)}</strong>
+        <br><span class="small muted">${r.temps} min · ${r.portions} portion${r.portions > 1 ? 's' : ''}${r.glucides === null ? ' · ' + L('glucides non renseignés','carbs not provided') : ' · ' + r.glucides + ' g ' + L('glucides / portion','carbs / serving')}</span></span>
+        <button class="btn secondary small-btn" type="button" data-custom-open="${esc(r.id)}" style="min-height:44px;padding:.45rem .8rem">${L('Ouvrir','Open')}</button>
+        <button class="btn secondary small-btn" type="button" data-custom-edit="${esc(r.id)}" style="min-height:44px;padding:.45rem .8rem">${L('Modifier','Edit')}</button>
+      </div>`).join('')}
+    <button class="btn" id="custom-add" type="button" style="margin-top:12px">${L('Ajouter une recette','Add a recipe')}</button>`;
+  box.querySelectorAll('[data-custom-open]').forEach(b =>
+    b.addEventListener('click', () => openRecipe(b.dataset.customOpen)));
+  box.querySelectorAll('[data-custom-edit]').forEach(b =>
+    b.addEventListener('click', () => openCustomRecipeForm(b.dataset.customEdit)));
+  $('#custom-add').addEventListener('click', () => openCustomRecipeForm(null));
+}
+/* Ingrédient saisi en texte libre : « 200 g de riz », « 2 oignons »,
+   « sel » — quantité et unité détectées quand c'est clair, sinon
+   quantité absente (jamais inventée). */
+function parseIngredientLine(line){
+  const text = String(line || '').trim();
+  if(!text) return null;
+  const m = text.match(/^(\d+(?:[.,]\d+)?)\s*(kg|g|mg|l|ml|cl|c\.\s*à\s*café|c\.\s*à\s*soupe|cuillères?\s*à\s*café|cuillères?\s*à\s*soupe|tranches?|boîtes?|sachets?|pots?|poignées?)?\s+(?:de\s+|d['’]\s*)?(.+)$/i);
+  if(m){
+    let unit = (m[2] || '').toLowerCase();
+    if(unit.startsWith('cuill')) unit = unit.includes('café') ? 'c. à café' : 'c. à soupe';
+    return {q:parseFloat(m[1].replace(',', '.')), u:unit, n:m[3].trim()};
+  }
+  return {q:null, u:'', n:text};
+}
+function ingredientLineText(ing){
+  if(ing.q === null || ing.q === undefined) return ing.n;
+  return ing.q + (ing.u ? ' ' + ing.u : '') + ' ' + ing.n;
+}
+function openCustomRecipeForm(id){
+  editingCustomId = id || null;
+  const existing = id ? (state.customRecipes || []).find(r => r.id === id) : null;
+  customPhotoData = existing ? (existing.img || '') : '';
+  $('#custom-title').textContent = existing
+    ? L('Modifier la recette','Edit recipe') : L('Ajouter une recette','Add a recipe');
+  const r = existing || {titre:'', portions:4, temps:30, cat:'plat', origine:'Famille',
+    repas:['dejeuner'], profil:'adapte', glucides:null, ingredients:[], etapes:[], note:''};
+  $('#custom-body').innerHTML = `
+    <div class="field"><label for="cr-title">${L('Titre de la recette','Recipe title')} *</label>
+      <input id="cr-title" type="text" maxlength="120" value="${esc(r.titre)}" placeholder="${L('ex. Sauce arachide de maman','e.g. Mum’s peanut sauce')}"></div>
+    <div class="field-row">
+      <div class="field"><label for="cr-portions">Portions</label>
+        <input id="cr-portions" type="number" min="1" max="12" value="${r.portions}"></div>
+      <div class="field"><label for="cr-temps">${L('Temps total (minutes)','Total time (minutes)')}</label>
+        <input id="cr-temps" type="number" min="1" max="600" value="${r.temps}"></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label for="cr-cat">${L('Catégorie','Category')}</label>
+        <select id="cr-cat">${[['plat',L('Plat','Main dish')],['sauce','Sauce'],
+          ['soupe',L('Soupe','Soup')],['salade',L('Salade','Salad')],
+          ['petit-dejeuner',L('Petit-déjeuner','Breakfast')],['dessert','Dessert'],
+          ['snack',L('Collation','Snack')],['accompagnement',L('Accompagnement','Side')]]
+          .map(([v,label]) => `<option value="${v}" ${r.cat === v ? 'selected' : ''}>${label}</option>`).join('')}</select></div>
+      <div class="field"><label for="cr-origine">${L('Origine','Origin')}</label>
+        <input id="cr-origine" type="text" maxlength="60" value="${esc(r.origine)}"></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label for="cr-meal">${L('Moment du repas','Meal')}</label>
+        <select id="cr-meal">${PLAN_MEALS.concat(['dessert']).map(m =>
+          `<option value="${m}" ${r.repas[0] === m ? 'selected' : ''}>${MEALS[m]}</option>`).join('')}</select></div>
+      <div class="field"><label for="cr-profil">Badge</label>
+        <select id="cr-profil">
+          <option value="adapte" ${r.profil !== 'standard' ? 'selected' : ''}>${L('Équilibrée','Balanced')}</option>
+          <option value="standard" ${r.profil === 'standard' ? 'selected' : ''}>${L('Plaisir','Treat')}</option>
+        </select></div>
+    </div>
+    <div class="field"><label for="cr-glucides">${L('Glucides par portion (g, optionnel)','Carbs per serving (g, optional)')}</label>
+      <input id="cr-glucides" type="number" min="0" max="500" step="0.1" value="${r.glucides === null ? '' : r.glucides}"
+        placeholder="${L('Laisser vide si tu ne sais pas','Leave empty if you do not know')}"></div>
+    <div class="field"><label for="cr-ingredients">${L('Ingrédients (un par ligne)','Ingredients (one per line)')} *</label>
+      <textarea id="cr-ingredients" rows="7" placeholder="200 g de riz&#10;2 oignons&#10;sel">${esc(r.ingredients.map(ingredientLineText).join('\n'))}</textarea></div>
+    <div class="field"><label for="cr-steps">${L('Étapes (une par ligne)','Steps (one per line)')} *</label>
+      <textarea id="cr-steps" rows="6" placeholder="${L('Faire revenir les oignons…','Fry the onions…')}">${esc(r.etapes.join('\n'))}</textarea></div>
+    <div class="field"><label for="cr-note">${L('Note (optionnel)','Note (optional)')}</label>
+      <input id="cr-note" type="text" maxlength="400" value="${esc(r.note || '')}"></div>
+    <div class="field"><label for="cr-photo">${L('Photo (optionnel, compressée automatiquement)','Photo (optional, compressed automatically)')}</label>
+      <input id="cr-photo" type="file" accept="image/*">
+      <p class="small muted" id="cr-photo-status" style="margin:6px 0 0">${customPhotoData
+        ? L('Photo déjà ajoutée. Choisis-en une autre pour la remplacer.','Photo already added. Choose another to replace it.')
+        : L('Sans photo, la recette aura une belle image par défaut.','Without a photo, the recipe gets a nice default image.')}</p></div>
+    <button class="btn" id="cr-save" type="button">${existing ? L('Enregistrer la recette','Save recipe') : L('Ajouter la recette','Add recipe')}</button>
+    ${existing ? `<button class="btn danger" id="cr-delete" type="button" style="margin-top:10px">${L('Supprimer cette recette','Delete this recipe')}</button>` : ''}`;
+  openDialog($('#custom-sheet'));
+  $('#custom-sheet').scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+  $('#cr-photo').addEventListener('change', e => {
+    const file = e.target.files && e.target.files[0];
+    if(file) compressCustomPhoto(file);
+  });
+  $('#cr-save').addEventListener('click', saveCustomRecipeFromForm);
+  const del = $('#cr-delete');
+  if(del) del.addEventListener('click', () => deleteCustomRecipe(existing.id));
+}
+function closeCustomRecipeForm(){
+  closeDialog($('#custom-sheet'));
+  document.body.style.overflow = '';
+  editingCustomId = null;
+}
+/* Compression photo côté client : max 800 px, JPEG qualité descendante
+   jusqu'à ~120 Ko de dataURL ; refus propre si impossible. */
+function compressCustomPhoto(file){
+  const status = $('#cr-photo-status');
+  const reader = new FileReader();
+  reader.onerror = () => { if(status) status.textContent =
+    L('Impossible de lire cette photo.','Could not read this photo.'); };
+  reader.onload = () => {
+    const img = new Image();
+    img.onerror = () => { if(status) status.textContent =
+      L('Cette image n’a pas pu être lue. Essaie une autre photo.','This image could not be read. Try another photo.'); };
+    img.onload = () => {
+      try{
+        const scale = Math.min(1, 800 / Math.max(img.width, img.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(img.width * scale));
+        canvas.height = Math.max(1, Math.round(img.height * scale));
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        let data = '';
+        for(const quality of [0.82, 0.7, 0.58, 0.45, 0.34]){
+          data = canvas.toDataURL('image/jpeg', quality);
+          if(data.length <= CUSTOM_PHOTO_MAX_CHARS) break;
+        }
+        if(!data || data.length > CUSTOM_PHOTO_MAX_CHARS){
+          customPhotoData = '';
+          if(status) status.textContent = L(
+            'Photo trop lourde même compressée : elle n’a pas été ajoutée. Choisis une image plus petite.',
+            'Photo too large even compressed: it was not added. Choose a smaller image.');
+          return;
+        }
+        customPhotoData = data;
+        if(status) status.textContent = L('Photo ajoutée (compressée).','Photo added (compressed).');
+      }catch(e){
+        customPhotoData = '';
+        if(status) status.textContent =
+          L('La compression de la photo a échoué sur cet appareil.','Photo compression failed on this device.');
+      }
+    };
+    img.src = String(reader.result || '');
+  };
+  reader.readAsDataURL(file);
+}
+function saveCustomRecipeFromForm(){
+  const titre = $('#cr-title').value.trim();
+  const ingredients = $('#cr-ingredients').value.split('\n')
+    .map(parseIngredientLine).filter(Boolean);
+  const etapes = $('#cr-steps').value.split('\n').map(x => x.trim()).filter(Boolean);
+  if(!titre){ toast(L('Donne un titre à ta recette.','Give your recipe a title.')); return; }
+  if(!ingredients.length){ toast(L('Ajoute au moins un ingrédient (un par ligne).','Add at least one ingredient (one per line).')); return; }
+  if(!etapes.length){ toast(L('Ajoute au moins une étape (une par ligne).','Add at least one step (one per line).')); return; }
+  const glucidesRaw = $('#cr-glucides').value.trim();
+  const recipe = normalizeCustomRecipe({
+    id:editingCustomId || ('perso-' + uid()),
+    titre, img:customPhotoData,
+    cat:$('#cr-cat').value, origine:$('#cr-origine').value,
+    temps:$('#cr-temps').value, portions:$('#cr-portions').value,
+    repas:[$('#cr-meal').value], profil:$('#cr-profil').value,
+    glucides:glucidesRaw === '' ? null : Number(glucidesRaw),
+    ingredients, etapes, note:$('#cr-note').value,
+    updatedAt:Date.now()
+  }, 0);
+  if(!recipe){ toast(L('Recette incomplète : vérifie le titre, les ingrédients et les étapes.','Incomplete recipe: check the title, ingredients and steps.')); return; }
+  const others = (state.customRecipes || []).filter(r => r.id !== recipe.id);
+  if(!editingCustomId && others.length >= CUSTOM_RECIPE_MAX){
+    toast(L('Maximum ' + CUSTOM_RECIPE_MAX + ' recettes de famille (limite de sauvegarde cloud). Supprime-en une pour en ajouter une autre.',
+            'Maximum ' + CUSTOM_RECIPE_MAX + ' family recipes (cloud storage limit). Delete one to add another.'));
+    return;
+  }
+  const nextList = others.concat([recipe]);
+  if(JSON.stringify(nextList).length > CUSTOM_TOTAL_MAX_CHARS){
+    toast(L('Recettes de famille trop lourdes pour la sauvegarde cloud (photos). Réduis le nombre de photos ou choisis des images plus petites. Rien n’a été enregistré.',
+            'Family recipes too large for cloud storage (photos). Reduce the number of photos or choose smaller images. Nothing was saved.'));
+    return;
+  }
+  state.customRecipes = nextList;
+  clearDeleted('customRecipes', recipe.id);
+  save();
+  closeCustomRecipeForm();
+  renderCustomRecipesCard(); renderRecipes(); renderPlanning(); renderSummary();
+  if(openRecipeId === recipe.id){ $('#recipe-title').textContent = recipe.titre; renderRecipeBody(); }
+  toast(L('Recette de famille enregistrée','Family recipe saved'));
+}
+function deleteCustomRecipe(id){
+  const r = (state.customRecipes || []).find(x => x.id === id);
+  if(!r) return;
+  if(!confirm(L('Supprimer la recette « ','Delete recipe "') + r.titre +
+    L(' » ? Elle disparaîtra aussi du planning et des favoris.','"? It will also disappear from the plan and favorites.'))) return;
+  state.customRecipes = state.customRecipes.filter(x => x.id !== id);
+  markDeleted('customRecipes', id, Math.max(Date.now(), (r.updatedAt || 0) + 1));
+  state.members.forEach(m => {
+    m.favorites = m.favorites.filter(f => f !== id);
+    markDeleted('favorites', m.id + ':' + id);
+  });
+  Object.keys(state.plan).forEach(day => {
+    Object.keys(state.plan[day]).forEach(meal => {
+      const v = state.plan[day][meal];
+      if(v && (v.id === id || v === id)) delete state.plan[day][meal];
+    });
+  });
+  syncActiveFavoritesMirror();
+  save();
+  closeCustomRecipeForm();
+  if(openRecipeId === id) closeRecipe();
+  renderCustomRecipesCard(); renderRecipes(); renderPlanning(); renderSummary();
+  toast(L('Recette supprimée','Recipe deleted'));
+}
+
+/* ---------- Espace famille partagé (planning + courses) ---------- */
+function generateFamilyCode(){
+  const alphabet = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; /* sans O/0/I/1/L */
+  let code = '';
+  const buf = new Uint32Array(8);
+  if(window.crypto && crypto.getRandomValues) crypto.getRandomValues(buf);
+  else for(let i = 0; i < 8; i++) buf[i] = Math.floor(Math.random() * 1e9);
+  for(let i = 0; i < 8; i++) code += alphabet[buf[i] % alphabet.length];
+  return code;
+}
+function familyDocData(){
+  return {plan:clone(state.plan), shopping:clone(state.shopping),
+    updatedAt:Date.now(), updatedBy:(fbUser && fbUser.uid) || ''};
+}
+/* Fusion espace famille : le document le plus récent gagne pour
+   planning+courses (même règle simple que l'état, documentée). */
+function mergeFamilyData(localUpdatedAt, remote){
+  if(!remote || typeof remote !== 'object') return null;
+  const remoteAt = Number(remote.updatedAt) || 0;
+  if(remoteAt <= (localUpdatedAt || 0)) return null;
+  return {plan:normalizePlan(remote.plan),
+    shopping:{
+      checked:(Array.isArray(remote.shopping && remote.shopping.checked) ? remote.shopping.checked : []).filter(k => typeof k === 'string'),
+      manual:(Array.isArray(remote.shopping && remote.shopping.manual) ? remote.shopping.manual : []).filter(k => typeof k === 'string'),
+      stock:(Array.isArray(remote.shopping && remote.shopping.stock) ? remote.shopping.stock : []).filter(k => typeof k === 'string')
+    },
+    updatedAt:remoteAt};
+}
+function applyFamilyData(data){
+  applyingFamily = true;
+  state.plan = data.plan;
+  state.shopping = data.shopping;
+  lastFamilyUpdatedAt = data.updatedAt;
+  lastFamilySig = familySig();
+  persistLocal();
+  applyingFamily = false;
+  renderPlanning(); renderSummary();
+}
+function familyError(e){
+  const code = (e && e.code) || '';
+  if(code === 'permission-denied' || /permission/i.test(String(e && e.message || ''))){
+    familyStatus = 'denied';
+    familyStatusMsg = L(
+      'Firestore refuse l’accès à l’espace famille : la règle de sécurité n’est pas encore ajoutée dans la console Firebase. Ton planning reste utilisable ici et dans ton compte. Colle la règle ci-dessous dans Firebase Console > Firestore Database > Règles, publie, puis réessaie.',
+      'Firestore is refusing access to the family space: the security rule is not added yet in the Firebase console. Your plan stays usable here and in your account. Paste the rule below in Firebase Console > Firestore Database > Rules, publish, then try again.');
+  }else{
+    familyStatus = 'error';
+    familyStatusMsg = L('L’espace famille n’a pas répondu (réseau ?). Ton planning reste utilisable ici ; réessaie avec le bouton Synchroniser.',
+      'The family space did not respond (network?). Your plan stays usable here; retry with the Sync button.');
+  }
+  renderFamilySpace();
+}
+async function pushFamilySpace(){
+  const code = state.familySpace && state.familySpace.code;
+  if(!code || !fbUser || !fbDb || applyingFamily) return;
+  try{
+    const data = familyDocData();
+    await fbDb.collection('families').doc(code).set(data);
+    lastFamilyUpdatedAt = data.updatedAt;
+    lastFamilySig = familySig();
+    familyStatus = 'ok';
+    familyStatusMsg = L('Espace famille synchronisé à ','Family space synced at ') +
+      new Date().toLocaleTimeString(locale(), {hour:'2-digit', minute:'2-digit'});
+  }catch(e){ familyError(e); return; }
+  renderFamilySpace();
+}
+function scheduleFamilyPush(){
+  if(!state.familySpace || !state.familySpace.code || applyingFamily) return;
+  /* Ne pousser que si planning/courses ont vraiment changé : un favori
+     ou un membre modifié ne doit pas écraser le planning d'un autre. */
+  if(lastFamilySig === null) lastFamilySig = familySig();
+  if(familySig() === lastFamilySig) return;
+  clearTimeout(familyPushTimer);
+  familyPushTimer = setTimeout(pushFamilySpace, 1200);
+}
+async function pullFamilySpace(){
+  const code = state.familySpace && state.familySpace.code;
+  if(!code || !fbUser || !fbDb) return false;
+  try{
+    const snap = await fbDb.collection('families').doc(code).get();
+    if(snap.exists){
+      const merged = mergeFamilyData(lastFamilyUpdatedAt, snap.data());
+      if(merged) applyFamilyData(merged);
+    }
+    familyStatus = 'ok';
+    familyStatusMsg = L('Espace famille à jour.','Family space up to date.');
+    renderFamilySpace();
+    return true;
+  }catch(e){ familyError(e); return false; }
+}
+function subscribeFamilySpace(){
+  if(familyUnsub){ familyUnsub(); familyUnsub = null; }
+  const code = state.familySpace && state.familySpace.code;
+  if(!code || !fbUser || !fbDb) return;
+  try{
+    familyUnsub = fbDb.collection('families').doc(code).onSnapshot(snap => {
+      if(!snap.exists || (snap.metadata && snap.metadata.hasPendingWrites)) return;
+      const merged = mergeFamilyData(lastFamilyUpdatedAt, snap.data());
+      if(merged){
+        applyFamilyData(merged);
+        familyStatus = 'ok';
+        familyStatusMsg = L('Planning familial mis à jour par un membre.','Family plan updated by a member.');
+        renderFamilySpace();
+      }
+    }, e => familyError(e));
+  }catch(e){ familyError(e); }
+}
+async function createFamilySpace(){
+  if(!fbUser || !fbDb){
+    toast(L('Connecte-toi d’abord à ton compte pour créer un espace famille partagé.',
+            'Sign in to your account first to create a shared family space.'));
+    return;
+  }
+  const code = generateFamilyCode();
+  state.familySpace = {code};
+  persistLocal();
+  familyStatus = 'syncing'; familyStatusMsg = L('Création de l’espace famille…','Creating the family space…');
+  renderFamilySpace();
+  await pushFamilySpace();
+  if(familyStatus === 'ok'){
+    subscribeFamilySpace();
+    toast(L('Espace famille créé. Partage le code avec ta famille.','Family space created. Share the code with your family.'));
+  }
+  renderFamilySpace();
+}
+async function joinFamilySpace(rawCode){
+  const code = normalizeFamilyCode(rawCode);
+  if(!code){
+    toast(L('Code invalide : 6 à 12 lettres ou chiffres.','Invalid code: 6 to 12 letters or digits.'));
+    return;
+  }
+  if(!fbUser || !fbDb){
+    toast(L('Connecte-toi d’abord à ton compte pour rejoindre un espace famille.',
+            'Sign in to your account first to join a family space.'));
+    return;
+  }
+  familyStatus = 'syncing'; familyStatusMsg = L('Connexion à l’espace famille…','Connecting to the family space…');
+  renderFamilySpace();
+  try{
+    const snap = await fbDb.collection('families').doc(code).get();
+    if(!snap.exists){
+      familyStatus = 'error';
+      familyStatusMsg = L('Aucun espace famille avec ce code. Vérifie le code, ou crée un nouvel espace.',
+        'No family space with this code. Check the code, or create a new space.');
+      renderFamilySpace();
+      return;
+    }
+    const hasLocal = Object.keys(state.plan).length ||
+      (state.shopping.manual || []).length;
+    if(hasLocal && !confirm(L(
+      'Rejoindre cet espace remplacera ton planning et tes courses actuels par ceux de la famille. Continuer ?',
+      'Joining this space will replace your current plan and shopping with the family’s. Continue?'))){
+      familyStatus = ''; familyStatusMsg = '';
+      renderFamilySpace();
+      return;
+    }
+    state.familySpace = {code};
+    lastFamilyUpdatedAt = 0;
+    const merged = mergeFamilyData(0, snap.data());
+    if(merged) applyFamilyData(merged);
+    persistLocal();
+    familyStatus = 'ok';
+    familyStatusMsg = L('Espace famille rejoint : planning et courses partagés.','Family space joined: plan and shopping shared.');
+    subscribeFamilySpace();
+    renderFamilySpace();
+    toast(L('Bienvenue dans l’espace famille','Welcome to the family space'));
+  }catch(e){ familyError(e); }
+}
+function leaveFamilySpace(){
+  if(!confirm(L('Quitter l’espace famille partagé ? Ton planning actuel reste sur cet appareil, mais il ne sera plus synchronisé avec la famille.',
+    'Leave the shared family space? Your current plan stays on this device, but will no longer sync with the family.'))) return;
+  if(familyUnsub){ familyUnsub(); familyUnsub = null; }
+  state.familySpace = {code:''};
+  lastFamilyUpdatedAt = 0;
+  familyStatus = ''; familyStatusMsg = '';
+  save();
+  renderFamilySpace();
+}
+function renderFamilySpace(){
+  const box = $('#family-space-card'); if(!box) return;
+  const code = state.familySpace && state.familySpace.code;
+  const statusHtml = familyStatusMsg
+    ? `<p class="${familyStatus === 'denied' || familyStatus === 'error' ? 'acc-error' : 'small muted'}" role="status" style="margin:10px 0">${esc(familyStatusMsg)}</p>` : '';
+  box.innerHTML = `
+    <h3 style="margin-top:0">${L('Espace famille partagé','Shared family space')}</h3>
+    <p class="small muted" style="margin:0 0 10px">${L('Partage le planning et les courses entre les comptes de la famille avec un code. Attention : le code est un secret partagé — toute personne qui l’a et qui est connectée peut lire et modifier ce planning et ces courses. Aucune donnée santé n’y est mise.','Share the plan and shopping between family accounts with a code. Careful: the code is a shared secret — anyone who has it and is signed in can read and change this plan and shopping. No health data goes in there.')}</p>
+    ${code ? `
+      <p style="margin:0">${L('Ton code famille :','Your family code:')}</p>
+      <div class="family-code" data-no-i18n>${esc(code)}</div>
+      ${statusHtml}
+      <div class="btn-row">
+        <button class="btn secondary" id="family-sync" type="button">${L('Synchroniser l’espace famille','Sync family space')}</button>
+        <button class="btn danger" id="family-leave" type="button">${L('Quitter','Leave')}</button>
+      </div>` : `
+      ${statusHtml}
+      <button class="btn" id="family-create" type="button">${L('Créer un espace famille','Create a family space')}</button>
+      <div class="field" style="margin-top:14px"><label for="family-join-code">${L('Rejoindre avec un code','Join with a code')}</label>
+        <input id="family-join-code" type="text" maxlength="16" autocomplete="off"
+          placeholder="${L('ex. K7M2PX9Q','e.g. K7M2PX9Q')}" style="text-transform:uppercase"></div>
+      <button class="btn secondary" id="family-join" type="button">${L('Rejoindre l’espace famille','Join the family space')}</button>`}
+    <details style="margin-top:14px">
+      <summary>${L('Règle Firestore à ajouter (une seule fois, par Barry)','Firestore rule to add (once, by Barry)')}</summary>
+      <p class="small muted">${L('Dans Firebase Console > Firestore Database > Règles, remplace le contenu par ceci puis publie. Sans cette règle, le partage entre comptes est refusé et l’app reste en local/compte.','In Firebase Console > Firestore Database > Rules, replace the content with this then publish. Without this rule, sharing between accounts is refused and the app stays local/account only.')}</p>
+      <textarea class="code-rule" id="family-rule" readonly data-no-i18n>${esc(FIRESTORE_RULES_TEXT)}</textarea>
+      <button class="btn secondary" id="family-copy-rule" type="button" style="margin-top:8px">${L('Copier la règle','Copy the rule')}</button>
+    </details>`;
+  const create = $('#family-create');
+  if(create) create.addEventListener('click', createFamilySpace);
+  const join = $('#family-join');
+  if(join) join.addEventListener('click', () => joinFamilySpace($('#family-join-code').value));
+  const sync = $('#family-sync');
+  if(sync) sync.addEventListener('click', async () => {
+    familyStatus = 'syncing'; familyStatusMsg = L('Synchronisation…','Syncing…');
+    renderFamilySpace();
+    if(await pullFamilySpace()) await pushFamilySpace();
+  });
+  const leave = $('#family-leave');
+  if(leave) leave.addEventListener('click', leaveFamilySpace);
+  const copy = $('#family-copy-rule');
+  if(copy) copy.addEventListener('click', async () => {
+    const ta = $('#family-rule');
+    try{
+      if(navigator.clipboard) await navigator.clipboard.writeText(FIRESTORE_RULES_TEXT);
+      else { ta.select(); document.execCommand('copy'); }
+      toast(L('Règle copiée','Rule copied'));
+    }catch(e){ ta.select(); toast(L('Sélectionne le texte et copie-le.','Select the text and copy it.')); }
+  });
+}
+function renderPhase3(){
+  renderMembers();
+  renderCustomRecipesCard();
+  renderFamilySpace();
+}
+window.GlucoCuisinePhase3 = {
+  mergeStates:typeof mergeStates === 'function' ? mergeStates : null,
+  normalizeState, mergeFamilyData, normalizeFamilyCode, generateFamilyCode,
+  parseIngredientLine, FIRESTORE_RULES_TEXT,
+  deviceSettings:() => loadDeviceSettings(state.profile),
+  setDeviceSetting
+};
+
+
 /* ============ Profil ============ */
 function renderProfile(){
-  const p = state.profile;
-  const langSelect = $('#p-lang'); if(langSelect) langSelect.value = p.lang === 'en' ? 'en' : 'fr';
-  $('#p-level').value = p.level;
-  $('#p-limits').value = p.limits;
-  const bigText = $('#p-big-text'); if(bigText) bigText.checked = !!p.bigText;
-  const voiceCues = $('#p-voice-cues'); if(voiceCues) voiceCues.checked = !!p.voiceCues;
+  const m = activeMember();
+  const dev = loadDeviceSettings(state.profile);
+  const langSelect = $('#p-lang'); if(langSelect) langSelect.value = dev.lang === 'en' ? 'en' : 'fr';
+  $('#p-level').value = m.level;
+  $('#p-limits').value = m.limits;
+  const bigText = $('#p-big-text'); if(bigText) bigText.checked = !!dev.bigText;
+  const voiceCues = $('#p-voice-cues'); if(voiceCues) voiceCues.checked = !!dev.voiceCues;
   applyTextSize();
+  renderPhase3();
 }
 function bindProfile(){
-  $('#p-level').addEventListener('change', e=>{ state.profile.level = e.target.value; save(); renderSessions(); toast('Profil enregistré'); });
-  $('#p-limits').addEventListener('change', e=>{ state.profile.limits = e.target.value.trim(); save(); toast('Profil enregistré'); });
+  $('#p-level').addEventListener('change', e=>{ const m = activeMember(); m.level = e.target.value; touchMember(m); save(); renderSessions(); renderMembers(); toast('Profil enregistré'); });
+  $('#p-limits').addEventListener('change', e=>{ const m = activeMember(); m.limits = e.target.value.trim(); touchMember(m); save(); renderMembers(); toast('Profil enregistré'); });
   const langSelect = $('#p-lang');
   if(langSelect) langSelect.addEventListener('change', e=>setLanguage(e.target.value,true));
   const bigText = $('#p-big-text');
   if(bigText) bigText.addEventListener('change', e=>{
-    state.profile.bigText = !!e.target.checked; save(); applyTextSize();
+    setDeviceSetting('bigText', !!e.target.checked); applyTextSize();
     toast(L('Profil enregistré','Profile saved'));
   });
   const voiceCues = $('#p-voice-cues');
   if(voiceCues) voiceCues.addEventListener('change', e=>{
-    state.profile.voiceCues = !!e.target.checked; save();
-    if(!state.profile.voiceCues) stopSpeaking();
+    setDeviceSetting('voiceCues', !!e.target.checked);
+    if(!loadDeviceSettings(state.profile).voiceCues) stopSpeaking();
     toast(L('Profil enregistré','Profile saved'));
   });
 }
@@ -2961,7 +3869,7 @@ $('#export-json').addEventListener('click', ()=>{
    (ownerUid) de cet appareil est conservé, jamais écrasé par le fichier. */
 function validateImportedState(data){
   if(!data || typeof data !== 'object' || Array.isArray(data)) return null;
-  const known = ['profile','favorites','sessions','plan','sportPlan','shopping','onboarded'];
+  const known = ['profile','favorites','sessions','plan','sportPlan','shopping','onboarded','members','customRecipes','familySpace'];
   if(!known.some(k => k in data)) return null;
   if('profile' in data && (!data.profile || typeof data.profile !== 'object' || Array.isArray(data.profile))) return null;
   if('favorites' in data && !Array.isArray(data.favorites)) return null;
@@ -3217,6 +4125,32 @@ function mergeStates(local, cloud){
     return [...seen.values()];
   };
   base.sessions = unionById(local.sessions, cloud.sessions);
+  /* Phase 3 : membres fusionnés un par un (le plus récent de chaque
+     membre gagne, favoris en union par membre), recettes perso en
+     union par id (plus récente gagne). Un membre modifié sur un
+     appareil n'écrase pas les autres membres. */
+  const memberById = new Map();
+  [...(local.members || []), ...(cloud.members || [])].forEach(m => {
+    const old = memberById.get(m.id);
+    if(!old){ memberById.set(m.id, clone(m)); return; }
+    const newer = (m.updatedAt || 0) >= (old.updatedAt || 0) ? m : old;
+    const mergedMember = clone(newer);
+    mergedMember.favorites = [...new Set([...(old.favorites || []), ...(m.favorites || [])])];
+    mergedMember.favAt = mergeFavAt(old.favAt, m.favAt);
+    memberById.set(m.id, mergedMember);
+  });
+  base.members = [...memberById.values()];
+  if(!base.members.some(m => m.id === base.activeMemberId))
+    base.activeMemberId = base.members.length ? base.members[0].id : 'moi';
+  const customById = new Map();
+  [...(local.customRecipes || []), ...(cloud.customRecipes || [])].forEach(r => {
+    const old = customById.get(r.id);
+    if(!old || (r.updatedAt || 0) >= (old.updatedAt || 0)) customById.set(r.id, clone(r));
+  });
+  base.customRecipes = [...customById.values()].slice(0, CUSTOM_RECIPE_MAX);
+  if(!base.familySpace || !base.familySpace.code)
+    base.familySpace = (local.familySpace && local.familySpace.code) ? local.familySpace
+      : ((cloud.familySpace && cloud.familySpace.code) ? cloud.familySpace : {code:''});
   base.favorites = [...new Set([...(local.favorites || []), ...(cloud.favorites || [])])];
   base.favAt = mergeFavAt(local.favAt, cloud.favAt);
   base.deleted = mergeDeleted(local.deleted, cloud.deleted);
@@ -3401,6 +4335,17 @@ async function deleteAllData(){
   const deleted = mergeDeleted(state.deleted, null);
   (state.sessions || []).forEach(s => { deleted.sessions[s.id] = Math.max(now, datedItemTs(s) + 1); });
   (state.favorites || []).forEach(id => { deleted.favorites[id] = Math.max(now, ((state.favAt || {})[id] || 0) + 1); });
+  (state.members || []).forEach(m => {
+    deleted.members[m.id] = Math.max(now, (m.updatedAt || 0) + 1);
+    (m.favorites || []).forEach(id => {
+      deleted.favorites[m.id + ':' + id] = Math.max(now, ((m.favAt || {})[id] || 0) + 1);
+    });
+  });
+  (state.customRecipes || []).forEach(r => {
+    deleted.customRecipes[r.id] = Math.max(now, (r.updatedAt || 0) + 1);
+  });
+  if(familyUnsub){ familyUnsub(); familyUnsub = null; }
+  lastFamilyUpdatedAt = 0; familyStatus = ''; familyStatusMsg = '';
   const keepProfile = Object.assign({}, DEFAULT_STATE.profile, {
     lang:state.profile.lang, bigText:state.profile.bigText,
     voiceCues:state.profile.voiceCues, theme:state.profile.theme
@@ -3493,7 +4438,12 @@ function initCloud(){
         if(bioEnabledFor(user) && !sessionUnlocked) showLock();
         else if(!bioEnabledFor(user)) hideLock();
         syncFromCloud();
+        if(state.familySpace && state.familySpace.code){
+          pullFamilySpace(); subscribeFamilySpace();
+        }
+        renderFamilySpace();
       }else{
+        if(familyUnsub){ familyUnsub(); familyUnsub = null; }
         hideLock(); /* pas de session : écran de connexion plein écran, rien à verrouiller */
         if(!guestMode) renderAuthScreen(true);
       }
@@ -5657,6 +6607,9 @@ let i18nApplying = false;
 let i18nDomSnapshot = null;
 
 function currentLang(){
+  /* Langue = réglage par appareil (phase 3), plus jamais écrasée par
+     la synchro. Repli sur l'ancien profil avant initialisation. */
+  if(deviceSettings) return deviceSettings.lang === 'en' ? 'en' : 'fr';
   return state && state.profile && state.profile.lang === 'en' ? 'en' : 'fr';
 }
 function locale(){ return currentLang() === 'en' ? 'en-US' : 'fr-FR'; }
@@ -5825,7 +6778,7 @@ function refreshLanguageUi(){
   if(typeof renderSessionHistory === 'function') renderSessionHistory();
   if(typeof renderProfile === 'function') renderProfile();
   if(typeof openRecipeId !== 'undefined' && openRecipeId){
-    const r = RECIPES.find(x=>x.id===openRecipeId);
+    const r = findRecipe(openRecipeId);
     if(r) $('#recipe-title').textContent = r.titre;
     if(typeof renderRecipeBody === 'function') renderRecipeBody();
   }
@@ -5867,8 +6820,7 @@ function applyLanguage(rerender){
   }
 }
 function setLanguage(lang, announce){
-  state.profile.lang = lang === 'en' ? 'en' : 'fr';
-  save();
+  setDeviceSetting('lang', lang === 'en' ? 'en' : 'fr');
   applyLanguage(true);
   if(announce) toast(L('Langue : français','Language: English'));
 }
