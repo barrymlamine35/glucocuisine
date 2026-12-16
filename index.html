@@ -399,7 +399,7 @@ textarea.code-rule{font-family:ui-monospace,monospace;font-size:.78rem;min-heigh
       <div id="cat-panel" class="cat-panel" role="group" aria-label="Catégories"></div>
     </div>
     <div id="recipe-list"></div>
-    <p class="small muted" style="text-align:center">Valeurs nutritionnelles estimées par portion.</p>
+    <p class="small muted" id="recipes-nutrition-note" style="text-align:center">Valeurs nutritionnelles estimées par portion.</p>
   </section>
 
   <!-- PLANNING -->
@@ -1956,8 +1956,13 @@ function profilBadge(r){
 /* Bouton Catégories (demande de Barry, 16 déc. 2026) : sous
    L'assiette équilibrée, hors du bloc outils (recherche seule).
    Filtre combinable avec la recherche texte ; re-tap sur la
-   catégorie active ou « Tout » réinitialise. */
-let activeCategory = 'tout';
+   catégorie active réinitialise. Précision Barry (16 déc.) :
+   comme il y a le bouton, les recettes ne s'affichent plus par
+   défaut en bas — activeCategory = null (aucun choix) et
+   recherche vide = aucune carte, juste un message doux. Les
+   recettes apparaissent via une catégorie (y compris « Tout »)
+   ou une recherche texte. */
+let activeCategory = null;
 let categoriesOpen = false;
 const RECIPE_CATEGORIES = [
   {id:'tout', fr:'Tout', en:'All'},
@@ -1974,7 +1979,7 @@ const RECIPE_CATEGORIES = [
   {id:'favoris', fr:'Favoris', en:'Favorites'}
 ];
 function matchCategory(r, id){
-  if(id === 'tout') return true;
+  if(!id || id === 'tout') return true;
   if(id === 'guinee') return r.origine === 'Guinée';
   if(id === 'favoris') return isFav(r.id);
   return r.cat === id;
@@ -1991,7 +1996,7 @@ function renderCategories(){
   });
   const active = RECIPE_CATEGORIES.find(c => c.id === activeCategory)
     || RECIPE_CATEGORIES[0];
-  label.textContent = activeCategory === 'tout'
+  label.textContent = !activeCategory
     ? L('Catégories','Categories')
     : L('Catégories : ','Categories: ') + categoryLabel(active)
       + ' (' + counts[active.id] + ')';
@@ -2005,7 +2010,7 @@ function renderCategories(){
     .join('');
   panel.querySelectorAll('[data-cat]').forEach(b =>
     b.addEventListener('click', () => {
-      activeCategory = (b.dataset.cat === activeCategory) ? 'tout' : b.dataset.cat;
+      activeCategory = (b.dataset.cat === activeCategory) ? null : b.dataset.cat;
       categoriesOpen = false;
       renderRecipes();
     }));
@@ -2016,7 +2021,7 @@ $('#cat-toggle').addEventListener('click', () => {
 });
 function resetRecipeFilters(){
   $('#search').value = '';
-  activeCategory = 'tout';
+  activeCategory = null;
   renderRecipes();
 }
 /* Recherche enrichie invisible (phase 1 famille) : l'écran reste la
@@ -2250,9 +2255,19 @@ function bindRecipeCards(root){
 }
 function renderRecipes(){
   renderCategories();
-  const list = filteredRecipes();
   const box = $('#recipe-list');
   if(recipeObserver){ recipeObserver.disconnect(); recipeObserver = null; }
+  /* État initial (Barry, 16 déc.) : ni catégorie ni recherche =
+     aucune recette affichée, juste une invitation courte. */
+  const note = $('#recipes-nutrition-note');
+  if(!activeCategory && !$('#search').value.trim()){
+    recipeRenderSig = ''; recipeRenderShown = 0;
+    if(note) note.style.display = 'none';
+    box.innerHTML = `<div class="card empty"><p style="margin:0">${L('Choisis une catégorie ou cherche une recette pour l’afficher.','Pick a category or search for a recipe to see it here.')}</p></div>`;
+    return;
+  }
+  if(note) note.style.display = '';
+  const list = filteredRecipes();
   if(!list.length){
     recipeRenderSig = ''; recipeRenderShown = 0;
     const favQuery = activeCategory === 'favoris'
@@ -3090,6 +3105,7 @@ function renderPlanMeals(){
   });
   $$('#plan-meals [data-choose]').forEach(b => b.addEventListener('click', ()=>{
     $('#search').value = '';
+    activeCategory = 'tout';
     renderRecipes(); showTab('recettes');
     toast('Choisis une recette, puis « Ajouter au planning »');
   }));
