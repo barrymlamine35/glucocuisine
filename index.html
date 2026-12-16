@@ -53,7 +53,7 @@ header h1{font-family:Georgia,"Times New Roman",serif;font-size:1.42rem;line-hei
 .brand-sub{display:block;margin-top:3px;color:var(--muted);font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .icon-btn{background:var(--chip);border:1px solid var(--border);color:var(--text);width:46px;height:46px;border-radius:16px;display:grid;place-items:center;flex:none;box-shadow:var(--shadow-soft);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .icon-btn svg{width:23px;height:23px}
-main{padding:18px 0 118px}
+main{padding:18px 0 132px}
 .view{display:none}
 .view.active{display:block;animation:gc-view-in .34s cubic-bezier(.22,1,.36,1)}
 .view.from-right{--view-x:18px}.view.from-left{--view-x:-18px}
@@ -148,7 +148,8 @@ ol.steps{margin:.4rem 0;padding-left:1.3rem}ol.steps li{margin:.5rem 0}
 .field{margin-bottom:15px}.field label{display:block;font-weight:800;margin-bottom:7px}
 .field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .disclaimer{background:var(--warn-bg);border:1px solid color-mix(in srgb,var(--warn) 55%,transparent);border-radius:20px;padding:15px;margin:16px 0}
-nav.bottom{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:35;width:min(592px,calc(100% - 24px));border-radius:30px;background:linear-gradient(160deg,rgba(255,255,255,.20),rgba(255,255,255,.05) 42%,rgba(0,0,0,.08)),var(--glass);border:1px solid var(--border-strong);box-shadow:0 22px 48px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.34),inset 0 -1px 0 rgba(255,255,255,.08);-webkit-backdrop-filter:blur(26px) saturate(165%);backdrop-filter:blur(26px) saturate(165%);padding:7px}
+nav.bottom{position:fixed;left:50%;transform:translateX(-50%);transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .3s ease;will-change:transform;bottom:calc(12px + env(safe-area-inset-bottom));z-index:35;width:min(592px,calc(100% - 24px));border-radius:30px;background:linear-gradient(160deg,rgba(255,255,255,.20),rgba(255,255,255,.05) 42%,rgba(0,0,0,.08)),var(--glass);border:1px solid var(--border-strong);box-shadow:0 22px 48px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.34),inset 0 -1px 0 rgba(255,255,255,.08);-webkit-backdrop-filter:blur(26px) saturate(165%);backdrop-filter:blur(26px) saturate(165%);padding:7px}
+nav.bottom.nav-hidden{transform:translate(-50%,calc(100% + 28px));opacity:0;pointer-events:none}
 nav.bottom .wrap{position:relative;display:grid;grid-template-columns:repeat(4,1fr);max-width:none;margin:0;padding:0}
 .nav-lamp{position:absolute;z-index:0;top:0;left:0;height:100%;border-radius:24px;background:linear-gradient(145deg,#6ee7b7,#34d399 48%,#14b8a6);box-shadow:0 12px 28px rgba(16,185,129,.48),0 0 26px rgba(45,212,191,.42),inset 0 1px 0 rgba(255,255,255,.72),inset 0 -10px 18px rgba(4,47,46,.20);transition:transform .42s cubic-bezier(.22,1.25,.36,1),width .3s ease;will-change:transform}
 nav.bottom.dragging .nav-lamp{transition:none}
@@ -332,6 +333,17 @@ body{font-size:1.0625rem}
 .recipes-tools{padding:9px 10px}
 .recipes-tools .search-row{margin-bottom:0}
 .recipes-tools .search-row input{padding-top:10px;padding-bottom:10px;min-height:44px}
+/* Bouton Catégories (16 déc. 2026) : sous L'assiette équilibrée, hors bloc outils */
+.cat-block{margin:0 0 var(--space-3)}
+.cat-toggle{width:100%;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-radius:var(--r-lg);background:linear-gradient(160deg,rgba(255,255,255,.20),rgba(255,255,255,.05) 42%,rgba(0,0,0,.08)),var(--glass);border:1px solid var(--border-strong);box-shadow:var(--shadow-soft);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);font-weight:850;font-size:1rem;text-align:left}
+.cat-toggle .cat-chevron{transition:transform .3s ease;font-size:1.1rem;color:var(--accent)}
+.cat-toggle[aria-expanded="true"] .cat-chevron{transform:rotate(180deg)}
+.cat-panel{display:none}
+.cat-panel.open{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.cat-chip{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-radius:18px;background:var(--glass);border:1px solid var(--border);box-shadow:var(--shadow-soft);-webkit-backdrop-filter:blur(18px) saturate(145%);backdrop-filter:blur(18px) saturate(145%);font-weight:800;text-align:left}
+.cat-chip .cat-count{flex:none;min-width:30px;text-align:center;padding:2px 8px;border-radius:99px;background:var(--chip);border:1px solid var(--border);color:var(--muted);font-size:.82rem;font-weight:850}
+.cat-chip.on{background:linear-gradient(145deg,#6ee7b7,#34d399 48%,#14b8a6);color:var(--lamp-text);border-color:transparent;box-shadow:0 12px 28px rgba(16,185,129,.40)}
+.cat-chip.on .cat-count{background:rgba(255,255,255,.28);color:var(--lamp-text);border-color:transparent}
 .member-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
 .member-row:last-child{border-bottom:0}
 .member-avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:22px;flex:none;border:2px solid var(--border)}
@@ -379,6 +391,13 @@ textarea.code-rule{font-family:ui-monospace,monospace;font-size:.78rem;min-heigh
       <p>Commence par les légumes et les protéines, termine par le riz, le pain ou les pâtes. Eau, thé ou café sans sucre. Fruits entiers plutôt que jus.</p>
       <p class="small muted">Repères : 150 g de riz complet cuit ≈ 35-40 g de glucides · 150 g de fonio ≈ 35 g · 180 g de lentilles ≈ 32 g · 150 g de patate douce ≈ 30 g · 1 tranche de pain complet ≈ 18 g.</p>
     </details>
+    <div class="cat-block">
+      <button id="cat-toggle" class="cat-toggle" type="button" aria-expanded="false" aria-controls="cat-panel">
+        <span id="cat-toggle-label">Catégories</span>
+        <span class="cat-chevron" aria-hidden="true">▾</span>
+      </button>
+      <div id="cat-panel" class="cat-panel" role="group" aria-label="Catégories"></div>
+    </div>
     <div id="recipe-list"></div>
     <p class="small muted" style="text-align:center">Valeurs nutritionnelles estimées par portion.</p>
   </section>
@@ -1794,6 +1813,7 @@ function renderNav(){
     bar.addEventListener('pointerup', finishDrag);
     bar.addEventListener('pointercancel', finishDrag);
     window.addEventListener('resize', ()=>positionLamp(false));
+    initNavAutoHide();
     navReady = true;
   }
   nav.querySelectorAll('button').forEach(b=>{
@@ -1815,10 +1835,58 @@ function showTab(id){
     view.classList.toggle('from-left', t.id===id && newIndex<oldIndex);
   });
   renderNav();
+  showBottomNav();
   window.scrollTo(0,0);
   if(id==='planning') renderPlanning();
   if(id==='recettes') renderSummary();
   if(id==='sport'){ renderWeek(); renderSessionHistory(); }
+}
+
+/* Barre de navigation rétractable (demande de Barry, 16 déc. 2026) :
+   elle disparaît en défilant vers le bas pour voir le bas de page,
+   réapparaît en remontant, toujours visible en haut de page.
+   Seuil anti-tremblement : il faut cumuler 10 px dans un sens.
+   Le padding bas de main (132 px) garantit que le dernier contenu
+   n'est jamais masqué, nav visible ou non. */
+let navLastScrollY = 0, navScrollAccum = 0, navScrollTicking = false;
+function bottomNavBar(){
+  const nav = $('#bottom-nav');
+  return nav ? (nav.closest('nav.bottom') || nav) : null;
+}
+function showBottomNav(){
+  const bar = bottomNavBar();
+  if(bar) bar.classList.remove('nav-hidden');
+  navScrollAccum = 0;
+}
+function hideBottomNav(){
+  const bar = bottomNavBar();
+  if(bar && !navDrag) bar.classList.add('nav-hidden');
+  navScrollAccum = 0;
+}
+function onNavScroll(){
+  const y = Math.max(0, window.scrollY || window.pageYOffset || 0);
+  const delta = y - navLastScrollY;
+  navLastScrollY = y;
+  if(y <= 10){ showBottomNav(); return; }
+  if((delta > 0 && navScrollAccum < 0) || (delta < 0 && navScrollAccum > 0))
+    navScrollAccum = 0;
+  navScrollAccum += delta;
+  if(navScrollAccum > 10 && y > 120) hideBottomNav();
+  else if(navScrollAccum < -10) showBottomNav();
+}
+let navAutoHideReady = false;
+function initNavAutoHide(){
+  if(navAutoHideReady) return;
+  navAutoHideReady = true;
+  navLastScrollY = Math.max(0, window.scrollY || 0);
+  window.addEventListener('scroll', () => {
+    if(navScrollTicking) return;
+    navScrollTicking = true;
+    const run = () => { navScrollTicking = false; onNavScroll(); };
+    if(window.requestAnimationFrame) requestAnimationFrame(run); else run();
+  }, {passive:true});
+  const bar = bottomNavBar();
+  if(bar) bar.addEventListener('focusin', showBottomNav);
 }
 
 /* ============ Recettes ============ */
@@ -1885,8 +1953,70 @@ function profilBadge(r){
   const p = profilOf(r);
   return `<span class="pill profil-${p}">${p==='standard' ? L('Plaisir','Treat') : L('Équilibrée','Balanced')}</span>`;
 }
+/* Bouton Catégories (demande de Barry, 16 déc. 2026) : sous
+   L'assiette équilibrée, hors du bloc outils (recherche seule).
+   Filtre combinable avec la recherche texte ; re-tap sur la
+   catégorie active ou « Tout » réinitialise. */
+let activeCategory = 'tout';
+let categoriesOpen = false;
+const RECIPE_CATEGORIES = [
+  {id:'tout', fr:'Tout', en:'All'},
+  {id:'plat', fr:'Plat de résistance', en:'Main dish'},
+  {id:'dessert', fr:'Dessert', en:'Dessert'},
+  {id:'petit-dejeuner', fr:'Petit-déjeuner', en:'Breakfast'},
+  {id:'soupe', fr:'Soupe', en:'Soup'},
+  {id:'salade', fr:'Salade', en:'Salad'},
+  {id:'sauce', fr:'Sauce', en:'Sauce'},
+  {id:'snack', fr:'Collation', en:'Snack'},
+  {id:'accompagnement', fr:'Accompagnement', en:'Side dish'},
+  {id:'boisson', fr:'Boisson', en:'Drink'},
+  {id:'guinee', fr:'Guinée', en:'Guinea'},
+  {id:'favoris', fr:'Favoris', en:'Favorites'}
+];
+function matchCategory(r, id){
+  if(id === 'tout') return true;
+  if(id === 'guinee') return r.origine === 'Guinée';
+  if(id === 'favoris') return isFav(r.id);
+  return r.cat === id;
+}
+function categoryLabel(c){ return L(c.fr, c.en); }
+function renderCategories(){
+  const toggle = $('#cat-toggle'), panel = $('#cat-panel'),
+        label = $('#cat-toggle-label');
+  if(!toggle || !panel || !label) return;
+  const all = allRecipes();
+  const counts = {};
+  RECIPE_CATEGORIES.forEach(c => {
+    counts[c.id] = all.filter(r => matchCategory(r, c.id)).length;
+  });
+  const active = RECIPE_CATEGORIES.find(c => c.id === activeCategory)
+    || RECIPE_CATEGORIES[0];
+  label.textContent = activeCategory === 'tout'
+    ? L('Catégories','Categories')
+    : L('Catégories : ','Categories: ') + categoryLabel(active)
+      + ' (' + counts[active.id] + ')';
+  toggle.setAttribute('aria-expanded', categoriesOpen ? 'true' : 'false');
+  toggle.setAttribute('aria-label', label.textContent);
+  panel.classList.toggle('open', categoriesOpen);
+  panel.setAttribute('aria-label', L('Catégories','Categories'));
+  panel.innerHTML = RECIPE_CATEGORIES
+    .filter(c => c.id === 'tout' || c.id === 'favoris' || counts[c.id] > 0 || c.id === activeCategory)
+    .map(c => `<button type="button" class="cat-chip${c.id===activeCategory?' on':''}" data-cat="${c.id}" aria-pressed="${c.id===activeCategory}"><span>${esc(categoryLabel(c))}</span><span class="cat-count">${counts[c.id]}</span></button>`)
+    .join('');
+  panel.querySelectorAll('[data-cat]').forEach(b =>
+    b.addEventListener('click', () => {
+      activeCategory = (b.dataset.cat === activeCategory) ? 'tout' : b.dataset.cat;
+      categoriesOpen = false;
+      renderRecipes();
+    }));
+}
+$('#cat-toggle').addEventListener('click', () => {
+  categoriesOpen = !categoriesOpen;
+  renderCategories();
+});
 function resetRecipeFilters(){
   $('#search').value = '';
+  activeCategory = 'tout';
   renderRecipes();
 }
 /* Recherche enrichie invisible (phase 1 famille) : l'écran reste la
@@ -2054,7 +2184,8 @@ function plaisirNoteText(r){
 const FAV_WORDS = ['favori','favoris','favorite','favorites','favourite','favourites'];
 function filteredRecipes(){
   let q = norm($('#search').value.trim()).replace(/-/g,' ');
-  if(!q) return defaultRecipeOrder();
+  if(!q) return defaultRecipeOrder()
+    .filter(r => matchCategory(r, activeCategory));
   /* « sans allergène famille » : exclut les allergènes de TOUS les membres */
   let noFamilyAllergen = false;
   ['sans allergenes famille','sans allergene famille','sans allergene de la famille',
@@ -2069,6 +2200,7 @@ function filteredRecipes(){
   const sans = parseSansAllergens(words.filter(w => !FAV_WORDS.includes(w)));
   const rest = sans.rest;
   return allRecipes().filter(r=>{
+    if(!matchCategory(r, activeCategory)) return false;
     if(favOnly && !isFav(r.id)) return false;
     if(noFamilyAllergen && familyAllergens.some(id => allergensOf(r).includes(id))) return false;
     if(sans.excluded.some(id => allergensOf(r).includes(id))) return false;
@@ -2117,12 +2249,14 @@ function bindRecipeCards(root){
   root.querySelectorAll('[data-fav]').forEach(el => el.addEventListener('click', ()=>toggleFav(el.dataset.fav)));
 }
 function renderRecipes(){
+  renderCategories();
   const list = filteredRecipes();
   const box = $('#recipe-list');
   if(recipeObserver){ recipeObserver.disconnect(); recipeObserver = null; }
   if(!list.length){
     recipeRenderSig = ''; recipeRenderShown = 0;
-    const favQuery = norm($('#search').value.trim()).split(/[\s-]+/)
+    const favQuery = activeCategory === 'favoris'
+      || norm($('#search').value.trim()).split(/[\s-]+/)
       .some(w => FAV_WORDS.includes(w));
     const msg = favQuery
       ? L('Aucun favori pour le moment. Touche le cœur d’une recette pour l’ajouter ici.','No favorites yet. Tap the heart on a recipe to add it here.')
@@ -2506,6 +2640,19 @@ function renderSessionHistory(){
 function reducedMotion(){
   return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 }
+/* Démos exercices accélérées (Barry, 16 déc. 2026 : « trop lentes,
+   pénible à voir »). Les boucles font ~6 s en morphing départ/fin :
+   à 2x le cycle tombe à ~3 s, mouvement net sans saccade visible
+   sur ce type d'animation douce. Appliqué à chaque lecture. */
+const EX_VIDEO_RATE = 2;
+function speedExerciseVideo(video){
+  if(!video) return;
+  try{
+    video.defaultPlaybackRate = EX_VIDEO_RATE;
+    if(video.playbackRate !== EX_VIDEO_RATE)
+      video.playbackRate = EX_VIDEO_RATE;
+  }catch(e){}
+}
 function exerciseMediaHTML(step, big){
   if(!step || !step.media || !step.media.slug) return '';
   const slug = step.media.slug;
@@ -2533,10 +2680,12 @@ function bindExerciseMedia(root){
     const toggle = box.querySelector('.ex-media-toggle');
     if(!video) return;
     const syncIcon = () => { if(toggle) toggle.innerHTML = video.paused ? ICONS.play : ICONS.pause; };
-    video.addEventListener('play', syncIcon);
+    speedExerciseVideo(video);
+    video.addEventListener('loadedmetadata', () => speedExerciseVideo(video));
+    video.addEventListener('play', () => { speedExerciseVideo(video); syncIcon(); });
     video.addEventListener('pause', syncIcon);
     if(toggle) toggle.addEventListener('click', () => {
-      if(video.paused){ const p = video.play(); if(p && p.catch) p.catch(()=>{}); }
+      if(video.paused){ speedExerciseVideo(video); const p = video.play(); if(p && p.catch) p.catch(()=>{}); }
       else video.pause();
     });
     /* Pas de vidéo (fichier absent, hors-ligne…) : les deux images côte à côte. */
@@ -2549,6 +2698,7 @@ function bindExerciseMedia(root){
     }, {once:true});
     if(reducedMotion()){ video.pause(); syncIcon(); }
     else {
+      speedExerciseVideo(video);
       const p = video.play();
       if(p && p.catch) p.catch(syncIcon);
     }
@@ -2727,7 +2877,7 @@ function togglePause(){
     player.lastTick = Date.now();
     if(btn) btn.innerHTML = ICONS.pause + ' Pause';
     const v = $('#session-body [data-ex-media] video');
-    if(v && !reducedMotion()){ const p = v.play(); if(p && p.catch) p.catch(()=>{}); }
+    if(v && !reducedMotion()){ speedExerciseVideo(v); const p = v.play(); if(p && p.catch) p.catch(()=>{}); }
   }else{
     player.paused = true;
     player.remaining = Math.max(0,(player.endAt - Date.now())/1000);
