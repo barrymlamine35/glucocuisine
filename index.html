@@ -48,8 +48,6 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent2)
 .wrap{max-width:620px;margin:0 auto;padding:0 16px}
 header{position:sticky;top:0;z-index:30;color:var(--text);padding-top:env(safe-area-inset-top);background:linear-gradient(180deg,color-mix(in srgb,var(--glass-strong) 92%,transparent),color-mix(in srgb,var(--glass) 72%,transparent));-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);border-bottom:1px solid var(--border)}
 header .wrap{display:flex;align-items:center;gap:12px;padding-top:12px;padding-bottom:12px}
-.brand-orb{width:46px;height:46px;border-radius:16px;flex:none;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#34d399,#0d9488 58%,#0f766e);box-shadow:0 10px 24px rgba(16,185,129,.38),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -8px 16px rgba(4,47,46,.22)}
-.brand-orb svg{width:27px;height:27px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
 .brand-copy{flex:1;min-width:0}
 header h1{font-family:Georgia,"Times New Roman",serif;font-size:1.42rem;line-height:1;margin:0;letter-spacing:.1px}
 .brand-sub{display:block;margin-top:3px;color:var(--muted);font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -64,7 +62,9 @@ h2{font-family:Georgia,"Times New Roman",serif;font-size:1.72rem;line-height:1.1
 h3{font-size:1.08rem;margin:1.15rem 0 .55rem}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:17px;box-shadow:var(--shadow-soft);margin-bottom:15px;-webkit-backdrop-filter:blur(18px) saturate(145%);backdrop-filter:blur(18px) saturate(145%)}
 .muted{color:var(--muted)}.small{font-size:.88rem}
-.summary{display:grid;grid-template-columns:1fr;gap:11px;margin-bottom:15px}
+.summary{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:15px}
+.summary button.wide{grid-column:1/-1}
+.summary .sub{display:block;font-size:.82rem;color:var(--muted);margin-top:3px;position:relative;z-index:1}
 .summary button{position:relative;overflow:hidden;background:linear-gradient(145deg,color-mix(in srgb,var(--surface-solid) 82%,transparent),var(--surface));border:1px solid var(--border);border-radius:22px;box-shadow:var(--shadow-soft);padding:15px;text-align:left;min-height:92px;-webkit-backdrop-filter:blur(18px) saturate(145%);backdrop-filter:blur(18px) saturate(145%)}
 .summary button::after{content:"";position:absolute;width:92px;height:92px;border-radius:50%;right:-38px;top:-46px;background:radial-gradient(circle,rgba(45,212,191,.42),transparent 68%)}
 .summary .lab{display:block;font-size:.82rem;color:var(--muted);font-weight:750;position:relative;z-index:1}
@@ -74,12 +74,6 @@ h3{font-size:1.08rem;margin:1.15rem 0 .55rem}
 .search-row{position:relative;margin-bottom:11px}
 .search-row svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--muted);z-index:1}
 .search-row input{padding:14px 16px 14px 44px;border-radius:99px;background:var(--glass);box-shadow:var(--shadow-soft);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 11px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:none;border:1px solid var(--border);background:var(--chip);border-radius:99px;padding:.52rem .95rem;font-weight:750;min-height:44px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08);transition:background .2s,color .2s,transform .15s}
-.chip.on{background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--accent-text);border-color:transparent;box-shadow:0 9px 20px rgba(16,185,129,.30)}
-.filter-row{display:flex;align-items:center;gap:10px;margin-bottom:15px}
-.filter-row label{font-weight:750;flex:none}.filter-row select{width:auto;flex:1}
 .plate{display:grid;grid-template-columns:2fr 1fr 1fr;gap:9px;margin:12px 0}
 .plate div{border-radius:18px;padding:14px 9px;text-align:center;font:700 1.25rem Georgia,serif;color:#123328;box-shadow:inset 0 1px 0 rgba(255,255,255,.65)}
 .plate .veg{background:linear-gradient(145deg,#bbf7d0,#6ee7b7)}.plate .prot{background:linear-gradient(145deg,#fed7aa,#fdba74)}.plate .carb{background:linear-gradient(145deg,#fef3c7,#fde68a)}
@@ -326,9 +320,12 @@ body{font-size:1.0625rem}
 @keyframes gc-skeleton{from{background-position:180% 0}to{background-position:-20% 0}}
 @media (prefers-reduced-motion:reduce){.skeleton{animation:none}}
 
-/* Badge Adaptée/Plaisir (13 déc. 2026) */
+/* Badge Équilibrée/Plaisir (famille, 16 déc. 2026) */
 .pill.profil-adapte{background:rgba(52,211,153,.20);color:var(--ok);border-color:rgba(52,211,153,.45)}
 .pill.profil-standard{background:rgba(245,158,11,.20);color:var(--warn);border-color:rgba(245,158,11,.45)}
+.allergen-box{background:var(--surface2);border:1px solid var(--border);border-radius:18px;padding:13px 15px;margin-top:15px}
+.allergen-box .pill{margin:2px 2px 2px 0}
+.pill.level-match{background:rgba(52,211,153,.20);color:var(--ok);border-color:rgba(52,211,153,.45)}
 .plaisir-note{background:linear-gradient(145deg,rgba(245,158,11,.16),rgba(245,158,11,.06));border:1px solid rgba(245,158,11,.40);border-radius:18px;padding:14px 15px;margin-top:15px}
 
 /* Lot 4 : barre de recherche compacte */
@@ -440,8 +437,10 @@ body{font-size:1.0625rem}
     <div class="card" id="install-card"></div>
     <div class="card">
       <h3 style="margin-top:0">Mes données</h3>
-      <p class="small muted">Exporte tes données ou supprime tout de cet appareil. Si tu es connecté, la suppression est aussi synchronisée.</p>
+      <p class="small muted">Exporte tes données, réimporte une sauvegarde, ou supprime tout de cet appareil. Si tu es connecté, la suppression est aussi synchronisée.</p>
       <button class="btn secondary" id="export-json" style="margin-bottom:10px">Exporter (JSON)</button>
+      <button class="btn secondary" id="import-json" style="margin-bottom:10px">Importer (JSON)</button>
+      <input type="file" id="import-json-file" accept=".json,application/json" class="hidden" aria-label="Choisir le fichier de sauvegarde JSON">
       <button class="btn danger" id="delete-data">Supprimer mes données</button>
     </div>
     <div class="disclaimer">
@@ -495,7 +494,7 @@ body{font-size:1.0625rem}
   <div class="inner">
     <img class="logo-img" src="logo.png" alt="Logo GlucoCuisine">
     <h1>GlucoCuisine</h1>
-    <p>Des recettes adaptées pour toute la famille, un planning de repas et du sport à la maison.</p>
+    <p>Des recettes équilibrées pour toute la famille, un planning de repas et du sport à la maison.</p>
     <div class="disclaimer">Cette application ne remplace pas l'avis d'un professionnel de santé. Les valeurs nutritionnelles des recettes sont des estimations.</div>
     <button class="btn" id="ob-start">Commencer</button>
   </div>
@@ -522,14 +521,14 @@ const ICONS = {
 };
 
 /* ============ Recettes (base intégrée, valeurs estimées par portion) ============ */
-const MEALS = {tout:'Tout','petit-dejeuner':'Petit-déjeuner',dejeuner:'Déjeuner',diner:'Dîner',collation:'Collation',dessert:'Dessert',favoris:'Favoris'};
+const MEALS = {'petit-dejeuner':'Petit-déjeuner',dejeuner:'Déjeuner',diner:'Dîner',collation:'Collation',dessert:'Dessert'};
 /* cat : type de plat ; origine ; base : féculent principal ('quinoa'|'fonio'|'mil'|'autre' = riz, pâtes, pain, avoine, patate douce… |'aucun' = pas de féculent céréalier/tubercule, légumineuses possibles). */
 const RECIPES = [
  {id:'omelette',img:'images/recipes/omelette.webp',titre:'Omelette légumes + pain complet',repas:['petit-dejeuner'],cat:'petit-dejeuner',origine:'France',base:'autre',temps:10,portions:1,ig:'moyen',
   nutri:{glucides:22,fibres:3,proteines:16,lipides:15,calories:290},
   ingredients:[{q:2,u:'',n:'œufs'},{q:1,u:'poignée',n:"d'épinards"},{q:1,u:'',n:'tomate'},{q:0.5,u:'',n:'oignon'},{q:1,u:'tranche',n:'de pain complet'},{q:1,u:'c. à café',n:"d'huile d'olive"}],
   etapes:['Fais revenir les légumes 3 minutes.','Ajoute les œufs battus, cuis à feu doux.','Sers avec le pain grillé.'],
-  note:'Protéines et fibres limitent le pic du matin.'},
+  note:'Protéines et fibres : un petit-déjeuner qui tient bien au corps.'},
  {id:'yaourt-avoine',img:'images/recipes/yaourt-avoine.webp',titre:'Yaourt grec, avoine et fruits rouges',repas:['petit-dejeuner'],cat:'petit-dejeuner',origine:'USA',base:'autre',temps:5,portions:1,ig:'bas',
   nutri:{glucides:30,fibres:5,proteines:19,lipides:9,calories:285},
   ingredients:[{q:170,u:'g',n:'de yaourt grec nature 0-2 %'},{q:30,u:'g',n:"de flocons d'avoine"},{q:100,u:'g',n:'de fruits rouges'},{q:1,u:'c. à soupe',n:'de noix concassées'},{q:null,u:'',n:'Cannelle'}],
@@ -614,7 +613,7 @@ const RECIPES = [
   nutri:{glucides:4,fibres:2,proteines:18,lipides:20,calories:280},
   ingredients:[{q:3,u:'',n:'œufs'},{q:80,u:'g',n:"d'épinards frais"},{q:30,u:'g',n:'de feta'},{q:1,u:'c. à café',n:"d'huile d'olive"}],
   etapes:['Fais revenir les épinards 2 minutes.','Bats les œufs, verse dans la poêle, ajoute la feta émiettée.','Cuis 4 minutes à feu doux.'],
-  note:'Presque pas de glucides, beaucoup de protéines : pic du matin très doux.'},
+  note:'Légère et riche en protéines, parfaite pour bien démarrer la journée.'},
  {id:'porridge-avoine',img:'images/recipes/porridge-avoine.webp',titre:"Porridge d'avoine à la cannelle",repas:['petit-dejeuner'],cat:'petit-dejeuner',origine:'Royaume-Uni',base:'autre',temps:10,portions:1,ig:'moyen',igNum:55,
   nutri:{glucides:35,fibres:6,proteines:13,lipides:13,calories:305},
   ingredients:[{q:40,u:'g',n:"de flocons d'avoine"},{q:200,u:'ml',n:'de lait ou boisson végétale non sucrée'},{q:null,u:'',n:'Cannelle'},{q:15,u:'g',n:"d'amandes"}],
@@ -655,7 +654,7 @@ const _r = (id, titre, repas, cat, profil, origine, temps, portions, ig, n, ing,
 const PLAISIR = 'Recette plaisir : riche en glucides. Garde une portion modérée et compose le reste de l\'assiette avec des légumes et des protéines.';
 
 const EXTRA_RECIPES = [
-/* ---------- Adaptées : plats, salades, soupes ---------- */
+/* ---------- Équilibrées : plats, salades, soupes ---------- */
 _r('shakshuka','Shakshuka aux œufs et poivrons',['dejeuner','diner'],'plat','adapte','Maghreb',30,2,'bas',[15,5,14,14,240],
   ['1||oignon','1||poivron','400|g|de tomates concassées','1|c. à café|de cumin','4||œufs','1|c. à soupe|d\'huile d\'olive'],
   ['Fais revenir l\'oignon et le poivron 5 minutes dans l\'huile.','Ajoute les tomates et le cumin, laisse mijoter 10 minutes.','Creuse 4 petits puits, casse les œufs dedans et cuis à couvert 6 à 8 minutes.'],
@@ -705,7 +704,7 @@ _r('bowl-thon-avocat','Bowl thon, avocat et quinoa',['dejeuner'],'plat','adapte'
   ['Dispose le quinoa dans un bol.','Ajoute le thon émietté, l\'avocat en tranches et la tomate.','Parsème de sésame.'],
   'Prêt en 10 minutes.','quinoa'),
 
-/* ---------- Adaptées : petit-déjeuner, snacks, boissons ---------- */
+/* ---------- Équilibrées : petit-déjeuner, snacks, boissons ---------- */
 _r('muffins-oeuf-legumes','Muffins aux œufs et légumes',['petit-dejeuner','collation'],'snack','adapte','France',25,3,'bas',[4,1,12,10,155],
   ['6||œufs','1||poivron','1|poignée|d\'épinards','2||oignons verts','40|g|de fromage râpé'],
   ['Préchauffe le four à 180 °C.','Bats les œufs, ajoute les légumes coupés fin et le fromage.','Verse dans 6 moules et cuis 15 minutes.'],
@@ -723,7 +722,7 @@ _r('tzatziki','Tzatziki concombre-menthe',['collation','diner'],'accompagnement'
   ['Râpe le concombre et presse-le pour retirer l\'eau.','Mélange avec le yaourt, l\'ail, la menthe et l\'huile.','Laisse reposer 30 minutes au frais.'],
   'Idéal avec des brochettes ou des crudités.','aucun'),
 
-/* ---------- Adaptées : desserts ---------- */
+/* ---------- Équilibrées : desserts ---------- */
 _r('creme-ricotta-cannelle','Crème de ricotta à la cannelle',['dessert'],'dessert','adapte','Italie',5,2,'bas',[7,0,9,6,120],
   ['150|g|de ricotta','1|c. à café|de cannelle','1|c. à café|d\'extrait de vanille','1|c. à café|de miel (facultatif)'],
   ['Fouette la ricotta avec la cannelle et la vanille.','Ajoute le miel si tu le souhaites.','Sers frais.'],
@@ -1073,7 +1072,57 @@ const SESSIONS = [
    {nom:'Étirement des épaules',media:{slug:'etirement-epaules',alt:'Étirement des épaules'},detail:'Un bras croise la poitrine, 20 secondes par côté.',type:'duree',secondes:45},
    {nom:'Étirement arrière des cuisses',media:{slug:'etirement-cuisses',alt:'Étirement arrière des cuisses'},detail:'Talon au sol devant toi, dos droit, 30 secondes par côté.',type:'duree',secondes:60},
    {nom:'Relaxation',media:{slug:'relaxation-repos',alt:'Relaxation'},detail:'Respiration lente, épaules basses.',type:'duree',secondes:60}
+  ]},
+ {id:'circuit-maison',titre:'Circuit maison tonique',duree:'environ 18 min',niveau:'Intermédiaire',materiel:'Chaise stable, mur, bande élastique légère ou bouteilles d\'eau',
+  desc:'Circuit plus tonique, sans saut obligatoire : enchaîne les exercices à ton rythme. Dos fragile : garde les options assistées (mains sur les cuisses, appui sur la chaise) et arrête tout exercice qui tire dans le dos.',
+  steps:[
+   {nom:'Échauffement — marche sur place',media:{slug:'marche-sur-place',alt:'Échauffement — marche sur place'},detail:'Rythme qui monte doucement, bras qui balancent.',type:'duree',secondes:90},
+   {nom:'Montées de genoux',media:{slug:'montees-genoux',alt:'Montées de genoux'},detail:'Sans saut, dos droit. Dos fragile : monte les genoux moins haut, appui sur la chaise.',type:'duree',secondes:60},
+   {nom:'Repos',media:{slug:'relaxation-repos',alt:'Repos'},detail:'Respire, secoue les jambes.',type:'duree',secondes:45,repos:true},
+   {nom:'Lever de chaise',media:{slug:'lever-chaise',alt:'Lever de chaise'},detail:'Sans les mains si tu peux, sinon mains sur les cuisses. Dos droit.',type:'reps',reps:'12 répétitions'},
+   {nom:'Repos',media:{slug:'relaxation-repos',alt:'Repos'},detail:'Respire tranquillement.',type:'duree',secondes:45,repos:true},
+   {nom:'Pompes au mur',media:{slug:'pompes-mur',alt:'Pompes au mur'},detail:'Pieds un peu plus loin du mur pour corser, corps aligné sans cambrer.',type:'reps',reps:'12 répétitions'},
+   {nom:'Repos',media:{slug:'relaxation-repos',alt:'Repos'},detail:'Respire, secoue les bras.',type:'duree',secondes:45,repos:true},
+   {nom:'Pas latéraux rapides',media:{slug:'pas-lateraux',alt:'Pas latéraux rapides'},detail:'Sans saut, touche le sol d\'un côté puis de l\'autre, bras actifs.',type:'duree',secondes:60},
+   {nom:'Repos',media:{slug:'relaxation-repos',alt:'Repos'},detail:'Respire, bois une gorgée d\'eau.',type:'duree',secondes:45,repos:true},
+   {nom:'Tirage élastique assis',media:{slug:'tirage-elastique',alt:'Tirage élastique assis'},detail:'Épaules basses, omoplates serrées, contrôle le retour.',type:'reps',reps:'12 répétitions'},
+   {nom:'Repos',media:{slug:'relaxation-repos',alt:'Repos'},detail:'Respire tranquillement.',type:'duree',secondes:45,repos:true},
+   {nom:'Pont fessier au sol',media:{slug:'pont-fessier',alt:'Pont fessier au sol'},detail:'Seulement si indolore. Dos fragile : petit mouvement ou respiration lente assis à la place.',type:'reps',reps:'12 répétitions'},
+   {nom:'Repos',media:{slug:'relaxation-repos',alt:'Repos'},detail:'Respire, relâche le dos.',type:'duree',secondes:45,repos:true},
+   {nom:'Montées sur pointes avec appui',media:{slug:'pointes-appui',alt:'Montées sur pointes avec appui'},detail:'Monte haut, descends lentement, tiens la chaise.',type:'reps',reps:'15 répétitions'},
+   {nom:'Retour au calme — respiration lente',media:{slug:'respiration-lente',alt:'Retour au calme — respiration lente'},detail:'Inspire 4 temps, expire 6 temps.',type:'duree',secondes:60},
+   {nom:'Étirements doux',media:{slug:'etirements-doux',alt:'Étirements doux'},detail:'Mollets, hanches, poitrine — sans forcer le dos.',type:'duree',secondes:90}
+  ]},
+ {id:'cardio-sans-saut',titre:'Cardio doux sans saut',duree:'environ 15 min',niveau:'Intermédiaire',materiel:'Aucun (chaise à portée de main)',
+  desc:'Cardio à la maison sans sauter : le cœur monte, les articulations sont épargnées. Dos fragile : réduis l\'amplitude, garde un appui à portée de main, arrête si le dos tire.',
+  steps:[
+   {nom:'Marche sur place',media:{slug:'marche-sur-place',alt:'Marche sur place'},detail:'Démarre doucement, puis accélère.',type:'duree',secondes:120},
+   {nom:'Pas latéraux',media:{slug:'pas-lateraux',alt:'Pas latéraux'},detail:'Grands pas de côté, bras qui s\'ouvrent et se ferment, sans saut.',type:'duree',secondes:90},
+   {nom:'Repos',media:{slug:'relaxation-repos',alt:'Repos'},detail:'Marche lente, respire.',type:'duree',secondes:45,repos:true},
+   {nom:'Montées de genoux',media:{slug:'montees-genoux',alt:'Montées de genoux'},detail:'Rythme soutenu sans saut, dos droit. Dos fragile : genoux plus bas.',type:'duree',secondes:90},
+   {nom:'Repos',media:{slug:'relaxation-repos',alt:'Repos'},detail:'Marche lente, respire.',type:'duree',secondes:45,repos:true},
+   {nom:'Pas alternés avec appui',media:{slug:'pas-alternes-appui',alt:'Pas alternés avec appui'},detail:'Petits pas avant-arrière rapides en tenant la chaise si besoin.',type:'duree',secondes:90},
+   {nom:'Repos',media:{slug:'relaxation-repos',alt:'Repos'},detail:'Marche lente, bois une gorgée d\'eau.',type:'duree',secondes:45,repos:true},
+   {nom:'Montées sur pointes avec appui',media:{slug:'pointes-appui',alt:'Montées sur pointes avec appui'},detail:'Rythme régulier, tiens la chaise.',type:'duree',secondes:60},
+   {nom:'Cercles de bras',media:{slug:'cercles-epaules-bras',alt:'Cercles de bras'},detail:'Grands cercles en marchant sur place, dans les deux sens.',type:'duree',secondes:60},
+   {nom:'Retour au calme',media:{slug:'respiration-lente',alt:'Retour au calme'},detail:'Ralentis, épaules relâchées, respiration lente.',type:'duree',secondes:90},
+   {nom:'Étirement des mollets',media:{slug:'etirement-mollets',alt:'Étirement des mollets'},detail:'Un pied en arrière, talon au sol, 30 secondes par côté.',type:'duree',secondes:60}
+  ]},
+ {id:'famille-enfants',titre:'Bouger en famille',duree:'environ 12 min',niveau:'Famille',materiel:'Aucun, un peu de place',
+  desc:'Séance ludique à faire avec les enfants, en imitant les animaux. Un adulte reste présent, on dégage l\'espace, et chacun fait à son rythme — personne ne force.',
+  steps:[
+   {nom:'La marche des animaux',media:{slug:'marche-sur-place',alt:'La marche des animaux'},detail:'Marchez sur place comme un ours, puis comme un pingouin, puis comme un cheval. Changez toutes les 20 secondes.',type:'duree',secondes:90},
+   {nom:'Le flamant rose',media:{slug:'equilibre-pied',alt:'Le flamant rose'},detail:'Équilibre sur un pied comme un flamant rose, près d\'un mur. 20 secondes par côté, qui tient le plus longtemps ?',type:'duree',secondes:60},
+   {nom:'Le crabe',media:{slug:'pas-lateraux',alt:'Le crabe'},detail:'Pas de côté comme un crabe, pinces en l\'air, aller et retour dans la pièce.',type:'duree',secondes:60},
+   {nom:'Repos',media:{slug:'relaxation-repos',alt:'Repos'},detail:'On souffle, on boit une gorgée d\'eau.',type:'duree',secondes:45,repos:true},
+   {nom:'Les genoux qui montent',media:{slug:'montees-genoux',alt:'Les genoux qui montent'},detail:'Montez les genoux en touchant les mains, sans sauter. Les adultes gardent le dos droit.',type:'duree',secondes:60},
+   {nom:'Les moulins à vent',media:{slug:'cercles-epaules-bras',alt:'Les moulins à vent'},detail:'Grands cercles de bras comme un moulin, dans les deux sens.',type:'duree',secondes:60},
+   {nom:'Le kangourou sans saut',media:{slug:'pointes-appui',alt:'Le kangourou sans saut'},detail:'Montez sur la pointe des pieds et redescendez doucement, comme un kangourou au ralenti.',type:'duree',secondes:60},
+   {nom:'Repos',media:{slug:'relaxation-repos',alt:'Repos'},detail:'On souffle, on secoue les bras et les jambes.',type:'duree',secondes:45,repos:true},
+   {nom:'La tortue qui s\'étire',media:{slug:'etirements-doux',alt:'La tortue qui s\'étire'},detail:'Étirez-vous lentement comme une tortue qui sort de sa carapace, sans forcer.',type:'duree',secondes:90},
+   {nom:'Respiration du ballon',media:{slug:'respiration-lente',alt:'Respiration du ballon'},detail:'Inspirez en gonflant le ventre comme un ballon, expirez lentement en le dégonflant.',type:'duree',secondes:60}
   ]}
+
 ];
 
 const SAFETY = [
@@ -1551,7 +1600,6 @@ function showTab(id){
 }
 
 /* ============ Recettes ============ */
-let mealFilter = 'tout';
 function isFav(id){ return state.favorites.includes(id); }
 function toggleFav(id){
   const i = state.favorites.indexOf(id);
@@ -1579,19 +1627,15 @@ function igPill(ig, igNum){
   return `<span class="pill ig-${ig}">${label}${igNum?' '+igNum:''}</span>`;
 }
 
-/* Recherche seule (demande de Barry, 13 déc. 2026) : anciens filtres remis par défaut, sans champ profil = Adaptée. */
-let profilFilter = 'tout', typeFilter = 'tout', baseFilter = 'tout';
-function resetRecipeFilterState(){
-  mealFilter = 'tout'; profilFilter = 'tout'; typeFilter = 'tout'; baseFilter = 'tout';
-}
+/* Recherche seule (demande de Barry, 13 déc. 2026) : aucun filtre
+   visible, sans champ profil = Équilibrée. */
 function profilOf(r){ return r.profil === 'standard' ? 'standard' : 'adapte'; }
 function profilBadge(r){
   const p = profilOf(r);
-  return `<span class="pill profil-${p}">${p==='standard' ? L('Plaisir','Treat') : L('Adaptée','Adapted')}</span>`;
+  return `<span class="pill profil-${p}">${p==='standard' ? L('Plaisir','Treat') : L('Équilibrée','Balanced')}</span>`;
 }
 function resetRecipeFilters(){
   $('#search').value = '';
-  resetRecipeFilterState();
   renderRecipes();
 }
 /* Recherche enrichie invisible (phase 1 famille) : l'écran reste la
@@ -1624,7 +1668,8 @@ function recipeSearchHay(r){
     r.base === 'aucun' ? 'sans feculent no starch' : (r.base === 'mil' ? 'mil millet' : (r.base || '')),
     r.temps <= 20 ? 'rapide quick' : '',
     SEARCH_MEAT.test(norm(ingFr + ' ' + ingEn)) ? '' : 'vegetarien vegetarian veggie',
-    r.temps + ' min'
+    r.temps + ' min',
+    allergensOf(r).map(id => id.replace(/-/g,' ')).join(' ')
   ].join(' ');
   return norm(r.titre + ' ' + ingFr + (alt ? ' ' + alt.titre + ' ' + ingEn : '') + ' ' + extra)
     .replace(/-/g,' ');
@@ -1646,23 +1691,124 @@ function defaultRecipeOrder(){
   while(gi < guinee.length) out.push(guinee[gi++]);
   return out;
 }
+
+/* ============ Allergènes (phase 2 famille, 16 déc. 2026) ============
+   Déduits des ingrédients FRANÇAIS (source de vérité), calculés une
+   fois au chargement, avant toute traduction du contenu.
+   Table de détection (motifs sur nom normalisé sans accents) :
+   - arachide : arachide, cacahuète (huile et beurre de cacahuète inclus)
+   - fruits à coque : amande, noix (sauf « noix de palme », sauce graine),
+     noisette, cajou, pistache, pécan, macadamia
+   - lait : lait (sauf lait de coco), yaourt, crème, beurre (sauf beurre
+     de cacahuète), fromage, feta, gruyère, mozzarella, ricotta, kéfir,
+     béchamel, chocolat (traces possibles, par prudence)
+   - œuf : œuf ; gluten : farine (sauf farine de mil), pain, spaghetti,
+     nouilles, semoule, lasagne, pâte brisée, galette de sarrasin
+     (souvent mélangée au blé), flocons d'avoine, sauce soja, béchamel
+   - poisson : poisson, thon, saumon ; crustacés : crevette, crabe, homard
+   - soja : soja, tofu ; sésame : sésame, tahini
+   - moutarde : moutarde ; céleri : céleri
+   En cas de doute, l'allergène est inclus (conservateur). Affichage
+   informatif en fiche + recherche invisible « sans arachide » etc. */
+const ALLERGENS = [
+  {id:'arachide', fr:'Arachide', en:'Peanut', re:/arachide|cacahuete/},
+  {id:'fruits-a-coque', fr:'Fruits à coque', en:'Tree nuts',
+   re:/amande|noisette|cajou|pistache|pecan|macadamia|\bnoix\b(?! de palme)/},
+  {id:'lait', fr:'Lait', en:'Milk',
+   re:/\blait\b(?! de coco)|yaourt|\bcreme\b|fromage|feta|gruyere|mozzarella|ricotta|kefir|bechamel|chocolat|(?<!cacahuete )beurre(?! de cacahuete)/},
+  {id:'oeuf', fr:'Œuf', en:'Egg', re:/\boeufs?\b/},
+  {id:'gluten', fr:'Gluten (blé)', en:'Gluten (wheat)',
+   re:/farine(?! de mil)|\bpain\b|spaghetti|nouille|semoule|lasagne|pate brisee|galette de sarrasin|flocons d'avoine|sauce soja|bechamel/},
+  {id:'poisson', fr:'Poisson', en:'Fish', re:/poisson|\bthon\b|saumon/},
+  {id:'crustaces', fr:'Crustacés', en:'Shellfish', re:/crevette|crabe|homard|langoustine/},
+  {id:'soja', fr:'Soja', en:'Soy', re:/\bsoja\b|tofu/},
+  {id:'sesame', fr:'Sésame', en:'Sesame', re:/sesame|tahini/},
+  {id:'moutarde', fr:'Moutarde', en:'Mustard', re:/moutarde/},
+  {id:'celeri', fr:'Céleri', en:'Celery', re:/celeri/}
+];
+const ALLERGENS_BY_ID = {};
+RECIPES.forEach(r => {
+  const names = r.ingredients.map(i => norm(i.n));
+  ALLERGENS_BY_ID[r.id] = ALLERGENS
+    .filter(a => names.some(n => a.re.test(n))).map(a => a.id);
+});
+function allergensOf(r){ return ALLERGENS_BY_ID[r.id] || []; }
+function allergenLabel(id){
+  const a = ALLERGENS.find(x => x.id === id);
+  return a ? L(a.fr, a.en) : id;
+}
+/* « sans X » cherchable : X = nom FR ou EN de l'allergène. */
+const ALLERGEN_SEARCH = {
+  'arachide':'arachide','cacahuete':'arachide','peanut':'arachide','peanuts':'arachide',
+  'lait':'lait','milk':'lait','dairy':'lait',
+  'oeuf':'oeuf','oeufs':'oeuf','egg':'oeuf','eggs':'oeuf',
+  'gluten':'gluten','ble':'gluten','wheat':'gluten',
+  'poisson':'poisson','fish':'poisson',
+  'crustaces':'crustaces','crustace':'crustaces','shellfish':'crustaces','shrimp':'crustaces',
+  'soja':'soja','soy':'soja','soya':'soja',
+  'sesame':'sesame','moutarde':'moutarde','mustard':'moutarde',
+  'celeri':'celeri','celery':'celeri','amande':'fruits-a-coque','amandes':'fruits-a-coque',
+  'noix':'fruits-a-coque','nuts':'fruits-a-coque','nut':'fruits-a-coque'
+};
+function parseSansAllergens(words){
+  const excluded = [], rest = [];
+  for(let i = 0; i < words.length; i++){
+    if(words[i] === 'sans' && i + 1 < words.length){
+      /* « sans fruits a coque » : trois mots après sans */
+      if(words[i+1] === 'fruits' && words[i+2] === 'a' && words[i+3] === 'coque'){
+        excluded.push('fruits-a-coque'); i += 3; continue;
+      }
+      const id = ALLERGEN_SEARCH[words[i+1]];
+      if(id){ excluded.push(id); i++; continue; }
+    }
+    rest.push(words[i]);
+  }
+  return {excluded, rest};
+}
+/* Difficulté déduite (documentée) : Moyen si 6 étapes ou plus, ou
+   45 min ou plus ; sinon Facile. Temps = total (préparation + cuisson
+   non séparés : les étapes ne permettent pas un partage fiable). */
+function recipeDifficulty(r){
+  return (r.etapes.length >= 6 || r.temps >= 45)
+    ? L('Moyen','Medium') : L('Facile','Easy');
+}
+/* Conservation générique sûre par catégorie (boîte hermétique, frigo). */
+function recipeStorage(r){
+  if(['soupe','sauce','plat','accompagnement'].includes(r.cat))
+    return L('Au frigo dans une boîte hermétique : 3 jours maximum. Réchauffe bien avant de servir.',
+             'In the fridge in an airtight box: up to 3 days. Reheat well before serving.');
+  if(r.cat === 'salade')
+    return L('Au frigo : 2 jours maximum, sauce à part si possible.',
+             'In the fridge: up to 2 days, dressing on the side if possible.');
+  if(['dessert','petit-dejeuner','snack'].includes(r.cat))
+    return L('Au frigo dans une boîte hermétique : 3 jours maximum.',
+             'In the fridge in an airtight box: up to 3 days.');
+  return '';
+}
+/* Note Plaisir reformulée famille : on garde le conseil propre à la
+   recette, on retire la phrase « riche en glucides, portion modérée ». */
+function plaisirNoteText(r){
+  const head = String(r.note || '').split(/Recette plaisir|Treat recipe/)[0].trim();
+  const generic = L('Recette plaisir de la famille : à savourer telle quelle, en l’accompagnant de légumes ou d’une salade si tu veux équilibrer l’assiette.',
+                    'A family treat recipe: enjoy it as it is, with vegetables or a salad on the side if you want to balance the plate.');
+  return head ? head + ' ' + generic : generic;
+}
+
 const FAV_WORDS = ['favori','favoris','favorite','favorites','favourite','favourites'];
 function filteredRecipes(){
-  resetRecipeFilterState();
   const q = norm($('#search').value.trim()).replace(/-/g,' ');
   if(!q) return defaultRecipeOrder();
   const words = q.split(/\s+/).filter(Boolean);
   const favOnly = words.some(w => FAV_WORDS.includes(w));
-  const rest = words.filter(w => !FAV_WORDS.includes(w));
+  const sans = parseSansAllergens(words.filter(w => !FAV_WORDS.includes(w)));
+  const rest = sans.rest;
   return RECIPES.filter(r=>{
     if(favOnly && !isFav(r.id)) return false;
+    if(sans.excluded.some(id => allergensOf(r).includes(id))) return false;
     if(!rest.length) return true;
     const hay = recipeSearchHay(r);
     return rest.every(w => hay.includes(w));
   });
-}
-function sortedRecipes(list){
-  return [...list];
 }
 /* Rendu progressif des cartes (lot 4) : premier lot immédiat, la suite par
    lots quand on approche du bas de la liste (IntersectionObserver). Même
@@ -1699,7 +1845,7 @@ function bindRecipeCards(root){
   root.querySelectorAll('[data-fav]').forEach(el => el.addEventListener('click', ()=>toggleFav(el.dataset.fav)));
 }
 function renderRecipes(){
-  const list = sortedRecipes(filteredRecipes());
+  const list = filteredRecipes();
   const box = $('#recipe-list');
   if(recipeObserver){ recipeObserver.disconnect(); recipeObserver = null; }
   if(!list.length){
@@ -1905,7 +2051,13 @@ function renderRecipeBody(){
       <span class="pill carbs">${n.glucides} g glucides / portion</span>
       ${igPill(r.ig, r.igNum)}
       <span class="pill">${r.temps} min</span>
+      <span class="pill">${recipeDifficulty(r)}</span>
       <span class="pill">${r.repas.map(m=>MEALS[m]).join(' · ')}</span>
+    </div>
+    <div class="allergen-box"><strong>${L('Allergènes','Allergens')} :</strong> ${allergensOf(r).length
+      ? L('Contient : ','Contains: ') + allergensOf(r).map(id=>`<span class="pill">${esc(allergenLabel(id))}</span>`).join('')
+      : L('aucun des allergènes suivis détecté dans les ingrédients.','none of the tracked allergens detected in the ingredients.')}
+      <p class="small muted" style="margin:8px 0 0">${L('Déduit des ingrédients de la recette : vérifie toujours les étiquettes de tes produits, les recettes du commerce peuvent contenir des traces.','Worked out from the recipe ingredients: always check your product labels, shop-bought items may contain traces.')}</p>
     </div>
     <div class="portions-row">
       <strong>Portions</strong>
@@ -1932,8 +2084,9 @@ function renderRecipeBody(){
       ${r.igNum?`<tr><td>Charge glycémique</td><td><strong>${Math.round(r.igNum*(n.glucides-n.fibres)/100)}</strong></td><td>${Math.round(r.igNum*(n.glucides-n.fibres)*openPortions/100)}</td></tr>`:''}
     </table>
     ${profilOf(r)==='standard'
-      ? `<div class="plaisir-note">${esc(r.note)}</div>`
+      ? `<div class="plaisir-note">${esc(plaisirNoteText(r))}</div>`
       : `<div class="note-box"><strong>${L('Pourquoi ça marche :','Why it works:')}</strong> ${esc(r.note)}</div>`}
+    ${recipeStorage(r) ? `<div class="note-box"><strong>${L('Conservation :','Storage:')}</strong> ${esc(recipeStorage(r))}</div>` : ''}
     <h3>Ajouter au planning</h3>
     <div class="field-row">
       <div class="field"><label for="plan-day">Jour</label>
@@ -1964,12 +2117,28 @@ $('#recipe-close').addEventListener('click', closeRecipe);
 $('#recipe-fav').addEventListener('click', ()=>{ if(openRecipeId) toggleFav(openRecipeId); });
 
 /* ============ Sport ============ */
+/* Niveau du profil (phase 2) : les séances adaptées passent devant
+   avec un badge, sans cacher les autres. */
+const SESSION_LEVEL = {marche:'debutant','chaise-elastique':'debutant',mobilite:'debutant',
+  'marche-mobilite':'debutant','renforcement-corps':'debutant','etirements-yoga':'debutant',
+  'circuit-maison':'intermediaire','cardio-sans-saut':'intermediaire','famille-enfants':'famille'};
+function sessionMatchesLevel(s){
+  const level = state.profile.level || 'debutant';
+  const sl = SESSION_LEVEL[s.id] || 'debutant';
+  if(sl === 'famille') return true;
+  if(level === 'debutant') return sl === 'debutant';
+  if(level === 'intermediaire') return sl === 'intermediaire';
+  return sl === 'intermediaire'; /* actif : les plus toniques d'abord */
+}
 function renderSessions(){
-  $('#session-list').innerHTML = SESSIONS.map(s => `
+  const ordered = [...SESSIONS].sort((a,b) =>
+    (sessionMatchesLevel(b) ? 1 : 0) - (sessionMatchesLevel(a) ? 1 : 0));
+  $('#session-list').innerHTML = ordered.map(s => `
     <div class="card session-card" style="${gradientFor(s.id)}">
       <div class="session-visual"><h3>${esc(s.titre)}</h3></div>
       <p style="margin:0 0 10px">${esc(s.desc)}</p>
       <div class="meta">
+        ${sessionMatchesLevel(s) ? `<span class="pill level-match">${L('Pour ton niveau','For your level')}</span>` : ''}
         <span class="pill">${esc(s.duree)}</span>
         <span class="pill">${esc(s.niveau)}</span>
         <span class="pill">${esc(s.materiel)}</span>
@@ -2381,8 +2550,20 @@ function dayCarbs(day){
 function renderSummary(){
   const box = $('#home-summary'); if(!box) return;
   const today = (new Date().getDay()+6)%7;
+  const entries = PLAN_MEALS.map(m => plannedEntry(today, m)).filter(Boolean);
+  const portions = entries.reduce((sum,e) => sum + e.portions, 0);
+  const carbs = dayCarbs(today);
+  const perPortion = portions ? Math.round(carbs / portions) : 0;
+  const remaining = shoppingItems().filter(it =>
+    !shopKeyIn(state.shopping.checked, it) &&
+    !shopKeyIn(state.shopping.stock || [], it)).length;
+  const mealsSub = entries.length
+    ? entries.map(e => esc(e.name)).join(' · ')
+    : L('Rien de prévu : touche pour planifier','Nothing planned: tap to plan');
   box.innerHTML = `
-    <button data-go="planning"><span class="summary-icon" aria-hidden="true">${ICONS.planning}</span><span class="lab">Glucides prévus aujourd'hui</span><span class="num">${fmtNum(dayCarbs(today))} g</span></button>`;
+    <button class="wide" data-go="planning"><span class="summary-icon" aria-hidden="true">${ICONS.planning}</span><span class="lab">${L("Repas prévus aujourd'hui",'Meals planned today')}</span><span class="num">${entries.length} ${L(entries.length > 1 ? 'repas' : 'repas', entries.length === 1 ? 'meal' : 'meals')}</span><span class="sub">${mealsSub}</span></button>
+    <button data-go="planning"><span class="lab">${L('Courses restantes','Shopping left')}</span><span class="num">${remaining}</span><span class="sub">${L(remaining === 1 ? 'article à acheter' : 'articles à acheter', remaining === 1 ? 'item to buy' : 'items to buy')}</span></button>
+    <button data-go="planning"><span class="lab">${L("Glucides prévus aujourd'hui",'Planned carbs today')}</span><span class="num">${fmtNum(carbs)} g</span><span class="sub">${portions ? L('total famille · environ ','family total · about ') + perPortion + L(' g par portion',' g per serving') : L('aucun repas prévu','no meal planned')}</span></button>`;
   box.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', ()=>showTab(b.dataset.go)));
 }
 function renderPlanning(){ renderPlanDays(); renderPlanMeals(); renderPlanSport(); renderShopping(); }
@@ -2462,7 +2643,7 @@ function renderPlanMeals(){
   });
   $$('#plan-meals [data-choose]').forEach(b => b.addEventListener('click', ()=>{
     $('#search').value = '';
-    resetRecipeFilterState(); renderRecipes(); showTab('recettes');
+    renderRecipes(); showTab('recettes');
     toast('Choisis une recette, puis « Ajouter au planning »');
   }));
   $$('#plan-meals [data-unplan]').forEach(b => b.addEventListener('click', ()=>{
@@ -2674,28 +2855,28 @@ function renderShopping(){
     const was = item ? shopKeyIn(state.shopping.stock, item) : state.shopping.stock.includes(key);
     state.shopping.stock = state.shopping.stock.filter(k => k !== key && !(item && (item.altKeys || []).includes(k)));
     if(!was) state.shopping.stock.push(key);
-    save(); renderShopping();
+    save(); renderShopping(); renderSummary();
   }));
   $$('#plan-shopping [data-shop]').forEach(c => c.addEventListener('change', ()=>{
     const key = c.dataset.shop;
     const item = shoppingItems().find(it => it.key === key);
     state.shopping.checked = state.shopping.checked.filter(k => k !== key && !(item && (item.altKeys || []).includes(k)));
     if(c.checked) state.shopping.checked.push(key);
-    save(); renderShopping();
+    save(); renderShopping(); renderSummary();
   }));
   $$('#plan-shopping [data-shop-del]').forEach(b => b.addEventListener('click', ()=>{
     const removed = b.dataset.shopDel;
     state.shopping.manual = state.shopping.manual.filter(n => n !== removed);
-    save(); renderShopping();
+    save(); renderShopping(); renderSummary();
     undoToast(L('Article retiré','Item removed'), ()=>{
-      if(!state.shopping.manual.includes(removed)){ state.shopping.manual.push(removed); save(); renderShopping(); }
+      if(!state.shopping.manual.includes(removed)){ state.shopping.manual.push(removed); save(); renderShopping(); renderSummary(); }
     });
   }));
   const addManual = ()=>{
     const v = $('#shop-manual').value.trim();
     if(!v) return;
     state.shopping.manual.push(v);
-    save(); renderShopping();
+    save(); renderShopping(); renderSummary();
   };
   $('#shop-add').addEventListener('click', addManual);
   $('#shop-manual').addEventListener('keydown', e=>{ if(e.key==='Enter') addManual(); });
@@ -2746,7 +2927,7 @@ function renderProfile(){
   applyTextSize();
 }
 function bindProfile(){
-  $('#p-level').addEventListener('change', e=>{ state.profile.level = e.target.value; save(); toast('Profil enregistré'); });
+  $('#p-level').addEventListener('change', e=>{ state.profile.level = e.target.value; save(); renderSessions(); toast('Profil enregistré'); });
   $('#p-limits').addEventListener('change', e=>{ state.profile.limits = e.target.value.trim(); save(); toast('Profil enregistré'); });
   const langSelect = $('#p-lang');
   if(langSelect) langSelect.addEventListener('change', e=>setLanguage(e.target.value,true));
@@ -2774,6 +2955,62 @@ $('#export-json').addEventListener('click', ()=>{
   download(L('glucocuisine-donnees.json','glucocuisine-data.json'), JSON.stringify(state,null,2), 'application/json');
   toast('Export JSON téléchargé');
 });
+/* Import JSON (phase 2) : remplace les données par la sauvegarde
+   exportée par l'app, après validation stricte et confirmation.
+   Un instantané permet d'annuler juste après. Le compte connecté
+   (ownerUid) de cet appareil est conservé, jamais écrasé par le fichier. */
+function validateImportedState(data){
+  if(!data || typeof data !== 'object' || Array.isArray(data)) return null;
+  const known = ['profile','favorites','sessions','plan','sportPlan','shopping','onboarded'];
+  if(!known.some(k => k in data)) return null;
+  if('profile' in data && (!data.profile || typeof data.profile !== 'object' || Array.isArray(data.profile))) return null;
+  if('favorites' in data && !Array.isArray(data.favorites)) return null;
+  if('sessions' in data && !Array.isArray(data.sessions)) return null;
+  if('plan' in data && (!data.plan || typeof data.plan !== 'object' || Array.isArray(data.plan))) return null;
+  if('shopping' in data && (!data.shopping || typeof data.shopping !== 'object' || Array.isArray(data.shopping))) return null;
+  return normalizeState(data);
+}
+function applyImportedState(imported){
+  const snapshot = clone(state);
+  imported.ownerUid = state.ownerUid || null;
+  imported.updatedAt = Date.now();
+  state = imported;
+  save();
+  if(typeof applyLanguage === 'function') applyLanguage(false);
+  renderProfile(); renderRecipes(); renderSummary(); renderPlanning();
+  renderSessions(); renderWeek(); renderSessionHistory();
+  undoToast(L('Sauvegarde importée','Backup imported'), ()=>{
+    state = snapshot; state.updatedAt = Date.now(); save();
+    if(typeof applyLanguage === 'function') applyLanguage(false);
+    renderProfile(); renderRecipes(); renderSummary(); renderPlanning();
+    renderSessions(); renderWeek(); renderSessionHistory();
+  });
+}
+const importFileInput = $('#import-json-file');
+if(importFileInput){
+  $('#import-json').addEventListener('click', ()=>importFileInput.click());
+  importFileInput.addEventListener('change', ()=>{
+    const file = importFileInput.files && importFileInput.files[0];
+    importFileInput.value = '';
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onerror = ()=>toast(L('Impossible de lire ce fichier.','Could not read this file.'));
+    reader.onload = ()=>{
+      let parsed = null;
+      try{ parsed = JSON.parse(String(reader.result || '')); }catch(e){ parsed = null; }
+      const imported = parsed ? validateImportedState(parsed) : null;
+      if(!imported){
+        toast(L('Fichier invalide : ce n’est pas une sauvegarde GlucoCuisine (JSON exporté par l’app). Rien n’a été modifié.',
+                'Invalid file: this is not a GlucoCuisine backup (JSON exported by the app). Nothing was changed.'));
+        return;
+      }
+      if(!confirm(L('Importer cette sauvegarde ? Elle remplacera les données actuelles de cet appareil (recettes favorites, planning, courses, séances, profil). Tu pourras annuler juste après.',
+                    'Import this backup? It will replace the current data on this device (favorites, meal plan, shopping, workouts, profile). You can undo right after.'))) return;
+      applyImportedState(imported);
+    };
+    reader.readAsText(file);
+  });
+}
 $('#delete-data').addEventListener('click', ()=>{ deleteAllData(); });
 
 
@@ -2994,7 +3231,7 @@ function mergeStates(local, cloud){
 
 function rerenderAll(){
   if(typeof applyLanguage === 'function') applyLanguage(false);
-  applyTheme(); applyTextSize(); resetRecipeFilterState(); renderRecipes(); renderSummary(); renderPlanning();
+  applyTheme(); applyTextSize(); renderRecipes(); renderSummary(); renderPlanning();
   renderSessions(); renderWeek(); renderSessionHistory();
   renderProfile(); renderAccount(true);
   if(state.onboarded) $('#onboarding').classList.add('hidden');
@@ -3180,7 +3417,7 @@ async function deleteAllData(){
   sessionUnlocked = false;
   persistLocal();
   if(typeof applyLanguage === 'function') applyLanguage(false);
-  applyTheme(); applyTextSize(); resetRecipeFilterState(); renderRecipes(); renderSummary(); renderPlanning(); renderSessions();
+  applyTheme(); applyTextSize(); renderRecipes(); renderSummary(); renderPlanning(); renderSessions();
   renderWeek(); renderSessionHistory(); renderProfile(); maybeOnboarding();
 
   let cloudMsg = '';
@@ -3365,7 +3602,6 @@ function showLock(){
   $('#lock-screen').classList.remove('hidden');
 }
 function hideLock(){ $('#lock-screen').classList.add('hidden'); }
-function lockIsShown(){ return !$('#lock-screen').classList.contains('hidden'); }
 
 async function unlockWithBiometric(){
   const s = bioSetting();
@@ -3499,7 +3735,7 @@ const RECIPE_EN = {
       "Add the beaten eggs and cook over low heat.",
       "Serve with the toasted bread."
     ],
-    note: "Protein and fiber help limit the morning spike."
+    note: "Protein and fiber: a breakfast that keeps you going."
   },
   "yaourt-avoine": {
     titre: "Greek yogurt, oats and berries",
@@ -3771,7 +4007,7 @@ const RECIPE_EN = {
       "Beat the eggs, pour them into the pan and add the crumbled feta.",
       "Cook for 4 minutes over low heat."
     ],
-    note: "Almost no carbs, lots of protein: a very gentle morning spike."
+    note: "Light and high in protein, perfect to start the day well."
   },
   "porridge-avoine": {
     titre: "Cinnamon oatmeal porridge",
@@ -4865,7 +5101,72 @@ const SESSION_EN = {
       {nom: "Hamstring stretch", detail: "Heel on the floor in front of you, back straight, 30 seconds per side."},
       {nom: "Relaxation", detail: "Slow breathing, shoulders down."}
     ]
+  },
+  "circuit-maison": {
+    titre: "Energizing home circuit",
+    duree: "about 18 min",
+    niveau: "Intermediate",
+    materiel: "Sturdy chair, wall, light resistance band or water bottles",
+    desc: "A more energizing circuit, no jumping required: move through the exercises at your own pace. Fragile back: keep the assisted options (hands on thighs, holding the chair) and stop any exercise that pulls on your back.",
+    steps: [
+      {nom: "Warm-up — marching in place", detail: "Pace rising gently, arms swinging."},
+      {nom: "Knee lifts", detail: "No jumping, back straight. Fragile back: lift your knees less high, hold the chair."},
+      {nom: "Rest", detail: "Breathe, shake out your legs."},
+      {nom: "Chair stand", detail: "Without your hands if you can, otherwise hands on your thighs. Back straight.", reps: "12 reps"},
+      {nom: "Rest", detail: "Breathe calmly."},
+      {nom: "Wall push-ups", detail: "Feet a bit further from the wall to make it harder, body in a straight line without arching.", reps: "12 reps"},
+      {nom: "Rest", detail: "Breathe, shake out your arms."},
+      {nom: "Fast side steps", detail: "No jumping, touch the floor on one side then the other, arms active."},
+      {nom: "Rest", detail: "Breathe, take a sip of water."},
+      {nom: "Seated band row", detail: "Shoulders down, shoulder blades squeezed, control the return.", reps: "12 reps"},
+      {nom: "Rest", detail: "Breathe calmly."},
+      {nom: "Glute bridge on the floor", detail: "Only if pain-free. Fragile back: small movement, or slow seated breathing instead.", reps: "12 reps"},
+      {nom: "Rest", detail: "Breathe, relax your back."},
+      {nom: "Supported calf raises", detail: "Rise up high, lower down slowly, hold the chair.", reps: "15 reps"},
+      {nom: "Cool-down — slow breathing", detail: "Breathe in for 4 counts, out for 6 counts."},
+      {nom: "Gentle stretches", detail: "Calves, hips, chest — without forcing your back."}
+    ]
+  },
+  "cardio-sans-saut": {
+    titre: "Gentle no-jump cardio",
+    duree: "about 15 min",
+    niveau: "Intermediate",
+    materiel: "None (chair within reach)",
+    desc: "Home cardio without jumping: your heart rate rises, your joints are spared. Fragile back: reduce the range, keep a support within reach, stop if your back pulls.",
+    steps: [
+      {nom: "Marching in place", detail: "Start gently, then speed up."},
+      {nom: "Side steps", detail: "Big steps to the side, arms opening and closing, no jumping."},
+      {nom: "Rest", detail: "Slow walking, breathe."},
+      {nom: "Knee lifts", detail: "Brisk pace without jumping, back straight. Fragile back: knees lower."},
+      {nom: "Rest", detail: "Slow walking, breathe."},
+      {nom: "Alternating steps with support", detail: "Quick small steps forward and back, holding the chair if needed."},
+      {nom: "Rest", detail: "Slow walking, take a sip of water."},
+      {nom: "Supported calf raises", detail: "Steady pace, hold the chair."},
+      {nom: "Arm circles", detail: "Big circles while marching in place, in both directions."},
+      {nom: "Cool-down", detail: "Slow down, shoulders relaxed, slow breathing."},
+      {nom: "Calf stretch", detail: "One foot back, heel on the floor, 30 seconds per side."}
+    ]
+  },
+  "famille-enfants": {
+    titre: "Move as a family",
+    duree: "about 12 min",
+    niveau: "Family",
+    materiel: "None, a bit of space",
+    desc: "A playful session to do with the children, imitating animals. An adult stays present, clear the space, and everyone goes at their own pace — nobody forces it.",
+    steps: [
+      {nom: "The animal walk", detail: "March in place like a bear, then like a penguin, then like a horse. Change every 20 seconds."},
+      {nom: "The flamingo", detail: "Balance on one leg like a flamingo, near a wall. 20 seconds per side — who can hold it longest?"},
+      {nom: "The crab", detail: "Side steps like a crab, claws in the air, back and forth across the room."},
+      {nom: "Rest", detail: "Catch your breath, take a sip of water."},
+      {nom: "Knees up", detail: "Lift your knees to touch your hands, without jumping. Adults keep their backs straight."},
+      {nom: "The windmills", detail: "Big arm circles like a windmill, in both directions."},
+      {nom: "The slow-motion kangaroo", detail: "Rise onto tiptoes and come back down gently, like a kangaroo in slow motion."},
+      {nom: "Rest", detail: "Catch your breath, shake out your arms and legs."},
+      {nom: "The stretching turtle", detail: "Stretch slowly like a turtle coming out of its shell, without forcing it."},
+      {nom: "Balloon breathing", detail: "Breathe in, inflating your belly like a balloon, then breathe out slowly, deflating it."}
+    ]
   }
+
 };
 
 
@@ -4929,8 +5230,7 @@ const I18N_EN = {
   "sur 7 jours":"over 7 days","sur 14 jours":"over 14 days","sur 30 jours":"over 30 days",
   "7 jours":"7 days","14 jours":"14 days","30 jours":"30 days",
   "Période":"Period",
-  "Imprimer / PDF":"Print / PDF","Télécharger le texte":"Download text","Partager":"Share",
-  "Un résumé clair à montrer ou à envoyer à ton médecin.":"A clear summary to show or send to your doctor.",
+  "Partager":"Share",
   "Tes informations et tes réglages.":"Your information and settings.",
   "Compte et synchronisation":"Account and sync",
   "Langue / Language":"Language / Langue","Français":"Français","English":"English",
@@ -4985,16 +5285,16 @@ const I18N_EN = {
 };
 Object.assign(I18N_EN,{
   "Recettes · Planning · Sport":"Recipes · Meal plan · Exercise",
-  "Des recettes adaptées pour toute la famille, un planning de repas et du sport à la maison.":
-    "Adapted recipes for the whole family, a meal plan and home exercise.",
+  "Des recettes équilibrées pour toute la famille, un planning de repas et du sport à la maison.":
+    "Balanced recipes for the whole family, a meal plan and home exercise.",
   "Cette application ne remplace pas l'avis d'un professionnel de santé. Les valeurs nutritionnelles des recettes sont des estimations.":
     "This app does not replace the advice of a healthcare professional. Recipe nutrition values are estimates.",
   "cette application ne remplace pas l'avis d'un professionnel de santé, ni un traitement. Les valeurs nutritionnelles des recettes sont des estimations ; en cas de doute sur l'alimentation ou l'activité, demande l'avis d'un professionnel de santé.":
     "this app does not replace the advice of a healthcare professional or a treatment. Recipe nutrition values are estimates; if in doubt about food or activity, ask a healthcare professional for advice.",
-  "Exporte tes données ou supprime tout de cet appareil. Si tu es connecté, la suppression est aussi synchronisée.":
-    "Export your data or delete everything from this device. If you are signed in, the deletion is also synced.",
-  "Glucides max / portion":"Max carbs / serving","Sans limite":"No limit",
-  "Trier":"Sort","Ordre habituel":"Usual order","Glucides croissants":"Lowest carbs first","Temps croissant":"Quickest first",
+  "Exporte tes données, réimporte une sauvegarde, ou supprime tout de cet appareil. Si tu es connecté, la suppression est aussi synchronisée.":
+    "Export your data, re-import a backup, or delete everything from this device. If you are signed in, the deletion is also synced.",
+  "Importer (JSON)":"Import (JSON)",
+  "Choisir le fichier de sauvegarde JSON":"Choose the JSON backup file",
   "Chercher une recette ou un ingrédient":"Search for a recipe or ingredient",
   "Texte plus grand":"Larger text",
   "Augmente la taille du texte dans toute l'application.":"Makes text bigger across the whole app.",
@@ -5031,10 +5331,7 @@ Object.assign(I18N_EN,{
   
 
 
-  "(ou":"(or","Exporter":"Export",
-  "), puis choisis la période à exporter.":"), then choose the period to export.",
-  "Télécharge le fichier":"Download the file",", puis importe-le ici avec le bouton ci-dessous.":
-    ", then import it here with the button below.",
+  "Exporter":"Export",
   
   
   "Niveau sportif":"Fitness level","Actif":"Active","Limitations physiques":"Physical limitations",
@@ -5055,7 +5352,6 @@ Object.assign(I18N_EN,{
   
   "Basculer le thème clair / sombre":"Toggle light / dark theme",
   "Chercher une recette ou un ingrédient…":"Search for a recipe or ingredient…",
-  "Type de repas":"Meal type",
   
 
   "ex. dos fragile":"e.g. fragile back",
@@ -5064,15 +5360,11 @@ Object.assign(I18N_EN,{
   
   });
 Object.assign(I18N_EN,{
-  "Féculent":"Starch","Type de plat":"Dish type","Type":"Type","Autre féculent":"Other starch",
-  "Sans féculent":"No starch","Origine":"Origin","Toutes les origines":"All origins",
   "Guinée":"Guinea","Méditerranée":"Mediterranean","Afrique de l'Ouest":"West Africa",
   "Inde":"India","Italie":"Italy","Asie":"Asia","Grèce":"Greece","Royaume-Uni":"United Kingdom",
   "IG bas":"Low GI","IG moyen":"Medium GI","IG élevé":"High GI",
   "Aucun favori pour le moment. Touche le cœur sur une recette pour la garder ici.":
     "No favorites yet. Tap the heart on a recipe to keep it here.",
-  "Aucune recette ne correspond. Essaie un autre mot ou élargis les filtres.":
-    "No recipe matches. Try another word or widen the filters.",
   "Moins de portions":"Fewer servings","Plus de portions":"More servings",
   "Valeurs estimées":"Estimated values","Par portion":"Per serving",
   "dont fibres":"of which fiber","Glucides nets":"Net carbs","Calories":"Calories",
@@ -5138,7 +5430,6 @@ Object.assign(I18N_EN,{
 
   
   
-  "Aucune séance enregistrée sur la période.":"No workouts recorded in this period.",
   
   
   
@@ -5154,10 +5445,8 @@ Object.assign(I18N_EN,{
   
   
 
-  "Les jours choisis, à l’heure choisie.":"On the chosen days, at the chosen time.",
   
   
-  "C’est le moment prévu pour ta séance de sport.":"It's time for your scheduled workout.",
   "Voir les séances":"See workouts",
 
   "Plus tard":"Later",
@@ -5528,7 +5817,6 @@ function refreshLanguageUi(){
     ? (GC_WIDGET ? 'GlucoCuisine — test' : 'GlucoCuisine — recipes, meal plan, exercise')
     : (GC_WIDGET ? 'GlucoCuisine — test' : 'GlucoCuisine — recettes, planning, sport');
   if(typeof renderNav === 'function') renderNav();
-  resetRecipeFilterState();
   if(typeof renderRecipes === 'function') renderRecipes();
   if(typeof renderSummary === 'function') renderSummary();
   if(typeof renderPlanning === 'function') renderPlanning();
@@ -5596,7 +5884,6 @@ applyLanguage(false);
 applyTheme();
 applyTextSize();
 renderNav();
-resetRecipeFilterState();
 renderRecipes();
 renderSummary();
 renderPlanning();
